@@ -126,6 +126,7 @@ textarea{min-height:84px;resize:vertical}
 .empty{color:var(--muted);padding:14px 4px;font-size:14.5px}
 .engine{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);margin:14px 0;word-break:break-word}
 .fine{color:var(--muted);font-size:12px;line-height:1.65;margin-top:16px}
+.cost-disclaimer{background:#fef3c7;border:1.5px solid #f2d492;border-radius:12px;padding:12px 14px;font-weight:700;color:#453d31;line-height:1.65;font-size:13px;margin:0 0 14px}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btnrow .btn{flex:1;white-space:nowrap}
 .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:24px;box-shadow:var(--shadow)}
 .duty-picker{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -895,6 +896,7 @@ button:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointe
 <div class="bd">
 <div id="pfBody"></div>
 <div class="engine" id="pfEngine"></div>
+<p class="cost-disclaimer" data-i="pf_disclaimer">⚠ Please note: This quote is a planning estimate based on exchange rates, rates and conditions at the time of calculation. If exchange-rate or interest-rate movements, natural disasters, war, freight-rate changes, customs, tariff or tax policy changes, or other events beyond our control affect costs or schedules, the trading terms may be re-discussed and delivery may be delayed. The final amount and schedule will be re-confirmed when the order is confirmed (formal proforma), before payment.</p>
 <label class="opt" style="margin-top:0"><input type="checkbox" id="vatReg"><span><b data-i="pf_vat" style="font-size:13.5px">My business is VAT / GST registered (show recoverable tax separately)</b></span></label>
 <div class="btnrow">
 <button type="button" class="btn dark" id="dlProforma" disabled aria-disabled="true">⬇ <span data-i="pf_dl">Download Proforma</span></button>
@@ -1787,6 +1789,11 @@ Object.assign(I18N.ko,{sup_reply_s:"Alibaba.com 스토어 표기 응답 시간�
 Object.assign(I18N.zh,{sup_reply_s:"为 Alibaba.com 店铺标注的回复时间；本页由规则型助手依据页面数据回答，工厂收件箱尚未连接。"});
 Object.assign(I18N.ja,{sup_reply_s:"Alibaba.comストア表記の返信時間です。このページではルール型アシスタントがページデータから答え、工場受信箱は未接続です。"});
 Object.assign(I18N.de,{sup_reply_s:"Im Alibaba.com-Store angegebene Antwortzeit; auf dieser Seite antwortet der regelbasierte Assistent aus Seitendaten, kein Fabrik-Postfach ist verbunden."});
+Object.assign(I18N.en,{pf_disclaimer:"⚠ Please note: This quote is a planning estimate based on exchange rates, rates and conditions at the time of calculation. If exchange-rate or interest-rate movements, natural disasters, war, freight-rate changes, customs, tariff or tax policy changes, or other events beyond our control affect costs or schedules, the trading terms may be re-discussed and delivery may be delayed. The final amount and schedule will be re-confirmed when the order is confirmed (formal proforma), before payment."});
+Object.assign(I18N.ko,{pf_disclaimer:"⚠ 안내: 이 견적은 계산 시점의 환율·요율·조건을 기준으로 한 계획용 추정치입니다. 환율·금리 변화, 천재지변, 전쟁, 운임 변동, 관세·세금 정책 변경 등 예상하기 어려운 사유로 비용·일정이 달라지면 거래 조건을 다시 협의하거나 일정이 지연될 수 있습니다. 최종 금액과 일정은 결제 전 주문 확정(정식 프로포마) 시 다시 확인합니다."});
+Object.assign(I18N.zh,{pf_disclaimer:"⚠ 提示：本报价为按计算时汇率、费率与条件得出的规划估算。如因汇率或利率变化、自然灾害、战争、运费波动、关税/税收政策变更等难以预见的原因导致费用或日程发生变化，双方可重新协商交易条件，交付日程也可能延后。最终金额与日程将在付款前、订单确认（正式形式发票）时再次确认。"});
+Object.assign(I18N.ja,{pf_disclaimer:"⚠ お知らせ：本見積は計算時点の為替・料率・条件に基づく計画用推定です。為替・金利の変動、自然災害、戦争、運賃の変動、関税・税制の変更など予期しにくい事情により費用・日程が変わる場合、取引条件を再協議したり、日程が遅れることがあります。最終金額と日程はお支払い前、注文確定（正式プロフォーマ）時に再度確認します。"});
+Object.assign(I18N.de,{pf_disclaimer:"⚠ Hinweis: Dieses Angebot ist eine Planungsschätzung auf Basis der Wechselkurse, Sätze und Bedingungen zum Zeitpunkt der Berechnung. Ändern sich Kosten oder Termine durch Wechselkurs- oder Zinsänderungen, Naturkatastrophen, Krieg, Frachtratenänderungen, Änderungen der Zoll- oder Steuerpolitik oder andere schwer vorhersehbare Ereignisse, können die Handelsbedingungen neu besprochen werden und die Lieferung kann sich verzögern. Endbetrag und Termin werden vor Zahlung bei der Auftragsbestätigung (formelle Proforma) erneut bestätigt."});
 function t(k){var d=I18N[LANG]||I18N.en;return d[k]!=null?d[k]:(I18N.en[k]!=null?I18N.en[k]:k)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 </script>
@@ -2326,6 +2333,7 @@ if(catQtyTotal()>0&&q.totalQty>0)lines.push("Note: the total above covers core p
 if(q.ftaNote)lines.push("FTA note: "+q.ftaNote);
 if(q.estimate)lines.push("Estimate destination: duty/VAT/freight are planning figures from the duty guide — the factory confirms the exact landed cost on the formal proforma.");
 if(extra)lines.push("",extra);
+lines.push("",t("pf_disclaimer"));
 lines.push("","Planning estimate from published 2026 tariff schedules — final duty confirmed on formal proforma. AION Industrial Supply · No factory/AION inbox connected yet — send this summary via the channel that gave you the page; pay only the factory-named account on the formal proforma");
 return lines.join("\n");
 }

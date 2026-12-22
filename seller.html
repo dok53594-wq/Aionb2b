@@ -197,6 +197,19 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:20px;display
 .kv:last-child{border-bottom:0}
 .kv b{text-align:right}
 .total-line{font-size:16px;font-weight:900}
+/* 세계시계 국가 선택 + 환율 계산기 (도구 탭) */
+.clock-picked{background:var(--chip);border-radius:12px;padding:12px 14px;margin:2px 0 10px}
+.clock-picked .cp-name{font-size:13.5px;font-weight:850;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.clock-picked .cp-time{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+.clock-picked .cp-sub{font-size:12.5px;color:var(--mut);line-height:1.55}
+.fx-row{display:flex;gap:8px;align-items:flex-end}
+.fx-row .fx-cur{flex:1;min-width:0}
+.fx-swap{flex-shrink:0;width:40px;height:40px;margin-bottom:10px;border:1px solid var(--line);background:var(--chip);border-radius:999px;font-size:17px;font-weight:900;color:var(--emerald)}
+.fx-swap:hover{background:var(--emerald-bg)}
+.fx-result{background:var(--emerald-bg);border:1px solid rgba(15,118,110,.35);border-radius:12px;padding:12px 14px;margin:2px 0 10px}
+.fx-eq{font-size:13px;color:var(--mut);font-weight:700}
+.fx-big{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.fx-big span{font-size:14px;color:var(--mut)}
 /* 개요 최상단: 오늘 승인 대기 + 입금·지연 알림 (누르면 해당 화면으로) */
 .today{background:var(--side);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px}
 .today-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -2957,8 +2970,15 @@ function vTools(){
       '<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" data-act="rebate">' + T("계산","计算","Calculate") + '</button><button class="btn" data-act="rebate-doc">'+T("수출환급 신청 자료 자동 생성","自动生成出口退税资料","Generate rebate filing pack")+'</button></div><div id="r-out" style="margin-top:12px"></div>'+
       (S.rebateDoc?'<pre class="doc" style="margin-top:12px">'+esc(S.rebateDoc)+"</pre>":"") +
       '<p class="small mut">' + T("공식: 세금 제외 = 세금 포함가÷(1+VAT), 환급 = 세금 제외×환급률, 순이익 = USD×환율 − 세금 포함가 − 커미션 − 월비 + 환급.","公式：不含税=含税价÷(1+VAT)；退税=不含税×退税率；净利=USD×汇率−含税价−佣金−月费+退税。","Net = USD×FX − tax-incl. cost − commission − fee + rebate.") + "</p></details>" +
-    '<section class="card"><h2>' + T("세계시계 · 바이어 시간대","世界时钟 · 买家时区","World clock · buyer timezones") + '</h2><div id="clock"></div>' +
-      '<p class="small mut">' + T("메일·메시지 발송은 바이어 업무 시간에 맞춰 예약돼요.","邮件与消息按买家工作时间预约发送。","Emails and messages are scheduled into the buyer's working hours.") + "</p></section></div>"+
+    '<div><section class="card"><h2>' + T("세계시계 · 바이어 시간대","世界时钟 · 买家时区","World clock · buyer timezones") +
+      ' <span class="badge">' + T("전 세계 " + clockCount() + "곳","全球 " + clockCount() + " 地",clockCount() + " places") + '</span></h2><div id="clock"></div>' +
+      '<label class="f" style="margin-top:12px">' + T("국가 골라 시간 보기 (드롭다운)","选择国家查看时间（下拉）","Pick a country to see its time (dropdown)") +
+      '<select id="clock-country">' + clockOptions() + "</select></label>" +
+      '<div class="clock-picked" id="clock-picked"></div>' +
+      '<p class="small mut">' + T("미국·캐나다·호주처럼 시간대가 여러 개인 나라는 대표 도시를 따로 골라 볼 수 있어요. 메일·메시지 발송은 바이어 업무 시간에 맞춰 예약돼요.",
+        "美国、加拿大、澳大利亚等有多个时区的国家，可分别选择代表城市查看。邮件与消息按买家工作时间预约发送。",
+        "Countries with several time zones (US, Canada, Australia…) list their main cities separately. Emails and messages are scheduled into the buyer's working hours.") +
+      "</p></section>" + fxCard() + "</div></div>"+
     '<section class="card"><h2>'+T("정부 지원금 자동 매칭","政府补贴自动匹配","Government grant matching")+" "+demoBadge()+"</h2>"+
       '<div class="rowline"><b>'+T("수출기업 해외전시 지원","出口企业海外展会支持","Overseas expo support")+'</b><span class="badge green">'+T("신청 가능 추정","预计可申请","Likely eligible")+'</span><span class="mut small">'+T("부스비 일부 지원 · 신청 자료 자동 준비","展位费部分支持 · 资料自动准备","Booth fee support · docs auto-prepared")+"</span></div>"+
       '<div class="rowline"><b>'+T("중소기업 수출 바우처","中小企业出口券","SME export voucher")+'</b><span class="badge demo">'+T("요건 확인 필요","需核查条件","Check eligibility")+'</span><span class="mut small">'+T("번역·인증·마케팅 비용 바우처","翻译·认证·营销费用券","Translation/cert/marketing voucher")+"</span></div>"+
@@ -2966,14 +2986,214 @@ function vTools(){
       (S.grantDoc?'<pre class="doc" style="margin-top:12px">'+esc(S.grantDoc)+"</pre>":"")+
       '<p class="small mut">'+T("공장이 받을 수 있는 수출 지원 정책을 자동 찾아 신청 자료까지 준비해요. 나라별 정책은 실운영에서 최신 공고로 갱신돼요.","自动查找工厂可申请的出口支持政策并准备资料，实运营时按最新公告更新。","Finds export support the factory can claim and prepares the pack; production tracks current notices by country.")+"</p></section>";
 }
+/* 세계시계 국가 목록: "국가코드|IANA 시간대" (+ 시간대가 여러 개인 나라는 대표 도시 이름).
+   국가 이름은 브라우저 내장 Intl.DisplayNames로 선택 언어에 맞춰 표시한다. */
+var CLOCK_GROUPS = [
+  [["아시아","亚洲","Asia"], [
+    "CN|Asia/Shanghai","HK|Asia/Hong_Kong","TW|Asia/Taipei","JP|Asia/Tokyo","KR|Asia/Seoul","MN|Asia/Ulaanbaatar",
+    "SG|Asia/Singapore","MY|Asia/Kuala_Lumpur","TH|Asia/Bangkok","VN|Asia/Ho_Chi_Minh","ID|Asia/Jakarta","PH|Asia/Manila",
+    "KH|Asia/Phnom_Penh","MM|Asia/Yangon","LA|Asia/Vientiane","BN|Asia/Brunei","IN|Asia/Kolkata","PK|Asia/Karachi",
+    "BD|Asia/Dhaka","LK|Asia/Colombo","NP|Asia/Kathmandu","BT|Asia/Thimphu","MV|Indian/Maldives","AF|Asia/Kabul",
+    "KZ|Asia/Almaty","UZ|Asia/Tashkent","KG|Asia/Bishkek","TJ|Asia/Dushanbe","TM|Asia/Ashgabat",
+    "AZ|Asia/Baku","GE|Asia/Tbilisi","AM|Asia/Yerevan","KP|Asia/Pyongyang","MO|Asia/Macau","TL|Asia/Dili"]],
+  [["중동","中东","Middle East"], [
+    "AE|Asia/Dubai","SA|Asia/Riyadh","QA|Asia/Qatar","KW|Asia/Kuwait","OM|Asia/Muscat","BH|Asia/Bahrain",
+    "IL|Asia/Jerusalem","JO|Asia/Amman","LB|Asia/Beirut","IQ|Asia/Baghdad","IR|Asia/Tehran","YE|Asia/Aden",
+    "SY|Asia/Damascus","PS|Asia/Gaza","TR|Europe/Istanbul"]],
+  [["유럽","欧洲","Europe"], [
+    "GB|Europe/London","IE|Europe/Dublin","FR|Europe/Paris","DE|Europe/Berlin","IT|Europe/Rome","ES|Europe/Madrid",
+    "PT|Europe/Lisbon","NL|Europe/Amsterdam","BE|Europe/Brussels","LU|Europe/Luxembourg","CH|Europe/Zurich",
+    "AT|Europe/Vienna","PL|Europe/Warsaw","CZ|Europe/Prague","SK|Europe/Bratislava","HU|Europe/Budapest",
+    "SI|Europe/Ljubljana","HR|Europe/Zagreb","BA|Europe/Sarajevo","RS|Europe/Belgrade","ME|Europe/Podgorica",
+    "AL|Europe/Tirane","MK|Europe/Skopje","GR|Europe/Athens","BG|Europe/Sofia","RO|Europe/Bucharest",
+    "MD|Europe/Chisinau","UA|Europe/Kyiv","BY|Europe/Minsk","LT|Europe/Vilnius","LV|Europe/Riga","EE|Europe/Tallinn",
+    "FI|Europe/Helsinki","SE|Europe/Stockholm","NO|Europe/Oslo","DK|Europe/Copenhagen","IS|Atlantic/Reykjavik",
+    "MT|Europe/Malta","CY|Asia/Nicosia","AD|Europe/Andorra","LI|Europe/Vaduz","MC|Europe/Monaco","SM|Europe/San_Marino","VA|Europe/Vatican",
+    "RU|Europe/Moscow|모스크바|莫斯科|Moscow","RU|Asia/Yekaterinburg|예카테린부르크|叶卡捷琳堡|Yekaterinburg",
+    "RU|Asia/Novosibirsk|노보시비르스크|新西伯利亚|Novosibirsk","RU|Asia/Vladivostok|블라디보스토크|符拉迪沃斯托克|Vladivostok"]],
+  [["북미","北美","North America"], [
+    "US|America/New_York|뉴욕 (동부)|纽约（东部）|New York (Eastern)",
+    "US|America/Chicago|시카고 (중부)|芝加哥（中部）|Chicago (Central)",
+    "US|America/Denver|덴버 (산지)|丹佛（山地）|Denver (Mountain)",
+    "US|America/Los_Angeles|로스앤젤레스 (서부)|洛杉矶（西部）|Los Angeles (Pacific)",
+    "US|America/Anchorage|앵커리지 (알래스카)|安克雷奇（阿拉斯加）|Anchorage (Alaska)",
+    "US|Pacific/Honolulu|호놀룰루 (하와이)|檀香山（夏威夷）|Honolulu (Hawaii)",
+    "CA|America/Toronto|토론토 (동부)|多伦多（东部）|Toronto (Eastern)",
+    "CA|America/Winnipeg|위니펙 (중부)|温尼伯（中部）|Winnipeg (Central)",
+    "CA|America/Vancouver|밴쿠버 (서부)|温哥华（西部）|Vancouver (Pacific)",
+    "MX|America/Mexico_City","GT|America/Guatemala","CR|America/Costa_Rica","PA|America/Panama",
+    "DO|America/Santo_Domingo","CU|America/Havana","JM|America/Jamaica","PR|America/Puerto_Rico","BZ|America/Belize","SV|America/El_Salvador","HN|America/Tegucigalpa","NI|America/Managua","BS|America/Nassau","BB|America/Barbados","TT|America/Port_of_Spain","HT|America/Port-au-Prince","GD|America/Grenada","LC|America/St_Lucia","VC|America/St_Vincent","AG|America/Antigua","DM|America/Dominica","KN|America/St_Kitts"]],
+  [["중남미","拉丁美洲","Latin America"], [
+    "BR|America/Sao_Paulo|상파울루|圣保罗|São Paulo","AR|America/Argentina/Buenos_Aires","CL|America/Santiago",
+    "CO|America/Bogota","PE|America/Lima","VE|America/Caracas","EC|America/Guayaquil","BO|America/La_Paz",
+    "PY|America/Asuncion","UY|America/Montevideo","GY|America/Guyana","SR|America/Paramaribo"]],
+  [["오세아니아","大洋洲","Oceania"], [
+    "AU|Australia/Sydney|시드니 (동부)|悉尼（东部）|Sydney (Eastern)",
+    "AU|Australia/Brisbane|브리즈번|布里斯班|Brisbane",
+    "AU|Australia/Adelaide|애들레이드 (중부)|阿德莱德（中部）|Adelaide (Central)",
+    "AU|Australia/Perth|퍼스 (서부)|珀斯（西部）|Perth (Western)",
+    "NZ|Pacific/Auckland","PG|Pacific/Port_Moresby","FJ|Pacific/Fiji","SB|Pacific/Guadalcanal","VU|Pacific/Efate","NC|Pacific/Noumea","WS|Pacific/Apia","TO|Pacific/Tongatapu","KI|Pacific/Tarawa","FM|Pacific/Chuuk","MH|Pacific/Majuro","PW|Pacific/Palau","NR|Pacific/Nauru","TV|Pacific/Funafuti","PF|Pacific/Tahiti"]],
+  [["아프리카","非洲","Africa"], [
+    "ZA|Africa/Johannesburg","EG|Africa/Cairo","NG|Africa/Lagos","KE|Africa/Nairobi","TZ|Africa/Dar_es_Salaam",
+    "ET|Africa/Addis_Ababa","GH|Africa/Accra","CI|Africa/Abidjan","AO|Africa/Luanda","MA|Africa/Casablanca",
+    "DZ|Africa/Algiers","TN|Africa/Tunis","LY|Africa/Tripoli","SD|Africa/Khartoum","MZ|Africa/Maputo",
+    "ZM|Africa/Lusaka","CM|Africa/Douala","SN|Africa/Dakar","UG|Africa/Kampala","RW|Africa/Kigali","MR|Africa/Nouakchott","ML|Africa/Bamako","BF|Africa/Ouagadougou","NE|Africa/Niamey","TD|Africa/Ndjamena","GM|Africa/Banjul","GW|Africa/Bissau","GN|Africa/Conakry","SL|Africa/Freetown","LR|Africa/Monrovia","BJ|Africa/Porto-Novo","TG|Africa/Lome","CF|Africa/Bangui","CG|Africa/Brazzaville","CD|Africa/Kinshasa","GA|Africa/Libreville","GQ|Africa/Malabo","ST|Africa/Sao_Tome","SS|Africa/Juba","ER|Africa/Asmara","DJ|Africa/Djibouti","SO|Africa/Mogadishu","BI|Africa/Bujumbura","MW|Africa/Blantyre","BW|Africa/Gaborone","NA|Africa/Windhoek","ZW|Africa/Harare","LS|Africa/Maseru","SZ|Africa/Mbabane","MG|Indian/Antananarivo","MU|Indian/Mauritius","SC|Indian/Mahe","KM|Indian/Comoro","CV|Atlantic/Cape_Verde"]]
+];
+var CLOCK_DEFAULT = "US|America/Chicago";
+function clockEntries(){
+  var out = [];
+  CLOCK_GROUPS.forEach(function(g){ g[1].forEach(function(s){
+    var p = s.split("|");
+    out.push({ code:p[0], tz:p[1], city:p.length > 2 ? pick3([p[2],p[3],p[4]]) : "", value:p[0] + "|" + p[1] });
+  }); });
+  return out;
+}
+function clockCount(){ return clockEntries().length; }
+var DN_CACHE = {};
+function countryName(code){
+  var u = uiLang();
+  if (!(u in DN_CACHE)) {
+    try { DN_CACHE[u] = new Intl.DisplayNames([u === "zh" ? "zh-CN" : u === "ko" ? "ko-KR" : "en"], { type:"region" }); }
+    catch (e) { DN_CACHE[u] = null; }
+  }
+  if (DN_CACHE[u]) {
+    try { var n = DN_CACHE[u].of(code); if (n && n !== code) return n; } catch (e) {}
+  }
+  return DESTS[code] ? destName(DESTS[code]).replace(/\/EU|\/欧盟| \(EU\)/g, "") : code;
+}
+function clockLabel(e){ return countryName(e.code) + (e.city ? " · " + e.city : "") + " (" + e.code + ")"; }
+function clockOptions(){
+  var sel = FORM_DRAFT["clock-country"] || CLOCK_DEFAULT;
+  return CLOCK_GROUPS.map(function(g){
+    var opts = g[1].map(function(s){
+      var p = s.split("|");
+      var e = { code:p[0], tz:p[1], city:p.length > 2 ? pick3([p[2],p[3],p[4]]) : "", value:p[0] + "|" + p[1] };
+      return '<option value="' + esc(e.value) + '"' + (e.value === sel ? " selected" : "") + ">" + esc(clockLabel(e)) + "</option>";
+    }).join("");
+    return '<optgroup label="' + esc(pick3(g[0])) + '">' + opts + "</optgroup>";
+  }).join("");
+}
+function clockLocale(){ var u = uiLang(); return u === "zh" ? "zh-CN" : u === "ko" ? "ko-KR" : "en-US"; }
+function tzOffsetMin(tz, date){
+  var parts = new Intl.DateTimeFormat("en-US", { timeZone:tz, hour12:false, year:"numeric", month:"2-digit",
+    day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit" }).formatToParts(date);
+  var m = {};
+  parts.forEach(function(p){ m[p.type] = p.value; });
+  var asUTC = Date.UTC(+m.year, +m.month - 1, +m.day, (+m.hour) % 24, +m.minute, +m.second);
+  return Math.round((asUTC - Math.floor(date.getTime() / 1000) * 1000) / 60000);
+}
 function renderClock(){
   var el = $("clock"); if (!el) return;
+  var now = new Date(), loc = clockLocale();
   var zones = [["Asia/Shanghai",T("중국 공장","中国工厂","Factory (CN)")],["America/Chicago",T("미국 중부 (바이어)","美国中部（买家）","US Central (buyer)")],
     ["Europe/Berlin",T("독일 (바이어)","德国（买家）","Germany (buyer)")],["Asia/Seoul",T("한국","韩国","Korea")],["Asia/Tokyo",T("일본","日本","Japan")]];
   el.innerHTML = zones.map(function(z){
-    var t = new Date().toLocaleTimeString(lang==="zh"?"zh-CN":lang==="ko"?"ko-KR":lang,{timeZone:z[0],hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+    var t = now.toLocaleTimeString(loc,{timeZone:z[0],hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
     return '<div class="kv"><span class="mut">' + z[1] + '</span><b class="mono">' + t + "</b></div>";
   }).join("");
+  /* 드롭다운으로 고른 국가 시간 — 매초 갱신하되 드롭다운 자체는 다시 그리지 않는다 */
+  var picked = $("clock-picked"); if (!picked) return;
+  var selVal = val("clock-country") || FORM_DRAFT["clock-country"] || CLOCK_DEFAULT;
+  var entry = clockEntries().filter(function(e){ return e.value === selVal; })[0] ||
+    clockEntries().filter(function(e){ return e.value === CLOCK_DEFAULT; })[0];
+  if (!entry) return;
+  var time = now.toLocaleTimeString(loc,{timeZone:entry.tz,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  var date = now.toLocaleDateString(loc,{timeZone:entry.tz,year:"numeric",month:"short",day:"numeric",weekday:"short"});
+  var hour = +new Intl.DateTimeFormat("en-US",{timeZone:entry.tz,hour:"2-digit",hourCycle:"h23"}).format(now) % 24;
+  var wknd = ["Sat","Sun"].indexOf(new Intl.DateTimeFormat("en-US",{timeZone:entry.tz,weekday:"short"}).format(now)) >= 0;
+  var badge = wknd
+    ? '<span class="badge demo">' + T("주말","周末","Weekend") + "</span>"
+    : (hour >= 9 && hour < 18
+      ? '<span class="badge green">' + T("업무 시간","工作时间","Working hours") + "</span>"
+      : '<span class="badge">' + T("업무 시간 아님","非工作时间","Outside working hours") + "</span>");
+  var diffMin = tzOffsetMin(entry.tz, now) - tzOffsetMin("Asia/Shanghai", now);
+  var h = Math.abs(diffMin) / 60, hTxt = (h % 1 ? h.toFixed(1) : String(h));
+  var diffTxt = diffMin === 0
+    ? T("중국 공장과 같은 시간이에요","与中国工厂同一时间","Same time as the factory (CN)")
+    : T("중국 공장보다 " + hTxt + "시간 " + (diffMin > 0 ? "빠름" : "느림"),
+        "比中国工厂" + (diffMin > 0 ? "快 " : "慢 ") + hTxt + " 小时",
+        hTxt + "h " + (diffMin > 0 ? "ahead of" : "behind") + " the factory (CN)");
+  picked.innerHTML =
+    '<div class="cp-name">' + esc(clockLabel(entry)) + " " + badge + "</div>" +
+    '<div class="cp-time mono">' + time + "</div>" +
+    '<div class="cp-sub">' + esc(date) + " · " + esc(diffTxt) + " · " + esc(entry.tz.replace(/_/g, " ")) + "</div>";
+}
+
+/* ---------- 환율 계산기 (세계시계 아래) ----------
+   전시용이라 실시간 환율을 불러오지 않는다. 참고 환율을 넣어 두고
+   적용 환율 칸에서 은행 고시 환율로 직접 고쳐 계산할 수 있게 한다.
+   USD/CNY 6.7083은 뉴스 레이더의 2026-12-21 기준환율 스냅샷과 같은 값. */
+var FX_CUR = [
+  ["USD","$",["미국 달러","美元","US dollar"],1,2],
+  ["CNY","¥",["중국 위안","人民币","Chinese yuan"],6.7083,2],
+  ["EUR","€",["유로","欧元","Euro"],0.92,2],
+  ["KRW","₩",["한국 원","韩元","Korean won"],1435,0],
+  ["JPY","¥",["일본 엔","日元","Japanese yen"],155,0],
+  ["GBP","£",["영국 파운드","英镑","British pound"],0.79,2],
+  ["AUD","A$",["호주 달러","澳元","Australian dollar"],1.52,2],
+  ["CAD","C$",["캐나다 달러","加元","Canadian dollar"],1.40,2],
+  ["AED","AED ",["아랍에미리트 디르함","阿联酋迪拉姆","UAE dirham"],3.6725,2]
+];
+function fxCur(code){
+  for (var i = 0; i < FX_CUR.length; i++) if (FX_CUR[i][0] === code) return FX_CUR[i];
+  return FX_CUR[0];
+}
+function fxCross(from, to){ return fxCur(to)[3] / fxCur(from)[3]; }
+function fxTrimRate(r){
+  if (!(r > 0) || !isFinite(r)) return "0";
+  var s = r >= 100 ? r.toFixed(2) : r >= 1 ? r.toFixed(4) : r.toFixed(6);
+  return s.replace(/\.?0+$/, "");
+}
+function fxFmt(n, dec){
+  return (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits:dec, maximumFractionDigits:dec });
+}
+function fxOptions(sel){
+  return FX_CUR.map(function(c){
+    return '<option value="' + c[0] + '"' + (c[0] === sel ? " selected" : "") + ">" +
+      c[0] + " · " + esc(pick3(c[2])) + "</option>";
+  }).join("");
+}
+function fxCard(){
+  return '<section class="card" id="fx-conv"><h2>' + T("환율 계산기","汇率计算器","Currency converter") + " " + demoBadge() + "</h2>" +
+    '<p class="mut small">' + T("금액을 넣고 통화를 고르면 바로 바꿔 계산해요. 적용 환율은 직접 고칠 수 있어요.",
+      "输入金额、选择货币即可立即换算，适用汇率可手动修改。",
+      "Enter an amount and pick currencies — it converts instantly, and you can edit the applied rate.") + "</p>" +
+    '<label class="f">' + T("금액","金额","Amount") +
+      '<input id="fx-amount" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>' +
+    '<div class="fx-row">' +
+      '<label class="f fx-cur">' + T("바꾸기 전","换算前","From") +
+        '<select id="fx-from">' + fxOptions("USD") + "</select></label>" +
+      '<button type="button" class="fx-swap" data-act="fx-swap" aria-label="' +
+        T("통화 서로 바꾸기","互换货币","Swap currencies") + '">⇄</button>' +
+      '<label class="f fx-cur">' + T("바꾼 뒤","换算后","To") +
+        '<select id="fx-to">' + fxOptions("CNY") + "</select></label>" +
+    "</div>" +
+    '<label class="f"><span id="fx-rate-label">' + T("적용 환율","适用汇率","Applied rate") + " · 1 USD = ? CNY</span>" +
+      '<input id="fx-rate" type="number" min="0" step="any" value="6.7083" inputmode="decimal"></label>' +
+    '<div class="fx-result" id="fx-out" aria-live="polite"></div>' +
+    '<p class="small mut">' + T("전시용 참고 환율이에요 (USD/CNY는 2026-12-21 기준환율 6.7083). 실제 견적·입금 전에는 은행 고시 환율을 확인하고, 위 적용 환율 칸에 그 값을 넣어 계산하세요.",
+      "这是展示版参考汇率（USD/CNY 为 2026-12-21 中间价 6.7083）。正式报价或收款前请确认银行牌价，并把该汇率填入上方适用汇率栏再计算。",
+      "Reference rates for this showcase (USD/CNY 6.7083 is the 2026-12-21 fix). Before a real quote or payment, check your bank's rate and enter it in the applied-rate field above.") +
+    "</p></section>";
+}
+function renderFx(resetRate){
+  var out = $("fx-out"); if (!out) return;
+  var from = val("fx-from") || "USD", to = val("fx-to") || "CNY";
+  if (resetRate) {
+    var rEl = $("fx-rate");
+    if (rEl) { rEl.value = fxTrimRate(fxCross(from, to)); FORM_DRAFT["fx-rate"] = rEl.value; }
+  }
+  var rate = parseFloat(val("fx-rate"));
+  if (!(rate > 0)) rate = fxCross(from, to);
+  var amt = parseFloat(val("fx-amount"));
+  if (isNaN(amt) || amt < 0) amt = 0;
+  var label = $("fx-rate-label");
+  if (label) label.textContent = T("적용 환율","适用汇率","Applied rate") + " · 1 " + from + " = ? " + to;
+  out.innerHTML =
+    '<div class="fx-eq">' + fxFmt(amt, fxCur(from)[4]) + " " + from + " =</div>" +
+    '<div class="fx-big mono">' + esc(fxCur(to)[1]) + fxFmt(amt * rate, fxCur(to)[4]) + " <span>" + to + "</span></div>" +
+    '<div class="small mut">1 ' + from + " = " + fxTrimRate(rate) + " " + to +
+    " · 1 " + to + " = " + fxTrimRate(1 / rate) + " " + from + "</div>";
 }
 
 
@@ -3552,6 +3772,7 @@ function render(){
     '</footer>';
   restoreDraft();
   renderClock();
+  renderFx();
   if (typeof assistSync === "function") assistSync();
 }
 function say(msg){ notice = msg; render(); }
@@ -3583,6 +3804,7 @@ document.addEventListener("input", function(e){
   if (el && el.id && el.type !== "file" && el.type !== "password" && $("app") && $("app").contains(el))
     FORM_DRAFT[el.id] = el.value;
   if (el && el.type === "radio" && el.name) FORM_DRAFT_RADIO[el.name] = el.value;
+  if (el && (el.id === "fx-amount" || el.id === "fx-rate")) renderFx();
 });
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && S.autoConfirm) { S.autoConfirm = false; render(); }
@@ -4016,6 +4238,14 @@ document.addEventListener("click", function(e){
       T("기한까지 미납이면 AION 서비스 이용이 중지돼요. 납부 확인 후 바로 재개돼요.","逾期未付将暂停 AION 服务，确认到账后立即恢复。","Unpaid by the due date, AION service is suspended and resumes once payment is confirmed.")].join(String.fromCharCode(10));
     render();
   }
+  else if (act === "fx-swap") {
+    var fxFrom = $("fx-from"), fxTo = $("fx-to");
+    if (fxFrom && fxTo) {
+      var fxTmp = fxFrom.value; fxFrom.value = fxTo.value; fxTo.value = fxTmp;
+      FORM_DRAFT["fx-from"] = fxFrom.value; FORM_DRAFT["fx-to"] = fxTo.value;
+      renderFx(true);
+    }
+  }
   else if (act === "fx-calc") {
     var usd2=fnum("fx-usd"), fq=fnum("fx-q",7.2), fr=fnum("fx-r",6.7083);
     var diff=usd2*(fr-fq), pct=fq?((fr-fq)/fq*100):0;
@@ -4351,6 +4581,8 @@ function addKnowledgeFiles(files){
   else if (skipped.length) say(T("25MB를 넘는 파일은 올리지 않았어요: ","超过25MB的文件未上传：","Files over 25MB were not uploaded: ") + skipped.join(", "));
 }
 document.addEventListener("change", function(e){
+  if (e.target && e.target.id === "clock-country") { FORM_DRAFT["clock-country"] = e.target.value; renderClock(); return; }
+  if (e.target && (e.target.id === "fx-from" || e.target.id === "fx-to")) { renderFx(true); return; }
   if (e.target && e.target.id === "lang-select") {
     lang = e.target.value; notice = "";
     /* 이전 언어로 생성된 문서는 섞이지 않게 비운다 (영문 메일·PI 초안은 유지) */

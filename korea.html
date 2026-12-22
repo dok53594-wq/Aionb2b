@@ -45,6 +45,36 @@ nav button>span{max-width:100%;word-break:keep-all;overflow-wrap:break-word}
 nav .step-no{position:absolute;top:4px;right:5px;background:var(--amber);color:#0F172A;border-radius:999px;padding:0 6px;font-size:10px;font-weight:900}
 .side-foot{display:none;margin-top:auto;padding:14px 16px 18px;font-size:11px;line-height:1.7;color:#94A3B8;border-top:1px solid rgba(255,255,255,.12)}
 .side-foot .dot{color:#34D399}
+/* 모바일도 상단 메뉴로 접지 않고 왼쪽 메뉴 유지 (B2B 대시보드와 동일) */
+@media(max-width:767px){
+  .layout{flex-direction:row}
+  aside{position:sticky;left:0;top:0}
+  nav{flex-direction:column}
+  nav button{min-height:52px;font-size:11px}
+  nav button.on{box-shadow:inset 3px 0 0 var(--amber),inset 0 0 0 1px rgba(255,255,255,.28)}
+}
+/* 폴드 펼친 화면·작은 태블릿: 아이콘 레일이 아니라 글자까지 보이는 왼쪽 메뉴 */
+@media(min-width:640px) and (max-width:767px){
+  aside{width:196px}
+  .side-brand{text-align:left;padding:18px 16px 8px}
+  .side-brand .logo{font-size:20px}
+  .side-brand .sub{display:block}
+  nav{padding:10px 10px 14px;gap:3px}
+  nav button{flex-direction:row;gap:9px;padding:9px 10px;font-size:13px;text-align:left;min-height:44px}
+  nav .short{display:none}
+  nav .full{display:inline;flex:1}
+  nav .step-no{position:static}
+  .side-foot{display:block}
+  .layout main{padding:20px 18px 64px}
+}
+/* 아주 좁은 폰(폴드 커버 등): 왼쪽 메뉴는 유지하되 조금 좁혀 본문 공간 확보 */
+@media(max-width:380px){
+  aside{width:66px}
+  .side-brand{padding:14px 4px 4px}
+  .side-brand .logo{font-size:15px;letter-spacing:.08em}
+  nav{padding:8px 6px 12px}
+  .layout main{padding-left:10px;padding-right:10px}
+}
 @media(min-width:768px){
   aside{width:238px}
   .side-brand{text-align:left;padding:20px 18px 8px}

@@ -720,6 +720,97 @@ function restoreDraft(){
 }
 function clearDraft(ids){ (ids||[]).forEach(function(id){ delete FORM_DRAFT[id]; }); }
 
+/* ---------- 본사 인사이트 수집 연결 (1단계) ----------
+   셀러 움직임 중 본사가 봐야 할 것만 종류 단위로 모아, 본사 대시보드
+   인사이트(insight_events)와 같은 형식으로 보낸다.
+   개인정보 최소 수집: 회사명·이메일·결제 링크·협력 업체 정보·AI 질문
+   원문은 절대 담지 않는다. 승인 종류, 입력 단계 이름, 질문 종류만 담는다.
+   전시용은 전송 주소가 비어 있어 이 브라우저 메모리에만 모이고
+   새로고침하면 사라진다. 실운영에서는 호스트가
+   window.AION_INSIGHT_ENDPOINT 에 본사 수집 주소를 넣어 주면
+   같은 기록이 자동으로 전송된다. */
+var INSIGHT_ENDPOINT = (typeof window !== "undefined" && window.AION_INSIGHT_ENDPOINT) || "";
+var INSIGHT_QUEUE = [];      /* 전송 대기 */
+var INSIGHT_LOG = [];        /* 이번 세션 수집 기록 (화면 확인용) */
+var INSIGHT_SENT = 0;
+var INSIGHT_TOTAL = 0;  /* 세션 누적 수집 건수 (최근 기록 보관 한도와 무관) */
+var INSIGHT_DONE_SENT = {};  /* 입력 단계 완료는 단계당 한 번만 */
+var INSIGHT_FLUSH_TIMER = null;
+function insightTrack(eventType, detail, value, quantity){
+  var ev = { side:"seller", factoryId:null, country:"", product:"",
+    eventType:eventType, detail:detail || "",
+    quantity:(quantity && quantity > 0) ? Math.round(quantity) : 1,
+    value:(typeof value === "number" && isFinite(value)) ? Math.round(value * 100) / 100 : null,
+    createdAt:Date.now() };
+  INSIGHT_TOTAL++;
+  INSIGHT_QUEUE.push(ev); INSIGHT_LOG.push(ev);
+  if (INSIGHT_LOG.length > 200) INSIGHT_LOG.shift();
+  insightScheduleFlush();
+  return ev;
+}
+function insightFlush(){
+  if (!INSIGHT_ENDPOINT || !INSIGHT_QUEUE.length) return;
+  var batch = INSIGHT_QUEUE.slice();
+  var payload = JSON.stringify({ events:batch });
+  function done(){ INSIGHT_QUEUE = INSIGHT_QUEUE.slice(batch.length); INSIGHT_SENT += batch.length; }
+  try {
+    if (navigator.sendBeacon &&
+        navigator.sendBeacon(INSIGHT_ENDPOINT, new Blob([payload], { type:"application/json" }))) { done(); return; }
+  } catch(e) {}
+  if (window.fetch) fetch(INSIGHT_ENDPOINT, { method:"POST",
+      headers:{ "Content-Type":"application/json" }, body:payload, keepalive:true })
+    .then(function(r){ if (r && r.ok) done(); }).catch(function(){});
+}
+function insightScheduleFlush(){
+  if (!INSIGHT_ENDPOINT) return;
+  if (INSIGHT_FLUSH_TIMER) clearTimeout(INSIGHT_FLUSH_TIMER);
+  INSIGHT_FLUSH_TIMER = setTimeout(insightFlush, 1500);
+}
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "hidden") insightFlush();
+});
+window.addEventListener("pagehide", insightFlush);
+/* 입력 4가지 단계 이름은 본사 인사이트의 막힌 지점 분류와 글자까지 맞춘다 */
+var INSIGHT_STEP = { mail:"기업 이메일 연결 승인", pay:"결제 계정",
+  price:"가격 규칙", partner:"협력 업체 이메일" };
+function insightInputDone(step){
+  if (INSIGHT_DONE_SENT[step]) return;
+  INSIGHT_DONE_SENT[step] = true;
+  insightTrack("input_done", INSIGHT_STEP[step]);
+}
+function insightInputBlocked(step){ insightTrack("input_blocked", INSIGHT_STEP[step]); }
+/* 승인 클릭: 어떤 종류를 승인했는지와 승인까지 걸린 시간(시간)만 보낸다.
+   상대 회사명은 보내지 않는다. */
+function insightApproval(kind, queuedAt, quantity){
+  var detail = kind === "outreach" ? "영업 메일 승인"
+    : kind === "reply" ? "바이어 회신 승인"
+    : kind === "draft" ? "회신 초안 승인"
+    : kind === "material" ? "원자재 발주 승인"
+    : kind === "auto" ? "Auto 발송 켜기" : "승인";
+  var hours = queuedAt ? Math.max(0, (Date.now() - queuedAt) / 3600000) : null;
+  insightTrack("approval_done", detail, hours, quantity);
+}
+/* AI 상담 질문은 원문을 보내지 않고 종류만 분류해 보낸다 */
+function insightQuestionKind(text, forHq){
+  if (forHq) return "본사 건의";
+  var q = String(text || "").toLowerCase();
+  function has(words){ return words.some(function(w){ return q.indexOf(w) >= 0; }); }
+  if (has(["건의","提建议","suggest"])) return "본사 건의";
+  if (has(["승인","批准","approval","approve"])) return "승인 대기";
+  if (has(["미수금","입금","결제","커미션","청구","账单","佣金","付款","未收款","outstanding","payment","commission","billing"])) return "미수금·결제";
+  if (has(["제품별","품목별","按产品","by product"])) return "제품별 판매";
+  if (has(["국가별","나라별","按国家","by country"])) return "국가별 판매";
+  if (has(["매출","판매 현황","销售额","sales","revenue"])) return "매출";
+  if (has(["주문","샘플","订单","样品","order","sample"])) return "주문 단계";
+  if (has(["바이어","买家","buyer"])) return "바이어 현황";
+  if (has(["인증","证书","cert"])) return "인증";
+  if (has(["물류","배송","物流","发货","logistics","shipping","delivery"])) return "물류·배송";
+  if (has(["영상","비디오","视频","video","sns","youtube","tiktok"])) return "영상·SNS";
+  if (has(["가격","단가","견적","价格","报价","price","quote"])) return "가격·견적";
+  if (has(["이메일 연결","邮箱连接","email connect"])) return "이메일 연결";
+  return "기타";
+}
+
 /* ---------- 기준 데이터 (원본 콘솔과 동일) ---------- */
 var PRODUCTS = [
   { sku:"AIS-AI1341", ko:"AI 지게차 보행자 감지 시스템", zh:"AI叉车行人检测系统", en:"AI Forklift Pedestrian Detection System", hs:"8531.80", kg:6.5, moq:1, lead:20,
@@ -1055,7 +1146,7 @@ var S = {
   factory: "", commission: 3,
   autoSend: false, autoConfirm: false, autoSentToday: 0, overdueDemo: false,
   approvals: [
-    { id:1, kind:"reply", company:"Great Lakes 3PL Warehousing", country:"US", type:"3pl", sku:"AIS-AI1341", score:96,
+    { id:1, kind:"reply", queuedAt:Date.now() - 5 * 3600000, company:"Great Lakes 3PL Warehousing", country:"US", type:"3pl", sku:"AIS-AI1341", score:96,
       title:["Great Lakes 3PL — AI 감지 시스템 납기·인증 문의 회신","Great Lakes 3PL — AI 检测系统交期与认证咨询回复","Great Lakes 3PL — reply on AI detection lead time & certs"],
       reason:["바이어가 먼저 납기와 인증을 문의해서 AI가 회신 초안을 만들었어요. AI가 수집한 기업에 보내는 영업 메일이 아니에요.",
         "买家先咨询了交期与认证，AI 才起草了这封回复。这不是发给 AI 收集企业的开发信。",
@@ -1064,7 +1155,7 @@ var S = {
         "买家问了 AI 检测系统的 CE 认证与 240 台交期。回复内容：有 CE/EMC 认证 · 交期 20 天 · 240 台单价 $235（100–499 阶梯）· 样品本周可发。批准后按此内容发送。",
         "Buyer asked about CE certification and lead time for 240 units. Reply: CE/EMC certified · 20-day lead time · $235/unit for 240 (100–499 tier) · sample can ship this week."],
       body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Forklift Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 1 unit for trial. For 240 units the unit price is $235 (100–499 tier). A sample unit can ship this week.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd." },
-    { id:2, kind:"outreach", company:"Pacific Forklift Sales & Service", country:"US", type:"forklift_dealer", sku:"AIS-LP1350", score:92,
+    { id:2, kind:"outreach", queuedAt:Date.now() - 2 * 3600000, company:"Pacific Forklift Sales & Service", country:"US", type:"forklift_dealer", sku:"AIS-LP1350", score:92,
       title:["Pacific Forklift Sales — 레이저 프로젝터 영업 메일","Pacific Forklift Sales — 激光投影仪开发信","Pacific Forklift Sales — laser projector outreach"],
       reason:["AI가 자체 수집한 기업이에요. 지게차 딜러라 고객 창고에 안전 제품을 함께 제안할 수 있어 적합도 92점이에요.",
         "这是 AI 自行收集的企业。作为叉车经销商，可向其客户一并推荐仓库安全产品，匹配度 92 分。",
@@ -1241,6 +1332,7 @@ function enableAutoSend(){
     moved++;
   });
   S.approvals = S.approvals.filter(function(a){ return a.kind !== "outreach"; });
+  if (moved > 0) insightApproval("auto", null, moved);
   say(T("Auto 발송이 켜졌어요. 승인 대기 영업 메일 "+moved+"건이 자동 발송 대기로 넘어갔어요 (전시용)",
     "Auto 发送已开启，待批准开发信 "+moved+" 封已转入自动发送队列（展示版）",
     "Auto-send is ON. "+moved+" outreach draft(s) moved to the auto-send queue (showcase)"));
@@ -1465,12 +1557,95 @@ function bizDashboard(mode){
     T("자세히 보기 →","查看详情 →","See details →") + "</button></div></section>";
 }
 
+/* 본사 인사이트 수집 현황: 무엇을 모아 어디로 보내는지, 이번 세션에
+   몇 건 모였는지 그대로 보여준다. 전송 주소가 없으면(전시용) 이
+   브라우저에만 모인다는 사실을 숨기지 않는다. */
+var INSIGHT_EVENT_LABEL = {
+  page_visit:["셀러 페이지 방문","卖家页面访问","Seller page visit"],
+  approval_done:["승인 완료","批准完成","Approval done"],
+  input_done:["입력 완료","输入完成","Input done"],
+  input_blocked:["입력 막힘","输入受阻","Input blocked"],
+  ai_question:["AI 상담 질문","AI 咨询提问","AI assistant question"]
+};
+/* 본사로 보내는 detail 은 한국어 분류명으로 고정하고, 화면 표시만 번역한다 */
+var INSIGHT_DETAIL_LABEL = {
+  "영업 메일 승인":["영업 메일 승인","开发信批准","Outreach approval"],
+  "바이어 회신 승인":["바이어 회신 승인","买家回复批准","Buyer reply approval"],
+  "회신 초안 승인":["회신 초안 승인","回复草稿批准","Reply draft approval"],
+  "원자재 발주 승인":["원자재 발주 승인","原材料采购批准","Materials order approval"],
+  "Auto 발송 켜기":["Auto 발송 켜기","开启 Auto 发送","Auto-send turned on"],
+  "승인":["승인","批准","Approval"],
+  "기업 이메일 연결 승인":["기업 이메일 연결 승인","企业邮箱连接批准","Business email approval"],
+  "결제 계정":["결제 계정","付款账户","Payment account"],
+  "가격 규칙":["가격 규칙","价格规则","Price rules"],
+  "협력 업체 이메일":["협력 업체 이메일","合作企业邮箱","Partner emails"],
+  "본사 건의":["본사 건의","向总部提建议","Suggestion to HQ"],
+  "승인 대기":["승인 대기","待批准","Approvals waiting"],
+  "미수금·결제":["미수금·결제","未收款·付款","Outstanding & payments"],
+  "제품별 판매":["제품별 판매","按产品销售","Sales by product"],
+  "국가별 판매":["국가별 판매","按国家销售","Sales by country"],
+  "매출":["매출","销售额","Sales"],
+  "주문 단계":["주문 단계","订单阶段","Order stages"],
+  "바이어 현황":["바이어 현황","买家现状","Buyer status"],
+  "인증":["인증","认证","Certifications"],
+  "물류·배송":["물류·배송","物流·发货","Logistics & shipping"],
+  "영상·SNS":["영상·SNS","视频·SNS","Video & SNS"],
+  "가격·견적":["가격·견적","价格·报价","Price & quotes"],
+  "이메일 연결":["이메일 연결","邮箱连接","Email connection"],
+  "기타":["기타","其他","Other"]
+};
+function insightCollectCard(){
+  function evLabel(t){ var a = INSIGHT_EVENT_LABEL[t]; return a ? pick3(a) : t; }
+  function dtLabel(d){ var a = INSIGHT_DETAIL_LABEL[d]; return a ? pick3(a) : d; }
+  var recent = INSIGHT_LOG.slice(-8).reverse().map(function(ev){
+    var d = new Date(ev.createdAt);
+    var hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2),
+        ss = ("0" + d.getSeconds()).slice(-2);
+    return '<div class="rowline"><span class="mut mono">' + hh + ":" + mm + ":" + ss + "</span>" +
+      "<b>" + esc(evLabel(ev.eventType)) + "</b>" +
+      (ev.detail ? '<span class="mut">' + esc(dtLabel(ev.detail)) + "</span>" : "") +
+      (ev.quantity > 1 ? '<span class="badge">' + ev.quantity + T("건","件","") + "</span>" : "") +
+      (ev.value != null ? '<span class="badge green" style="margin-left:auto">' +
+        T("승인까지 ","批准耗时 ","approved in ") + ev.value + T("시간","小时","h") + "</span>" : "") +
+      "</div>";
+  }).join("");
+  return '<section class="card" id="insight-collect"><h2>' +
+    T("본사 인사이트 수집 연결","总部洞察收集连接","HQ insight collection") +
+    ' <span class="badge green">' + T("수집 중","收集中","Collecting") + "</span> " + demoBadge() + "</h2>" +
+    '<p class="mut small">' + T("공장주가 <b>승인</b>을 누른 것, <b>입력 4가지</b> 진행(완료·막힘), <b>AI 상담 질문 종류</b>만 모아 AION 본사 대시보드 인사이트로 보내요. 본사는 승인 속도와 어디서 막히는지, 어떤 질문이 반복되는지를 보고 화면을 고쳐요.",
+      "只收集工厂<b>批准</b>、<b>4 项输入</b>进度（完成·受阻）、<b>AI 咨询提问类型</b>，发送到 AION 总部控制台洞察。总部据此看批准速度、卡在哪里、哪些问题反复出现，再改进画面。",
+      "Only <b>approval clicks</b>, <b>4-input progress</b> (done / blocked) and <b>AI question types</b> are collected for the AION HQ dashboard insights — so HQ can see approval speed, where factories get stuck, and which questions repeat.") + "</p>" +
+    '<p class="mut small">' + T("개인정보는 최소로 모아요. <b>회사명·이메일·결제 링크·협력 업체 정보·AI 질문 원문은 보내지 않고</b>, 승인 종류·입력 단계·질문 종류만 보내요.",
+      "个人信息最小收集：<b>不发送公司名、邮箱、付款链接、合作企业信息和 AI 提问原文</b>，只发送批准类型、输入步骤与提问类型。",
+      "Minimum personal data: <b>no company names, emails, payment links, partner details or raw AI questions</b> — only the approval type, input step and question type.") + "</p>" +
+    '<div class="kv"><span class="mut">' + T("이번 세션 수집","本次会话收集","Collected this session") +
+      "</span><b>" + INSIGHT_TOTAL + T("건","件"," events") + "</b></div>" +
+    '<div class="kv"><span class="mut">' + T("본사 전송 대기","等待发送到总部","Waiting to send to HQ") +
+      "</span><b>" + INSIGHT_QUEUE.length + T("건","件"," events") + "</b></div>" +
+    '<div class="kv"><span class="mut">' + T("본사 전송 완료","已发送到总部","Sent to HQ") +
+      "</span><b>" + INSIGHT_SENT + T("건","件"," events") + "</b></div>" +
+    '<p class="small mut" style="margin:8px 0 4px">' + (INSIGHT_ENDPOINT
+      ? T("본사 수집 주소가 연결돼 있어 모인 기록이 자동으로 전송돼요.","已连接总部收集地址，记录会自动发送。","HQ collection endpoint is connected — records send automatically.")
+      : T("전시용이라 아직 본사 수집 주소가 연결되지 않았어요. 기록은 이 브라우저에만 모이고 새로고침하면 사라져요. 실운영 연결 시 같은 기록이 본사 대시보드 인사이트로 자동 전송돼요.",
+          "展示版尚未连接总部收集地址，记录只保存在本浏览器，刷新即消失。实运营连接后，同一记录会自动发送到总部控制台洞察。",
+          "Showcase: no HQ collection endpoint is connected yet, so records stay in this browser and vanish on refresh. Once production is connected, the same records send automatically to the HQ dashboard insights.")) + "</p>" +
+    (recent
+      ? '<p class="small bold" style="margin:12px 0 2px">' + T("최근 수집 기록","最近收集记录","Recent collected events") + "</p>" + recent
+      : '<div class="empty">' + T("아직 수집된 기록이 없어요. 승인 버튼을 누르거나 AI 상담사에 질문하면 여기에 쌓여요.",
+          "尚无收集记录。点击批准按钮或向 AI 顾问提问后会记录在这里。",
+          "Nothing collected yet — approve something or ask the AI assistant and it will appear here.") + "</div>") +
+    '<div class="actions" style="justify-content:flex-start"><button class="btn sm" data-act="insight-copy">' +
+    T("수집 기록 복사 (본사 전송 형식)","复制收集记录（总部发送格式）","Copy collected events (HQ payload)") +
+    "</button></div></section>";
+}
+
 /* 판매 인사이트 탭: 품목별·국가별 자세한 현황 */
 function vInsights(){
   return head(T("판매 인사이트","销售洞察","Sales Insights"),
       T("품목별·국가별로 어디서 얼마가 팔렸는지 자세히 봐요. 사장 대시보드에서는 핵심 숫자만 한눈에 보여줘요.",
         "按产品、按国家详细查看卖了什么、卖到哪里、卖了多少。老板工作台只显示核心数字。",
         "See what sold, where, and for how much — by product and by country. The dashboard shows only the headline numbers.")) +
+    insightCollectCard() +
     bizDashboard("detail");
 }
 
@@ -3858,6 +4033,7 @@ document.addEventListener("click", function(e){
   else if (act === "payacct-save") {
     var plink = val("pay-link-input").trim();
     if (!validHttpsUrl(plink)) {
+      insightInputBlocked("pay");
       say(T("결제 링크는 https:// 로 시작하는 전체 결제 주소여야 해요. 홈페이지 주소나 http 주소는 안 돼요. 예: https://buy.stripe.com/… (전시용)",
         "付款链接必须是 https:// 开头的完整付款地址，首页地址或 http 地址不行，如 https://buy.stripe.com/…（展示版）",
         "The payment link must be a full https:// payment address — not a homepage or http address, e.g. https://buy.stripe.com/… (showcase)"));
@@ -3868,12 +4044,14 @@ document.addEventListener("click", function(e){
       : /alipay/i.test(plink) ? T("알리페이 국제","支付宝国际","Alipay Intl")
       : T("결제 링크","付款链接","Payment link");
     S.payAcct = { status:"connected", provider:prov, link:plink, formOpen:false }; clearDraft(["pay-link-input"]);
+    insightInputDone("pay");
     say(T("결제 링크가 연결됐어요. 바이어 결제 요청에 이 링크가 자동으로 붙고, 결제금은 공장 계좌로 바로 들어가요 (전시용 DEMO — 실운영에서는 공장 본인 인증 후 연결돼요)",
       "付款链接已连接。买家付款请求会自动附上此链接，货款直接进入工厂账户（展示版 DEMO — 实运营时经工厂实名认证后连接）",
       "Payment link connected. It attaches to buyer payment requests automatically and payments land directly in the factory account (showcase DEMO — production connects after factory KYC)"));
     var fs2 = $("first-setup"); if (fs2) fs2.scrollIntoView({ behavior:"auto", block:"start" });
   }
   else if (act === "copy") { copyText(btn.dataset.text || ""); }
+  else if (act === "insight-copy") { copyText(JSON.stringify({ events:INSIGHT_LOG }, null, 2)); }
   else if (act === "auto-toggle") {
     if (!S.autoSend) { S.autoConfirm = true; notice = ""; render(); }
     else {
@@ -3891,6 +4069,7 @@ document.addEventListener("click", function(e){
   }
   else if (act === "approve") {
     var ap = S.approvals.filter(function(a){ return a.id === Number(id); })[0];
+    if (ap) insightApproval(ap.kind, ap.queuedAt);
     S.approvals = S.approvals.filter(function(a){ return a.id !== Number(id); });
     if (ap && ap.kind === "outreach") {
       /* 승인된 영업 메일은 전체 발송 목록·발송 큐에 발송 완료로 남는다 */
@@ -3954,7 +4133,7 @@ document.addEventListener("click", function(e){
       }
     }
   }
-  else if (act === "approve-draft") { var dsku = S.draftSku; S.draft = ""; S.draftSku = ""; say(T("승인됐어요 (전시용)","已批准（展示版）","Approved (showcase)") + attachNotice(dsku)); }
+  else if (act === "approve-draft") { insightApproval("draft"); var dsku = S.draftSku; S.draft = ""; S.draftSku = ""; say(T("승인됐어요 (전시용)","已批准（展示版）","Approved (showcase)") + attachNotice(dsku)); }
   else if (act === "cat-toggle") {
     var cf = S.catalogs.filter(function(c){ return c.id === Number(id); })[0];
     if (cf) { cf.auto = !cf.auto; say(cf.name + " · " + (cf.auto ? T("AI 자동 첨부가 켜졌어요","AI 自动附件已开启","AI auto-attach ON") : T("자동 첨부가 꺼졌어요","自动附件已关闭","Auto-attach OFF"))); }
@@ -4192,13 +4371,14 @@ document.addEventListener("click", function(e){
   else if (act === "save-prices") {
     var badPrice = PRODUCTS.some(function(pr){ return ["p1","p5","p20","p50"].some(function(k){
       var v = parseFloat(val("pr-"+pr.sku+"-"+k)); return isNaN(v) || v <= 0; }); });
-    if (badPrice) { say(T("단가는 모두 0보다 큰 금액이어야 해요. 빈칸이나 0달러 단가는 저장되지 않아요","所有单价必须大于 0，空缺或 0 美元单价不会保存","Every tier price must be above $0 — blank or $0 prices are not saved")); return; }
+    if (badPrice) { insightInputBlocked("price"); say(T("단가는 모두 0보다 큰 금액이어야 해요. 빈칸이나 0달러 단가는 저장되지 않아요","所有单价必须大于 0，空缺或 0 美元单价不会保存","Every tier price must be above $0 — blank or $0 prices are not saved")); return; }
     PRODUCTS.forEach(function(pr){ ["p1","p5","p20","p50"].forEach(function(k){
       var v = parseFloat(val("pr-"+pr.sku+"-"+k)); if (!isNaN(v) && v>0) pr[k]=v; }); });
     S.priceRulesConfirmed = true;
+    insightInputDone("price");
     say(T("단가가 저장됐어요. 견적·AI 응대에 바로 반영돼요 (이 화면에만)","价格已保存，立即反映到报价与AI应答（仅本页）","Prices saved; quotes and AI replies updated (this page only)"));
   }
-  else if (act === "approve-material") { say(T("원자재 발주가 승인됐어요. 1688 주문이 진행돼요 (전시용)","原材料采购已批准，1688订单进行中（展示版）","Materials order approved via 1688 (showcase)")); }
+  else if (act === "approve-material") { insightApproval("material"); say(T("원자재 발주가 승인됐어요. 1688 주문이 진행돼요 (전시용)","原材料采购已批准，1688订单进行中（展示版）","Materials order approved via 1688 (showcase)")); }
   else if (act === "qc") {
     var f = $("qc-file"), n = f && f.files ? f.files.length : 0;
     if (!n) { S.qcReport = "";
@@ -4277,20 +4457,22 @@ document.addEventListener("click", function(e){
   else if (act === "car-save") {
     var cname = val("car-name").trim(), cemail = val("car-email").trim(),
         ccontact = val("car-contact").trim(), cmemo = val("car-memo").trim(), ccat = val("car-cat") || S.partnerCat;
-    if (!cname) { say(T("협력 업체 회사명을 입력해 주세요","请输入合作企业公司名","Enter the partner company name")); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cemail)) { say(T("협력 업체 이메일 주소를 정확히 입력해 주세요","请正确输入合作企业邮箱地址","Enter a valid partner email address")); return; }
+    if (!cname) { insightInputBlocked("partner"); say(T("협력 업체 회사명을 입력해 주세요","请输入合作企业公司名","Enter the partner company name")); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cemail)) { insightInputBlocked("partner"); say(T("협력 업체 이메일 주소를 정확히 입력해 주세요","请正确输入合作企业邮箱地址","Enter a valid partner email address")); return; }
     var dup = S.partners.filter(function(c){ return c.email.toLowerCase() === cemail.toLowerCase() && c.id !== S.partnerEditId; })[0];
-    if (dup) { say(T("이미 주소록에 있는 이메일이에요: ","该邮箱已在通讯录中：","That email is already in the address book: ") + dup.name + " · " + dup.email); return; }
+    if (dup) { insightInputBlocked("partner"); say(T("이미 주소록에 있는 이메일이에요: ","该邮箱已在通讯录中：","That email is already in the address book: ") + dup.name + " · " + dup.email); return; }
     if (S.partnerEditId) {
       var ce = partnerById(S.partnerEditId);
       if (ce) { ce.name = cname; ce.email = cemail; ce.contact = ccontact; ce.memo = cmemo; ce.cat = ccat; ce.demo = false; }
       S.partnerEditId = null; S.partnerCat = ccat; S.docPartnerId = ce ? ce.id : S.docPartnerId;
       S.partnerFormOpen = false; S.logiStep = 1;
+      insightInputDone("partner");
       say(cname + " · " + cemail + T(" 주소록이 수정됐어요"," 通讯录已修改"," updated in the address book"));
     } else {
       var nc = { id:S.partnerSeq++, cat:ccat, name:cname, email:cemail, contact:ccontact, memo:cmemo, demo:false };
       S.partners.push(nc); S.partnerCat = ccat; S.docPartnerId = nc.id;
       S.partnerFormOpen = false; S.logiStep = 1;
+      insightInputDone("partner");
       say(cname + " · " + cemail + T(" 주소록에 등록됐어요. 이제 "," 已登记到通讯录，现在可把"," added to the address book — the ") +
         catDocLabel(ccat) + T(" 문서를 이 업체로 바로 보낼 수 있어요","直接发给这家企业"," can now go straight to this partner"));
     }
@@ -4384,10 +4566,11 @@ document.addEventListener("click", function(e){
   else if (act === "mail-connect") {
     var memail = val("mail-email").trim();
     var mprovider = val("mail-provider") || S.mail.provider;
-    if (!validEmail(memail)) { say(T("공장 기업 이메일 주소를 정확히 입력해 주세요","请正确输入工厂企业邮箱地址","Enter a valid factory business email")); return; }
+    if (!validEmail(memail)) { insightInputBlocked("mail"); say(T("공장 기업 이메일 주소를 정확히 입력해 주세요","请正确输入工厂企业邮箱地址","Enter a valid factory business email")); return; }
     var needsCode2 = ["tencent","alibaba","netease","263","smtp"].indexOf(mprovider) >= 0;
     var mcode = val("mail-code").trim();
     if (needsCode2 && (mcode.length < 6 || /\s/.test(mcode))) {
+      insightInputBlocked("mail");
       say(T("클라이언트 전용 인증코드를 입력해 주세요. 비워 두거나 공백이 있으면 연결할 수 없어요. 계정 비밀번호는 넣지 마세요",
         "请输入客户端专用授权码，留空或含空格无法连接。请勿填写账号密码",
         "Enter the client authorization code — blank or space-containing codes cannot connect. Never enter your account password"));
@@ -4396,6 +4579,7 @@ document.addEventListener("click", function(e){
       return;
     }
     if (mprovider === "smtp" && !val("mail-server").trim()) {
+      insightInputBlocked("mail");
       say(T("메일 서버(SMTP/IMAP) 주소를 입력해 주세요","请输入邮件服务器（SMTP/IMAP）地址","Enter the mail server (SMTP/IMAP) address")); return;
     }
     S.mail.email = memail; S.mail.provider = mprovider; S.mail.status = "pending";
@@ -4403,8 +4587,9 @@ document.addEventListener("click", function(e){
     var mp = $("mail-connect"); if (mp) mp.scrollIntoView({ behavior:"auto", block:"start" });
   }
   else if (act === "mail-approve") {
-    if (S.mail.status !== "pending") { say(T("먼저 이메일과 인증코드를 입력해 연결을 시작해 주세요","请先输入邮箱与授权码开始连接","Start by entering the email and authorization code")); return; }
+    if (S.mail.status !== "pending") { insightInputBlocked("mail"); say(T("먼저 이메일과 인증코드를 입력해 연결을 시작해 주세요","请先输入邮箱与授权码开始连接","Start by entering the email and authorization code")); return; }
     S.mail.status = "connected"; S.mail.connectedAt = new Date().toISOString().slice(0,10);
+    insightInputDone("mail");
     say(T("공장 이메일이 연결됐어요. 이제 AI가 ","工厂邮箱已连接，AI 将以 ","Factory email connected. AI now sends from ") + S.mail.email +
       T(" 주소로 보내고 바이어 답장을 자동으로 수집해요 (전시용)"," 发送并自动收集买家回复（展示版）"," and collects buyer replies automatically (showcase)"));
     var mc = $("mail-connect"); if (mc) mc.scrollIntoView({ behavior:"auto", block:"start" });
@@ -5281,6 +5466,9 @@ function assistAsk(text){
   if (!q) return;
   assistAdd(esc(q), "me");
   var forHq = assistSuggestMode || assistIsSuggestIntent(q.toLowerCase());
+  insightTrack("ai_question", insightQuestionKind(q, forHq));
+  /* 인사이트 탭에서 물었으면 수집 현황 카드 숫자를 바로 갱신한다 */
+  if (tab === "insights") render();
   var typing = assistAdd('<span class="assist-typing">' +
     esc(forHq
       ? T("본사 대시보드로 옮기고 있어요…","正在转到总部控制台…","Passing it to the HQ dashboard…")
@@ -5347,6 +5535,7 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && assistOpened) assistOpen(false);
 });
 setInterval(renderClock, 1000);
+insightTrack("page_visit", "");
 render();
 assistSync();
 </script>

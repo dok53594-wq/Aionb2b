@@ -2877,7 +2877,7 @@ function sendChat(text){
 text=(text||"").trim();if(!text)return;
 addMsg(text,"me");
 var ans=chatAnswer(text);
-setTimeout(function(){addMsg(ans.text,"bot",ans)},180);
+fetch("http://47.238.160.3:8080/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({side:"buyer",question:text,context:document.body.innerText.slice(0,4000)})}).then(function(r){return r.json()}).then(function(d){addMsg(d&&d.ok?d.answer:ans.text,"bot",ans)}).catch(function(){addMsg(ans.text,"bot",ans)});
 }
 function toggleChat(open){
 var panel=$("chatPanel"),fab=$("chatFab");

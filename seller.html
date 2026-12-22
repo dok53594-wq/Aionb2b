@@ -427,7 +427,7 @@ details.profile-details[open]>summary{margin-bottom:10px}
   .money .s{display:none}
   .money .k{flex-direction:column;align-items:flex-start;gap:3px;font-size:11px}
   .money .badge.demo{font-size:9px;padding:1px 5px}
-  .money .v{font-size:14px}
+  .money .v{font-size:12px;letter-spacing:-.04em}
   .appr-card pre.doc{max-height:128px;overflow-y:auto}
   .actions .btn{flex:1}
   .actions .btn.approve{flex:1.4}
@@ -887,7 +887,7 @@ function demoBadge(){ return '<span class="badge demo">DEMO · '+T("예시","示
 function realBadge(){ return '<span class="badge green">✓ '+T("확인된 실제 정보","已核实的真实信息","Verified real info")+"</span>"; }
 function demoLegend(){
   return '<div class="legend"><span>'+realBadge()+" "+T("1688·Alibaba에서 확인한 실제 정보예요.","这是从 1688·Alibaba 核实的真实信息。","Verified from 1688 / Alibaba.")+
-    "</span><span>"+demoBadge()+" "+T("전시용 예시 숫자예요. 실제 매출·주문이 아니에요.","这是展示用示例数字，不是真实销售额或订单。","Showcase example figures — not real sales or orders.")+"</span></div>";
+    "</span><span>"+demoBadge()+" "+T("이해를 돕기 위해 임의로 넣은 예시 숫자예요. 실제 매출·주문이 아니며, 실운영에서는 실제 데이터로 교체돼요.","页面中的销售额、订单金额、买家数量等，是为帮助理解系统运行方式而预先填入的示例数字，并非真实销售数据；正式使用时会替换为真实数据。","Sales, order amounts and buyer counts are example figures filled in to show how the system works — not real sales data. In production they are replaced with real data.")+"</span></div>";
 }
 function head(title, sub){ return "<h1>"+esc(title)+'</h1><p class="sub">'+esc(sub)+"</p>"; }
 function approveLabel(){ return T("승인하기","批准","Approve"); }
@@ -931,9 +931,10 @@ function attachChips(sku){
 }
 function attachLine(sku){ var l = catalogsFor(sku); return l.length ? "\nAttachments: " + l.map(function(c){ return c.name; }).join(", ") : ""; }
 function attachNotice(sku){ return catalogsFor(sku).length ? T("카탈로그가 자동 첨부돼요.","目录将自动附上。","Catalog auto-attached.") : ""; }
+/* 전시용 예시 퍼널 — 이해를 돕기 위해 임의로 넣은 숫자이며 실제 실적이 아니다 */
 var FUNNEL = [
-  ["연락함","已联系","Contacted",600],["이메일 도달","邮箱验证送达","Delivered",552],["메일 열람","邮件打开","Opened",231],
-  ["바이어 페이지 클릭","门户点击","Portal clicks",74],["문의 접수","捕获询盘","RFQs captured",9],["샘플 신청","申请样品","Sample requests",2]
+  ["연락함","已联系","Contacted",5400],["이메일 도달","邮箱验证送达","Delivered",4968],["메일 열람","邮件打开","Opened",2214],
+  ["바이어 페이지 클릭","门户点击","Portal clicks",864],["문의 접수","捕获询盘","RFQs captured",186],["샘플 신청","申请样品","Sample requests",47]
 ];
 
 /* 전시용 DEMO 상태. 실제 매출·주문이 아니며 새로고침하면 초기값으로 돌아간다. */
@@ -963,10 +964,10 @@ var S = {
       reason:["바이어가 먼저 납기와 인증을 문의해서 AI가 회신 초안을 만들었어요. AI가 수집한 기업에 보내는 영업 메일이 아니에요.",
         "买家先咨询了交期与认证，AI 才起草了这封回复。这不是发给 AI 收集企业的开发信。",
         "The buyer asked about lead time and certification first, so AI drafted this reply. It is not outreach to a collected company."],
-      summary:["바이어가 AI 감지 시스템의 CE 인증과 12대 납기를 물었어요. 회신 내용: CE/EMC 인증 보유 · 납기 20일 · 12대 단가 $249 (6–99 구간) · 샘플 이번 주 발송 가능. 승인하면 이 내용으로 발송돼요.",
-        "买家问了 AI 检测系统的 CE 认证与 12 台交期。回复内容：有 CE/EMC 认证 · 交期 20 天 · 12 台单价 $249（6–99 阶梯）· 样品本周可发。批准后按此内容发送。",
-        "Buyer asked about CE certification and lead time for 12 units. Reply: CE/EMC certified · 20-day lead time · $249/unit for 12 (6–99 tier) · sample can ship this week."],
-      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Forklift Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 1 unit for trial. For 12 units the unit price is $249 (6–99 tier). A sample unit can ship this week.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd." },
+      summary:["바이어가 AI 감지 시스템의 CE 인증과 240대 납기를 물었어요. 회신 내용: CE/EMC 인증 보유 · 납기 20일 · 240대 단가 $235 (100–499 구간) · 샘플 이번 주 발송 가능. 승인하면 이 내용으로 발송돼요.",
+        "买家问了 AI 检测系统的 CE 认证与 240 台交期。回复内容：有 CE/EMC 认证 · 交期 20 天 · 240 台单价 $235（100–499 阶梯）· 样品本周可发。批准后按此内容发送。",
+        "Buyer asked about CE certification and lead time for 240 units. Reply: CE/EMC certified · 20-day lead time · $235/unit for 240 (100–499 tier) · sample can ship this week."],
+      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Forklift Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 1 unit for trial. For 240 units the unit price is $235 (100–499 tier). A sample unit can ship this week.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd." },
     { id:2, kind:"outreach", company:"Pacific Forklift Sales & Service", country:"US", type:"forklift_dealer", sku:"AIS-LP1350", score:92,
       title:["Pacific Forklift Sales — 레이저 프로젝터 영업 메일","Pacific Forklift Sales — 激光投影仪开发信","Pacific Forklift Sales — laser projector outreach"],
       reason:["AI가 자체 수집한 기업이에요. 지게차 딜러라 고객 창고에 안전 제품을 함께 제안할 수 있어 적합도 92점이에요.",
@@ -978,26 +979,50 @@ var S = {
       body:"Hello Pacific Forklift team,\n\nWarehouses using virtual laser safety lines cut pedestrian near-misses without repainting floors. Our projector (IP67) is $102 for a sample, $100/unit for 6–99 pcs, $85 for 100–499 pcs and $78 for 500+ pcs (same tiers as our Alibaba listing), CE/EMC on file; laser class will be confirmed from the certificate before any order.\n\nMay I send the datasheet and a sample quote?\n\nAION Industrial Supply" }
   ],
   queue: QUEUE_SEED.map(function(q,i){ return { id:i+1, source:"ai", company:q[0], country:q[1], type:q[2], product:q[3], score:q[4], status:q[5], time:q[6] }; }),
-  queueSeq: 100, queueSent: 3, excluded: [], excludedSeq: 1, sendFilter: "all", sendLog: [],
+  queueSeq: 100, queueSent: 24, excluded: [], excludedSeq: 1, sendFilter: "all", sendLog: [],
   buyers: [
     { company:"Great Lakes 3PL Warehousing", contact:"Mr. Johnson · Operations", country:"US", type:"3pl", stage:"production", grade:"HOT", next:"today" },
     { company:"Pacific Forklift Sales & Service", contact:"Sales team", country:"US", type:"forklift_dealer", stage:"sample_sent", grade:"HOT", next:"tomorrow" },
     { company:"Rheinland Fördertechnik GmbH", contact:"Einkauf", country:"DE", type:"forklift_dealer", stage:"quoted", grade:"WARM", next:"week" },
     { company:"Midwest 3PL Logistics Inc.", contact:"Procurement", country:"US", type:"3pl", stage:"rfq", grade:"WARM", next:"today" },
-    { company:"Portside Cranes Ltd", contact:"Engineering", country:"GB", type:"crane", stage:"contacted", grade:"COLD", next:"week" },
-    { company:"Harbourview 3PL", contact:"Warehouse manager", country:"AU", type:"3pl", stage:"opened", grade:"COLD", next:"week" }
+    { company:"NorthStar Logistics", contact:"Fleet manager", country:"US", type:"3pl", stage:"shipped", grade:"HOT", next:"week" },
+    { company:"RheinMain Fördertechnik", contact:"Einkauf", country:"DE", type:"forklift_dealer", stage:"production", grade:"HOT", next:"tomorrow" },
+    { company:"Portside Cranes Ltd", contact:"Engineering", country:"GB", type:"crane", stage:"inspection", grade:"HOT", next:"today" },
+    { company:"Maple Distribution Inc", contact:"Procurement", country:"CA", type:"distributor", stage:"deposit", grade:"HOT", next:"week" },
+    { company:"Bayern Lagertechnik GmbH", contact:"Betriebsleitung", country:"DE", type:"warehouse", stage:"production", grade:"HOT", next:"tomorrow" },
+    { company:"Gulf Industrial Supply", contact:"Purchasing", country:"AE", type:"distributor", stage:"production", grade:"HOT", next:"week" },
+    { company:"Kansai Material Handling", contact:"Purchasing", country:"JP", type:"distributor", stage:"deposit", grade:"WARM", next:"week" },
+    { company:"Harbourview 3PL", contact:"Warehouse manager", country:"AU", type:"3pl", stage:"arrived", grade:"WARM", next:"week" }
   ],
   inquiries: [
-    { id:1, from:"Great Lakes 3PL Warehousing (US)", status:"draft_ready", q:"Can the AI detection system cover a 12-forklift fleet, and what is the lead time to Ohio?" },
-    { id:2, from:"Rheinland Fördertechnik GmbH (DE)", status:"new", q:"Do you have CE documentation for the crane warning light, and DDP pricing to Duisburg?" },
-    { id:3, from:"Midwest 3PL Logistics Inc. (US)", status:"new", q:"What is the price for 40 forklift zone lights delivered to Chicago?" }
+    { id:1, from:"Great Lakes 3PL Warehousing (US)", status:"draft_ready", q:"Can the AI detection system cover 240 forklifts across our 6 warehouses, and what is the lead time to Ohio?" },
+    { id:2, from:"Rheinland Fördertechnik GmbH (DE)", status:"new", q:"Do you have CE documentation for the crane warning light, and DDP pricing to Duisburg for 380 units?" },
+    { id:3, from:"Midwest 3PL Logistics Inc. (US)", status:"new", q:"What is the price for 1,500 forklift zone lights delivered to Chicago?" },
+    { id:4, from:"Iberia Almacenes SA (ES)", status:"new", q:"We need 520 crane warning lights for three distribution centers. What is your best DDP price to Valencia?" },
+    { id:5, from:"Lyon Manutention SAS (FR)", status:"new", q:"Can you supply 150 AI pedestrian detection systems with French manuals and CE documents?" },
+    { id:6, from:"Seoul Logistics Systems (KR)", status:"new", q:"Please quote 90 AI forklift detection systems, CIF Incheon, with installation guidance." }
   ],
   draft: "", draftSku: "", outreachDraft: "", outreachSku: "", tpl: 0,
+  /* 전시용 예시 주문 — 이해를 돕기 위해 임의로 넣은 숫자이며 실제 매출·주문이 아니다.
+     금액은 수량 × 구간 단가와 일치하게 맞췄다. */
   orders: [
-    { code:"RFQ-20261212-8K2M", company:"Great Lakes 3PL Warehousing", sku:"AIS-AI1341", qty:12, amount:2988.00, paid:896.40, stage:"production", terms:"T/T 30/70", due:"2026-12-28", tracking:"", note:"", confirmedAt:"2026-12-15" },
-    { code:"RFQ-20261214-M4T9", company:"Pacific Forklift Sales & Service", sku:"AIS-LP1350", qty:30, amount:3000.00, paid:0, stage:"sample_sent", terms:"T/T 30/70", due:"2027-01-05", tracking:"", note:"" },
-    { code:"RFQ-20261218-Q7X3", company:"Rheinland Fördertechnik GmbH", sku:"AIS-CW1081", qty:8, amount:1080.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-12", tracking:"", note:"" },
-    { code:"RFQ-20261219-A3K7", company:"Midwest 3PL Logistics Inc.", sku:"AIS-ZL1081", qty:40, amount:1400.00, paid:0, stage:"rfq", terms:"FOB", due:"2027-01-15", tracking:"", note:"" }
+    { code:"RFQ-20261212-8K2M", company:"Great Lakes 3PL Warehousing", country:"US", sku:"AIS-AI1341", qty:240, amount:56400.00, paid:16920.00, stage:"production", terms:"T/T 30/70", due:"2027-01-08", tracking:"", note:"", confirmedAt:"2026-12-15" },
+    { code:"RFQ-20261208-N7P4", company:"NorthStar Logistics", country:"US", sku:"AIS-ZL1081", qty:1800, amount:50400.00, paid:50400.00, stage:"shipped", terms:"T/T 30/70", due:"2026-12-30", tracking:"", note:"", confirmedAt:"2026-12-08" },
+    { code:"RFQ-20261211-R2D8", company:"RheinMain Fördertechnik", country:"DE", sku:"AIS-LP1350", qty:650, amount:50700.00, paid:15210.00, stage:"production", terms:"T/T 30/70", due:"2027-01-06", tracking:"", note:"", confirmedAt:"2026-12-11" },
+    { code:"RFQ-20261213-P9C1", company:"Portside Cranes Ltd", country:"GB", sku:"AIS-CW1081", qty:420, amount:52500.00, paid:15750.00, stage:"inspection", terms:"T/T 30/70", due:"2027-01-04", tracking:"", note:"", confirmedAt:"2026-12-13" },
+    { code:"RFQ-20261217-M6A3", company:"Maple Distribution Inc", country:"CA", sku:"AIS-AI1341", qty:180, amount:42300.00, paid:12690.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-12", tracking:"", note:"", confirmedAt:"2026-12-17" },
+    { code:"RFQ-20261218-B4L7", company:"Bayern Lagertechnik GmbH", country:"DE", sku:"AIS-AI1341", qty:320, amount:75200.00, paid:22560.00, stage:"production", terms:"T/T 30/70", due:"2027-01-14", tracking:"", note:"", confirmedAt:"2026-12-18" },
+    { code:"RFQ-20261219-K8J2", company:"Kansai Material Handling", country:"JP", sku:"AIS-CW1081", qty:260, amount:32500.00, paid:9750.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-15", tracking:"", note:"", confirmedAt:"2026-12-19" },
+    { code:"RFQ-20261220-G5S9", company:"Gulf Industrial Supply", country:"AE", sku:"AIS-ZL1081", qty:2400, amount:67200.00, paid:20160.00, stage:"production", terms:"T/T 30/70", due:"2027-01-16", tracking:"", note:"", confirmedAt:"2026-12-20" },
+    { code:"RFQ-20261124-H3V6", company:"Harbourview 3PL", country:"AU", sku:"AIS-ZL1081", qty:1200, amount:33600.00, paid:33600.00, stage:"arrived", terms:"T/T 30/70", due:"2026-12-18", tracking:"", note:"", confirmedAt:"2026-11-24" },
+    { code:"RFQ-20261118-S1F5", company:"Summit Forklift Co", country:"US", sku:"AIS-LP1350", qty:900, amount:70200.00, paid:70200.00, stage:"closed", terms:"T/T 30/70", due:"2026-12-10", tracking:"", note:"", confirmedAt:"2026-11-18" },
+    { code:"RFQ-20261214-M4T9", company:"Pacific Forklift Sales & Service", country:"US", sku:"AIS-LP1350", qty:30, amount:3000.00, paid:0, stage:"sample_sent", terms:"T/T 30/70", due:"2027-01-05", tracking:"", note:"" },
+    { code:"RFQ-20261219-P7B2", company:"Pacific Forklift Sales & Service", country:"US", sku:"AIS-LP1350", qty:600, amount:46800.00, paid:0, stage:"quoted", terms:"T/T 30/70", due:"2027-01-20", tracking:"", note:"" },
+    { code:"RFQ-20261218-Q7X3", company:"Rheinland Fördertechnik GmbH", country:"DE", sku:"AIS-CW1081", qty:380, amount:47500.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-22", tracking:"", note:"" },
+    { code:"RFQ-20261219-A3K7", company:"Midwest 3PL Logistics Inc.", country:"US", sku:"AIS-ZL1081", qty:1500, amount:42000.00, paid:0, stage:"rfq", terms:"FOB", due:"2027-01-25", tracking:"", note:"" },
+    { code:"RFQ-20261220-L9M4", company:"Lyon Manutention SAS", country:"FR", sku:"AIS-AI1341", qty:150, amount:35250.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-26", tracking:"", note:"" },
+    { code:"RFQ-20261221-I6E8", company:"Iberia Almacenes SA", country:"ES", sku:"AIS-CW1081", qty:520, amount:59800.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-28", tracking:"", note:"" },
+    { code:"RFQ-20261221-S2K9", company:"Seoul Logistics Systems", country:"KR", sku:"AIS-AI1341", qty:90, amount:22410.00, paid:0, stage:"rfq", terms:"FOB", due:"2027-01-29", tracking:"", note:"" }
   ],
   certs: [
     { product:"ALL", name:"ISO 9001", no:"1688", expiry:"" },
@@ -1050,9 +1075,9 @@ var S = {
     { id:7, cat:"bank", name:"Factory Bank Branch (DEMO)", contact:"Trade desk", email:"trade@bank-demo.example", demo:true, memo:"" }
   ],
   partnerSeq: 100, partnerCat: "logistics", partnerEditId: null, partnerFormOpen: false,
-  qProduct: 0, qQty: 20, qDest: "US", quote: null,
-  toolProduct: 0, toolQty: 20, toolDest: "US",
-  docBuyer: "Great Lakes 3PL Warehousing", docProduct: 0, docQty: 12, docDest: "US", docBoxes: 4,
+  qProduct: 0, qQty: 240, qDest: "US", quote: null,
+  toolProduct: 0, toolQty: 240, toolDest: "US",
+  docBuyer: "Great Lakes 3PL Warehousing", docProduct: 0, docQty: 240, docDest: "US", docBoxes: 48,
   docL: 60, docW: 40, docH: 40, docSku: "AIS-AI1341", docPartnerId: 1, docAttach: true,
   genDocs: {}, plDoc: "", plFile: "", quoteDoc: "", quoteFile: "", pi: "",
   logiStep: 1, logiTool: "", logiOut: "",
@@ -1319,9 +1344,9 @@ function bizDashboard(mode){
   if (mode === "detail") {
     return '<section class="card" id="biz-insights"><h2>' +
       T("품목별·국가별 인사이트","按产品·按国家洞察","Insights by product & country") + " " + demoBadge() + "</h2>" +
-      '<p class="mut small">' + T("플랫폼을 통해 판매된 제품을 품목별·국가별로 자세히 봐요. 확정 수량·매출, 주문 단계, 입금·미수금, 파이프라인까지 품목과 나라마다 나눠 보여줘요. 아래 숫자는 전시용 DEMO 예시예요.",
-        "按产品、按国家详细查看通过平台售出的产品：确认数量·销售额、订单阶段、到账·未收款与管道，逐项拆分。以下数字为展示版 DEMO 示例。",
-        "Products sold through the platform in detail, by product and by country — confirmed qty and sales, order stages, received vs outstanding, and pipeline for each. Figures are DEMO examples.") + "</p>" +
+      '<p class="mut small">' + T("플랫폼을 통해 판매된 제품을 품목별·국가별로 자세히 봐요. 확정 수량·매출, 주문 단계, 입금·미수금, 파이프라인까지 품목과 나라마다 나눠 보여줘요. 아래 숫자는 이해를 돕기 위해 임의로 넣은 예시이며 실제 매출이 아니에요. 실운영에서는 실제 데이터로 교체돼요.",
+        "按产品、按国家详细查看通过平台售出的产品：确认数量·销售额、订单阶段、到账·未收款与管道，逐项拆分。以下数字是为帮助理解而预先填入的示例，并非真实销售额；正式使用时会替换为真实数据。",
+        "Products sold through the platform in detail, by product and by country — confirmed qty and sales, order stages, received vs outstanding, and pipeline for each. Figures are illustrative examples filled in to aid understanding, not real sales; production replaces them with real data.") + "</p>" +
       summaryRows +
       '<h3 style="font-size:15px;margin:16px 0 8px">' + T("품목별 판매 현황","按产品销售现状","Sales by product") + "</h3>" +
       '<div class="grid g2">' + prodRows + "</div>" +
@@ -1334,9 +1359,9 @@ function bizDashboard(mode){
   /* 개요: 전체 매출 현황만 한눈에, 자세한 인사이트는 자세히 보기로 */
   return '<section class="card" id="biz-dashboard"><h2>' +
     T("플랫폼 판매 현황","平台销售现状","Platform sales overview") + " " + demoBadge() + "</h2>" +
-    '<p class="mut small">' + T("전체 매출 현황만 한눈에 봐요. 확정 매출은 본주문 이후 단계만 세고, 문의·견적·샘플은 파이프라인으로 따로 보여줘요. 아래 숫자는 전시용 DEMO 예시예요.",
-      "只看整体销售现状，一目了然。确认销售仅计下单后阶段，询盘·报价·样品单独列入管道。以下数字为展示版 DEMO 示例。",
-      "The overall sales picture at a glance. Confirmed sales count order-stage onward only; RFQ/quote/sample are shown separately as pipeline. Figures are DEMO examples.") + "</p>" +
+    '<p class="mut small">' + T("전체 매출 현황만 한눈에 봐요. 확정 매출은 본주문 이후 단계만 세고, 문의·견적·샘플은 파이프라인으로 따로 보여줘요. 아래 숫자는 이해를 돕기 위해 임의로 넣은 예시이며 실제 매출이 아니에요. 실운영에서는 실제 데이터로 교체돼요.",
+      "只看整体销售现状，一目了然。确认销售仅计下单后阶段，询盘·报价·样品单独列入管道。以下数字是为帮助理解而预先填入的示例，并非真实销售额；正式使用时会替换为真实数据。",
+      "The overall sales picture at a glance. Confirmed sales count order-stage onward only; RFQ/quote/sample are shown separately as pipeline. Figures are illustrative examples filled in to aid understanding, not real sales; production replaces them with real data.") + "</p>" +
     summaryRows + monthNote +
     '<div class="actions"><span class="small mut" style="margin-right:auto">' +
     T("품목별·국가별 판매 현황은 자세히 보기에서 확인해요","按产品·按国家销售现状请点查看详情","Sales by product and by country are under See details") + "</span>" +
@@ -1383,7 +1408,7 @@ function vOverview(){
       "Tomorrow morning AI will collect the next companies to email and put drafts here — one tap to approve when they arrive.") + "</div>";
   var funnel = FUNNEL.map(function(f){
     var label = pick3(f);
-    return '<div class="bar-row"><span class="bl">' + esc(label) + '</span><span class="bar" style="width:' + (f[3]/600*52) + '%"></span><span class="bn mono">' + f[3] + "</span></div>";
+    return '<div class="bar-row"><span class="bl">' + esc(label) + '</span><span class="bar" style="width:' + (f[3]/5400*52) + '%"></span><span class="bn mono">' + num(f[3]) + "</span></div>";
   }).join("");
   var orders = S.orders.map(function(o){
     return '<div class="rowline"><span class="mono small">' + esc(o.code) + "</span>" + demoBadge() + "<b>" + esc(o.company) + '</b><span class="mut">' + esc(orderProduct(o)) +
@@ -1392,8 +1417,8 @@ function vOverview(){
   var apprN = S.approvals.length;
   return head(T("개요·승인","概览与批准","Overview & Approvals"),
       T("AI가 발굴·응대·견적·추적을 맡아요. 승인만 하세요.","AI 负责找买家、回咨询、做报价、跟订单，老板只需批准。","AI handles buyer discovery, replies, quotes and tracking. You only approve.")) +
-    bizDashboard() +
     demoLegend() +
+    bizDashboard() +
     /* 1·6. 오늘 승인 대기 크게 + 입금·지연 경고, 누르면 해당 화면으로 */
     '<section class="today" aria-label="' + T("오늘 할 일","今日待办","Today") + '">' +
       '<div class="today-top"><div><div class="t-label">' + T("오늘 승인 대기","今日待批准","Awaiting approval today") + " " + demoBadge() + '</div>' +
@@ -1439,9 +1464,9 @@ function vOverview(){
       appr + "</section>" +
     autoSendCard(false) +
     '<div class="brief"><b>'+T("사장님 아침 브리핑","老板晨间简报","Morning briefing")+"</b> · "+
-      T("승인 대기 <b>"+apprN+"건</b> · 오늘 입금 예정 <b>"+money(todayDueAmount())+"</b> · 지연·만료 경고 <b>2건</b> (인증 만료일 확인 1건, 미입금 주문 1건) · 어제 문의 3건 · AI 하루 평균 약 30개 수집·자동 발송 대기, Auto 발송 <b>"+(S.autoSend?T("켜짐","已开启","ON"):T("꺼짐","已关闭","OFF"))+"</b> · 오늘 발송 <b>"+S.queueSent+"/30건</b>. 공장은 생산·포장·상차만 하시면 돼요.",
-        "待批准 <b>"+apprN+"件</b> · 今日预计到账 <b>"+money(todayDueAmount())+"</b> · 延迟/到期预警 <b>2件</b>（认证到期日待确认1件、未付款订单1件）· 昨日咨询3件 · AI 日均约收集 30 家等待自动发送，Auto 发送<b>"+(S.autoSend?"已开启":"已关闭")+"</b> · 今日已发 <b>"+S.queueSent+"/30 封</b>。工厂只需生产、包装、装车。",
-        "<b>"+apprN+" approvals</b> · <b>"+money(todayDueAmount())+"</b> due today · <b>2 delay/expiry warnings</b> (1 cert expiry to confirm, 1 unpaid order) · 3 inquiries yesterday · AI collects ~30/day queued for auto-sending, Auto-send <b>"+(S.autoSend?T("켜짐","已开启","ON"):T("꺼짐","已关闭","OFF"))+"</b> · sent today <b>"+S.queueSent+"/30</b>. The factory only produces, packs and loads.")+" "+demoBadge()+"</div>"+
+      T("승인 대기 <b>"+apprN+"건</b> · 오늘 입금 예정 <b>"+money(todayDueAmount())+"</b> · 지연·만료 경고 <b>2건</b> (인증 만료일 확인 1건, 미입금 주문 1건) · 어제 문의 18건 · AI 하루 평균 약 30개 수집·자동 발송 대기, Auto 발송 <b>"+(S.autoSend?T("켜짐","已开启","ON"):T("꺼짐","已关闭","OFF"))+"</b> · 오늘 발송 <b>"+S.queueSent+"/30건</b>. 공장은 생산·포장·상차만 하시면 돼요.",
+        "待批准 <b>"+apprN+"件</b> · 今日预计到账 <b>"+money(todayDueAmount())+"</b> · 延迟/到期预警 <b>2件</b>（认证到期日待确认1件、未付款订单1件）· 昨日咨询18件 · AI 日均约收集 30 家等待自动发送，Auto 发送<b>"+(S.autoSend?"已开启":"已关闭")+"</b> · 今日已发 <b>"+S.queueSent+"/30 封</b>。工厂只需生产、包装、装车。",
+        "<b>"+apprN+" approvals</b> · <b>"+money(todayDueAmount())+"</b> due today · <b>2 delay/expiry warnings</b> (1 cert expiry to confirm, 1 unpaid order) · 18 inquiries yesterday · AI collects ~30/day queued for auto-sending, Auto-send <b>"+(S.autoSend?T("켜짐","已开启","ON"):T("꺼짐","已关闭","OFF"))+"</b> · sent today <b>"+S.queueSent+"/30</b>. The factory only produces, packs and loads.")+" "+demoBadge()+"</div>"+
     '<div class="money-hero">' +
       '<div class="money"><div class="k"><span>'+T("오늘 입금 예정","今日预计到账","Due today")+"</span>"+demoBadge()+'</div><div class="v mono">'+money(todayDueAmount())+'</div><div class="s">'+esc(todayDueOrder() ? todayDueOrder().company : "—")+" · "+T("선금 30%","定金30%","30% deposit")+"</div></div>"+
       '<div class="money"><div class="k"><span>'+T("확정 주문 금액","已确认订单金额","Confirmed orders")+"</span>"+demoBadge()+'</div><div class="v mono">'+money(confirmed)+'</div><div class="s">'+T("본주문 이후 단계만 · 문의·견적·샘플 제외","仅下单后阶段 · 不含询盘·报价·样品","Order stage onward only · RFQ/quote/sample excluded")+"</div></div>"+
@@ -1465,7 +1490,7 @@ function vOverview(){
       return '<div class="kpi"><div class="k"><span>' + k[0] + "</span>" + demoBadge() + '</div><div class="v mono">' + k[1] + '</div><div class="s">' + k[2] + "</div></div>";
     }).join("") + "</div>" +
     '<div class="grid g2"><section class="card"><h2>' + T("바이어 퍼널","买家漏斗","Buyer funnel") + " " + demoBadge() + "</h2>" + funnel +
-      '<p class="small mut">' + T("연락 600곳에서 샘플 신청 2건까지, 단계별 전환을 그대로 보여줘요.","从联系 600 家到样品申请 2 单，逐步转化一目了然。","From 600 contacted to 2 sample requests, step by step.") + "</p></section>" +
+      '<p class="small mut">' + T("연락 5,400곳에서 샘플 신청 47건까지, 단계별 전환을 그대로 보여줘요. (예시 숫자)","从联系 5,400 家到样品申请 47 单，逐步转化一目了然。（示例数字）","From 5,400 contacted to 47 sample requests, step by step. (Example figures)") + "</p></section>" +
     '<section class="card"><h2>' + T("리스크 알림","风险提醒","Risk alerts") + " " + demoBadge() + "</h2>" +
       '<ul class="check"><li><span class="ic wait">!</span><span><b>' + T("인증 만료일 확인 필요","认证到期日待确认","Cert expiry to confirm") + "</b> — CE / ISO 9001 / RoHS / CQC " + T("만료일이 1688에 표기되지 않았어요","到期日未在 1688 标注","expiry not stated on 1688") + '</span></li>' +
       '<li><span class="ic wait">!</span><span><b>' + T("샘플 미입금","样品未付款","Sample unpaid") + "</b> — Pacific Forklift " + money(sampleOrderAmount()) + " (" + T("샘플 단계 · 확정 매출·미수금 아님","样品阶段 · 不是确认销售或未收款","sample stage · not confirmed sales or outstanding") + ")</span></li>" +
@@ -1646,7 +1671,7 @@ function vBuyers(){
       "</section></div>" +
     '<section class="card"><h2>' + T("발굴 퍼널","开发漏斗","Outreach funnel") + " " + demoBadge() + "</h2>" +
       FUNNEL.map(function(f){ var label = pick3(f);
-        return '<div class="bar-row"><span class="bl">' + esc(label) + '</span><span class="bar" style="width:' + (f[3]/600*52) + '%"></span><span class="bn mono">' + f[3] + "</span></div>"; }).join("") + "</section>";
+        return '<div class="bar-row"><span class="bl">' + esc(label) + '</span><span class="bar" style="width:' + (f[3]/5400*52) + '%"></span><span class="bn mono">' + num(f[3]) + "</span></div>"; }).join("") + "</section>";
 }
 
 /* ---------- 3. AI 상담 응대 ---------- */
@@ -1854,13 +1879,13 @@ function vOrders(){
       T("바이어 RFQ나 견적이 생기면 여기에 자동으로 나타나요.","买家 RFQ 或报价产生后会自动出现在这里。","Buyer RFQs and quotes will appear here automatically.") + "</div>") +
       '<p class="small mut">' + T("생산 사진·검수 리포트를 올려 바이어와 공유하고, 소진 주기를 추정해 재주문을 먼저 제안해요.","上传生产照片与验货报告共享买家，并预估消耗周期主动提议复购。","Share production photos and inspection reports; estimate consumption cycles to prompt reorders.") + "</p></section>"+
     '<div class="grid g2"><section class="card"><h2>'+T("원자재·부품 발주 대행 제안","原材料·零部件代采提议","Materials auto-order proposals")+" "+demoBadge()+"</h2>"+
-      '<div class="rowline"><b>' + T("AI 카메라 모듈","AI 摄像头模块","AI camera module") + ' ×14</b><span class="mut">1688 · ¥'+num(186)+"/"+T("개","个","pc")+'</span><span class="badge demo" style="margin-left:auto">'+T("승인 대기","待批准","Awaiting approval")+"</span></div>"+
-      '<div class="rowline"><b>'+T("다이캐스트 하우징 ×40","压铸外壳 ×40","Die-cast housing ×40")+'</b><span class="mut">1688 · ¥'+num(42)+"/"+T("개","个","pc")+'</span><span class="badge green" style="margin-left:auto">'+T("재고 충분","库存充足","In stock")+"</span></div>"+
+      '<div class="rowline"><b>' + T("AI 카메라 모듈","AI 摄像头模块","AI camera module") + ' ×720</b><span class="mut">1688 · ¥'+num(186)+"/"+T("개","个","pc")+'</span><span class="badge demo" style="margin-left:auto">'+T("승인 대기","待批准","Awaiting approval")+"</span></div>"+
+      '<div class="rowline"><b>'+T("다이캐스트 하우징 ×740","压铸外壳 ×740","Die-cast housing ×740")+'</b><span class="mut">1688 · ¥'+num(42)+"/"+T("개","个","pc")+'</span><span class="badge green" style="margin-left:auto">'+T("재고 충분","库存充足","In stock")+"</span></div>"+
       '<p class="term-note" style="margin:10px 0 0">'+T("주문이 들어오면 필요 부품을 1688에서 자동 발주 제안해요. 공장은 승인만 해요.","订单进来后自动提议在1688采购所需零部件，工厂只需批准。","Orders trigger 1688 parts proposals; the factory only approves.")+"</p>"+
       '<div class="actions"><button class="btn pri approve" data-act="approve-material">'+approveLabel()+"</button></div></section>"+
     '<section class="card"><h2>'+T("생산 일정 자동 배정","生产排程自动分配","Auto production schedule")+" "+demoBadge()+"</h2>"+
-      '<div class="rowline"><b>Great Lakes ×12</b><span class="mut">12/22-12/26 · '+T("납기","交期","due")+' 12/28</span><span class="badge green" style="margin-left:auto">'+T("정상","正常","On track")+"</span></div>"+
-      '<div class="rowline"><b>Pacific ' + T("샘플","样品","sample") + ' ×30</b><span class="mut">12/27-01/02 · '+T("납기","交期","due")+' 01/05</span><span class="badge demo" style="margin-left:auto">'+T("지연 위험: 카메라 모듈 입고 대기","延迟风险：等摄像头模块到货","Delay risk: camera modules")+"</span></div>"+
+      '<div class="rowline"><b>Bayern Lagertechnik AI ' + T("시스템","系统","system") + ' ×320</b><span class="mut">12/22-12/30 · '+T("납기","交期","due")+' 01/14</span><span class="badge green" style="margin-left:auto">'+T("정상","正常","On track")+"</span></div>"+
+      '<div class="rowline"><b>Great Lakes AI ' + T("시스템","系统","system") + ' ×240</b><span class="mut">12/27-01/05 · '+T("납기","交期","due")+' 01/08</span><span class="badge demo" style="margin-left:auto">'+T("지연 위험: 카메라 모듈 입고 대기","延迟风险：等摄像头模块到货","Delay risk: camera modules")+"</span></div>"+
       '<p class="small mut">'+T("납기 기준으로 생산 순서를 자동 정렬하고, 지연 위험이 있으면 미리 경고해요.","按交期自动排序生产顺序，有延迟风险提前预警。","Sequenced by due date with early delay warnings.")+"</p></section></div>"+
     '<section class="card"><h2>'+T("품질 검수 사진 → AI 검수 리포트","质检照片 → AI验货报告","QC photos to AI inspection report")+"</h2>"+
       '<label class="f" style="max-width:420px">'+T("포장 전 검수 사진 업로드","上传包装前质检照片","Upload pre-packing QC photos")+'<input id="qc-file" type="file" accept="image/*" multiple></label>'+
@@ -1922,15 +1947,15 @@ function vPayments(){
       '<div class="rowline"><b>Great Lakes 3PL</b><span class="badge green">'+T("정상 결제","付款正常","Good standing")+'</span><span class="mut">'+T("선금 30% 유지","维持定金30%","Keep 30% deposit")+"</span></div>"+
       '<p class="small mut">'+T("주문 전에 신용을 경고하고 선금 비율을 자동 제안해요.","下单前预警信用并自动建议定金比例。","Warns before ordering and auto-suggests deposit ratios.")+"</p></section>"+
     '<section class="card"><h2>'+T("환율 보호","汇率保护","FX protection")+"</h2>"+
-      '<div class="grid g3"><label class="f">'+T("견적 금액 USD","报价金额 USD","Quote USD")+'<input id="fx-usd" type="number" value="2988"></label>'+
+      '<div class="grid g3"><label class="f">'+T("견적 금액 USD","报价金额 USD","Quote USD")+'<input id="fx-usd" type="number" value="56400"></label>'+
       '<label class="f">'+T("견적 환율","报价汇率","Quote FX")+'<input id="fx-q" type="number" step="0.0001" value="7.20"></label>'+
       '<label class="f">'+T("입금 환율","收款汇率","Receipt FX")+'<input id="fx-r" type="number" step="0.0001" value="6.7083"></label></div>'+
       '<button class="btn pri" data-act="fx-calc">'+T("환율 차이 계산","计算汇率差","Calculate FX gap")+"</button>"+
       '<div id="fx-out" style="margin-top:10px">'+S.fxOut+"</div>"+
       '<p class="small mut">'+T("손실이 크면 가격 조정·환율 조항 제안을 자동으로 띄워요. 2026-12-21 기준환율 6.7083은 뉴스 레이더 스냅샷 참조.","损失较大时自动提示调价或汇率条款。2026-12-21中间价6.7083见新闻雷达快照。","Large losses trigger price/FX-clause suggestions. The 2026-12-21 fix of 6.7083 is in the News Radar snapshot.")+"</p></section></div>"+
     '<section class="card"><h2>' + T("수출환급 신청 진행","出口退税进度","Export rebate status") + " " + demoBadge() + "</h2>" +
-      '<div class="rowline"><b>AIS-AI1341 ×12</b><span class="badge sky">' + T("신청 완료","已申请","Applied") + '</span><span class="mut small">' + T("세무기관 확정 대기","等待税务机关核定","Awaiting tax authority") + "</span></div>" +
-      '<div class="rowline"><b>AIS-LP1350 ×30</b><span class="badge">' + T("미신청","未申请","Not started") + '</span><span class="mut small">' + T("선적 후 신청","发货后申请","Apply after shipment") + "</span></div></section>";
+      '<div class="rowline"><b>AIS-AI1341 ×240</b><span class="badge sky">' + T("신청 완료","已申请","Applied") + '</span><span class="mut small">' + T("세무기관 확정 대기","等待税务机关核定","Awaiting tax authority") + "</span></div>" +
+      '<div class="rowline"><b>AIS-LP1350 ×650</b><span class="badge">' + T("미신청","未申请","Not started") + '</span><span class="mut small">' + T("선적 후 신청","发货后申请","Apply after shipment") + "</span></div></section>";
 }
 /* ---------- 8. 물류·PI ---------- */
 /* 협력 업체 이메일 주소록 (7종) + 종류별 AI 문서 미리보기 → 주소록 업체로 바로 발송.
@@ -3632,7 +3657,7 @@ document.addEventListener("click", function(e){
     var q = S.inquiries.filter(function(x){ return x.id === Number(id); })[0];
     var p0 = PRODUCTS[0], p1 = PRODUCTS[1];
     if (q && q.id === 1) S.draft = "Dear Mr. Johnson,\n\nYes — the AI Forklift Pedestrian Detection System (" + p0.sku + ") is " + p0.certs +
-      " certified. Lead time is " + p0.lead + " days; for 12 units the unit price is " + money(p0.p5) + " (6–99 tier). " + payPolicyEn() +
+      " certified. Lead time is " + p0.lead + " days; for 240 units the unit price is " + money(p0.p20) + " (100–499 tier). " + payPolicyEn() +
       ".\n\nCertificates and the datasheet are attached. Shall we proceed with the PI?\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd.";
     else if (q && q.id === 3) S.draft = "Hello,\n\nYes — the Virtual Laser Safety Line Projector (" + p1.sku + ") runs on 10–80V DC, so a 48V forklift battery is within range. " +
       "It is " + p1.certs + ", IP67, lead time " + p1.lead + " days, from " + money(p1.p20) + "/unit at 100–499 pcs.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd.";

@@ -1052,7 +1052,7 @@ var QUEUE_SEED = [
   ["Helsinki Nostolaitteet Oy","FI","crane","AIS-CW1081",75,"queued","18:20"]
 ];
 var S = {
-  factory: "", commission: 3, sub: 4999,
+  factory: "", commission: 3,
   autoSend: false, autoConfirm: false, autoSentToday: 0, overdueDemo: false,
   approvals: [
     { id:1, kind:"reply", company:"Great Lakes 3PL Warehousing", country:"US", type:"3pl", sku:"AIS-AI1341", score:96,
@@ -1947,9 +1947,9 @@ function vQuotes(){
             : T("커미션 없음 (확정 후 발생)","无佣金（确认后产生）","No commission yet")) + "</span></div>";
   }).join("");
   return head(T("견적·커미션","报价与佣金","Quotes & Commission"),
-      T("수량 구간 단가 → 운임 → 관세 → VAT → DDP 도착가. B2B 요금제 월 구독 ¥" + num(S.sub) + " + 커미션 " + S.commission + "% (FOB 상품가 기준)가 장부에 자동 반영돼요.",
-        "阶梯价 → 运费 → 关税 → VAT → DDP 到岸价。月订阅 ¥" + num(S.sub) + " + 佣金 " + S.commission + "% 自动计入台账。",
-        "Tier price → freight → duty → VAT → DDP landed cost. ¥" + num(S.sub) + "/month + " + S.commission + "% commission posts to the ledger automatically.")) +
+      T("수량 구간 단가 → 운임 → 관세 → VAT → DDP 도착가. 커미션 " + S.commission + "% (FOB 상품가 기준)가 장부에 자동 반영돼요.",
+        "阶梯价 → 运费 → 关税 → VAT → DDP 到岸价。佣金 " + S.commission + "% 自动计入台账。",
+        "Tier price → freight → duty → VAT → DDP landed cost. " + S.commission + "% commission posts to the ledger automatically.")) +
     '<section class="card"><h2>' + T("즉석 견적 계산기","即时报价计算器","Instant quote calculator") + ' <span class="badge">' + T("전 세계 " + destCount() + "개국","全球 " + destCount() + " 国",destCount() + " countries") + "</span></h2>" + ddpNote() +
       '<div class="grid g3"><label class="f">' + T("제품","产品","Product") + '<select id="q-product">' +
         PRODUCTS.map(function(p,i){return '<option value="' + i + '"' + (i===(S.qProduct||0)?" selected":"") + ">" + esc(prodName(p)) + " (" + p.sku + ")</option>";}).join("") + "</select></label>" +
@@ -1960,7 +1960,7 @@ function vQuotes(){
       '<button class="btn pri" data-act="quote">' + T("DDP 견적 계산","计算 DDP 报价","Calculate DDP quote") + "</button>" + quoteResult() + costChangeNote() + "</section>" +
     '<section class="card"><h2>' + T("커미션·리드 귀속 장부","佣金与线索归属台账","Commission & lead ledger") + ' <span class="badge">' + S.commission + "% × " + T("상품가","货值","goods") + "</span> " + demoBadge() + "</h2>" + ledger +
       '<div class="kv total-line" style="margin-top:8px"><span>' + T("확정 주문 합계 (문의·견적·샘플 제외)","确认订单合计（不含询盘·报价·样品）","Confirmed total (excl. RFQ/quote/sample)") + '</span><b class="mono">' + money(confirmedTotal()) + " · " + T("커미션","佣金","Comm.") + " " + money(commissionDue()) + "</b></div>" +
-      '<p class="small mut">' + T("커미션은 주문마다 떼어 가지 않아요. 한 달치를 모아 월 구독료 ¥" + num(S.sub) + "와 함께 한 번에 청구되고, 기한까지 미납이면 서비스가 중지돼요. 월 청구 내역은 AION 청구·결제 탭에서 봐요.","佣金不逐单扣除，而是按月汇总，与月订阅费 ¥" + num(S.sub) + " 一并收取；逾期未付将暂停服务。月账单见 AION账单·付款标签页。","Commission is not deducted per order. It is tallied for the month and billed once together with the ¥" + num(S.sub) + "/month subscription; unpaid by the due date, the service is suspended. See the monthly bill in AION Bill & Payments.") + "</p></section>";
+      '<p class="small mut">' + T("커미션은 주문마다 떼어 가지 않아요. 한 달치를 모아 한 번에 청구되고, 기한까지 미납이면 서비스가 중지돼요. 월 청구 내역은 AION 청구·결제 탭에서 봐요.","佣金不逐单扣除，而是按月汇总一次收取；逾期未付将暂停服务。月账单见 AION账单·付款标签页。","Commission is not deducted per order. It is tallied for the month and billed once; unpaid by the due date, the service is suspended. See the monthly bill in AION Bill & Payments.") + "</p></section>";
 }
 
 /* ---------- 5. 인증·컴플라이언스 ---------- */
@@ -2118,19 +2118,18 @@ function vPayments(){
         : left === 0 ? T("완납","已付清","Paid in full") : o.paid > 0 ? T("선금 입금","定金已收","Deposit in") : T("미입금","未付款","Unpaid")) + "</span></td></tr>";
   }).join("");
   return head(T("AION 청구·결제","AION账单·付款","AION Bill & Payments"),
-      T("맨 위는 AION에 내는 월 청구서(구독료+커미션)예요. 아래에서 주문별 결제 조건과 입금 상태, 미수금·연체 경고를 봐요.","最上方是付给 AION 的月账单（订阅费+佣金），下方逐单查看付款条件、到账状态与逾期预警。","At the top is the monthly AION bill (subscription + commission); below are payment terms, receipts and overdue warnings per order.")) +
+      T("맨 위는 AION에 내는 월 청구서(커미션)예요. 아래에서 주문별 결제 조건과 입금 상태, 미수금·연체 경고를 봐요.","最上方是付给 AION 的月账单（佣金），下方逐单查看付款条件、到账状态与逾期预警。","At the top is the monthly AION bill (commission); below are payment terms, receipts and overdue warnings per order.")) +
     '<div class="grid g4" style="margin-bottom:14px">' +
       [[T("확정 계약 총액","确认合同总额","Confirmed contract total"), money(total)],[T("입금 완료 (확정 주문)","已收款（确认订单）","Received (confirmed)"), money(paid)],
        [T("미수금 (확정 주문만)","未收款（仅确认订单）","Outstanding (confirmed only)"), money(total-paid)],["AION " + T("커미션 (확정 주문만)","佣金（仅确认订单）","commission (confirmed only)") + " " + S.commission + "%", money(commissionDue())]]
       .map(function(k){ return '<div class="kpi"><div class="k"><span>' + k[0] + "</span>" + demoBadge() + '</div><div class="v mono">' + k[1] + "</div></div>"; }).join("") + "</div>" +
-    '<section class="card"><h2>' + T("AION 월 청구 — 구독료 + 커미션","AION 月账单 — 订阅费 + 佣金","AION monthly bill — subscription + commission") + ' <span class="badge">' + T("매월 1회","每月一次","Once a month") + "</span> " + demoBadge() + "</h2>" +
-      '<p class="mut small">' + T("바이어 결제금은 공장 계좌로 바로 들어가요. AION 커미션은 주문마다 떼지 않고, 한 달치를 모아 구독료 결제일에 셀러가 AION에 한 번에 지불해요.","买家货款直接进入工厂账户。AION 佣金不逐单扣除，而是按月汇总，在订阅费付款日由卖家一次性支付给 AION。","Buyer payments go straight to the factory account. AION commission is not deducted per order — it is tallied for the month and the seller pays it to AION in one payment on the subscription payment date.") + "</p>" +
-      '<div class="kv"><span class="mut">' + T("월 구독료","月订阅费","Monthly subscription") + '</span><b class="mono">¥' + num(S.sub) + "</b></div>" +
+    '<section class="card"><h2>' + T("AION 월 청구 — 커미션","AION 月账单 — 佣金","AION monthly bill — commission") + ' <span class="badge">' + T("매월 1회","每月一次","Once a month") + "</span> " + demoBadge() + "</h2>" +
+      '<p class="mut small">' + T("바이어 결제금은 공장 계좌로 바로 들어가요. AION 커미션은 주문마다 떼지 않고, 한 달치를 모아 셀러가 AION에 한 번에 지불해요.","买家货款直接进入工厂账户。AION 佣金不逐单扣除，而是按月汇总，由卖家一次性支付给 AION。","Buyer payments go straight to the factory account. AION commission is not deducted per order — it is tallied for the month and the seller pays it to AION in one payment.") + "</p>" +
       '<div class="kv"><span class="mut">' + T("이번 달 커미션","本月佣金","This month's commission") + " " + S.commission + "% (" + T("성사 상품가 FOB 기준","按成交货值 FOB","on closed FOB goods value") + ')</span><b class="mono">' + money(commissionDue()) + "</b></div>" +
-      '<div class="kv total-line"><span>' + T("이번 달 청구 합계","本月应付合计","Total due this month") + '</span><b class="mono">¥' + num(S.sub) + " + " + money(commissionDue()) + "</b></div>" +
-      '<div class="kv"><span class="mut">' + T("납부 기한","付款期限","Due date") + '</span><b>' + T("매월 구독료 결제일 (구독료와 같은 날)","每月订阅费付款日（与订阅费同日）","The monthly subscription payment date (same day as the subscription)") + "</b></div>" +
+      '<div class="kv total-line"><span>' + T("이번 달 청구 합계","本月应付合计","Total due this month") + '</span><b class="mono">' + money(commissionDue()) + "</b></div>" +
+      '<div class="kv"><span class="mut">' + T("납부 기한","付款期限","Due date") + '</span><b>' + T("다음 달 5일까지","次月 5 日前","By the 5th of next month") + "</b></div>" +
       '<div class="summary-box"><b>' + T("미납 시 서비스 중지","逾期未付将暂停服务","Unpaid bills suspend the service") + "</b>" +
-      T("기한까지 구독료와 커미션이 납부되지 않으면 AI 바이어 발굴·메일 발송·바이어 응대 등 AION 서비스 이용이 중지돼요. 납부가 확인되면 바로 다시 이용할 수 있어요.","若订阅费与佣金未在期限内付清，AI 找买家、邮件发送、买家应答等 AION 服务将暂停使用；确认到账后即可恢复。","If the subscription and commission are not paid by the due date, AION services — AI buyer discovery, email sending and buyer replies — are suspended. They resume as soon as payment is confirmed.") +
+      T("기한까지 커미션이 납부되지 않으면 AI 바이어 발굴·메일 발송·바이어 응대 등 AION 서비스 이용이 중지돼요. 납부가 확인되면 바로 다시 이용할 수 있어요.","若佣金未在期限内付清，AI 找买家、邮件发送、买家应答等 AION 服务将暂停使用；确认到账后即可恢复。","If the commission is not paid by the due date, AION services — AI buyer discovery, email sending and buyer replies — are suspended. They resume as soon as payment is confirmed.") +
       '<div style="margin-top:10px"><button class="btn sm" data-act="overdue-toggle">' +
       (S.overdueDemo ? T("납부 확인 — 서비스 재개 (전시용)","确认付款 — 恢复服务（展示版）","Confirm payment — resume service (showcase)")
                      : T("미납 중지 상태 미리보기 (전시용)","预览逾期暂停状态（展示版）","Preview overdue suspension (showcase)")) +
@@ -2141,7 +2140,7 @@ function vPayments(){
       T("바이어","买家","Buyer") + '</th><th class="hide-m">' + T("조건","条件","Terms") + "</th><th>" + T("계약액","合同额","Contract") + "</th><th>" + T("입금액","已收","Received") +
       "</th><th>" + T("잔액","余额","Balance") + "</th><th>" + T("상태","状态","Status") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
       '<p class="small mut">' + T("기본 정책: ","默认政策：","Default policy: ") + esc(payPolicyText()) + " · " +
-      T("바이어 신용 등급과 거래 이력으로 선금 비율을 자동 제안해요. 커미션은 주문별로 장부에 기록되고, 월 1회 구독료와 함께 청구돼요.","按买家信用自动建议定金比例。佣金逐单记入台账，每月与订阅费一并收取。","Deposit ratios auto-suggested from buyer credit. Commission is logged per order and billed once a month with the subscription.") + "</p></section>" +
+      T("바이어 신용 등급과 거래 이력으로 선금 비율을 자동 제안해요. 커미션은 주문별로 장부에 기록되고, 월 1회 청구돼요.","按买家信用自动建议定金比例。佣金逐单记入台账，每月收取一次。","Deposit ratios auto-suggested from buyer credit. Commission is logged per order and billed once a month.") + "</p></section>" +
     '<section class="card"><h2>'+T("결제 전자동 흐름","付款全自动流程","Fully automated payments")+" "+demoBadge()+"</h2>"+
       '<div class="flow"><span class="st">'+T("결제 링크 자동 생성","自动生成付款链接","Auto payment link")+'</span><span class="ar">→</span><span class="st">'+T("바이어 결제","买家付款","Buyer pays")+'</span><span class="ar">→</span><span class="st">'+T("공장 계좌 입금 확인","工厂账户到账确认","Factory account credited")+'</span><span class="ar">→</span><span class="st">'+T("커미션 장부 기록 · 월 1회 청구","佣金记入台账 · 每月收取一次","Commission logged · billed monthly")+"</span></div>"+
       '<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" data-act="pay-link">'+T("결제 링크 생성 (전시용)","生成付款链接（展示版）","Generate payment link (showcase)")+'</button>'+
@@ -2966,10 +2965,10 @@ function vTools(){
       '<label class="f">' + T("공장 원가 ¥ (세금 포함)","工厂成本 ¥（含税）","Factory cost ¥ (tax incl.)") + '<input id="r-cost" type="number" value="980"></label>' +
       '<label class="f">' + T("환율 USD/CNY","汇率 USD/CNY","FX USD/CNY") + '<input id="r-fx" type="number" step="0.01" value="7.20"></label>' +
       '<label class="f">' + T("VAT / 환급률 %","VAT / 退税率 %","VAT / rebate %") + '<div style="display:flex;gap:8px"><input id="r-vat" type="number" value="13" aria-label="VAT"><input id="r-rebate" type="number" value="13" aria-label="Rebate"></div></label></div>' +
-      '<label class="f">' + T("월 구독료 배분 ¥ (대당)","月费分摊 ¥（单台）","Subscription allocation ¥ / unit") + '<input id="r-fee" type="number" value="50"></label>' +
+      '<label class="f">' + T("월 고정비 배분 ¥ (대당)","月固定费用分摊 ¥（单台）","Monthly fixed-cost allocation ¥ / unit") + '<input id="r-fee" type="number" value="50"></label>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" data-act="rebate">' + T("계산","计算","Calculate") + '</button><button class="btn" data-act="rebate-doc">'+T("수출환급 신청 자료 자동 생성","自动生成出口退税资料","Generate rebate filing pack")+'</button></div><div id="r-out" style="margin-top:12px"></div>'+
       (S.rebateDoc?'<pre class="doc" style="margin-top:12px">'+esc(S.rebateDoc)+"</pre>":"") +
-      '<p class="small mut">' + T("공식: 세금 제외 = 세금 포함가÷(1+VAT), 환급 = 세금 제외×환급률, 순이익 = USD×환율 − 세금 포함가 − 커미션 − 월비 + 환급.","公式：不含税=含税价÷(1+VAT)；退税=不含税×退税率；净利=USD×汇率−含税价−佣金−月费+退税。","Net = USD×FX − tax-incl. cost − commission − fee + rebate.") + "</p></details>" +
+      '<p class="small mut">' + T("공식: 세금 제외 = 세금 포함가÷(1+VAT), 환급 = 세금 제외×환급률, 순이익 = USD×환율 − 세금 포함가 − 커미션 − 월 고정비 + 환급.","公式：不含税=含税价÷(1+VAT)；退税=不含税×退税率；净利=USD×汇率−含税价−佣金−月固定费用+退税。","Net = USD×FX − tax-incl. cost − commission − fixed cost + rebate.") + "</p></details>" +
     '<div><section class="card"><h2>' + T("세계시계 · 바이어 시간대","世界时钟 · 买家时区","World clock · buyer timezones") +
       ' <span class="badge">' + T("전 세계 " + clockCount() + "곳","全球 " + clockCount() + " 地",clockCount() + " places") + '</span></h2><div id="clock"></div>' +
       '<label class="f" style="margin-top:12px">' + T("국가 골라 시간 보기 (드롭다운)","选择国家查看时间（下拉）","Pick a country to see its time (dropdown)") +
@@ -3565,9 +3564,9 @@ function vSetupSection(){
       ? '<li><div class="pay-link-panel" id="pay-link-panel">' +
         '<label class="f">' + T("결제 링크 주소 (이 칸 하나만 입력해요)","付款链接地址（只需填这一项）","Payment link address (the only field)") +
         '<input id="pay-link-input" type="url" inputmode="url" autocomplete="off" placeholder="https://buy.stripe.com/…" value="' + esc(S.payAcct.link) + '"></label>' +
-        '<p class="small mut" style="margin:0 0 10px">' + T("공장 명의로 만든 결제 링크를 붙여넣어 주세요. 회사명·구독료·커미션·이메일은 여기서 입력하지 않아요 — 회사명은 Alibaba에서 자동으로 가져오고, 구독료와 커미션은 AION 요금제예요.",
-          "请粘贴工厂名义生成的付款链接。公司名、订阅费、佣金、邮箱不在这里填写——公司名由 Alibaba 自动获取，订阅费与佣金是 AION 的方案定价。",
-          "Paste the payment link created under the factory's own name. Company name, subscription, commission and emails are not entered here — the company name comes from Alibaba automatically, and subscription/commission are AION's plan pricing.") + "</p>" +
+        '<p class="small mut" style="margin:0 0 10px">' + T("공장 명의로 만든 결제 링크를 붙여넣어 주세요. 회사명·커미션·이메일은 여기서 입력하지 않아요 — 회사명은 Alibaba에서 자동으로 가져오고, 커미션은 AION 요금제예요.",
+          "请粘贴工厂名义生成的付款链接。公司名、佣金、邮箱不在这里填写——公司名由 Alibaba 自动获取，佣金是 AION 的方案定价。",
+          "Paste the payment link created under the factory's own name. Company name, commission and emails are not entered here — the company name comes from Alibaba automatically, and commission is AION's plan pricing.") + "</p>" +
         '<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" data-act="payacct-save">' + T("이 링크로 연결하기","用此链接连接","Connect with this link") + "</button>" +
         '<button class="btn" data-act="payacct-cancel">' + T("취소","取消","Cancel") + "</button></div></div></li>"
       : "") +
@@ -3646,19 +3645,17 @@ function vSettings(){
       '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + "</th><th>SKU</th><th>" + T("무게","重量","Weight") + "</th><th>" + T("납기","交期","Lead") +
       "</th><th>" + T("샘플 1","样品 1","Sample 1") + "</th><th>6–99</th><th>100–499</th><th>500+</th></tr></thead><tbody>" + rows + '</tbody></table></div><button class="btn pri" data-act="save-prices">'+T("단가 저장 (이 화면에만)","保存价格（仅本页）","Save prices (this page only)")+"</button></section>" +
     '<section class="card"><h2>' + T("요금제·공장 설정","方案与工厂设置","Plan & factory settings") +
-      ' <span class="badge">' + T("구독료·커미션은 AION 요금제 · 수정 불가","订阅费与佣金为 AION 方案价 · 不可修改","Subscription & commission are AION plan pricing · locked") + "</span></h2>" +
+      ' <span class="badge">' + T("커미션은 AION 요금제 · 수정 불가","佣金为 AION 方案价 · 不可修改","Commission is AION plan pricing · locked") + "</span></h2>" +
       '<div class="grid g2">' +
       '<label class="f">' + T("공장명 (Alibaba에서 자동 표시)","工厂名（由 Alibaba 自动显示）","Factory name (shown automatically from Alibaba)") +
         '<input value="' + esc(factoryName()) + '" readonly aria-readonly="true" aria-label="' + T("공장명 자동 표시","工厂名自动显示","Factory name, automatic") + '"></label>' +
       '<label class="f">' + T("결제 정책 (가격 규칙 — 공장이 정해요)","付款政策（价格规则 — 由工厂制定）","Payment policy (price rule — set by the factory)") + '<input id="s-pay" value="' + esc(payPolicyText()) + '"></label>' +
-      '<label class="f">' + T("월 구독료 ¥ (AION 요금제 · 잠김)","月订阅费 ¥（AION 方案价 · 已锁定）","Subscription ¥/month (AION plan · locked)") +
-        '<input value="¥' + num(S.sub) + '" readonly aria-readonly="true" aria-label="' + T("월 구독료 잠김","月订阅费已锁定","Subscription locked") + '"></label>' +
       '<label class="f">' + T("거래 커미션 % (FOB 상품가 기준 · 잠김)","交易佣金 %（按 FOB 货值 · 已锁定）","Commission % (on FOB goods · locked)") +
         '<input value="' + S.commission + '%" readonly aria-readonly="true" aria-label="' + T("커미션 잠김","佣金已锁定","Commission locked") + '"></label></div>' +
       '<button class="btn pri" data-act="save-settings">' + T("결제 정책 저장 (이 화면에만)","保存付款政策（仅本页）","Save payment policy (this page only)") + "</button>" +
-      '<p class="small mut" style="margin-top:10px">' + T("월 구독료 ¥4,999와 커미션 3%는 AION이 정하는 요금제라 공장이 바꿀 수 없어요. 커미션은 한 달에 한 번 구독료와 함께 청구되고, 기한까지 미납이면 서비스가 중지돼요. 물류회사·공장 이메일은 여기서 또 입력하지 않아요 — 협력 업체 주소록과 이메일 연결에서 한 번만 받아요.",
-        "月订阅费 ¥4,999 与佣金 3% 是 AION 制定的方案价，工厂不能修改。佣金每月与订阅费一并收取，逾期未付将暂停服务。物流公司与工厂邮箱不在这里重复填写——只在合作企业地址簿与邮箱连接中填写一次。",
-        "The ¥4,999/month subscription and 3% commission are AION's plan pricing and cannot be changed by the factory. Commission is billed once a month together with the subscription; unpaid by the due date, the service is suspended. Logistics and factory emails are not re-entered here — they are collected once in the partner address book and email connection.") + "</p></section>";
+      '<p class="small mut" style="margin-top:10px">' + T("커미션 3%는 AION이 정하는 요금제라 공장이 바꿀 수 없어요. 커미션은 한 달에 한 번 청구되고, 기한까지 미납이면 서비스가 중지돼요. 물류회사·공장 이메일은 여기서 또 입력하지 않아요 — 협력 업체 주소록과 이메일 연결에서 한 번만 받아요.",
+        "佣金 3% 是 AION 制定的方案价，工厂不能修改。佣金每月收取一次，逾期未付将暂停服务。物流公司与工厂邮箱不在这里重复填写——只在合作企业地址簿与邮箱连接中填写一次。",
+        "The 3% commission is AION's plan pricing and cannot be changed by the factory. Commission is billed once a month; unpaid by the due date, the service is suspended. Logistics and factory emails are not re-entered here — they are collected once in the partner address book and email connection.") + "</p></section>";
 }
 
 /* ---------- 뉴스 레이더 (2026-12-21 스냅샷, 실시간 아님, 출처 링크 포함) ---------- */
@@ -4225,16 +4222,15 @@ document.addEventListener("click", function(e){
     S.payLink = [T("[결제 링크 · DEMO] ","[付款链接 · DEMO] ","[Payment link · DEMO] ")+(todayDueOrder() ? todayDueOrder().company : ""),
       T("금액","金额","Amount")+": "+money(todayDueAmount())+" ("+T("선금 30%","定金30%","30% deposit")+")",
       "Link: "+S.payAcct.link+" ("+T("연결된 공장 결제 링크 · 전시용","已连接的工厂付款链接 · 展示版","connected factory payment link · showcase")+")",
-      T("입금되면 공장 계좌 확인과 커미션 장부 기록이 자동으로 돼요. 커미션 청구는 월 1회 구독료와 함께예요","到账后自动确认工厂账户并把佣金记入台账；佣金每月与订阅费一并收取","On payment, factory credit and commission logging happen automatically; commission is billed once a month with the subscription")].join(String.fromCharCode(10));
+      T("입금되면 공장 계좌 확인과 커미션 장부 기록이 자동으로 돼요. 커미션 청구는 월 1회예요","到账后自动确认工厂账户并把佣金记入台账；佣金每月收取一次","On payment, factory credit and commission logging happen automatically; commission is billed once a month")].join(String.fromCharCode(10));
     render();
   }
   else if (act === "settle") {
     var tot = confirmedTotal();
     S.settle = [T("[월 청구 명세 · DEMO]","[月账单 · DEMO]","[Monthly bill · DEMO]"), T("성사 상품가 합계 (FOB)","成交货值合计 (FOB)","Closed goods total (FOB)")+": "+money(tot),
-      T("월 구독료","月订阅费","Subscription")+": ¥"+num(S.sub),
       "AION "+T("커미션","佣金","commission")+" "+S.commission+"%: "+money(tot*S.commission/100),
-      T("청구 합계","应付合计","Total due")+": ¥"+num(S.sub)+" + "+money(tot*S.commission/100),
-      T("납부 기한: 매월 구독료 결제일 (구독료와 같은 날 한 번에 지불)","付款期限：每月订阅费付款日（与订阅费同日一次性支付）","Due: on the monthly subscription payment date, paid together with the subscription"),
+      T("청구 합계","应付合计","Total due")+": "+money(tot*S.commission/100),
+      T("납부 기한: 다음 달 5일까지 한 번에 지불","付款期限：次月 5 日前一次性支付","Due: paid in one payment by the 5th of next month"),
       T("기한까지 미납이면 AION 서비스 이용이 중지돼요. 납부 확인 후 바로 재개돼요.","逾期未付将暂停 AION 服务，确认到账后立即恢复。","Unpaid by the due date, AION service is suspended and resumes once payment is confirmed.")].join(String.fromCharCode(10));
     render();
   }
@@ -4510,10 +4506,10 @@ document.addEventListener("click", function(e){
     say((vd ? vidText(vd.title) + " · " : "") + T("삭제됐어요. 바이어 페이지 게시판에서도 빠졌어요","已删除，也已从买家页板块移除","Deleted — also removed from the buyer board"));
   }
   else if (act === "save-settings") {
-    /* 구독료·커미션·공장명은 공장이 바꿀 수 없다. 결제 정책(가격 규칙)만 저장한다. */
+    /* 커미션·공장명은 공장이 바꿀 수 없다. 결제 정책(가격 규칙)만 저장한다. */
     var pv = val("s-pay").trim();
     S.payPolicy = (!pv || pv === payPolicyText()) ? S.payPolicy : pv;
-    say(T("결제 정책이 저장됐어요 (이 화면에만, 새로고침하면 초기화). 구독료 ¥4,999와 커미션 3%는 AION 요금제라 바뀌지 않아요","付款政策已保存（仅本页，刷新重置）。订阅费 ¥4,999 与佣金 3% 是 AION 方案价，不会改变","Payment policy saved (this page only; resets on refresh). The ¥4,999 subscription and 3% commission are AION plan pricing and do not change"));
+    say(T("결제 정책이 저장됐어요 (이 화면에만, 새로고침하면 초기화). 커미션 3%는 AION 요금제라 바뀌지 않아요","付款政策已保存（仅本页，刷新重置）。佣金 3% 是 AION 方案价，不会改变","Payment policy saved (this page only; resets on refresh). The 3% commission is AION plan pricing and does not change"));
   }
 });
 document.addEventListener("change", function(e){
@@ -5139,12 +5135,11 @@ function assistAnswer(raw){
         ? T("<b>AION 청구 미납으로 서비스가 중지된 상태예요.</b> 납부가 확인되면 바로 재개돼요.",
             "<b>AION 账单逾期未付，服务已暂停。</b>确认到账后立即恢复。",
             "<b>Service is suspended for an overdue AION bill.</b> It resumes as soon as payment is confirmed.")
-        : T("AION 비용은 월 구독료와 거래 수수료를 한 달에 한 번 합쳐서 납부해요.",
-            "AION 费用为月订阅费与交易手续费，每月合并缴纳一次。",
-            "AION fees are the monthly subscription plus transaction commission, billed together once a month.")) + "</p>" + aList([
+        : T("AION 비용은 거래 수수료를 한 달에 한 번 납부해요.",
+            "AION 费用为交易手续费，每月缴纳一次。",
+            "AION fees are the transaction commission, billed once a month.")) + "</p>" + aList([
         T("거래 수수료","交易手续费","Transaction commission") + " " + S.commission + "%: <b>" + money(commissionDue()) + "</b> (" +
           T("확정 주문 상품가 기준","按确认订单货值计","on confirmed order goods value") + ")",
-        T("월 구독료","月订阅费","Monthly subscription") + ": ¥" + num(S.sub),
         T("납부 기한","缴纳期限","Due date") + ": " + T("다음 달 5일까지","次月 5 日前","by the 5th of next month")
       ]) + aNav([aTabBtn("payments")]) };
   }

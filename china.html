@@ -191,24 +191,38 @@ table.spec ul{margin:0;padding-left:1.15em}
 .aion-banner .line{color:var(--muted);font-size:.82rem;letter-spacing:.28em;margin-top:6px;font-weight:700}
 .foot-note{color:var(--muted);font-size:.85rem;text-align:center;padding:0 10px 8px}
 
+/* mobile: keep the dark menu on the LEFT, narrowed — same as the B2B dashboard */
 @media (max-width:900px){
-  .layout{flex-direction:column}
-  .sidebar{width:100%;height:auto;position:static;padding:16px 16px 14px}
-  .side-brand{border-bottom:0;padding-bottom:6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .side-nav{display:flex;flex-wrap:wrap;margin-top:8px}
-  .side-nav button{width:auto;padding:9px 13px}
-  .side-nav button .n{display:none}
-  .side-foot{margin-top:12px;padding-top:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .side-foot .note{margin-top:0}
-  .main{padding:22px 16px 0}
+  .layout{flex-direction:row}
+  .sidebar{width:106px;height:100vh;height:100dvh;position:sticky;top:0;
+    padding:16px 8px 14px;overflow-y:auto}
+  .side-brand{padding:2px 4px 14px;text-align:center}
+  .side-brand .aion{font-size:1.08rem;letter-spacing:.14em}
+  .side-brand .sub{font-size:.72rem;line-height:1.45;margin-top:5px}
+  .side-nav{display:grid;gap:6px;margin-top:14px}
+  .side-nav button{flex-direction:column;align-items:center;gap:5px;width:100%;
+    text-align:center;padding:10px 3px;font-size:.84rem;line-height:1.3;border-radius:12px}
+  .side-nav button .n{display:grid;width:24px;height:24px}
+  .side-foot{margin-top:auto;padding-top:14px;text-align:center}
+  .lang-pill{padding:5px 9px;font-size:.76rem}
+  .side-foot .note{margin-top:9px;font-size:.68rem;line-height:1.45}
+  .main{padding:20px 14px 0;min-width:0}
   .grid2,.copy-grid,.steps,.plans{grid-template-columns:1fr}
   .store-body{grid-template-columns:1fr}
+  .page-head h1,.page-head h2{font-size:1.5rem}
 }
 @media (max-width:480px){
+  .sidebar{width:92px;padding:14px 6px 12px}
+  .side-nav button{font-size:.8rem;padding:9px 2px}
+  .main{padding:18px 12px 0}
   .frow{grid-template-columns:1fr}
-  .brow{grid-template-columns:6.8em 1fr 5.4em;font-size:.86rem}
-  table.spec th{width:7em;white-space:normal}
-  .pad{padding:18px}
+  .statgrid{grid-template-columns:1fr}
+  .brow{grid-template-columns:6.2em 1fr 4.8em;font-size:.82rem;gap:7px}
+  .sens table{font-size:.84rem}
+  table.spec th{width:6.2em;white-space:normal}
+  table.spec th,table.spec td{padding:10px 6px}
+  .pad{padding:16px}
+  .result-hero{padding:18px}
 }
 </style>
 </head>
@@ -243,7 +257,7 @@ table.spec ul{margin:0;padding-left:1.15em}
       <div class="page-head">
         <p class="kicker">淘宝 · 1688 · 小红书卖家出海</p>
         <h1>先算清楚<span class="hl">赚不赚钱</span>，再把商品卖到海外。</h1>
-        <p>三个免费工具，一条流水线：估算每单利润 → 生成英文推广文案 → 预览并导出英文独立店铺页面。点左侧菜单（手机上在上方）进入每一步。</p>
+        <p>三个免费工具，一条流水线：估算每单利润 → 生成英文推广文案 → 预览并导出英文独立店铺页面。点左侧菜单进入每一步。</p>
         <div class="trustline">
           <span>无需注册</span><span>数据不上传</span><span>利润为估算，非承诺</span><span>示例店铺为演示</span>
         </div>

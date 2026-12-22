@@ -433,6 +433,79 @@ details.profile-details[open]>summary{margin-bottom:10px}
   .actions .btn.approve{flex:1.4}
   .bar-row .bl{width:112px}
 }
+
+/* ---------- 첫 탭 사장 대시보드: 지금 바로 처리 + 핵심 숫자 + 즐겨찾기 ----------
+   열자마자 승인·답장·팔로업·급한 주문·돈을 순서대로 누르고,
+   매출 숫자와 자주 쓰는 기능도 같은 화면에서 바로 간다. */
+.boss-dash{background:var(--side);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+@media(min-width:720px){.boss-dash{padding:20px}}
+.boss-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.boss-head h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.02em;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.boss-head .b-sub{font-size:12.5px;color:#CBD5E1;line-height:1.5;margin-top:3px}
+.boss-chips{display:flex;flex-wrap:wrap;gap:6px}
+.boss-chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#E2E8F0;
+  border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.boss-chip b{color:var(--amber)}
+.boss-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:860px){.boss-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}}
+.boss-col-t{font-size:12px;font-weight:900;letter-spacing:.04em;color:#94A3B8;margin:0 0 8px}
+.prio-list{display:flex;flex-direction:column;gap:7px}
+.prio-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;color:#fff;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;
+  padding:10px 12px;min-height:58px}
+.prio-row:hover{background:rgba(255,255,255,.13);border-color:rgba(245,185,33,.55)}
+.prio-rank{flex-shrink:0;width:27px;height:27px;border-radius:999px;display:grid;place-items:center;
+  font-size:13.5px;font-weight:900;background:rgba(255,255,255,.14);color:#E2E8F0}
+.prio-row.hot .prio-rank{background:var(--amber);color:#111827}
+.prio-main{flex:1;min-width:0}
+.prio-main b{display:block;font-size:14.5px;font-weight:850;letter-spacing:-.01em;line-height:1.35}
+.prio-main span{display:block;font-size:12px;color:#CBD5E1;line-height:1.45;margin-top:1px;overflow-wrap:anywhere}
+.prio-val{flex-shrink:0;text-align:right}
+.prio-val .pv{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prio-row.hot .prio-val .pv{color:var(--amber)}
+.prio-val .pa{display:block;font-size:11.5px;font-weight:800;color:#94A3B8;margin-top:1px;white-space:nowrap}
+.boss-nums{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px}
+.boss-nums .bn-k{font-size:12px;font-weight:800;color:#CBD5E1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.boss-nums .bn-big{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.12;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.boss-nums .bn-sub{font-size:12px;color:#CBD5E1;line-height:1.5}
+.bn-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.bn-cell{background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 11px;min-width:0}
+.bn-cell .k{font-size:11px;font-weight:800;color:#94A3B8;line-height:1.4}
+.bn-cell .v{font-size:15.5px;font-weight:900;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bn-cell .s{font-size:11px;color:#94A3B8;line-height:1.4;margin-top:1px}
+.bn-funnel{font-size:12px;color:#CBD5E1;line-height:1.6;margin:12px 0 0}
+.bn-funnel b{color:#fff;font-variant-numeric:tabular-nums}
+.boss-nums .bn-more{width:100%;min-height:44px;margin-top:12px;border-radius:10px;border:1px solid rgba(245,185,33,.6);
+  background:rgba(245,185,33,.14);color:#FDE68A;font-size:13.5px;font-weight:900}
+.boss-nums .bn-more:hover{background:rgba(245,185,33,.26)}
+@media(max-width:639px){
+  .boss-dash{padding:14px 12px}
+  .boss-head h2{font-size:16.5px}
+  .prio-row{gap:9px;padding:9px 10px;min-height:54px}
+  .prio-main b{font-size:13.5px}
+  .prio-main span{font-size:11.5px}
+  .prio-val .pv{font-size:14px}
+  .boss-nums .bn-big{font-size:29px}
+  .bn-cell .v{font-size:13.5px}
+}
+/* 즐겨찾기: 자주 쓰는 기능을 첫 탭에 모아 한 번에 간다 */
+.fav-wrap{margin-bottom:12px}
+.fav-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:2px 0 9px}
+.fav-head h2{margin:0;font-size:15px;font-weight:900;letter-spacing:-.01em}
+.fav-head .fav-star{color:var(--amber-ink)}
+.fav-head span{font-size:12px;color:var(--mut)}
+.fav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:720px){.fav-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
+.fav-tile{display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;text-decoration:none;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+  padding:12px;min-height:86px;width:100%}
+.fav-tile:hover{border-color:var(--emerald)}
+.fav-tile .fi{width:34px;height:34px;border-radius:10px;background:var(--emerald-bg);color:var(--emerald);display:grid;place-items:center}
+.fav-tile .fi svg{width:19px;height:19px}
+.fav-tile.hot .fi{background:var(--amber-bg);color:var(--amber-ink)}
+.fav-tile b{font-size:13.5px;font-weight:850;letter-spacing:-.01em;line-height:1.35}
+.fav-tile span{font-size:11.5px;color:var(--mut);line-height:1.45;overflow-wrap:anywhere}
+.fav-tile .fav-n{color:var(--amber-ink);font-weight:900}
 /* ---------- AI 상담사 (셀러 대시보드 비서): 어느 탭에서든 여는 채팅 패널 ---------- */
 main{padding-bottom:118px}
 @media(min-width:640px){main{padding-bottom:126px}}
@@ -1186,7 +1259,7 @@ function autoConfirmModal(){
 }
 /* 왼쪽 사이드 메뉴 */
 var NAV = [
-  ["overview",["개요·승인","概览与批准","Overview & Approvals"],["개요","概览","Overview"],"home"],
+  ["overview",["사장 대시보드","老板工作台","Boss Dashboard"],["대시보드","工作台","Dashboard"],"home"],
   ["insights",["판매 인사이트","销售洞察","Sales Insights"],["인사이트","洞察","Insights"],"chart"],
   ["buyers",["바이어 레이더","买家雷达","Buyer Radar"],["바이어","买家","Buyers"],"radar"],
   ["sending",["전체 발송","全部发送","All Sending"],["발송","发送","Sending"],"send"],
@@ -1364,7 +1437,7 @@ function bizDashboard(mode){
       '<div class="grid g2">' + countryRows + "</div>" +
       monthNote +
       '<div class="actions" style="justify-content:flex-start"><button class="btn" data-tab="overview">' +
-      T("← 개요로 돌아가기","← 返回概览","← Back to overview") + "</button></div></section>";
+      T("← 사장 대시보드로 돌아가기","← 返回老板工作台","← Back to dashboard") + "</button></div></section>";
   }
   /* 개요: 전체 매출 현황만 한눈에, 자세한 인사이트는 자세히 보기로 */
   return '<section class="card" id="biz-dashboard"><h2>' +
@@ -1382,20 +1455,162 @@ function bizDashboard(mode){
 /* 판매 인사이트 탭: 품목별·국가별 자세한 현황 */
 function vInsights(){
   return head(T("판매 인사이트","销售洞察","Sales Insights"),
-      T("품목별·국가별로 어디서 얼마가 팔렸는지 자세히 봐요. 개요에서는 전체 매출 현황만 한눈에 보여줘요.",
-        "按产品、按国家详细查看卖了什么、卖到哪里、卖了多少。概览页只显示整体销售现状。",
-        "See what sold, where, and for how much — by product and by country. The overview shows only the overall picture.")) +
+      T("품목별·국가별로 어디서 얼마가 팔렸는지 자세히 봐요. 사장 대시보드에서는 핵심 숫자만 한눈에 보여줘요.",
+        "按产品、按国家详细查看卖了什么、卖到哪里、卖了多少。老板工作台只显示核心数字。",
+        "See what sold, where, and for how much — by product and by country. The dashboard shows only the headline numbers.")) +
     bizDashboard("detail");
+}
+
+
+/* 첫 탭 = 대시보드 안의 대시보드.
+   사장이 가장 빨리 확인하고 눌러야 하는 것만 순서대로 모은다:
+   1 승인 2 새 문의 답장 3 오늘 팔로업 4 급한 주문·경고 5 오늘 돈.
+   오른쪽(모바일은 아래)에 매출 핵심 숫자를 같이 두고, 아래 즐겨찾기에서
+   자주 쓰는 기능으로 한 번에 간다. 자세한 매출은 판매 인사이트 탭. */
+function bossIcon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (NAV_ICONS[name] || "") + "</svg>";
+}
+function bossDashboard(){
+  var apprN = S.approvals.length;
+  var replyN = S.approvals.filter(function(a){ return a.kind === "reply"; }).length;
+  var outreachN = apprN - replyN;
+  var newInq = S.inquiries.filter(function(q){ return q.status === "new"; });
+  var draftInq = S.inquiries.filter(function(q){ return q.status === "draft_ready"; }).length;
+  var todayBuyers = S.buyers.filter(function(b){ return b.next === "today"; });
+  var insp = S.orders.filter(function(o){ return o.stage === "inspection"; })[0];
+  var st = sendStats();
+  var months = confirmedOrders().map(function(o){ return String(o.confirmedAt || "").slice(0, 7); }).filter(Boolean).sort();
+  var baseMonth = months.length ? months[months.length - 1] : "";
+  var monthSales = confirmedOrders().filter(function(o){ return String(o.confirmedAt || "").slice(0, 7) === baseMonth; })
+    .reduce(function(s, o){ return s + o.amount; }, 0);
+  var firstInq = newInq[0] ? String(newInq[0].from).replace(/\s*\([^)]*\)\s*$/, "") : "";
+  var prio = [
+    { hot: apprN > 0, attrs: 'data-act="goto-approvals"',
+      title: apprN ? T("승인 대기 " + apprN + "건 — 먼저 눌러 주세요", "待批准 " + apprN + " 件 — 请先处理", apprN + " approvals — do these first")
+                   : T("승인할 것 없음", "没有待批准事项", "Nothing to approve"),
+      detail: apprN ? T("바이어 회신 초안 " + replyN + "건 · 영업 메일 " + outreachN + "건. 승인 전에는 발송되지 않아요.",
+                        "买家回复草稿 " + replyN + " 件 · 开发信 " + outreachN + " 件。批准前不会发送。",
+                        replyN + " buyer-reply draft(s) · " + outreachN + " outreach. Nothing sends before approval.")
+                    : T("AI가 다음에 메일 보낼 기업을 수집 중이에요.", "AI 正在收集下一批要发邮件的企业。", "AI is collecting the next companies to email."),
+      val: apprN + T("건", "件", ""), act: T("승인하기 →", "去批准 →", "Approve →") },
+    { hot: newInq.length > 0, attrs: 'data-tab="inbox"',
+      title: T("새 바이어 문의 " + newInq.length + "건", "新买家咨询 " + newInq.length + " 件", newInq.length + " new buyer inquiries"),
+      detail: T("AI 초안 준비 " + draftInq + "건" + (firstInq ? " · 먼저 답할 곳: " + firstInq : ""),
+                "AI 草稿已备 " + draftInq + " 件" + (firstInq ? " · 先回复：" + firstInq : ""),
+                draftInq + " AI draft(s) ready" + (firstInq ? " · reply first: " + firstInq : "")),
+      val: newInq.length + T("건", "件", ""), act: T("답장 보기 →", "看回复 →", "View replies →") },
+    { hot: false, attrs: 'data-tab="buyers"',
+      title: T("오늘 팔로업할 바이어 " + todayBuyers.length + "곳", "今日跟进买家 " + todayBuyers.length + " 家", "Follow up today: " + todayBuyers.length + " buyers"),
+      detail: todayBuyers.map(function(b){ return b.company; }).join(" · ") || "—",
+      val: todayBuyers.length + T("곳", "家", ""), act: T("바이어 보기 →", "看买家 →", "View buyers →") },
+    { hot: true, attrs: 'data-tab="orders"',
+      title: T("급한 주문·경고 3건", "紧急订单·预警 3 件", "Urgent orders & warnings: 3"),
+      detail: T((insp ? "검수 단계 " + insp.company + " · " : "") + "샘플 미입금 Pacific Forklift " + money(sampleOrderAmount()) + " · 인증 만료일 확인",
+                (insp ? "验货阶段 " + insp.company + " · " : "") + "样品未付款 Pacific Forklift " + money(sampleOrderAmount()) + " · 认证到期日待确认",
+                (insp ? "In inspection: " + insp.company + " · " : "") + "Sample unpaid: Pacific Forklift " + money(sampleOrderAmount()) + " · cert expiry to confirm"),
+      val: T("3건", "3件", "3"), act: T("주문 확인 →", "查订单 →", "Check orders →") },
+    { hot: false, attrs: 'data-tab="payments"',
+      title: T("오늘 돈 확인", "今日资金确认", "Money check today"),
+      detail: T("오늘 입금 예정 " + money(todayDueAmount()) + (todayDueOrder() ? " (" + todayDueOrder().company + ")" : "") + " · 미수금 " + money(outstanding()),
+                "今日预计到账 " + money(todayDueAmount()) + (todayDueOrder() ? "（" + todayDueOrder().company + "）" : "") + " · 未收款 " + money(outstanding()),
+                "Due today " + money(todayDueAmount()) + (todayDueOrder() ? " (" + todayDueOrder().company + ")" : "") + " · outstanding " + money(outstanding())),
+      val: money(todayDueAmount()), act: T("입금·미수금 →", "到账·未收款 →", "Payments →") }
+  ];
+  var prioRows = prio.map(function(r, i){
+    return '<button class="prio-row' + (r.hot ? " hot" : "") + '" ' + r.attrs + '>' +
+      '<span class="prio-rank">' + (i + 1) + '</span>' +
+      '<span class="prio-main"><b>' + esc(r.title) + "</b><span>" + esc(r.detail) + "</span></span>" +
+      '<span class="prio-val"><span class="pv">' + esc(r.val) + '</span><span class="pa">' + esc(r.act) + "</span></span></button>";
+  }).join("");
+  function cell(k, v, s){
+    return '<div class="bn-cell"><div class="k">' + k + '</div><div class="v">' + v + '</div>' +
+      (s ? '<div class="s">' + s + "</div>" : "") + "</div>";
+  }
+  return '<section class="boss-dash" aria-label="' + T("사장 대시보드 — 지금 바로 처리와 핵심 숫자", "老板工作台 — 立即处理与核心数字", "Boss dashboard — act now and headline numbers") + '">' +
+    '<div class="boss-head"><div><h2>' + T("지금 바로 처리할 것", "现在立即处理", "Act on these now") + " " + demoBadge() + "</h2>" +
+    '<div class="b-sub">' + T("위에서부터 순서대로 누르시면 돼요. 공장은 생산·포장·상차만 하세요.",
+      "从上往下依次点即可。工厂只需生产、包装、装车。",
+      "Work top to bottom. The factory only produces, packs and loads.") + "</div></div>" +
+    '<div class="boss-chips">' +
+      '<span class="boss-chip">Auto ' + T("발송", "发送", "send") + " <b>" + (S.autoSend ? T("켜짐", "已开启", "ON") : T("꺼짐", "已关闭", "OFF")) + "</b></span>" +
+      '<span class="boss-chip">' + T("오늘 발송", "今日已发", "Sent today") + " <b>" + S.queueSent + "/30</b></span>" +
+      '<span class="boss-chip">' + T("발송 대기", "待发送", "Queued") + " <b>" + (st.pending + st.queued) + T("곳", "家", "") + "</b></span>" +
+    "</div></div>" +
+    '<div class="boss-grid"><div><p class="boss-col-t">' + T("가장 빠른 순서", "最优先顺序", "Fastest first") + '</p>' +
+      '<div class="prio-list">' + prioRows + "</div></div>" +
+    '<div><p class="boss-col-t">' + T("핵심 숫자", "核心数字", "Headline numbers") + '</p>' +
+      '<div class="boss-nums">' +
+        '<div class="bn-k">' + T("누적 확정 매출", "累计确认销售额", "Cumulative confirmed sales") + " " + demoBadge() + "</div>" +
+        '<div class="bn-big">' + money(confirmedTotal()) + "</div>" +
+        '<div class="bn-sub">' + T("확정 주문 " + confirmedOrders().length + "건 · 입금 " + money(confirmedPaid()) + " · 본주문 이후만",
+          "确认订单 " + confirmedOrders().length + " 单 · 已到账 " + money(confirmedPaid()) + " · 仅下单后阶段",
+          confirmedOrders().length + " confirmed orders · received " + money(confirmedPaid()) + " · order stage onward") + "</div>" +
+        '<div class="bn-grid">' +
+          cell(T("이번 달 확정 매출", "本月确认销售额", "This month confirmed"), money(monthSales), baseMonth) +
+          cell(T("오늘 입금 예정", "今日预计到账", "Due today"), money(todayDueAmount()), todayDueOrder() ? esc(todayDueOrder().company) : "") +
+          cell(T("미수금", "未收款", "Outstanding"), money(outstanding()), T("확정 주문만", "仅确认订单", "confirmed only")) +
+          cell(T("파이프라인", "订单管道", "Pipeline"), money(pipeline()), T("문의·견적·샘플", "询盘·报价·样品", "RFQ · quote · sample")) +
+        "</div>" +
+        '<p class="bn-funnel">' + T("바이어 연락", "已联系买家", "Buyers contacted") + " <b>" + num(FUNNEL[0][3]) + "</b> → " +
+          T("문의", "询盘", "RFQs") + " <b>" + num(FUNNEL[4][3]) + "</b> → " +
+          T("샘플 신청", "样品申请", "Samples") + " <b>" + num(FUNNEL[5][3]) + "</b> · " +
+          T("진행 중 문의/주문", "活跃询盘/订单", "Active RFQs/orders") + " <b>" + S.orders.length + T("건", "单", "") + "</b></p>" +
+        '<button class="bn-more" data-tab="insights">' + T("품목별·국가별 자세히 보기 →", "按产品·按国家查看详情 →", "See details by product & country →") + "</button>" +
+      "</div></div></div></section>";
+}
+/* 즐겨찾기: 자주 쓰는 기능을 첫 탭에 집약한다. 각 칸에 지금 상태를 같이 보여준다. */
+function favoritesBar(){
+  var apprN = S.approvals.length;
+  var newInq = S.inquiries.filter(function(q){ return q.status === "new"; }).length;
+  var st = sendStats();
+  var liveVids = S.videos.filter(function(v){ return v.status === "published"; }).length;
+  var tiles = [
+    { icon: "send", hot: apprN > 0, attrs: 'data-act="goto-approvals"',
+      title: T("승인하기", "批准", "Approve"),
+      sub: apprN ? '<span class="fav-n">' + apprN + T("건 대기 중", " 件待批准", " waiting") + "</span>" : T("대기 없음", "无待批准", "None waiting") },
+    { icon: "chat", hot: newInq > 0, attrs: 'data-tab="inbox"',
+      title: T("AI 상담 응대", "AI 咨询应答", "AI Inbox"),
+      sub: newInq ? '<span class="fav-n">' + T("새 문의 ", "新咨询 ", "") + newInq + T("건", " 件", " new") + "</span>" : T("새 문의 없음", "无新咨询", "No new inquiries") },
+    { icon: "radar", attrs: 'data-tab="sending"',
+      title: T("전체 발송", "全部发送", "All Sending"),
+      sub: T("대기 ", "待发送 ", "Queued ") + (st.pending + st.queued) + T("곳 · 오늘 ", " 家 · 今日 ", " · today ") + S.queueSent + "/30" },
+    { icon: "quote", attrs: 'data-tab="quotes"',
+      title: T("견적·커미션", "报价与佣金", "Quotes"),
+      sub: T("DDP 견적 계산 · 커미션 ", "DDP 报价 · 佣金 ", "DDP quote · commission ") + S.commission + "%" },
+    { icon: "box", attrs: 'data-tab="orders"',
+      title: T("샘플·주문·생산", "样品·订单·生产", "Orders"),
+      sub: T("진행 ", "进行中 ", "") + S.orders.length + T("건", " 单", " active") },
+    { icon: "truck", attrs: 'data-tab="logistics"',
+      title: T("물류·문서 발송", "物流·发文件", "Logistics & Docs"),
+      sub: T("업체 고르기 → 문서 → 발송", "选企业 → 做文件 → 发送", "Pick partner → document → send") },
+    { icon: "video", attrs: 'data-tab="marketing"',
+      title: T("숏영상·GEO", "短视频·AI搜索", "Content & GEO"),
+      sub: T("AI 영상 만들어 SNS 올리기", "AI 做视频发到 SNS", "AI video to social") },
+    { icon: "upload", attrs: 'data-tab="videos"',
+      title: T("바이어 페이지 영상", "买家页视频", "Buyer-page Videos"),
+      sub: T("게시 중 ", "展示中 ", "") + liveVids + T("개", " 个", " live") },
+    { icon: "gear", attrs: 'data-tab="settings"',
+      title: T("제품·설정", "产品与设置", "Products & Settings"),
+      sub: S.mail.status === "connected"
+        ? T("공장 이메일 연결됨 ✓", "工厂邮箱已连接 ✓", "Factory email connected ✓")
+        : '<span class="fav-n">' + T("공장 이메일 연결하기", "连接工厂邮箱", "Connect factory email") + "</span>" },
+    { icon: "home", href: BUYER_PAGE_URL,
+      title: T("바이어 페이지 보기 ↗", "查看买家页面 ↗", "View buyer page ↗"),
+      sub: T("제품·인증·견적 요청", "产品·认证·询价", "Products · certs · RFQ") }
+  ];
+  return '<section class="fav-wrap" aria-label="' + T("즐겨찾기 — 자주 쓰는 기능", "常用功能", "Favorites") + '">' +
+    '<div class="fav-head"><h2><span class="fav-star">★</span> ' + T("즐겨찾기", "常用功能", "Favorites") + "</h2>" +
+    "<span>" + T("자주 쓰는 기능을 모아 뒀어요. 한 번 눌러 바로 가요.", "常用功能都在这里，一点直达。", "Frequent tools in one place — one tap to go.") + "</span></div>" +
+    '<div class="fav-grid">' + tiles.map(function(x){
+      var inner = '<span class="fi">' + bossIcon(x.icon) + "</span><b>" + esc(x.title) + "</b><span>" + x.sub + "</span>";
+      return x.href
+        ? '<a class="fav-tile" href="' + x.href + '" target="_blank" rel="noopener">' + inner + "</a>"
+        : '<button class="fav-tile' + (x.hot ? " hot" : "") + '" ' + x.attrs + ">" + inner + "</button>";
+    }).join("") + "</div></section>";
 }
 
 function vOverview(){
   var pipe = pipeline(), confirmed = confirmedTotal();
-  var kpis = [
-    [T("진행 중 문의/주문","活跃询盘/订单","Active RFQs / orders"), S.orders.length + T("건"," 单",""), T("샘플~생산 단계","样品至生产阶段","Sample to production")],
-    [T("파이프라인 금액 (문의·견적·샘플만)","订单管道金额（仅询盘·报价·样品）","Pipeline value (RFQ/quote/sample only)"), money(pipe), T("확정 매출이 아니에요","不是已确认销售额","Not confirmed sales")],
-    [T("커미션 " + S.commission + "% (확정 주문만)","佣金 " + S.commission + "%（仅确认订单）","Commission " + S.commission + "% (confirmed only)"), money(commissionDue()), T("문의·견적·샘플 단계는 제외 · 월 1회 청구","不含询盘·报价·样品阶段 · 每月收取","Excludes RFQ/quote/sample stages · billed monthly")],
-    [T("미수금 (확정 주문만)","未收款（仅确认订单）","Outstanding (confirmed only)"), money(outstanding()), T("확정 계약액 − 입금액","确认合同额 − 已收款","Confirmed contract − received")]
-  ];
   var appr = S.approvals.length ? S.approvals.map(function(a){
     return '<div class="appr-card">' +
       '<div class="rowline" style="border:0;padding:0 0 6px"><span class="badge">' +
@@ -1425,26 +1640,13 @@ function vOverview(){
       '</span><span class="mono bold" style="margin-left:auto">' + money(o.amount) + '</span><span class="badge green">' + stageLabel(o.stage) + "</span></div>";
   }).join("");
   var apprN = S.approvals.length;
-  return head(T("개요·승인","概览与批准","Overview & Approvals"),
-      T("AI가 발굴·응대·견적·추적을 맡아요. 승인만 하세요.","AI 负责找买家、回咨询、做报价、跟订单，老板只需批准。","AI handles buyer discovery, replies, quotes and tracking. You only approve.")) +
+  return head(T("사장 대시보드","老板工作台","Boss Dashboard"),
+      T("열자마자 승인·답장·급한 주문·돈부터 처리하세요. 매출 숫자와 자주 쓰는 기능도 이 화면에 모아 뒀어요.",
+        "打开先处理批准、回复、紧急订单与资金。销售数字与常用功能也都在这一页。",
+        "Open and handle approvals, replies, urgent orders and money first. Sales numbers and frequent tools are on this screen too.")) +
+    bossDashboard() +
+    favoritesBar() +
     demoLegend() +
-    bizDashboard() +
-    /* 1·6. 오늘 승인 대기 크게 + 입금·지연 경고, 누르면 해당 화면으로 */
-    '<section class="today" aria-label="' + T("오늘 할 일","今日待办","Today") + '">' +
-      '<div class="today-top"><div><div class="t-label">' + T("오늘 승인 대기","今日待批准","Awaiting approval today") + " " + demoBadge() + '</div>' +
-      '<div class="t-num">' + apprN + '<small> ' + T("건","件","items") + '</small></div>' +
-      '<div class="t-sub">' + (S.autoSend
-        ? T("Auto 발송이 켜져 있어요. AI가 하루 평균 약 30개 기업을 수집해 공장 확인 없이 자동으로 메일을 보내요. 여기 남은 건 공장 확인이 필요한 회신만이에요.",
-            "Auto 发送已开启。AI 日均约收集 30 家企业，无需工厂确认自动发送邮件；这里只剩需要工厂确认的回复。",
-            "Auto-send is ON. AI collects ~30 companies a day and emails them without factory review; only replies needing factory input remain here.")
-        : apprN ? T("AI가 하루 평균 약 30개 기업을 수집해 초안까지 준비했어요. Auto 발송이 꺼져 있어 승인 전에는 발송되지 않아요.","AI 日均约收集 30 家企业并准备好草稿。Auto 发送已关闭，批准前不会发送。","AI collects ~30 companies a day and prepares drafts. Auto-send is OFF, so nothing sends before you approve.")
-        : T("지금 승인할 건 없어요. AI가 다음에 메일 보낼 기업을 수집 중이에요.","现在没有需要批准的，AI 正在收集下一批要发邮件的企业。","Nothing to approve — AI is collecting the next companies to email.")) + "</div></div>" +
-      '<button class="btn amber approve" data-act="goto-approvals" style="min-width:132px;min-height:46px">' + (apprN ? T("승인하러 가기","去批准","Review & approve") : T("승인 목록 보기","查看批准列表","View approvals")) + "</button></div>" +
-      '<div class="alert-row">' +
-        '<button data-act="goto-approvals"><span class="a-k">' + T("승인 대기","待批准","Approvals") + '</span><span class="a-v' + (apprN ? " warn" : "") + '">' + apprN + T("건","件"," items") + "</span></button>" +
-        '<button data-tab="payments"><span class="a-k">' + T("오늘 입금","今日到账","Due today") + '</span><span class="a-v">' + money(todayDueAmount()) + "</span></button>" +
-        '<button data-tab="orders"><span class="a-k">' + T("지연 경고","延迟预警","Warnings") + '</span><span class="a-v warn">' + T("2건 확인","2件待确认","2 to check") + "</span></button>" +
-      "</div></section>" +
     '<section class="card" id="approvals"><h2>' + T("승인 대기 — 메일 보내기 전 공장 확인","待您批准 — 发邮件前请工厂确认","Awaiting approval — factory check before sending") + ' <span class="badge demo">' + apprN + T("건","件","") + "</span> " + demoBadge() + "</h2>" +
       "<p>" + (S.autoSend
         ? T("<b>Auto 발송이 켜져 있어요.</b> AI가 하루 평균 약 30개 기업을 자체 수집해 공장 확인 없이 자동으로 메일을 보내요. 아래에 남은 건 바이어 문의 회신처럼 공장 확인이 필요한 것만이에요. 수집·발송 전체 현황은 왼쪽 <b>전체 발송 탭</b>에서 봐요.",
@@ -1477,28 +1679,12 @@ function vOverview(){
       T("승인 대기 <b>"+apprN+"건</b> · 오늘 입금 예정 <b>"+money(todayDueAmount())+"</b> · 지연·만료 경고 <b>2건</b> (인증 만료일 확인 1건, 미입금 주문 1건) · 어제 문의 18건 · AI 하루 평균 약 30개 수집·자동 발송 대기, Auto 발송 <b>"+(S.autoSend?T("켜짐","已开启","ON"):T("꺼짐","已关闭","OFF"))+"</b> · 오늘 발송 <b>"+S.queueSent+"/30건</b>. 공장은 생산·포장·상차만 하시면 돼요.",
         "待批准 <b>"+apprN+"件</b> · 今日预计到账 <b>"+money(todayDueAmount())+"</b> · 延迟/到期预警 <b>2件</b>（认证到期日待确认1件、未付款订单1件）· 昨日咨询18件 · AI 日均约收集 30 家等待自动发送，Auto 发送<b>"+(S.autoSend?"已开启":"已关闭")+"</b> · 今日已发 <b>"+S.queueSent+"/30 封</b>。工厂只需生产、包装、装车。",
         "<b>"+apprN+" approvals</b> · <b>"+money(todayDueAmount())+"</b> due today · <b>2 delay/expiry warnings</b> (1 cert expiry to confirm, 1 unpaid order) · 18 inquiries yesterday · AI collects ~30/day queued for auto-sending, Auto-send <b>"+(S.autoSend?T("켜짐","已开启","ON"):T("꺼짐","已关闭","OFF"))+"</b> · sent today <b>"+S.queueSent+"/30</b>. The factory only produces, packs and loads.")+" "+demoBadge()+"</div>"+
-    '<div class="money-hero">' +
-      '<div class="money"><div class="k"><span>'+T("오늘 입금 예정","今日预计到账","Due today")+"</span>"+demoBadge()+'</div><div class="v mono">'+money(todayDueAmount())+'</div><div class="s">'+esc(todayDueOrder() ? todayDueOrder().company : "—")+" · "+T("선금 30%","定金30%","30% deposit")+"</div></div>"+
-      '<div class="money"><div class="k"><span>'+T("확정 주문 금액","已确认订单金额","Confirmed orders")+"</span>"+demoBadge()+'</div><div class="v mono">'+money(confirmed)+'</div><div class="s">'+T("본주문 이후 단계만 · 문의·견적·샘플 제외","仅下单后阶段 · 不含询盘·报价·样品","Order stage onward only · RFQ/quote/sample excluded")+"</div></div>"+
-      '<div class="money"><div class="k"><span>'+T("미수금 (확정 주문만)","未收款（仅确认订单）","Outstanding (confirmed only)")+"</span>"+demoBadge()+'</div><div class="v mono">'+money(outstanding())+'</div><div class="s">'+T("확정 계약액 − 입금액","确认合同额 − 已收款","Confirmed contract − received")+"</div></div>"+
-    "</div>"+
-    '<div class="banner" style="padding:13px 16px"><div class="note" style="min-width:180px"><b style="color:var(--ink)">' +
-      T("바이어가 보는 화면","买家看到的页面","What buyers see") + "</b><br>" +
-      T("제품·인증·견적 요청이 있는 바이어 페이지를 새 창으로 열어요.","在新窗口打开含产品、认证与询价的买家页面。","Open the buyer page with products, certs and RFQ in a new window.") + "</div>" +
-      '<a class="btn amber" href="' + BUYER_PAGE_URL + '" target="_blank" rel="noopener" style="text-decoration:none;min-height:44px">' +
-      T("바이어 페이지 보기","查看买家页面","View buyer page") + " ↗</a>" +
-      '<button class="btn" data-tab="settings" style="min-height:44px">' +
-      (S.mail.status === "connected"
-        ? T("공장 이메일 연결됨","工厂邮箱已连接","Factory email connected") + " ✓ " + esc(S.mail.email)
-        : T("공장 이메일 연결하기","连接工厂邮箱","Connect factory email")) + "</button></div>" +
     factoryProfileCard() +
     '<div class="banner"><div><div class="plan">' + T("B2B 협력 요금제","B2B 合作方案","B2B plan") + '</div>' +
       '<div class="price">' + T("수수료","手续费","Commission") + ' <span class="amber">' + S.commission + '%</span></div>' +
       '<div class="small mut">' + T("거래 커미션 (FOB 상품가 기준)","交易佣金（按 FOB 货值）","commission on FOB goods value") + "</div></div>" +
       '<div class="note">' + T("커미션은 성사된 상품가에만 붙어요. 운임은 커미션 기준에서 빼고, 한 달치를 모아 한 번에 청구해요.","佣金仅按成交货值计，运费不计入，按月汇总收取。","Commission applies to closed goods value only, freight excluded, and is tallied and billed once a month.") + "</div></div>" +
-    '<div class="grid g4" style="margin-bottom:12px">' + kpis.map(function(k){
-      return '<div class="kpi"><div class="k"><span>' + k[0] + "</span>" + demoBadge() + '</div><div class="v mono">' + k[1] + '</div><div class="s">' + k[2] + "</div></div>";
-    }).join("") + "</div>" +
+    bizDashboard() +
     '<div class="grid g2"><section class="card"><h2>' + T("바이어 퍼널","买家漏斗","Buyer funnel") + " " + demoBadge() + "</h2>" + funnel +
       '<p class="small mut">' + T("연락 5,400곳에서 샘플 신청 47건까지, 단계별 전환을 그대로 보여줘요. (예시 숫자)","从联系 5,400 家到样品申请 47 单，逐步转化一目了然。（示例数字）","From 5,400 contacted to 47 sample requests, step by step. (Example figures)") + "</p></section>" +
     '<section class="card"><h2>' + T("리스크 알림","风险提醒","Risk alerts") + " " + demoBadge() + "</h2>" +
@@ -1698,7 +1884,7 @@ function vInbox(){
     '<section class="card"><h2>' + T("바이어 문의","买家咨询","Buyer inquiries") + " " + demoBadge() + "</h2>" +
       '<p class="term-note"><b>MOQ</b> ' + T("최소 주문 수량이에요. 샘플은 1대부터 가능해요.","最小订购量，样品1台起。","minimum order quantity; samples start at 1 unit.") + "</p>" +
       (S.inquiries.length ? items : '<div class="empty"><b>' + T("아직 새 문의가 없어요.","暂无新咨询。","No new inquiries yet.") + "</b> " +
-        T("바이어 회신이 오면 AI가 초안을 만들어 개요 승인 대기에 올려요.","买家回复后，AI 会起草并放到概览待批准。","When a buyer replies, AI drafts an answer into Overview approvals.") + "</div>") +
+        T("바이어 회신이 오면 AI가 초안을 만들어 사장 대시보드 승인 대기에 올려요.","买家回复后，AI 会起草并放到老板工作台待批准。","When a buyer replies, AI drafts an answer into the dashboard approvals.") + "</div>") +
       (S.draft ? '<h2 style="margin-top:16px">' + T("AI 회신 초안 (승인 대기)","AI 回复草稿（待批准）","AI reply draft (awaiting approval)") + '</h2><pre class="doc">' + esc(S.draft) +
         "</pre>" + attachChips(S.draftSku) +
         '<p class="small mut" style="margin:8px 0 0">' + T("근거: 1688 사전 학습 제품 " + kb1688ActiveCount() + "개 + 반영된 상담 지식 자료 " + kbLearnedCount() + "개 + 제품 카탈로그 · 자료에 없는 내용은 지어내지 않고 공장주 확인을 요청해요.",
@@ -3351,7 +3537,7 @@ function render(){
     T("AION 파트너 공장 · 공장 콘솔", "AION 合作工厂 · 工厂控制台", "AION Partner Factory · Factory Console") +
     '</div>' +
     '<div class="foot-links">' +
-    '<button data-tab="overview">' + T("개요·승인", "概览与批准", "Overview & Approvals") + '</button><span class="sep" aria-hidden="true">·</span>' +
+    '<button data-tab="overview">' + T("사장 대시보드", "老板工作台", "Boss Dashboard") + '</button><span class="sep" aria-hidden="true">·</span>' +
     '<button data-tab="buyers">' + T("바이어 레이더", "买家雷达", "Buyer Radar") + '</button><span class="sep" aria-hidden="true">·</span>' +
     '<button data-tab="quotes">' + T("견적·커미션", "报价与佣金", "Quotes & Commission") + '</button><span class="sep" aria-hidden="true">·</span>' +
     '<button data-tab="orders">' + T("샘플·주문·생산", "样品·订单·生产", "Samples & Orders") + '</button><span class="sep" aria-hidden="true">·</span>' +

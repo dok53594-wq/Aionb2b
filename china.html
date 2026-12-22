@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AION SellerGlobal — 中国卖家出海工具</title>
+<style>
+:root{
+  --bg:#f7f1e3; --surface:#fffdf7; --surface2:#f1e9d7; --ink:#221d14; --muted:#6f6450;
+  --line:#e3d8bf; --brand:#8a6d2f; --brand-ink:#fff8e7; --gold:#c9a24b; --gold-soft:#f3e7c8;
+  --accent:#b4551f; --accent-soft:#fae9dc; --good:#1e7a45; --bad:#b3352a;
+  --side:#171410; --side2:#241e16; --side-ink:#f2e9d5; --side-muted:#b3a888;
+  --shadow:0 8px 24px rgba(60,45,15,.08); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{line-height:1.25;margin:0}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+input,select,textarea{min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ===== layout: dark sidebar + ivory main (B2B dashboard style) ===== */
+.layout{display:flex;min-height:100vh}
+.sidebar{flex:none;width:248px;background:var(--side);color:var(--side-ink);
+  display:flex;flex-direction:column;padding:22px 16px;position:sticky;top:0;height:100vh}
+.side-brand{padding:2px 8px 18px;border-bottom:1px solid #332b1f}
+.side-brand .aion{font-size:1.5rem;font-weight:900;letter-spacing:.22em;color:var(--gold)}
+.side-brand .sub{color:var(--side-muted);font-size:.85rem;margin-top:2px}
+.side-nav{display:grid;gap:6px;margin-top:18px}
+.side-nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:transparent;border:0;border-radius:10px;padding:11px 12px;
+  color:var(--side-muted);font-weight:700;font-size:.95rem}
+.side-nav button .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:var(--side2);color:var(--gold);font-size:.8rem;font-weight:900}
+.side-nav button:hover{background:var(--side2);color:var(--side-ink)}
+.side-nav button[aria-current="page"]{background:var(--gold);color:#241b08}
+.side-nav button[aria-current="page"] .n{background:rgba(36,27,8,.18);color:#241b08}
+.side-foot{margin-top:auto;padding-top:16px}
+.lang-pill{display:inline-flex;align-items:center;gap:6px;background:var(--side2);
+  color:var(--side-ink);border:1px solid #3a3122;border-radius:999px;
+  padding:6px 14px;font-size:.85rem;font-weight:700}
+.side-foot .note{color:var(--side-muted);font-size:.8rem;margin-top:10px;line-height:1.5}
+
+.main{flex:1;min-width:0;padding:30px 34px 0}
+.main-in{max-width:1060px;margin:0 auto}
+.panel[hidden]{display:none}
+
+.page-head{margin-bottom:22px}
+.page-head .kicker{color:var(--brand);font-weight:900;font-size:.82rem;letter-spacing:.14em}
+.page-head h1,.page-head h2{font-size:clamp(1.55rem,3.4vw,2.15rem);font-weight:900;margin:6px 0 8px}
+.page-head h1 .hl{color:var(--brand)}
+.page-head p{color:var(--muted);max-width:46em}
+.trustline{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.trustline span{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;font-size:.86rem;font-weight:700;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+
+/* overview steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.step{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);display:grid;gap:8px;align-content:start}
+.step b.num{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#241b08;
+  display:grid;place-items:center;font-weight:900}
+.step strong{font-size:1.08rem}
+.step p{color:var(--muted);font-size:.92rem}
+.step .go{color:var(--brand);font-weight:900;font-size:.9rem}
+.overview-note{margin-top:18px;background:var(--gold-soft);border-radius:12px;padding:16px 18px;font-size:.93rem}
+.overview-note b{display:block;margin-bottom:4px}
+
+/* forms */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--muted);font-size:.82rem}
+.input-row{display:flex;align-items:stretch}
+.input-row .unit{flex:none;display:grid;place-items:center;padding:0 12px;background:var(--surface2);
+  border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;color:var(--muted);font-weight:700;font-size:.9rem}
+.input-row input{border-radius:0 10px 10px 0}
+input[type=number],input[type=text],input[type=tel],select,textarea{width:100%;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:1px dashed var(--line);border-radius:12px;padding:14px 14px 4px;margin:18px 0 4px}
+legend{font-weight:900;font-size:.92rem;padding:0 8px;color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:.88rem;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+
+/* results */
+.result-hero{background:var(--side);color:var(--side-ink);border-radius:var(--radius);padding:22px}
+.result-hero .lbl{font-size:.88rem;opacity:.75;font-weight:700}
+.result-hero .big{font-size:clamp(2rem,6vw,2.7rem);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--gold)}
+.result-hero .big.neg{color:#ff9d8a}
+.result-hero .note{opacity:.8;font-size:.88rem;margin-top:6px}
+.verdict{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;font-weight:900;font-size:.9rem;background:rgba(242,233,213,.14)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .k{color:var(--muted);font-size:.84rem;font-weight:700}
+.stat .v{font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums}
+.stat .d{color:var(--muted);font-size:.82rem}
+.breakdown{margin-top:16px}
+.breakdown h3,.sens h3{font-size:1rem;margin-bottom:10px}
+.brow{display:grid;grid-template-columns:8.5em 1fr 6.2em;gap:10px;align-items:center;padding:5px 0;font-size:.92rem}
+.brow .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bar{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--gold)}
+.bar i.cost{background:var(--accent)}
+.bar i.fee{background:#d99a2b}
+.assump{margin-top:16px;background:var(--accent-soft);border-radius:12px;padding:14px 16px;font-size:.88rem}
+.assump b{display:block;margin-bottom:4px}
+.assump ul{margin:0;padding-left:1.2em;color:var(--muted)}
+.sens{margin-top:16px}
+.sens table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.sens th,.sens td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.sens th:first-child,.sens td:first-child{text-align:left}
+.pos{color:var(--good);font-weight:800}.neg2{color:var(--bad);font-weight:800}
+
+/* copy cards */
+.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.copy-card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.copy-card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.copy-card h3{font-size:1.02rem}
+.plat-tag{font-size:.78rem;font-weight:900;letter-spacing:.06em;background:var(--surface2);
+  border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--muted)}
+.copy-text{white-space:pre-wrap;word-break:break-word;background:var(--surface2);border-radius:10px;padding:14px;font-size:.95rem;flex:1}
+.charcount{color:var(--muted);font-size:.82rem}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:900;background:var(--brand);color:var(--brand-ink)}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.gold{background:var(--gold);color:#241b08}
+.btn:active{transform:translateY(1px)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.warnbox{display:none;margin-top:14px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:13px 16px;font-size:.9rem}
+.warnbox.show{display:block}
+
+/* store preview */
+.theme-row{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:48px;height:48px;border-radius:12px;border:3px solid transparent;padding:0}
+.swatch[aria-pressed=true]{border-color:var(--ink)}
+.preview-shell{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;color:#16242e}
+.demo-badge{position:absolute;top:14px;right:-44px;transform:rotate(35deg);background:var(--accent);color:#fff;font-weight:900;font-size:.78rem;padding:6px 52px;z-index:3;letter-spacing:.08em}
+.store-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e6ecef;font-weight:800}
+.store-top .cart{font-size:.85rem;color:#5b6d78;font-weight:600}
+.store-body{padding:24px 20px 28px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.product-visual{border-radius:14px;min-height:230px;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.product-visual .pv-name{font-weight:800;font-size:1.25rem;line-height:1.3}
+.product-visual .pv-sub{opacity:.85;font-size:.85rem;margin-top:6px}
+.store-info h3{font-size:1.45rem}
+.store-info .tag{color:#5b6d78;margin:6px 0 14px}
+.price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price-line .now{font-size:1.9rem;font-weight:800}
+.price-line .was{color:#8aa0ab;text-decoration:line-through}
+.price-line .off{background:#fdeee8;color:#c24a22;font-weight:900;font-size:.8rem;padding:3px 9px;border-radius:999px}
+.store-info ul{margin:14px 0;padding-left:1.2em;color:#3c4f5a}
+.buy-btn{width:100%;border:0;border-radius:12px;padding:15px;font-weight:900;color:#fff;font-size:1rem;min-height:52px}
+.store-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;color:#5b6d78;font-size:.85rem}
+.demo-note{margin-top:12px;font-size:.88rem;color:var(--muted)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{padding:22px;display:flex;flex-direction:column;gap:12px}
+.plan.featured{background:var(--side);color:var(--side-ink);border-color:var(--side)}
+.plan .pname{font-weight:900;letter-spacing:.08em;color:var(--brand)}
+.plan.featured .pname{color:var(--gold)}
+.plan .price{font-size:2.1rem;font-weight:900;line-height:1.1}
+.plan .price small{font-size:.95rem;font-weight:700;color:var(--muted)}
+.plan.featured .price small{color:var(--side-muted)}
+.plan .quota{font-weight:900}
+.plan ul{margin:0;padding-left:1.15em;color:var(--muted);font-size:.93rem;display:grid;gap:5px}
+.plan.featured ul{color:var(--side-muted)}
+.plan .btn{margin-top:auto;width:100%}
+table.spec{width:100%;border-collapse:collapse;font-size:.95rem}
+table.spec th,table.spec td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec th{width:9.5em;color:var(--brand);font-weight:900;white-space:nowrap}
+table.spec ul{margin:0;padding-left:1.15em}
+.ref-box{margin-top:18px}
+
+/* bottom banner: no border */
+.aion-banner{margin-top:44px;padding:26px 10px 34px;text-align:center}
+.aion-banner .word{font-size:clamp(1.3rem,4vw,1.9rem);font-weight:900;letter-spacing:.34em;color:var(--gold)}
+.aion-banner .line{color:var(--muted);font-size:.82rem;letter-spacing:.28em;margin-top:6px;font-weight:700}
+.foot-note{color:var(--muted);font-size:.85rem;text-align:center;padding:0 10px 8px}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;padding:16px 16px 14px}
+  .side-brand{border-bottom:0;padding-bottom:6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .side-nav{display:flex;flex-wrap:wrap;margin-top:8px}
+  .side-nav button{width:auto;padding:9px 13px}
+  .side-nav button .n{display:none}
+  .side-foot{margin-top:12px;padding-top:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .side-foot .note{margin-top:0}
+  .main{padding:22px 16px 0}
+  .grid2,.copy-grid,.steps,.plans{grid-template-columns:1fr}
+  .store-body{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .frow{grid-template-columns:1fr}
+  .brow{grid-template-columns:6.8em 1fr 5.4em;font-size:.86rem}
+  table.spec th{width:7em;white-space:normal}
+  .pad{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== sidebar ===== -->
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="aion">AION</div>
+      <div class="sub">SellerGlobal · 中国卖家出海</div>
+    </div>
+    <nav class="side-nav" aria-label="功能菜单">
+      <button type="button" data-tab="overview" aria-current="page"><span class="n">⌂</span>工作台</button>
+      <button type="button" data-tab="calculator"><span class="n">1</span>利润计算</button>
+      <button type="button" data-tab="copy"><span class="n">2</span>英文素材</button>
+      <button type="button" data-tab="store"><span class="n">3</span>英文店铺</button>
+      <button type="button" data-tab="pricing"><span class="n">¥</span>套餐与预约</button>
+    </nav>
+    <div class="side-foot">
+      <span class="lang-pill">简体中文</span>
+      <p class="note">全部在本页浏览器内计算，不用注册，不收集你的数据。</p>
+    </div>
+  </aside>
+
+  <!-- ===== main ===== -->
+  <main class="main">
+    <div class="main-in">
+
+    <!-- ===== overview ===== -->
+    <section class="panel" id="panel-overview">
+      <div class="page-head">
+        <p class="kicker">淘宝 · 1688 · 小红书卖家出海</p>
+        <h1>先算清楚<span class="hl">赚不赚钱</span>，再把商品卖到海外。</h1>
+        <p>三个免费工具，一条流水线：估算每单利润 → 生成英文推广文案 → 预览并导出英文独立店铺页面。点左侧菜单（手机上在上方）进入每一步。</p>
+        <div class="trustline">
+          <span>无需注册</span><span>数据不上传</span><span>利润为估算，非承诺</span><span>示例店铺为演示</span>
+        </div>
+      </div>
+      <div class="steps">
+        <button type="button" class="step" data-goto="calculator">
+          <b class="num">1</b><strong>算利润</strong>
+          <p>把广告、退货、关税、支付手续费都算进去，再决定定价。</p>
+          <span class="go">开始计算 →</span>
+        </button>
+        <button type="button" class="step" data-goto="copy">
+          <b class="num">2</b><strong>写英文素材</strong>
+          <p>一键生成 Shorts / TikTok / X / Pinterest 四个平台的文案。</p>
+          <span class="go">生成文案 →</span>
+        </button>
+        <button type="button" class="step" data-goto="store">
+          <b class="num">3</b><strong>搭英文店铺</strong>
+          <p>实时预览店铺页，可导出 HTML 文件自己部署。</p>
+          <span class="go">预览店铺 →</span>
+        </button>
+      </div>
+      <div class="overview-note">
+        <b>不想自己折腾？</b>
+        AION 代办套餐：Starter ¥1,499（5 个商品）· Pro ¥2,699/月（20 个商品）· Max ¥4,999/月（不限数量，顺序排队）。
+        <button type="button" class="btn gold" data-goto="pricing" style="margin-left:8px;padding:8px 16px">看套餐与预约</button>
+      </div>
+    </section>
+
+    <!-- ===== 1. calculator ===== -->
+    <section class="panel" id="panel-calculator" hidden>
+      <div class="page-head">
+        <p class="kicker">STEP 1 · 利润计算器</p>
+        <h2>这件商品卖到海外，每单大概剩多少？</h2>
+        <p>下面已填入一个示例（折叠旅行包）。把数字换成你自己的，结果实时更新。带「可选」的项目不填就按 0 计算——但真实经营中它们通常不为 0，建议如实填写。</p>
+      </div>
+      <div class="grid2">
+        <form class="card pad" id="calc-form" autocomplete="off">
+          <div class="field">
+            <label for="p-name-cn">商品名称（中文，自己看）</label>
+            <input type="text" id="p-name-cn" value="便携折叠旅行包">
+          </div>
+          <div class="field">
+            <label for="p-name-en">商品名称（英文，用于素材和店铺）</label>
+            <input type="text" id="p-name-en" value="Foldable Travel Duffel Bag">
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="cost">进货成本 <span class="hint">/ 件</span></label>
+              <div class="input-row"><span class="unit">¥</span><input type="number" id="cost" value="159" min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="ship">国际运费 <span class="hint">/ 单</span></label>
+              <div class="input-row"><span class="unit">¥</span><input type="number" id="ship" value="48" min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="pack">包装及其他成本 <span class="hint">/ 单，可选</span></label>
+              <div class="input-row"><span class="unit">¥</span><input type="number" id="pack" value="6" min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="fx">汇率 <span class="hint">1 美元 = ? 人民币</span></label>
+              <div class="input-row"><span class="unit">¥</span><input type="number" id="fx" value="7.20" min="0.01" step="0.01" inputmode="decimal"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="price">海外售价</label>
+            <div class="input-row"><span class="unit">$</span><input type="number" id="price" value="59.99" min="0" step="0.01" inputmode="decimal"></div>
+          </div>
+          <fieldset>
+            <legend>容易被漏算的成本（可选，但建议填）</legend>
+            <div class="frow">
+              <div class="field">
+                <label for="ad">广告成本 <span class="hint">/ 单，美元</span></label>
+                <div class="input-row"><span class="unit">$</span><input type="number" id="ad" value="8" min="0" step="0.01" inputmode="decimal"></div>
+              </div>
+              <div class="field">
+                <label for="ret">预计退货率</label>
+                <div class="input-row"><span class="unit">%</span><input type="number" id="ret" value="5" min="0" max="100" step="0.1" inputmode="decimal"></div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="field">
+                <label for="tariff">关税 / 税费 <span class="hint">占实际成交额</span></label>
+                <div class="input-row"><span class="unit">%</span><input type="number" id="tariff" value="3" min="0" max="100" step="0.1" inputmode="decimal"></div>
+              </div>
+              <div class="field">
+                <label for="fee-pct">支付 / 平台手续费</label>
+                <div class="input-row"><span class="unit">%</span><input type="number" id="fee-pct" value="4.4" min="0" max="100" step="0.1" inputmode="decimal"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fee-fix">每单固定手续费 <span class="hint">如支付通道的 $0.30/单</span></label>
+              <div class="input-row"><span class="unit">$</span><input type="number" id="fee-fix" value="0.30" min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+          </fieldset>
+        </form>
+
+        <div aria-live="polite">
+          <div class="result-hero">
+            <p class="lbl">预计每单利润（估算值）</p>
+            <p class="big" id="r-profit">—</p>
+            <p class="note" id="r-profit-cny">—</p>
+            <span class="verdict" id="r-verdict">—</span>
+          </div>
+          <div class="statgrid">
+            <div class="stat"><p class="k">利润率（占售价）</p><p class="v" id="r-margin">—</p><p class="d">含广告与退货的预期值</p></div>
+            <div class="stat"><p class="k">保本售价</p><p class="v" id="r-be-price">—</p><p class="d">低于这个价，每单预计亏损</p></div>
+            <div class="stat"><p class="k">每单广告费上限</p><p class="v" id="r-max-ad">—</p><p class="d">获客成本超过它就亏钱</p></div>
+            <div class="stat"><p class="k">保本 ROAS</p><p class="v" id="r-be-roas">—</p><p class="d" id="r-roas-note">—</p></div>
+          </div>
+          <div class="card pad breakdown">
+            <h3>每单金额去向（美元）</h3>
+            <div id="breakdown"></div>
+            <div class="assump">
+              <b>这个估算的口径，请先看清</b>
+              <ul>
+                <li>退货按「全额退款、货品与运费无法回收」估算；能二次销售时实际损失更小。</li>
+                <li>支付手续费按订单金额收取且退货时不退还估算，各通道规则不同。</li>
+                <li>未包含：仓储、客服人力、拒付（chargeback）损失、汇率波动、所得税。</li>
+                <li>汇率、运费、关税等成本如因汇率变化、自然灾害、战争等原因变动，交易条件需重新协商，交付可能延迟；下单确认前请再次核对最新成本。</li>
+                <li>结果是经营测算，不是收益承诺；正式投放前请用小批量订单验证。</li>
+              </ul>
+            </div>
+            <div class="sens">
+              <h3>广告费涨到多少会亏？（敏感度）</h3>
+              <table>
+                <thead><tr><th>每单广告费</th><th>预计每单利润</th><th>利润率</th></tr></thead>
+                <tbody id="sens-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. copy ===== -->
+    <section class="panel" id="panel-copy" hidden>
+      <div class="page-head">
+        <p class="kicker">STEP 2 · 英文素材生成</p>
+        <h2>四个平台的英文文案，一次生成</h2>
+        <p>选择商品卖点（可多选）和语气，生成 Shorts、TikTok、X、Pinterest 文案，点「复制」即可粘贴发布。文案只使用你确认过的卖点——没有核实过的参数、认证、销量不要写进去。</p>
+      </div>
+      <div class="card pad">
+        <div class="frow">
+          <div class="field">
+            <label for="category">商品类目</label>
+            <select id="category">
+              <option value="travel">旅行用品 Travel</option>
+              <option value="home">家居用品 Home</option>
+              <option value="beauty">美妆个护 Beauty</option>
+              <option value="fitness">运动健身 Fitness</option>
+              <option value="pet">宠物用品 Pet</option>
+              <option value="gadget">数码小件 Gadgets</option>
+              <option value="fashion">服饰配件 Fashion</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tone">语气风格</label>
+            <select id="tone">
+              <option value="friendly">亲切 Friendly</option>
+              <option value="direct">直接卖货 Direct</option>
+              <option value="premium">质感 Premium</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>核心卖点（英文，可多选）<span class="hint"> 只选真实具备的</span></label>
+          <div class="chips" id="benefit-chips"></div>
+        </div>
+        <div class="field">
+          <label for="custom-benefit">补充卖点（英文，可选）<span class="hint"> 例：fits under most airline seats</span></label>
+          <input type="text" id="custom-benefit" placeholder="Type one verified benefit in English">
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="gen-copy" type="button">生成文案</button>
+          <button class="btn secondary" id="regen-copy" type="button">换一批说法</button>
+        </div>
+        <div class="warnbox" id="claim-warn" role="alert"></div>
+      </div>
+      <div class="copy-grid" id="copy-grid"></div>
+    </section>
+
+    <!-- ===== 3. store ===== -->
+    <section class="panel" id="panel-store" hidden>
+      <div class="page-head">
+        <p class="kicker">STEP 3 · 英文店铺预览</p>
+        <h2>你的英文独立店铺，长这样</h2>
+        <p>改店铺名、主题色和售后说明，实时预览。满意后可导出为 HTML 文件，上传到你自己的服务器或建站平台再接支付。</p>
+      </div>
+      <div class="grid2">
+        <div class="card pad">
+          <div class="field">
+            <label for="store-name">店铺名称（英文）</label>
+            <input type="text" id="store-name" value="PocketHaul">
+          </div>
+          <div class="field">
+            <label for="tagline">店铺标语（英文）</label>
+            <input type="text" id="tagline" value="Smart gear for lighter trips.">
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="compare-at">划线价（美元，可选）<span class="hint"> 须为真实原价</span></label>
+              <div class="input-row"><span class="unit">$</span><input type="number" id="compare-at" value="79.99" min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="ship-days">发货时效说明（英文）</label>
+              <input type="text" id="ship-days" value="Ships in 2–4 business days">
+            </div>
+          </div>
+          <div class="field">
+            <label for="returns-text">退货说明（英文）<span class="hint"> 按你能兑现的政策填写</span></label>
+            <input type="text" id="returns-text" value="30-day returns on unused items">
+          </div>
+          <div class="field">
+            <label>主题色</label>
+            <div class="theme-row" id="theme-row"></div>
+          </div>
+          <div class="btnrow">
+            <button class="btn accent" id="download-store" type="button">导出店铺 HTML</button>
+            <button class="btn secondary" id="copy-store" type="button">复制 HTML 代码</button>
+          </div>
+          <p class="demo-note" id="store-feedback" aria-live="polite"></p>
+        </div>
+        <div>
+          <div class="preview-shell" aria-label="店铺预览">
+            <span class="demo-badge">DEMO 示例</span>
+            <div class="store-top"><span id="pv-store">PocketHaul</span><span class="cart">Cart (0)</span></div>
+            <div class="store-body">
+              <div class="product-visual" id="pv-visual">
+                <div>
+                  <p class="pv-name" id="pv-visual-name">Foldable Travel Duffel Bag</p>
+                  <p class="pv-sub">Your product photo goes here</p>
+                </div>
+              </div>
+              <div class="store-info">
+                <h3 id="pv-product">Foldable Travel Duffel Bag</h3>
+                <p class="tag" id="pv-tagline">Smart gear for lighter trips.</p>
+                <div class="price-line">
+                  <span class="now" id="pv-price">$59.99</span>
+                  <span class="was" id="pv-was">$79.99</span>
+                  <span class="off" id="pv-off">Save 25%</span>
+                </div>
+                <ul id="pv-benefits"></ul>
+                <button class="buy-btn" id="pv-buy" type="button">Add to Cart</button>
+                <div class="store-meta">
+                  <span id="pv-ship">Ships in 2–4 business days</span>
+                  <span id="pv-returns">30-day returns on unused items</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note"><strong>说明：</strong>上方是演示用的示例店铺（Demo），用于展示页面效果，<strong>不是真实销售案例</strong>，不代表任何销量或收入。导出的 HTML 不含支付功能，需你自行接入收款与订单系统。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== pricing & booking ===== -->
+    <section class="panel" id="panel-pricing" hidden>
+      <div class="page-head">
+        <p class="kicker">AION 代办套餐</p>
+        <h2>不想自己折腾？把出海三步交给我们</h2>
+        <p>免费工具适合先验证；套餐是把利润测算、英文素材、英文店铺交给 AION 代办。范围写清楚再付款——不在表内的服务默认不包含。</p>
+      </div>
+
+      <div class="plans">
+        <article class="card plan">
+          <p class="pname">STARTER</p>
+          <p class="price">¥1,499</p>
+          <p class="quota">5 个商品</p>
+          <ul>
+            <li>5 个商品利润测算与定价建议</li>
+            <li>每个商品英文素材（Shorts / TikTok / X / Pinterest）</li>
+            <li>英文独立店铺页面搭建</li>
+            <li>上架前检查清单</li>
+          </ul>
+          <button type="button" class="btn secondary" data-plan="Starter ¥1,499（5 个商品）">预约 Starter</button>
+        </article>
+        <article class="card plan featured">
+          <p class="pname">PRO · 推荐</p>
+          <p class="price">¥2,699<small> / 月</small></p>
+          <p class="quota">每月 20 个商品</p>
+          <ul>
+            <li>Starter 全部服务，每月 20 个商品</li>
+            <li>持续上新与文案更新</li>
+            <li>店铺页面持续维护</li>
+            <li>优先处理排队</li>
+          </ul>
+          <button type="button" class="btn gold" data-plan="Pro ¥2,699/月（20 个商品）">预约 Pro</button>
+        </article>
+        <article class="card plan">
+          <p class="pname">MAX</p>
+          <p class="price">¥4,999<small> / 月</small></p>
+          <p class="quota">不限商品数量（顺序排队）</p>
+          <ul>
+            <li>Pro 全部服务，商品数量不限</li>
+            <li>按提交顺序排队处理</li>
+            <li>适合多品类持续上新</li>
+            <li>专属对接沟通</li>
+          </ul>
+          <button type="button" class="btn secondary" data-plan="Max ¥4,999/月（不限数量，顺序排队）">预约 Max</button>
+        </article>
+      </div>
+
+      <div class="card pad" style="margin-top:18px">
+        <table class="spec">
+          <tbody>
+            <tr><th>服务范围</th><td>
+              <ul>
+                <li>商品利润测算与定价建议（含广告、退货、关税口径）</li>
+                <li>英文素材：Shorts / TikTok / X / Pinterest</li>
+                <li>英文独立店铺页面搭建与上线协助</li>
+                <li>上架前检查清单：文案合规、价格、运费与退货说明</li>
+              </ul></td></tr>
+            <tr><th>不包含</th><td>广告投放费用、库存与物流费用、平台/支付账户费用、商标与法律服务、销量或收益保证。</td></tr>
+            <tr><th>你需提供</th><td>商品实拍图、真实参数与成本、目标市场、收款账户（由你本人开设并持有）。</td></tr>
+            <tr><th>成本变动</th><td>汇率、运费、关税等如因汇率变化、自然灾害、战争等原因变动，交易条件需重新协商，交付可能延迟；订单确认前会再次核对。</td></tr>
+            <tr><th>退款规则</th><td>
+              <ul>
+                <li>服务开始前取消：全额退款。</li>
+                <li>服务进行中取消：按已交付部分比例结算，退还未交付部分。</li>
+                <li>全部交付后：因主观喜好不退款；交付内容与约定不符的，免费补做或退还对应部分。</li>
+                <li>退款原路返回，处理时限以支付渠道为准。</li>
+              </ul></td></tr>
+          </tbody>
+        </table>
+        <p class="demo-note">注：正式收款前，经营主体需补齐公司/个体信息、联系方式与正式合同，并确认条款符合目标市场法规。</p>
+      </div>
+
+      <div class="grid2" style="margin-top:18px">
+        <form class="card pad" id="book-form" autocomplete="off">
+          <h3 style="margin-bottom:14px">预约咨询</h3>
+          <div class="field">
+            <label for="book-plan">想咨询的套餐</label>
+            <select id="book-plan">
+              <option>Starter ¥1,499（5 个商品）</option>
+              <option selected>Pro ¥2,699/月（20 个商品）</option>
+              <option>Max ¥4,999/月（不限数量，顺序排队）</option>
+              <option>还没想好，先咨询</option>
+            </select>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="book-name">称呼</label>
+              <input type="text" id="book-name" placeholder="例：王老板">
+            </div>
+            <div class="field">
+              <label for="book-contact">联系方式 <span class="hint">微信 / 电话 / 邮箱</span></label>
+              <input type="text" id="book-contact" placeholder="方便我们联系你">
+            </div>
+          </div>
+          <div class="field">
+            <label for="book-link">商品链接（可选）<span class="hint">淘宝 / 1688 / 小红书链接</span></label>
+            <input type="text" id="book-link" placeholder="粘贴你的商品链接">
+          </div>
+          <div class="field">
+            <label for="book-note">想问的问题（可选）</label>
+            <textarea id="book-note" placeholder="例：想卖到美国，运费怎么算？"></textarea>
+          </div>
+          <div class="btnrow">
+            <button class="btn gold" id="book-copy" type="button">复制预约内容</button>
+          </div>
+          <p class="demo-note" id="book-feedback" aria-live="polite">填好后点「复制预约内容」，粘贴发送给 AION 客服即可。本页不会上传你的填写内容。</p>
+        </form>
+
+        <div class="card pad">
+          <h3 style="margin-bottom:8px">推荐奖励 ¥88（规则说明）</h3>
+          <p style="color:var(--muted)">老客户推荐新客户购买套餐并完成交付后，推荐人可获得 ¥88 奖励。本页<strong>不提供推荐码输入、也不直接抵扣价格</strong>——奖励须经核验订单与推荐关系后发放，自己推荐自己、虚假订单均无效。正式上线时以核验结果为准。</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot-note" style="margin-top:36px">本页所有计算均在你的浏览器本地完成，不收集、不上传任何输入数据。利润结果为基于你填写假设的估算，不构成收益承诺；关税、平台规则与广告成本请以目标市场最新规定为准。</p>
+
+    <!-- ===== bottom banner (no border) ===== -->
+    <div class="aion-banner" aria-label="AION GLOBAL B2B SUPPLY">
+      <div class="word">AION</div>
+      <div class="line">GLOBAL B2B SUPPLY</div>
+    </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+function pct(id){ var v = parseFloat($(id).value); if(!isFinite(v) || v < 0) v = 0; if(v > 100) v = 100; return v / 100; }
+function usd(v){ return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2); }
+function cny(v){ return (v < 0 ? "-¥" : "¥") + Math.abs(v).toFixed(2); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ---------- tabs (dashboard menu) ---------- */
+var tabBtns = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
+function showTab(name){
+  tabBtns.forEach(function(b){
+    if(b.getAttribute("data-tab") === name) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  ["overview","calculator","copy","store","pricing"].forEach(function(t){
+    $("panel-" + t).hidden = (t !== name);
+  });
+  window.scrollTo(0, 0);
+}
+tabBtns.forEach(function(b){
+  b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(el){
+  el.addEventListener("click", function(){ showTab(el.getAttribute("data-goto")); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"), function(el){
+  el.addEventListener("click", function(){
+    $("book-plan").value = el.getAttribute("data-plan");
+    $("book-form").scrollIntoView({behavior:"smooth", block:"start"});
+    $("book-name").focus({preventScroll:true});
+  });
+});
+
+/* ---------- shared state ---------- */
+var benefits = [
+  {en:"Folds flat to save space", short:"folds flat to save space"},
+  {en:"Lightweight and easy to carry", short:"lightweight and easy to carry"},
+  {en:"Durable, water-resistant fabric", short:"made with durable, water-resistant fabric"},
+  {en:"Large capacity for daily essentials", short:"roomy enough for your daily essentials"},
+  {en:"Easy to clean", short:"easy to clean"},
+  {en:"Designed for everyday use", short:"designed for everyday use"},
+  {en:"Adjustable straps for a comfortable fit", short:"with adjustable straps for a comfortable fit"},
+  {en:"Compact when not in use", short:"compact when not in use"}
+];
+var selectedBenefits = [0,1,3];
+var variant = 0;
+var theme = "#8a6d2f";
+var themes = ["#8a6d2f","#0b6e5d","#1d4ed8","#b23a1d","#6d28d9","#111827","#be185d"];
+
+function activeBenefits(){
+  var list = selectedBenefits.map(function(i){ return benefits[i]; });
+  var custom = $("custom-benefit").value.trim();
+  if(custom) list.push({en: custom.charAt(0).toUpperCase() + custom.slice(1), short: custom});
+  return list;
+}
+
+/* ---------- calculator ---------- */
+function compute(adOverride){
+  var fx = Math.max(parseFloat($("fx").value) || 7.2, 0.01);
+  var price = num("price");
+  var goodsUsd = (num("cost") + num("ship") + num("pack")) / fx;
+  var r = pct("ret"), tariff = pct("tariff"), feePct = pct("fee-pct");
+  var feeFix = num("fee-fix");
+  var ad = (typeof adOverride === "number") ? adOverride : num("ad");
+  var keptRevenue = price * (1 - r);
+  var refundLoss = price * r;
+  var fees = price * feePct + feeFix;
+  var tax = keptRevenue * tariff;
+  var profitBeforeAds = keptRevenue - fees - tax - goodsUsd;
+  var profit = profitBeforeAds - ad;
+  var coeff = (1 - r) * (1 - tariff) - feePct;
+  return {fx:fx, price:price, goodsUsd:goodsUsd, refundLoss:refundLoss, fees:fees,
+    tax:tax, ad:ad, profit:profit, margin: price > 0 ? profit / price : 0,
+    maxAd: profitBeforeAds,
+    beRoas: profitBeforeAds > 0 ? price / profitBeforeAds : null,
+    bePrice: coeff > 0 ? (feeFix + goodsUsd + ad) / coeff : null};
+}
+
+function renderCalc(){
+  var c = compute();
+  var big = $("r-profit");
+  big.textContent = usd(c.profit);
+  big.className = "big" + (c.profit < 0 ? " neg" : "");
+  $("r-profit-cny").textContent = "约 " + cny(c.profit * c.fx) + " / 单 · 按 1 美元 = ¥" + c.fx.toFixed(2) + " 折算";
+  var v = $("r-verdict");
+  if(c.price <= 0){ v.textContent = "请填写售价"; }
+  else if(c.profit < 0){ v.textContent = "⚠ 按当前假设预计亏损，先调整定价或成本"; }
+  else if(c.margin < 0.1){ v.textContent = "利润较薄，广告或退货稍有波动就可能亏"; }
+  else if(c.margin < 0.2){ v.textContent = "可以小批量测试，盯紧广告与退货数据"; }
+  else { v.textContent = "利润空间较健康，值得小批量验证"; }
+
+  $("r-margin").textContent = (c.margin * 100).toFixed(1) + "%";
+  $("r-be-price").textContent = c.bePrice === null ? "无法保本" : usd(c.bePrice);
+  $("r-max-ad").textContent = c.maxAd > 0 ? usd(c.maxAd) : "$0（无空间）";
+  if(c.beRoas === null){
+    $("r-be-roas").textContent = "—";
+    $("r-roas-note").textContent = "不投广告也亏，任何 ROAS 都无法保本";
+  } else {
+    $("r-be-roas").textContent = c.beRoas.toFixed(2) + "×";
+    var cur = c.ad > 0 ? "你当前 ROAS 约 " + (c.price / c.ad).toFixed(2) + "×；" : "";
+    $("r-roas-note").textContent = cur + "广告带来的销售额至少要是广告费的 " + c.beRoas.toFixed(2) + " 倍才不亏";
+  }
+
+  var rows = [
+    ["售价收入", c.price, ""],
+    ["退货退款（预期）", -c.refundLoss, "cost"],
+    ["货品+运费+包装", -c.goodsUsd, "cost"],
+    ["支付/平台手续费", -c.fees, "fee"],
+    ["关税/税费（预期）", -c.tax, "fee"],
+    ["广告成本", -c.ad, "cost"],
+    ["预计利润", c.profit, c.profit < 0 ? "cost" : ""]
+  ];
+  var max = Math.max(c.price, 0.01);
+  $("breakdown").innerHTML = rows.map(function(row){
+    var w = Math.min(Math.abs(row[1]) / max * 100, 100);
+    return '<div class="brow"><span>' + row[0] + '</span>' +
+      '<span class="bar"><i class="' + row[2] + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
+      '<span class="amt">' + usd(row[1]) + '</span></div>';
+  }).join("");
+
+  $("sens-body").innerHTML = [0,5,10,15,20,30].map(function(a){
+    var s = compute(a);
+    var cls = s.profit >= 0 ? "pos" : "neg2";
+    return "<tr><td>" + usd(a) + "</td><td class=\"" + cls + "\">" + usd(s.profit) +
+      "</td><td>" + (s.margin * 100).toFixed(1) + "%</td></tr>";
+  }).join("");
+}
+
+/* ---------- copy generator ---------- */
+var catTags = {
+  travel:"#travelessentials #packingtips #traveltips",
+  home:"#homefinds #homegadgets #organizedhome",
+  beauty:"#beautyfinds #skincareroutine #selfcare",
+  fitness:"#fitnessgear #workoutessentials #gymbag",
+  pet:"#petfinds #petessentials #dogmom",
+  gadget:"#gadgetfinds #techgadgets #musthaves",
+  fashion:"#stylefinds #ootd #accessories"
+};
+var hooks = {
+  friendly:["Packing just got a whole lot easier.","Small upgrade, big difference.","Your everyday carry, sorted.","Made my routine so much simpler."],
+  direct:["Stop overpaying for the basics.","This is the upgrade you actually need.","Sold on features, priced to move.","Grab yours before the next restock."],
+  premium:["Thoughtfully designed, beautifully simple.","Quality you can feel in every detail.","Elevate the everyday.","Crafted for people who notice details."]
+};
+function pick(arr, offset){ return arr[(variant + offset) % arr.length]; }
+
+function generateCopy(){
+  var name = $("p-name-en").value.trim() || "Your Product";
+  var price = num("price");
+  var priceStr = price > 0 ? "$" + price.toFixed(2) : "";
+  var tone = $("tone").value;
+  var tags = catTags[$("category").value] || "";
+  var bens = activeBenefits();
+  var b1 = bens[0] ? bens[0].short : "designed for everyday use";
+  var b2 = bens[1] ? bens[1].short : b1;
+  var hook = pick(hooks[tone], 0), hook2 = pick(hooks[tone], 1);
+  var bulletList = bens.map(function(b){ return "• " + b.en; }).join("\n");
+
+  var cards = [
+    {plat:"YouTube Shorts", title:"Shorts 标题 + 简介", text:
+      hook + " Meet the " + name + " 👀\n\n" +
+      "It " + b1 + " and is " + b2 + ".\n" + bulletList + "\n\n" +
+      (priceStr ? "Now " + priceStr + " — link in bio to shop.\n" : "Link in bio to shop.\n") +
+      tags + " #shorts"},
+    {plat:"TikTok", title:"TikTok 文案", text:
+      hook2 + " ✨ The " + name + " " + b1 + ", and honestly it just works.\n" +
+      (priceStr ? priceStr + " at the link in bio 🔗\n" : "Link in bio 🔗\n") +
+      tags + " #tiktokmademebuyit"},
+    {plat:"X (Twitter)", title:"X 帖子", text:
+      hook + " The " + name + " " + b1 + " — " + b2 + "." +
+      (priceStr ? " " + priceStr + "." : "") + " Shop via the link in bio."},
+    {plat:"Pinterest", title:"Pinterest 标题 + 描述", text:
+      name + " — " + hook + "\n\n" +
+      "Looking for something that " + b1 + "? This pick is " + b2 + ".\n" +
+      bulletList + "\n\n" +
+      (priceStr ? "Shop now for " + priceStr + ". " : "Shop now. ") +
+      "Save this pin for later 📌 " + tags}
+  ];
+
+  $("copy-grid").innerHTML = cards.map(function(card, i){
+    var count = card.plat.indexOf("X") === 0
+      ? '<span class="charcount">' + card.text.length + ' / 280 字符</span>' : "<span></span>";
+    return '<article class="card copy-card"><header><h3>' + esc(card.title) + '</h3>' +
+      '<span class="plat-tag">' + esc(card.plat) + '</span></header>' +
+      '<div class="copy-text" id="copy-text-' + i + '">' + esc(card.text) + '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">' + count +
+      '<button class="btn secondary" type="button" data-copy="' + i + '">复制文案</button></div></article>';
+  }).join("");
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      copyText($("copy-text-" + btn.getAttribute("data-copy")).textContent, btn, "已复制 ✓");
+    });
+  });
+  checkClaims(name);
+}
+
+var riskyWords = ["best","#1","number one","guaranteed","cure","miracle","fda","licensed","official","100%","clinically","doctor recommended","weight loss"];
+function checkClaims(name){
+  var hay = (name + " " + $("custom-benefit").value).toLowerCase();
+  var hits = riskyWords.filter(function(w){ return hay.indexOf(w) !== -1; });
+  var box = $("claim-warn");
+  if(hits.length){
+    box.className = "warnbox show";
+    box.innerHTML = "<strong>合规提醒：</strong>你的输入包含「" + esc(hits.join("、")) +
+      "」等高风险表述。没有检测报告、授权文件或真实数据支撑时，这类说法可能违反平台广告政策甚至当地法规，建议删除或改为可验证的描述。";
+  } else { box.className = "warnbox"; box.innerHTML = ""; }
+}
+
+function copyText(text, btn, doneLabel){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  function done(){
+    if(!btn) return;
+    var old = btn.textContent;
+    btn.textContent = doneLabel;
+    setTimeout(function(){ btn.textContent = old; }, 1600);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); done(); });
+  } else { fallback(); done(); }
+}
+
+/* ---------- store preview & export ---------- */
+function renderStore(){
+  var store = $("store-name").value.trim() || "Your Store";
+  var product = $("p-name-en").value.trim() || "Your Product";
+  var price = num("price"), was = num("compare-at");
+  $("pv-store").textContent = store;
+  $("pv-product").textContent = product;
+  $("pv-visual-name").textContent = product;
+  $("pv-tagline").textContent = $("tagline").value.trim();
+  $("pv-price").textContent = price > 0 ? "$" + price.toFixed(2) : "$—";
+  var showWas = was > price && price > 0;
+  $("pv-was").style.display = showWas ? "" : "none";
+  $("pv-off").style.display = showWas ? "" : "none";
+  if(showWas){
+    $("pv-was").textContent = "$" + was.toFixed(2);
+    $("pv-off").textContent = "Save " + Math.round((1 - price / was) * 100) + "%";
+  }
+  $("pv-benefits").innerHTML = activeBenefits().map(function(b){
+    return "<li>" + esc(b.en) + "</li>"; }).join("");
+  $("pv-ship").textContent = $("ship-days").value.trim();
+  $("pv-returns").textContent = $("returns-text").value.trim();
+  $("pv-visual").style.background = "linear-gradient(140deg," + theme + ",#171410)";
+  $("pv-buy").style.background = theme;
+}
+
+function storeHtml(){
+  var store = esc($("store-name").value.trim() || "Your Store");
+  var product = esc($("p-name-en").value.trim() || "Your Product");
+  var tagline = esc($("tagline").value.trim());
+  var price = num("price"), was = num("compare-at");
+  var bens = activeBenefits().map(function(b){ return "<li>" + esc(b.en) + "</li>"; }).join("");
+  var wasHtml = (was > price && price > 0)
+    ? ' <s style="color:#8aa0ab">$' + was.toFixed(2) + "</s>" : "";
+  return "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n" +
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+    "<title>" + product + " — " + store + "</title>\n" +
+    "<style>body{font-family:-apple-system,'Segoe UI',sans-serif;margin:0;color:#16242e}" +
+    "header{padding:18px 24px;border-bottom:1px solid #e6ecef;font-weight:800}" +
+    "main{max-width:960px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:1fr 1fr;gap:32px}" +
+    "@media(max-width:700px){main{grid-template-columns:1fr}}" +
+    ".visual{border-radius:16px;min-height:280px;display:grid;place-items:center;color:#fff;text-align:center;padding:24px;background:linear-gradient(140deg," + theme + ",#171410)}" +
+    ".price{font-size:2rem;font-weight:800}button{width:100%;padding:16px;border:0;border-radius:12px;color:#fff;font-weight:800;font-size:1rem;background:" + theme + "}" +
+    ".meta{color:#5b6d78;font-size:.9rem}footer{padding:24px;color:#5b6d78;border-top:1px solid #e6ecef;font-size:.9rem}</style>\n</head>\n<body>\n" +
+    "<header>" + store + "</header>\n<main>\n" +
+    "<div class=\"visual\"><div><h2>" + product + "</h2><p>Replace with your product photo</p></div></div>\n" +
+    "<div><h1>" + product + "</h1><p>" + tagline + "</p>" +
+    "<p class=\"price\">$" + price.toFixed(2) + wasHtml + "</p><ul>" + bens + "</ul>" +
+    "<button>Add to Cart</button>" +
+    "<p class=\"meta\">" + esc($("ship-days").value.trim()) + " · " + esc($("returns-text").value.trim()) + "</p></div>\n" +
+    "</main>\n<footer>" + store + " — add your contact email, shipping and returns policy here before taking orders.</footer>\n</body>\n</html>";
+}
+
+/* ---------- wiring ---------- */
+["cost","ship","pack","fx","price","ad","ret","tariff","fee-pct","fee-fix"].forEach(function(id){
+  $(id).addEventListener("input", renderCalc);
+});
+["p-name-en","store-name","tagline","compare-at","ship-days","returns-text"].forEach(function(id){
+  $(id).addEventListener("input", renderStore);
+});
+$("price").addEventListener("input", renderStore);
+$("p-name-en").addEventListener("input", function(){ checkClaims($("p-name-en").value); });
+
+var chipsBox = $("benefit-chips");
+chipsBox.innerHTML = benefits.map(function(b, i){
+  return '<button type="button" class="chip" data-benefit="' + i + '" aria-pressed="' +
+    (selectedBenefits.indexOf(i) !== -1) + '">' + esc(b.en) + "</button>";
+}).join("");
+Array.prototype.forEach.call(chipsBox.querySelectorAll(".chip"), function(chip){
+  chip.addEventListener("click", function(){
+    var i = parseInt(chip.getAttribute("data-benefit"), 10);
+    var at = selectedBenefits.indexOf(i);
+    if(at === -1) selectedBenefits.push(i); else selectedBenefits.splice(at, 1);
+    chip.setAttribute("aria-pressed", at === -1 ? "true" : "false");
+    renderStore();
+  });
+});
+$("custom-benefit").addEventListener("input", renderStore);
+
+var themeRow = $("theme-row");
+themeRow.innerHTML = themes.map(function(t){
+  return '<button type="button" class="swatch" data-theme="' + t + '" aria-label="主题色 ' + t +
+    '" aria-pressed="' + (t === theme) + '" style="background:' + t + '"></button>';
+}).join("");
+Array.prototype.forEach.call(themeRow.querySelectorAll(".swatch"), function(sw){
+  sw.addEventListener("click", function(){
+    theme = sw.getAttribute("data-theme");
+    Array.prototype.forEach.call(themeRow.querySelectorAll(".swatch"), function(s){
+      s.setAttribute("aria-pressed", s === sw ? "true" : "false");
+    });
+    renderStore();
+  });
+});
+
+$("gen-copy").addEventListener("click", generateCopy);
+$("regen-copy").addEventListener("click", function(){ variant++; generateCopy(); });
+$("category").addEventListener("change", generateCopy);
+$("tone").addEventListener("change", generateCopy);
+
+$("download-store").addEventListener("click", function(){
+  var blob = new Blob([storeHtml()], {type:"text/html"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "storefront.html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  $("store-feedback").textContent = "已导出 storefront.html，上传到你的服务器后记得换上真实商品图并接入支付。";
+});
+$("copy-store").addEventListener("click", function(){
+  copyText(storeHtml(), this, "已复制 ✓");
+  $("store-feedback").textContent = "HTML 代码已复制，可粘贴到你的建站工具中。";
+});
+$("pv-buy").addEventListener("click", function(){
+  $("store-feedback").textContent = "这是演示店铺的预览按钮，不会产生真实订单。导出 HTML 后需自行接入支付。";
+});
+
+$("book-copy").addEventListener("click", function(){
+  var lines = [
+    "【AION 套餐预约咨询】",
+    "套餐：" + $("book-plan").value,
+    "称呼：" + ($("book-name").value.trim() || "（未填）"),
+    "联系方式：" + ($("book-contact").value.trim() || "（未填）")
+  ];
+  if($("book-link").value.trim()) lines.push("商品链接：" + $("book-link").value.trim());
+  if($("book-note").value.trim()) lines.push("想问的问题：" + $("book-note").value.trim());
+  copyText(lines.join("\n"), this, "已复制 ✓");
+  $("book-feedback").textContent = "预约内容已复制，粘贴发送给 AION 客服即可。本页没有上传你的填写内容。";
+});
+
+renderCalc();
+renderStore();
+generateCopy();
+})();
+</script>
+</body>
+</html>

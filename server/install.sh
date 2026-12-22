@@ -13,6 +13,7 @@ Restart=always
 WantedBy=multi-user.target
 UNIT
 systemctl daemon-reload
-systemctl enable --now aion
+systemctl enable aion
+systemctl restart aion
 sleep 2
 curl -s http://127.0.0.1:8080/health

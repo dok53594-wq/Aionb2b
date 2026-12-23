@@ -943,10 +943,7 @@ function storeHtml(){
     "<p class=\"price\">$" + price.toFixed(2) + wasHtml + "</p><ul>" + bens + "</ul>" +
     "<button>Add to Cart</button>" +
     "<p class=\"meta\">" + esc($("ship-days").value.trim()) + " · " + esc($("returns-text").value.trim()) + "</p></div>\n" +
-    "</main>\n<footer>" + store + " — add your contact email, shipping and returns policy here before taking orders.</footer>\n<section id="aion-advisor"><div class="hd">卖家参谋 · 出海风向</div><div class="judge">最终判断由卖家本人作出。以下为参考信息（DEMO·实时采集连接前）</div><div class="row"><b>关税·认证变化</b> — 美国小额免税取消后 DDP 成为必需，报价时先算清关税。</div><div class="row"><b>运费·汇率</b> — 运费与汇率急变时先重算利润，再决定售价。</div><div class="row"><b>竞品动态</b> — 同类商品在海外平台的价格与爆款动向，每日更新（连接前为示例）。</div><div class="row"><b>平台政策</b> — TikTok Shop·YouTube Shorts 政策变化会影响流量，先看再投。</div><div class="row"><b>选品提示</b> — Product Radar GO 商品先到先得，每件限 3–5 名。</div></section><button id="aion-ai" onclick="var c=document.getElementById('aion-chat');c.style.display=c.style.display=='block'?'none':'block'">AI 顾问</button><div id="aion-chat"><div class="hd">AI 顾问</div><div class="bd">您好，我是 AION AI 顾问。免费诊断、套餐、选品都可以问我。（实时 AI 连接前为示例回复）</div></div><script>
-function aionJump(id){var e=document.getElementById(id);if(e){e.scrollIntoView({behavior:'smooth'});e.style.outline='4px solid #c9a24b';setTimeout(function(){e.style.outline=''},1600);}}
-document.querySelectorAll('p').forEach(function(p){if(p.textContent.length>180&&!p.dataset.ex){p.dataset.ex=1;var b=document.createElement('button');b.className='explain-btn';b.textContent='ⓘ 说明';p.style.display='none';b.onclick=function(){p.style.display=p.style.display=='none'?'block':'none'};p.parentNode.insertBefore(b,p);}});
-</script></body>\n</html>";
+    "</main>\n<footer>" + store + " — add your contact email, shipping and returns policy here before taking orders.</footer>\n</body>\n</html>";
 }
 
 /* ---------- wiring ---------- */
@@ -1029,6 +1026,10 @@ renderCalc();
 renderStore();
 generateCopy();
 })();
+</script>
+<section id="aion-advisor"><div class="hd">卖家参谋 · 出海风向</div><div class="judge">最终判断由卖家本人作出。以下为参考信息（DEMO·实时采集连接前）</div><div class="row"><b>关税·认证变化</b> — 美国小额免税取消后 DDP 成为必需，报价时先算清关税。</div><div class="row"><b>运费·汇率</b> — 运费与汇率急变时先重算利润，再决定售价。</div><div class="row"><b>竞品动态</b> — 同类商品在海外平台的价格与爆款动向，每日更新（连接前为示例）。</div><div class="row"><b>平台政策</b> — TikTok Shop·YouTube Shorts 政策变化会影响流量，先看再投。</div><div class="row"><b>选品提示</b> — Product Radar GO 商品先到先得，每件限 3–5 名。</div></section><button id="aion-ai" onclick="var c=document.getElementById('aion-chat');c.style.display=c.style.display=='block'?'none':'block'">AI 顾问</button><div id="aion-chat"><div class="hd">AI 顾问</div><div class="bd">您好，我是 AION AI 顾问。免费诊断、套餐、选品都可以问我。（实时 AI 连接前为示例回复）</div></div><script>
+function aionJump(id){if(id.indexOf('panel-')===0){var t=id.slice(6);if(typeof goTab==='function')goTab(t);else if(typeof showTab==='function')showTab(t);}var e=document.getElementById(id);if(e){e.scrollIntoView({behavior:'smooth'});e.style.outline='4px solid #c9a24b';setTimeout(function(){e.style.outline=''},1600);}}
+document.querySelectorAll('p').forEach(function(p){if(p.textContent.length>180&&!p.dataset.ex){p.dataset.ex=1;var b=document.createElement('button');b.className='explain-btn';b.textContent='ⓘ 说明';p.style.display='none';b.onclick=function(){p.style.display=p.style.display=='none'?'block':'none'};p.parentNode.insertBefore(b,p);}});
 </script>
 </body>
 </html>

@@ -275,7 +275,7 @@ button,.btn{box-shadow:inset 0 2px 5px #ffffff66,inset 0 -6px 10px #00000044,0 6
 @media(max-width:760px){#aion-quick button{flex-basis:76px;font-size:13px}}
 </style>
 </head>
-<body><div id="aion-quick"><button class="" onclick="aionJump('panel-home')">오늘처리</button><button class="" onclick="aionJump('panel-calc')">마진계산</button><button class="" onclick="aionJump('panel-video')">숏폼제작</button><button class="" onclick="aionJump('panel-store')">단독몰</button><button class="" onclick="aionJump('panel-pricing')">요금제</button><button class="gold" onclick="aionJump('aion-advisor')">셀러참모<span class="bdg">5</span></button></div>
+<body><div id="aion-quick"><button class="" onclick="aionJump('panel-home')">오늘처리</button><button class="" onclick="aionJump('panel-calc')">마진계산</button><button class="" onclick="aionJump('panel-video')">숏폼제작</button><button class="" onclick="aionJump('panel-store')">단독몰</button><button class="" onclick="aionJump('panel-price')">요금제</button><button class="gold" onclick="aionJump('aion-advisor')">셀러참모<span class="bdg">5</span></button></div>
 <div class="layout">
 <aside>
   <div class="side-brand">
@@ -1041,10 +1041,7 @@ function storeHtml(){
   'we will contact you to re-confirm the terms or adjust the schedule.</p>\n' +
   '</main>\n' +
   '<footer style="border-top:1px solid #E7DFD2;padding:18px;text-align:center;font-size:13px;color:#6F6A63">' +
-  esc(brand) + ' · Powered by AION</footer>\n<section id="aion-advisor"><div class="hd">셀러 참모 · 해외판매 바람</div><div class="judge">최종 판단은 셀러 본인이 합니다. 아래는 참고 정보입니다 (DEMO·실시간 수집 연결 전)</div><div class="row"><b>관세·인증 변화</b> — 미국 소액면세 폐지 후 DDP가 필수가 됐어요. 견적 전에 관세부터 계산하세요.</div><div class="row"><b>운임·환율</b> — 운임·환율이 급변하면 마진부터 다시 계산하고 판매가를 정하세요.</div><div class="row"><b>경쟁업체 동향</b> — 같은 상품의 해외 플랫폼 가격·바이럴 동향을 매일 알려드립니다 (연결 전 예시).</div><div class="row"><b>플랫폼 정책</b> — TikTok Shop·YouTube Shorts 정책 변화는 트래픽에 바로 영향 줍니다.</div><div class="row"><b>선정 팁</b> — Product Radar GO 상품은 선착순 3–5명 슬롯 제한이 있어요.</div></section><button id="aion-ai" onclick="var c=document.getElementById('aion-chat');c.style.display=c.style.display=='block'?'none':'block'">AI 상담</button><div id="aion-chat"><div class="hd">AI 상담</div><div class="bd">안녕하세요, AION AI 상담입니다. 무료 진단·요금제·상품 선정을 물어보세요. (실시간 AI 연결 전 예시 답변)</div></div><script>
-function aionJump(id){var e=document.getElementById(id);if(e){e.scrollIntoView({behavior:'smooth'});e.style.outline='4px solid #c9a24b';setTimeout(function(){e.style.outline=''},1600);}}
-document.querySelectorAll('p').forEach(function(p){if(p.textContent.length>180&&!p.dataset.ex){p.dataset.ex=1;var b=document.createElement('button');b.className='explain-btn';b.textContent='ⓘ 설명';p.style.display='none';b.onclick=function(){p.style.display=p.style.display=='none'?'block':'none'};p.parentNode.insertBefore(b,p);}});
-</script></body>\n</html>';
+  esc(brand) + ' · Powered by AION</footer>\n</body>\n</html>';
 }
 function renderStore(){
   $("store-frame").srcdoc = storeHtml();
@@ -1205,6 +1202,10 @@ renderCopyKit();
 renderStore();
 renderApplyPrice();
 goTab("home");
+</script>
+<section id="aion-advisor"><div class="hd">셀러 참모 · 해외판매 바람</div><div class="judge">최종 판단은 셀러 본인이 합니다. 아래는 참고 정보입니다 (DEMO·실시간 수집 연결 전)</div><div class="row"><b>관세·인증 변화</b> — 미국 소액면세 폐지 후 DDP가 필수가 됐어요. 견적 전에 관세부터 계산하세요.</div><div class="row"><b>운임·환율</b> — 운임·환율이 급변하면 마진부터 다시 계산하고 판매가를 정하세요.</div><div class="row"><b>경쟁업체 동향</b> — 같은 상품의 해외 플랫폼 가격·바이럴 동향을 매일 알려드립니다 (연결 전 예시).</div><div class="row"><b>플랫폼 정책</b> — TikTok Shop·YouTube Shorts 정책 변화는 트래픽에 바로 영향 줍니다.</div><div class="row"><b>선정 팁</b> — Product Radar GO 상품은 선착순 3–5명 슬롯 제한이 있어요.</div></section><button id="aion-ai" onclick="var c=document.getElementById('aion-chat');c.style.display=c.style.display=='block'?'none':'block'">AI 상담</button><div id="aion-chat"><div class="hd">AI 상담</div><div class="bd">안녕하세요, AION AI 상담입니다. 무료 진단·요금제·상품 선정을 물어보세요. (실시간 AI 연결 전 예시 답변)</div></div><script>
+function aionJump(id){if(id.indexOf('panel-')===0){var t=id.slice(6);if(typeof goTab==='function')goTab(t);else if(typeof showTab==='function')showTab(t);}var e=document.getElementById(id);if(e){e.scrollIntoView({behavior:'smooth'});e.style.outline='4px solid #c9a24b';setTimeout(function(){e.style.outline=''},1600);}}
+document.querySelectorAll('p').forEach(function(p){if(p.textContent.length>180&&!p.dataset.ex){p.dataset.ex=1;var b=document.createElement('button');b.className='explain-btn';b.textContent='ⓘ 설명';p.style.display='none';b.onclick=function(){p.style.display=p.style.display=='none'?'block':'none'};p.parentNode.insertBefore(b,p);}});
 </script>
 </body>
 </html>

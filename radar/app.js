@@ -87,6 +87,11 @@
   // ---- i18n static chrome ------------------------------------------------
   function applyChrome() {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang;
+    document.title = state.lang === "zh" ? "AION 选品雷达 — 跨境电商选品看板" : (state.lang === "en" ? "AION Product Radar — unified v1" : "AION Product Radar — 통합 v1 (24/7 · 50:50 · 초고속)");
+    var fb = $("footBrand");
+    if (fb) fb.textContent = state.lang === "zh" ? "AION 选品雷达 统一 v1 · 静态轻量界面 + JSON API" : (state.lang === "en" ? "AION Product Radar unified v1 · lightweight static UI + JSON API" : "AION Product Radar unified v1 · 정적 경량 UI + JSON API");
+    var fs = $("footSrc");
+    if (fs) fs.textContent = state.lang === "zh" ? "采集来源：淘宝 · 1688（不含小红书） · LINK IN BIO 原则" : (state.lang === "en" ? "Sources: Taobao · 1688 (no Xiaohongshu) · LINK IN BIO rule" : "수집 출처: 타오바오·1688 (샤오홍슈 제외) · LINK IN BIO 원칙");
     var h1 = document.querySelector(".topbar h1"); if (h1) h1.textContent = t("heading");
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");

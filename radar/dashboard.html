@@ -363,7 +363,8 @@ footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--faint)}
 </section>
 <script>
 (function(){
-  var ALL_ITEMS = ITEMS.slice();
+  var ALL_ITEMS = null;
+  function allItems(){ if(!ALL_ITEMS) ALL_ITEMS = ITEMS.slice(); return ALL_ITEMS; }
   function marginOf(p){ return (p.engine && typeof p.engine.net_margin_usd === 'number') ? p.engine.net_margin_usd
     : (typeof p.net_margin_usd === 'number' ? p.net_margin_usd : null); }
   document.querySelectorAll('[data-margin-band]').forEach(function(btn){
@@ -371,7 +372,7 @@ footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--faint)}
       document.querySelectorAll('[data-margin-band]').forEach(function(b){b.classList.remove('active')});
       btn.classList.add('active');
       var band = btn.getAttribute('data-margin-band');
-      ITEMS = ALL_ITEMS.filter(function(p){
+      ITEMS = allItems().filter(function(p){
         var m = marginOf(p);
         if (band === 'ALL') return true;
         if (band === 'none') return m === null;
@@ -382,7 +383,7 @@ footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--faint)}
   });
   document.getElementById('sortMarginBtn').addEventListener('click', function(){
     var byMargin = function(a,b){ return (marginOf(b) ?? -9999) - (marginOf(a) ?? -9999); };
-    ALL_ITEMS.sort(byMargin); ITEMS.sort(byMargin); render();
+    allItems().sort(byMargin); ITEMS.sort(byMargin); render();
   });
   function ddp(w){ if(!w||w<=0) return 15; if(w<=0.3) return 12; if(w<=0.5) return 14;
     if(w<=1) return 18; if(w<=1.5) return 24; if(w<=2) return 30; return 38; }
@@ -414,7 +415,7 @@ footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--faint)}
         : ('순마진 $' + margin.toFixed(2) + ' (원가 $' + costUsd.toFixed(2) + ' + DDP $' + d +
            ' + 관세 $' + duty.toFixed(2) + ', 권장가 해외 중앙값 90% $' + price.toFixed(2) + ')') ],
       margin_table: {}, detail_images: [], sku_options: [], specs: {} };
-    ALL_ITEMS.unshift(item); ITEMS = ALL_ITEMS.slice();
+    allItems().unshift(item); ITEMS = allItems().slice();
     document.querySelectorAll('[data-margin-band]').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-margin-band')==='ALL'); });
     render();
@@ -471,7 +472,7 @@ footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--faint)}
       var thumb = card.querySelector('.thumb[data-rank]');
       var rank = thumb ? Number(thumb.getAttribute('data-rank')) : null;
       var p = ITEMS.find(function(x){ return Number(x.rank) === rank; }) ||
-              ALL_ITEMS.find(function(x){ return Number(x.rank) === rank; });
+              allItems().find(function(x){ return Number(x.rank) === rank; });
       var h = card.querySelector('h3.title');
       if (p && h) { h.textContent = titleFor(p, lang); h.title = titleFor(p, lang); }
       var sub = card.querySelector('.title-zh');
@@ -536,7 +537,7 @@ footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--faint)}
       btn.addEventListener('click',function(){
         var rank=Number(thumb.getAttribute('data-rank'));
         var p=ITEMS.find(function(x){return Number(x.rank)===rank})||
-              ALL_ITEMS.find(function(x){return Number(x.rank)===rank});
+              allItems().find(function(x){return Number(x.rank)===rank});
         launchFlow(p);
       });
       actions.appendChild(btn);

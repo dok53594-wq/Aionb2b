@@ -1459,7 +1459,7 @@ function catalog1688Card(){
 /* 목적국 데이터: 확인된 세율은 est:false, 나머지는 추정치로 표시한다. */
 var DESTS = {
 JP:{ko:"일본",zh:"日本",en:"Japan",region:"asia",vat:0.10,duty8512:0,duty8531:0,clear:15,freightKg:4.8,note:"MFN 0% (RCEP)",est:false},
-KR:{ko:"한국",zh:"韩国",en:"South Korea",region:"asia",vat:0.10,duty8512:0.08,duty8531:0.08,clear:15,freightKg:4.5,note:"MFN 8% · 0% with China–Korea FTA CoO",est:false},
+KR:{ko:"한국",zh:"韩国",en:"South Korea",region:"asia",vat:0.10,duty8512:0.08,duty8531:0.08,clear:15,freightKg:4.5,note:"MFN 8% (planning) · 0% with China–Korea FTA CoO",est:false},
 TW:{ko:"대만",zh:"台湾",en:"Taiwan",region:"asia",vat:0.05,duty8512:0.05,duty8531:0.05,clear:15,freightKg:4.8,note:"",est:true},
 HK:{ko:"홍콩",zh:"香港",en:"Hong Kong",region:"asia",vat:0,duty8512:0,duty8531:0,clear:10,freightKg:4.0,note:"Free port · no VAT",est:true},
 SG:{ko:"싱가포르",zh:"新加坡",en:"Singapore",region:"asia",vat:0.09,duty8512:0,duty8531:0,clear:15,freightKg:5.5,note:"GST 9% · duty-free",est:true},
@@ -1478,37 +1478,37 @@ NP:{ko:"네팔",zh:"尼泊尔",en:"Nepal",region:"asia",vat:0.13,duty8512:0.15,d
 MN:{ko:"몽골",zh:"蒙古",en:"Mongolia",region:"asia",vat:0.10,duty8512:0.05,duty8531:0.05,clear:25,freightKg:6.0,note:"",est:true},
 KZ:{ko:"카자흐스탄",zh:"哈萨克斯坦",en:"Kazakhstan",region:"asia",vat:0.12,duty8512:0.10,duty8531:0.10,clear:30,freightKg:8.0,note:"EAEU common tariff",est:true},
 UZ:{ko:"우즈베키스탄",zh:"乌兹别克斯坦",en:"Uzbekistan",region:"asia",vat:0.12,duty8512:0.10,duty8531:0.10,clear:30,freightKg:8.5,note:"",est:true},
-DE:{ko:"독일/EU",zh:"德国/欧盟",en:"Germany (EU)",region:"europe",vat:0.19,duty8512:0.027,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-FR:{ko:"프랑스/EU",zh:"法国/欧盟",en:"France (EU)",region:"europe",vat:0.20,duty8512:0.027,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-IT:{ko:"이탈리아/EU",zh:"意大利/欧盟",en:"Italy (EU)",region:"europe",vat:0.22,duty8512:0.027,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-ES:{ko:"스페인/EU",zh:"西班牙/欧盟",en:"Spain (EU)",region:"europe",vat:0.21,duty8512:0.027,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-NL:{ko:"네덜란드/EU",zh:"荷兰/欧盟",en:"Netherlands (EU)",region:"europe",vat:0.21,duty8512:0.027,duty8531:0,clear:12,freightKg:7.8,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-BE:{ko:"벨기에/EU",zh:"比利时/欧盟",en:"Belgium (EU)",region:"europe",vat:0.21,duty8512:0.027,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-PL:{ko:"폴란드/EU",zh:"波兰/欧盟",en:"Poland (EU)",region:"europe",vat:0.23,duty8512:0.027,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-SE:{ko:"스웨덴/EU",zh:"瑞典/欧盟",en:"Sweden (EU)",region:"europe",vat:0.25,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-DK:{ko:"덴마크/EU",zh:"丹麦/欧盟",en:"Denmark (EU)",region:"europe",vat:0.25,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-FI:{ko:"핀란드/EU",zh:"芬兰/欧盟",en:"Finland (EU)",region:"europe",vat:0.255,duty8512:0.027,duty8531:0,clear:12,freightKg:8.8,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-AT:{ko:"오스트리아/EU",zh:"奥地利/欧盟",en:"Austria (EU)",region:"europe",vat:0.20,duty8512:0.027,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-IE:{ko:"아일랜드/EU",zh:"爱尔兰/欧盟",en:"Ireland (EU)",region:"europe",vat:0.23,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-PT:{ko:"포르투갈/EU",zh:"葡萄牙/欧盟",en:"Portugal (EU)",region:"europe",vat:0.23,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-GR:{ko:"그리스/EU",zh:"希腊/欧盟",en:"Greece (EU)",region:"europe",vat:0.24,duty8512:0.027,duty8531:0,clear:12,freightKg:8.8,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-CZ:{ko:"체코/EU",zh:"捷克/欧盟",en:"Czechia (EU)",region:"europe",vat:0.21,duty8512:0.027,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-HU:{ko:"헝가리/EU",zh:"匈牙利/欧盟",en:"Hungary (EU)",region:"europe",vat:0.27,duty8512:0.027,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-RO:{ko:"루마니아/EU",zh:"罗马尼亚/欧盟",en:"Romania (EU)",region:"europe",vat:0.19,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-BG:{ko:"불가리아/EU",zh:"保加利亚/欧盟",en:"Bulgaria (EU)",region:"europe",vat:0.20,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-HR:{ko:"크로아티아/EU",zh:"克罗地亚/欧盟",en:"Croatia (EU)",region:"europe",vat:0.25,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-SK:{ko:"슬로바키아/EU",zh:"斯洛伐克/欧盟",en:"Slovakia (EU)",region:"europe",vat:0.23,duty8512:0.027,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-SI:{ko:"슬로베니아/EU",zh:"斯洛文尼亚/欧盟",en:"Slovenia (EU)",region:"europe",vat:0.22,duty8512:0.027,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-LT:{ko:"리투아니아/EU",zh:"立陶宛/欧盟",en:"Lithuania (EU)",region:"europe",vat:0.21,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-LV:{ko:"라트비아/EU",zh:"拉脱维亚/欧盟",en:"Latvia (EU)",region:"europe",vat:0.21,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-EE:{ko:"에스토니아/EU",zh:"爱沙尼亚/欧盟",en:"Estonia (EU)",region:"europe",vat:0.22,duty8512:0.027,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC 8512.20 2.7% · 8531.80 0%",est:false},
-GB:{ko:"영국",zh:"英国",en:"United Kingdom",region:"europe",vat:0.20,duty8512:0.02,duty8531:0,clear:15,freightKg:8.2,note:"UK Global Tariff",est:false},
+DE:{ko:"독일/EU",zh:"德国/欧盟",en:"Germany (EU)",region:"europe",vat:0.19,duty8512:0,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+FR:{ko:"프랑스/EU",zh:"法国/欧盟",en:"France (EU)",region:"europe",vat:0.20,duty8512:0,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+IT:{ko:"이탈리아/EU",zh:"意大利/欧盟",en:"Italy (EU)",region:"europe",vat:0.22,duty8512:0,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+ES:{ko:"스페인/EU",zh:"西班牙/欧盟",en:"Spain (EU)",region:"europe",vat:0.21,duty8512:0,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+NL:{ko:"네덜란드/EU",zh:"荷兰/欧盟",en:"Netherlands (EU)",region:"europe",vat:0.21,duty8512:0,duty8531:0,clear:12,freightKg:7.8,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+BE:{ko:"벨기에/EU",zh:"比利时/欧盟",en:"Belgium (EU)",region:"europe",vat:0.21,duty8512:0,duty8531:0,clear:12,freightKg:8.0,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+PL:{ko:"폴란드/EU",zh:"波兰/欧盟",en:"Poland (EU)",region:"europe",vat:0.23,duty8512:0,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+SE:{ko:"스웨덴/EU",zh:"瑞典/欧盟",en:"Sweden (EU)",region:"europe",vat:0.25,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+DK:{ko:"덴마크/EU",zh:"丹麦/欧盟",en:"Denmark (EU)",region:"europe",vat:0.25,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+FI:{ko:"핀란드/EU",zh:"芬兰/欧盟",en:"Finland (EU)",region:"europe",vat:0.255,duty8512:0,duty8531:0,clear:12,freightKg:8.8,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+AT:{ko:"오스트리아/EU",zh:"奥地利/欧盟",en:"Austria (EU)",region:"europe",vat:0.20,duty8512:0,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+IE:{ko:"아일랜드/EU",zh:"爱尔兰/欧盟",en:"Ireland (EU)",region:"europe",vat:0.23,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+PT:{ko:"포르투갈/EU",zh:"葡萄牙/欧盟",en:"Portugal (EU)",region:"europe",vat:0.23,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+GR:{ko:"그리스/EU",zh:"希腊/欧盟",en:"Greece (EU)",region:"europe",vat:0.24,duty8512:0,duty8531:0,clear:12,freightKg:8.8,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+CZ:{ko:"체코/EU",zh:"捷克/欧盟",en:"Czechia (EU)",region:"europe",vat:0.21,duty8512:0,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+HU:{ko:"헝가리/EU",zh:"匈牙利/欧盟",en:"Hungary (EU)",region:"europe",vat:0.27,duty8512:0,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+RO:{ko:"루마니아/EU",zh:"罗马尼亚/欧盟",en:"Romania (EU)",region:"europe",vat:0.19,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+BG:{ko:"불가리아/EU",zh:"保加利亚/欧盟",en:"Bulgaria (EU)",region:"europe",vat:0.20,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+HR:{ko:"크로아티아/EU",zh:"克罗地亚/欧盟",en:"Croatia (EU)",region:"europe",vat:0.25,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+SK:{ko:"슬로바키아/EU",zh:"斯洛伐克/欧盟",en:"Slovakia (EU)",region:"europe",vat:0.23,duty8512:0,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+SI:{ko:"슬로베니아/EU",zh:"斯洛文尼亚/欧盟",en:"Slovenia (EU)",region:"europe",vat:0.22,duty8512:0,duty8531:0,clear:12,freightKg:8.2,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+LT:{ko:"리투아니아/EU",zh:"立陶宛/欧盟",en:"Lithuania (EU)",region:"europe",vat:0.21,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+LV:{ko:"라트비아/EU",zh:"拉脱维亚/欧盟",en:"Latvia (EU)",region:"europe",vat:0.21,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+EE:{ko:"에스토니아/EU",zh:"爱沙尼亚/欧盟",en:"Estonia (EU)",region:"europe",vat:0.22,duty8512:0,duty8531:0,clear:12,freightKg:8.5,note:"EU TARIC — planning 0% on HS 8479.89 / 8428.90 / 7308.30 · confirm on proforma",est:false},
+GB:{ko:"영국",zh:"英国",en:"United Kingdom",region:"europe",vat:0.20,duty8512:0,duty8531:0,clear:15,freightKg:8.2,note:"UK Global Tariff — planning 0% · confirm on proforma",est:false},
 CH:{ko:"스위스",zh:"瑞士",en:"Switzerland",region:"europe",vat:0.081,duty8512:0,duty8531:0,clear:20,freightKg:8.5,note:"Industrial goods duty-free since 2024",est:true},
 NO:{ko:"노르웨이",zh:"挪威",en:"Norway",region:"europe",vat:0.25,duty8512:0,duty8531:0,clear:20,freightKg:8.8,note:"",est:true},
 TR:{ko:"튀르키예",zh:"土耳其",en:"Türkiye",region:"europe",vat:0.20,duty8512:0.10,duty8531:0.10,clear:25,freightKg:8.0,note:"Additional customs duty may apply to China origin",est:true},
 UA:{ko:"우크라이나",zh:"乌克兰",en:"Ukraine",region:"europe",vat:0.20,duty8512:0.05,duty8531:0.05,clear:30,freightKg:9.5,note:"",est:true},
 RS:{ko:"세르비아",zh:"塞尔维亚",en:"Serbia",region:"europe",vat:0.20,duty8512:0.05,duty8531:0.05,clear:25,freightKg:8.8,note:"China–Serbia FTA may cut duty",est:true},
-US:{ko:"미국",zh:"美国",en:"United States",region:"north_america",vat:0,duty8512:0.40,duty8531:0.20,clear:25,freightKg:12.5,note:"40.0% HS 8512.20 (2.5% MFN + 25% Section 301 List 3 + 12.5% Section 301 2026) · 20.0% HS 8531.80 (MFN Free + 7.5% Section 301 List 4A + 12.5% Section 301 2026) · MPF 0.3464% · air $12.50/kg, min $39",est:false},
+US:{ko:"미국",zh:"美国",en:"United States",region:"north_america",vat:0,duty8512:0.025,duty8531:0,clear:25,freightKg:12.5,note:"HS 8479.89 2.5% MFN (planning) · HS 8428.90 / 7308.30 0% MFN (planning) · Section 301 or other additional duties may apply to China-origin goods · MPF 0.3464% · air $12.50/kg, min $39",est:false},
 CA:{ko:"캐나다",zh:"加拿大",en:"Canada",region:"north_america",vat:0.05,duty8512:0,duty8531:0,clear:18,freightKg:9.0,note:"CBSA T2026 · Free",est:false},
 MX:{ko:"멕시코",zh:"墨西哥",en:"Mexico",region:"north_america",vat:0.16,duty8512:0.15,duty8531:0.15,clear:30,freightKg:10.0,note:"",est:true},
 BR:{ko:"브라질",zh:"巴西",en:"Brazil",region:"latin_america",vat:0.18,duty8512:0.14,duty8531:0.14,clear:40,freightKg:11.0,note:"II+IPI+PIS/COFINS+ICMS — complex, estimate only",est:true},
@@ -1558,7 +1558,7 @@ function destOptions(sel){
 function countryInfo(code){
   var d = DESTS[code]; if (!d) return "";
   return '<div class="summary-box" style="margin:10px 0"><b>'+esc(destName(d))+" ("+code+")</b>"+estBadge(d)+
-    ' · '+T("관세","关税","Duty")+" HS 8512.20 "+(d.duty8512*100).toFixed(1)+"% · HS 8531.80 "+(d.duty8531*100).toFixed(1)+
+    ' · '+T("관세","关税","Duty")+" HS 8479.89 "+(d.duty8512*100).toFixed(1)+"% · HS 8428.90 / 7308.30 "+(d.duty8531*100).toFixed(1)+
     "% · VAT/GST "+(d.vat*100).toFixed(d.vat*100%1?1:0)+"% · "+T("통관비 추정","清关费估算","Clearance est.")+" "+money(d.clear)+
     (d.note ? '<div class="small mut" style="margin-top:4px">'+esc(d.note)+"</div>" : "")+"</div>";
 }
@@ -1566,7 +1566,7 @@ function ddpCalc(p, qty, code){
   var d = DESTS[code] || DESTS.US;
   var unit = tierPrice(p, qty), goods = unit * qty;
   var freight = Math.max(39, p.kg * qty * d.freightKg);
-  var dutyRate = p.hs && p.hs.indexOf("8512") === 0 ? d.duty8512 : d.duty8531;
+  var dutyRate = p.hs === "8479.89" ? d.duty8512 : d.duty8531;
   var duty = (goods + freight) * dutyRate;
   var vatAmt = (goods + freight + duty + d.clear) * d.vat;
   return { unit:unit, goods:goods, freight:freight, clear:d.clear, dutyRate:dutyRate, duty:duty,

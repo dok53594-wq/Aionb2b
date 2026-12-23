@@ -1788,7 +1788,7 @@ var S = {
 /* 1688 사전 학습 항목: 제품별 스펙을 따로 적는다. 아크형 등 내시경가 아닌
    제품에 직선 내시경 스펙을 복사하지 않고, 확인 전에는 상담 근거에서 뺀다. */
 var KB1688_SPEC = {
-  "HS-G5-360":["전동 차량 고정장치(360° 굴절 내시경). 15,000kg 고정력, 30mm Q345 후크, 730×420×650mm, 260–680mm 스트로크, 95kg, PLC DC24V, Pmax 0.5kW, IP56 외부 신호등. 인증서는 Alibaba·웹사이트 표기 없음 — 모델별 PDF 요청.",
+  "HS-G5-360":["전동 차량 고정장치(360° 굴절 내시경). 15,000kg 고정력, 30mm Q345 후크, 730×420×650mm, 260–680mm 스트로크, 95kg, PLC DC24V, Pmax 0.5kW, IP56 외부 신호등. 인증서는 Huashi 웹사이트 인증 표기 — 모델별 PDF 요청 — 모델별 PDF 요청.",
     "电动车辆约束装置（转向内窥镜）。15,000kg 保持力、30mm Q345 钢钩、730×420×650mm、260–680mm 行程、95kg、PLC DC24V、Pmax 0.5kW、IP56 外部信号灯。认证未在 Alibaba/网站标注——按需索取型号 PDF。",
     "Electric articulating borescope (articulating borescope). 15,000 kg holding force, 30 mm Q345 hook, 730×420×650 mm, 260–680 mm stroke, 95 kg, PLC DC24V, Pmax 0.5 kW, IP56 external signal. Certificates not listed on Alibaba/website — request model PDFs."],
   "HS-G5-FLEX":["3D 측정 3D 측정 비디오스코프. 6/8/10/12t, 2000×2000×600mm(맞춤 가능), ±300mm, 400mm 립(플립/텔레스코픽), 0.75–2.2kW, 1상 220V/3상 380V. 포장 중량은 계획 추정치로 프로포마에서 확정.",
@@ -1811,7 +1811,7 @@ S.knowledge.items1688 = PRODUCTS1688.map(function(p){
   return { sku:p.sku, name:[p.ko,p.zh,p.en], priceCny:p.priceCny, moq:p.moq || 1, unit:p.unit || "set", lead:pp.lead || 15,
     spec:KB1688_SPEC[p.sku] || p.en,
     certs:["Alibaba·웹사이트 인증 표기 없음 — 모델별 인증서 PDF 요청",
-      "Alibaba/网站未标注认证——按需索取型号证书 PDF",
+      "Huashi 官网标注 ISO 9001/14001/45001——型号证书 PDF 按需索取——按需索取型号证书 PDF",
       "No certificate listed on Alibaba/website — request model PDFs"],
     use:true, status:"active", demo:true,
     checkNote:null };
@@ -2617,7 +2617,7 @@ function vOverview(){
     '<div class="grid g2"><section class="card"><h2>' + T("바이어 퍼널","买家漏斗","Buyer funnel") + " " + demoBadge() + "</h2>" + funnel +
       '<p class="small mut">' + T("연락 5,400곳에서 샘플 신청 47건까지, 단계별 전환을 그대로 보여줘요. (예시 숫자)","从联系 5,400 家到样品申请 47 单，逐步转化一目了然。（示例数字）","From 5,400 contacted to 47 sample requests, step by step. (Example figures)") + "</p></section>" +
     '<section class="card"><h2>' + T("리스크 알림","风险提醒","Risk alerts") + " " + demoBadge() + "</h2>" +
-      '<ul class="check"><li><span class="ic wait">!</span><span><b>' + T("인증서 확인 필요","认证需确认","Certificates to confirm") + "</b> — " + T("Alibaba·웹사이트에 인증 표기 없음 — 모델별 인증서 PDF는 요청 시 프로포마에 첨부","Alibaba/网站未标注认证——型号证书 PDF 按需随形式发票附上","No certificates listed on Alibaba/website — model certificate PDFs on request with the proforma") + '</span></li>' +
+      '<ul class="check"><li><span class="ic wait">!</span><span><b>' + T("인증서 확인 필요","认证需确认","Certificates to confirm") + "</b> — " + T("Huashi 웹사이트 ISO 9001·14001·45001 표기 — 모델별 PDF 요청 — 모델별 인증서 PDF는 요청 시 프로포마에 첨부","Huashi 官网标注 ISO 9001/14001/45001——型号证书 PDF 按需索取——型号证书 PDF 按需随形式发票附上","No certificates listed on Alibaba/website — model certificate PDFs on request with the proforma") + '</span></li>' +
       '<li><span class="ic wait">!</span><span><b>' + T("샘플 미입금","样品未付款","Sample unpaid") + "</b> — Pacific NDT Sales " + money(sampleOrderAmount()) + " (" + T("샘플 단계 · 확정 매출·미수금 아님","样品阶段 · 不是确认销售或未收款","sample stage · not confirmed sales or outstanding") + ")</span></li>" +
       '<li><span class="ic ok">✓</span><span>' + T("연체 미결제 없음","无逾期未付","No overdue payments") + "</span></li></ul>" +
       '<h2 style="margin-top:18px">' + T("오늘 팔로업할 바이어","今日跟进买家","Follow up today") + "</h2>" +
@@ -2886,7 +2886,7 @@ function vCerts(){
     var hasExpiry = !!c.expiry;
     var days = hasExpiry ? Math.round((new Date(c.expiry + "T00:00:00") - Date.now()) / 86400000) : null;
     var tone = !hasExpiry ? "demo" : days <= 90 ? "red" : days <= 365 ? "demo" : "green";
-    var src = c.no === "1688" ? T("Alibaba·웹사이트 표기 없음","Alibaba/网站未标注","Not listed on Alibaba/website")
+    var src = c.no === "1688" ? T("Huashi 웹사이트 인증 표기 — 모델별 PDF 요청","Huashi 官网标注","ISO 9001/14001/45001 stated on factory website")
       : c.no === "factory-registered" ? T("공장 직접 등록","工厂手动登记","Factory-registered") : c.no;
     return "<tr><td class=\"mono\">" + esc(c.product === "ALL" ? T("공장 전체","全厂","Factory-wide") : c.product) + "</td><td><b>" + esc(c.name) + '</b><div class="small mut">' + esc(src) + "</div></td><td>" +
       esc(hasExpiry ? c.expiry : T("미표기 · 확인 필요","未标注 · 待确认","Not stated · to confirm")) +
@@ -2915,7 +2915,7 @@ function vCerts(){
     var icon = st === "onfile" ? "ok" : st === "listed" ? "wait" : "no";
     var mark = st === "onfile" ? "✓" : "!";
     var label = st === "onfile" ? T("공장 등록 인증 보유","工厂登记认证持有","Factory-registered cert on file")
-      : st === "listed" ? T("Alibaba·웹사이트 표기 없음 · 확인 필요","Alibaba/网站未标注 · 需确认","Not listed on Alibaba/website · confirm")
+      : st === "listed" ? T("Huashi 웹사이트 인증 표기 — 모델별 PDF 요청 · 확인 필요","Huashi 官网标注 · 需确认","ISO 9001/14001/45001 stated on factory website · confirm")
       : T("미보유 · 주문 전 확인 필요","未持有 · 下单前需确认","Missing · confirm before order");
     return '<li><span class="ic ' + icon + '">' + mark + "</span><span><b>" + esc(req) + "</b> — " + label + "</span></li>";
   }).join("");

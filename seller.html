@@ -1375,18 +1375,19 @@ function insightQuestionKind(text, forHq){
 
 /* ---------- 기준 데이터 (원본 콘솔과 동일) ---------- */
 var PRODUCTS = [
-  { sku:"AIS-AI1341", ko:"AI 지게차 보행자 감지 시스템", zh:"AI叉车行人检测系统", en:"AI Forklift Pedestrian Detection System", hs:"8531.80", kg:6.5, moq:1, lead:20,
-    specs:"3 AI cameras 360°, 2–7m zone, red-zone lights + voice alarm, 10–80V DC, IP67", certs:"CE, EMC", p1:269, p5:249, p20:235, p50:219 },
-  { sku:"AIS-LP1350", ko:"가상 레이저 안전선 프로젝터", zh:"虚拟激光安全线投影仪", en:"Virtual Laser Safety Line Projector", hs:"8512.20", kg:0.8, moq:1, lead:15,
-    specs:"10-80V DC, IP67 die-cast aluminium, line 1-5m, -30C to +55C, laser class per certificate (to confirm before order)", certs:"CE, EMC", p1:102, p5:100, p20:85, p50:78 },
-  { sku:"AIS-CW1081", ko:"천장 크레인 LED 안전 경고등", zh:"天车LED安全警示灯", en:"Overhead Crane LED Safety Warning Light", hs:"8531.80", kg:5.0, moq:1, lead:15,
-    specs:"72W/120W Cree LED, 10–80V DC, IP67, line or spot beam, −40°C to +80°C", certs:"CE, IP67", p1:149, p5:135, p20:125, p50:115 },
-  { sku:"AIS-ZL1081", ko:"지게차 레드/블루 구역 경고등", zh:"叉车红蓝区域警示灯", en:"Forklift Red/Blue Zone LED Safety Light", hs:"8512.20", kg:1.2, moq:1, lead:12,
-    specs:"OSRAM LED 15W/18W, U-shaped arch or line beam, IP68, 10–80V DC, 12-month warranty", certs:"CE, EMC, E9 E-mark", p1:39, p5:35, p20:31, p50:28 }
+  { sku:"AIS-AI1341", factoryModel:"XRL-1341", ko:"AI 지게차 보행자 감지 시스템", zh:"AI叉车行人检测系统", en:"AI Forklift Pedestrian Detection System", hs:"8531.80", kg:6.5, moq:5, lead:20,
+    specs:"3 AI cameras 360°, 2–7m zone, red-zone lights + voice alarm, 10–80V DC, IP67", certs:"CE, EMC", p1:265, p5:265, p20:230, p50:230, tierMins:[1,5,100,500], tierRanges:["Sample","5–99","100–499","500+"] },
+  { sku:"AIS-LP1350", factoryModel:"XRLL1334X", ko:"가상 레이저 안전선 프로젝터", zh:"虚拟激光安全线投影仪", en:"Virtual Laser Safety Line Projector", hs:"8512.20", kg:0.8, moq:2, lead:15,
+    specs:"10-80V DC, IP67 die-cast aluminium, line 1-5m, -30C to +55C, laser class per certificate (to confirm before order)", certs:"CE, EMC", p1:65, p5:81.65, p20:70.16, p50:63.82, tierMins:[1,2,200,2000], tierRanges:["Sample","2–199","200–1,999","2,000+"] },
+  { sku:"AIS-CW1081", factoryModel:"XRL1081O", ko:"천장 크레인 LED 안전 경고등", zh:"天车LED安全警示灯", en:"Overhead Crane LED Safety Warning Light", hs:"8531.80", kg:5.0, moq:2, lead:15,
+    specs:"72W/120W Cree LED, 10–80V DC, IP67, line or spot beam, −40°C to +80°C", certs:"CE, IP67", p1:84.6, p5:84.6, p20:69.3, p50:69.3, tierMins:[1,2,200,500], tierRanges:["Sample","2–199","200–499","500+"] },
+  { sku:"AIS-ZL1081", factoryModel:"XRL1334", ko:"지게차 레드/블루 구역 경고등", zh:"叉车红蓝区域警示灯", en:"Forklift Red/Blue Zone LED Safety Light", hs:"8512.20", kg:1.2, moq:6, lead:12,
+    specs:"OSRAM LED 15W/18W, U-shaped arch or line beam, IP68, 10–80V DC, 12-month warranty", certs:"CE, EMC, E9 E-mark", p1:38, p5:37, p20:35, p50:32, tierMins:[1,6,100,500], tierRanges:["Sample","6–99","100–499","500+"] }
 ];
 function prodName(p){ var u = uiLang(); return u === "zh" ? p.zh : u === "ko" ? p.ko : p.en; }
-/* 수량 구간은 Alibaba 등록 기준: 샘플 1 · 6–99 · 100–499 · 500+ */
-function tierPrice(p, q){ return q >= 500 ? p.p50 : q >= 100 ? p.p20 : q >= 6 ? p.p5 : p.p1; }
+/* 수량 구간은 제품별 Alibaba 실제 판매 구간(tierMins / tierRanges) */
+function tierRange(p, i){ return (p.tierRanges && p.tierRanges[i]) || ["Sample","6–99","100–499","500+"][i]; }
+function tierPrice(p, q){ var arr=[p.p1,p.p5,p.p20,p.p50]; if(p.tierMins){ var idx=0; for(var i=0;i<p.tierMins.length;i++) if(q>=p.tierMins[i]) idx=i; return arr[idx]; } return q >= 500 ? p.p50 : q >= 100 ? p.p20 : q >= 6 ? p.p5 : p.p1; }
 /* ---------- 1688에서 확인한 실제 공장 정보: 佛山市鑫瑞莱照明电器有限公司 ----------
    확인된 내용만 반영한다. 확인 안 된 스펙·인증 번호·만료일은 지어내지 않는다. */
 var FACTORY1688 = {
@@ -1713,19 +1714,19 @@ var S = {
       reason:["바이어가 먼저 납기와 인증을 문의해서 AI가 회신 초안을 만들었어요. AI가 수집한 기업에 보내는 영업 메일이 아니에요.",
         "买家先咨询了交期与认证，AI 才起草了这封回复。这不是发给 AI 收集企业的开发信。",
         "The buyer asked about lead time and certification first, so AI drafted this reply. It is not outreach to a collected company."],
-      summary:["바이어가 AI 감지 시스템의 CE 인증과 240대 납기를 물었어요. 회신 내용: CE/EMC 인증 보유 · 납기 20일 · 240대 단가 $235 (100–499 구간) · 샘플 이번 주 발송 가능. 승인하면 이 내용으로 발송돼요.",
-        "买家问了 AI 检测系统的 CE 认证与 240 台交期。回复内容：有 CE/EMC 认证 · 交期 20 天 · 240 台单价 $235（100–499 阶梯）· 样品本周可发。批准后按此内容发送。",
-        "Buyer asked about CE certification and lead time for 240 units. Reply: CE/EMC certified · 20-day lead time · $235/unit for 240 (100–499 tier) · sample can ship this week."],
-      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Forklift Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 1 unit for trial. For 240 units the unit price is $235 (100–499 tier). A sample unit can ship this week.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd." },
+      summary:["바이어가 AI 감지 시스템의 CE 인증과 240대 납기를 물었어요. 회신 내용: CE/EMC 인증 보유 · 납기 20일 · 240대 단가 $230 (100+ 구간) · 샘플 이번 주 발송 가능. 승인하면 이 내용으로 발송돼요.",
+        "买家问了 AI 检测系统的 CE 认证与 240 台交期。回复内容：有 CE/EMC 认证 · 交期 20 天 · 240 台单价 $230（100+ 阶梯）· 样品本周可发。批准后按此内容发送。",
+        "Buyer asked about CE certification and lead time for 240 units. Reply: CE/EMC certified · 20-day lead time · $230/unit for 240 (100+ tier) · sample can ship this week."],
+      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Forklift Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 5 units (sample orders welcome). For 240 units the unit price is $230 (100+ tier). A sample unit can ship this week.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd." },
     { id:2, kind:"outreach", queuedAt:Date.now() - 2 * 3600000, company:"Pacific Forklift Sales & Service", country:"US", type:"forklift_dealer", sku:"AIS-LP1350", score:92,
       title:["Pacific Forklift Sales — 레이저 프로젝터 영업 메일","Pacific Forklift Sales — 激光投影仪开发信","Pacific Forklift Sales — laser projector outreach"],
       reason:["AI가 자체 수집한 기업이에요. 지게차 딜러라 고객 창고에 안전 제품을 함께 제안할 수 있어 적합도 92점이에요.",
         "这是 AI 自行收集的企业。作为叉车经销商，可向其客户一并推荐仓库安全产品，匹配度 92 分。",
         "Collected by AI. As a forklift dealer it can recommend warehouse safety products to its customers — fit score 92."],
-      summary:["AI가 고른 미국 지게차 딜러에게 보내는 첫 영업 메일이에요. 가상 레이저 안전선으로 바닥 도색 없이 보행자 사고를 줄인다고 소개하고, 가격은 Alibaba와 같은 구간(샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78), CE/EMC 보유와 레이저 등급은 인증서 확인 후 알려준다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.",
-        "这是发给 AI 选中的美国叉车经销商的第一封开发信。介绍虚拟激光安全线不用刷地面漆就能减少行人事故；价格与 Alibaba 一致：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78；说明持有 CE/EMC，激光等级在证书核实后告知；最后询问能否发送资料与样品报价。",
-        "First outreach to a US forklift dealer AI selected. Virtual laser safety lines cut pedestrian near-misses without repainting; tiers match Alibaba (sample $102 · 6–99 $100 · 100–499 $85 · 500+ $78); CE/EMC on file, laser class confirmed from the certificate before any order; asks to send the datasheet and a sample quote."],
-      body:"Hello Pacific Forklift team,\n\nWarehouses using virtual laser safety lines cut pedestrian near-misses without repainting floors. Our projector (IP67) is $102 for a sample, $100/unit for 6–99 pcs, $85 for 100–499 pcs and $78 for 500+ pcs (same tiers as our Alibaba listing), CE/EMC on file; laser class will be confirmed from the certificate before any order.\n\nMay I send the datasheet and a sample quote?\n\nAION Industrial Supply" }
+      summary:["AI가 고른 미국 지게차 딜러에게 보내는 첫 영업 메일이에요. 가상 레이저 안전선으로 바닥 도색 없이 보행자 사고를 줄인다고 소개하고, 가격은 Alibaba와 같은 구간(샘플 $65 · 2–199개 $81.65 · 200–1,999개 $70.16 · 2,000개 이상 $63.82), CE/EMC 보유와 레이저 등급은 인증서 확인 후 알려준다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.",
+        "这是发给 AI 选中的美国叉车经销商的第一封开发信。介绍虚拟激光安全线不用刷地面漆就能减少行人事故；价格与 Alibaba 一致：样品 $65 · 2–199 个 $81.65 · 200–1,999 个 $70.16 · 2,000 个以上 $63.82；说明持有 CE/EMC，激光等级在证书核实后告知；最后询问能否发送资料与样品报价。",
+        "First outreach to a US forklift dealer AI selected. Virtual laser safety lines cut pedestrian near-misses without repainting; tiers match Alibaba (sample $65 · 2–199 $81.65 · 200–1,999 $70.16 · 2,000+ $63.82); CE/EMC on file, laser class confirmed from the certificate before any order; asks to send the datasheet and a sample quote."],
+      body:"Hello Pacific Forklift team,\n\nWarehouses using virtual laser safety lines cut pedestrian near-misses without repainting floors. Our projector (IP67) is $65 for a sample, $81.65/unit for 2–199 pcs, $70.16 for 200–1,999 pcs and $63.82 for 2,000+ pcs (same tiers as our Alibaba listing), CE/EMC on file; laser class will be confirmed from the certificate before any order.\n\nMay I send the datasheet and a sample quote?\n\nAION Industrial Supply" }
   ],
   queue: QUEUE_SEED.map(function(q,i){ return { id:i+1, source:"ai", company:q[0], country:q[1], type:q[2], product:q[3], score:q[4], status:q[5], time:q[6] }; }),
   queueSeq: 100, queueSent: 24, excluded: [], excludedSeq: 1, sendFilter: "all", sendLog: [],
@@ -2797,7 +2798,7 @@ function vSending(){
 var MAIL_TEMPLATES=[
  {ko:"신규 소개",zh:"新品介绍",en:"New introduction",body:["Hello {company} team,","","We supply factory-direct industrial safety lighting: AI pedestrian detection, laser safety lines and crane warning lights - CE/EMC certified, MOQ 1 sample, lead time 12-20 days.","","May I send the catalog and a DDP quote for your site?","","AION Industrial Supply"].join(String.fromCharCode(10))},
  {ko:"샘플 제안",zh:"样品提议",en:"Sample offer",body:["Hello {company} team,","","Test one unit first: a sample of our AI Forklift Pedestrian Detection System ships this week, prepaid, with datasheet and certificates attached.","","Shall I reserve a sample unit for your warehouse?","","AION Industrial Supply"].join(String.fromCharCode(10))},
- {ko:"가격표 첨부",zh:"附价格表",en:"Price list attached",body:["Hello {company} team,","","Attached is our tier price list (sample 1 / 6–99 / 100–499 / 500+ pcs, FOB) with DDP landed-cost examples for your country, duty and VAT itemised.","","Tell me your quantity and destination and I will confirm the exact landed price.","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"가격표 첨부",zh:"附价格表",en:"Price list attached",body:["Hello {company} team,","","Attached is our tier price list (Alibaba per-model quantity tiers, FOB) with DDP landed-cost examples for your country, duty and VAT itemised.","","Tell me your quantity and destination and I will confirm the exact landed price.","","AION Industrial Supply"].join(String.fromCharCode(10))},
  {ko:"전시회 초대",zh:"展会邀请",en:"Expo invitation",body:["Hello {company} team,","","We will demo our laser safety line and AI detection system live at the next material-handling expo. Visit our booth for a hands-on test and expo-only sample pricing.","","May I send you an invitation?","","AION Industrial Supply"].join(String.fromCharCode(10))},
  {ko:"재주문 제안",zh:"复购提议",en:"Reorder proposal",body:["Hello {company} team,","","Based on your last order cycle, your stock may run low soon. Reorder now to lock the same tier price and production slot - no price increase on this round.","","Shall I prepare the PI?","","AION Industrial Supply"].join(String.fromCharCode(10))}
 ];
@@ -2849,7 +2850,7 @@ function vBuyers(){
       '<button class="btn pri" data-act="add-buyer">' + T("큐에 추가","加入队列","Add to queue") + "</button></section>" +
     '<section class="card"><h2>' + T("AI 개발 메일 초안","AI 开发信草稿","AI outreach draft") + "</h2>" +
       '<label class="f">' + T("대상 바이어","目标买家","Buyer") + '<select id="o-buyer">' + S.buyers.map(function(b,i){return '<option value="' + i + '">' + esc(b.company) + "</option>";}).join("") + "</select></label>" +
-      '<label class="f">' + T("제품","产品","Product") + '<select id="o-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(prodName(p)) + " · " + money(p.p5) + " (6–99)</option>";}).join("") + "</select></label>" +
+      '<label class="f">' + T("제품","产品","Product") + '<select id="o-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(prodName(p)) + " · " + money(p.p5) + " (" + tierRange(p,1) + ")</option>";}).join("") + "</select></label>" +
       '<button class="btn pri" data-act="outreach">' + T("초안 생성","生成草稿","Generate draft") + "</button>" +
       (S.outreachDraft ? '<pre class="doc" style="margin-top:12px">' + esc(S.outreachDraft) + "</pre>" + attachChips(S.outreachSku || "") + '<button class="btn sm" style="margin-top:10px" data-act="copy" data-text="' + esc(S.outreachDraft) + '">' + T("복사","复制","Copy") + "</button>" : "") +
       '<p class="small mut" style="margin-top:10px">' + T("발송은 공장 승인 후에만 실행하고, 오픈·클릭·회신 기록을 남겨요.","发送需工厂批准，并留痕追踪。","Sending happens only after factory approval, fully logged.") + "</p>"+
@@ -4577,9 +4578,9 @@ function vSetupSection(){
 }
 function vSettings(){
   var rows = PRODUCTS.map(function(p){
-    return "<tr><td><b>" + esc(prodName(p)) + '</b><div class="small mut">' + esc(p.specs) + '</div><div class="small mut">' + T("인증","认证","Certs") + ": " + esc(p.certs) + "</div></td>" +
+    return "<tr><td><b>" + esc(prodName(p)) + '</b><div class="small mut">' + esc(p.specs) + '</div><div class="small mut">' + T("인증","认证","Certs") + ": " + esc(p.certs) + '</div><div class="small mut mono">' + esc(p.factoryModel || "") + " · MOQ " + p.moq + " · " + tierRange(p,0) + " " + money(p.p1) + " · " + tierRange(p,1) + " " + money(p.p5) + " · " + tierRange(p,2) + " " + money(p.p20) + " · " + tierRange(p,3) + " " + money(p.p50) + "</div></td>" +
       '<td class="mono">' + p.sku + '<div class="small mut">HS ' + p.hs + "</div></td><td class=\"mono\">" + p.kg + " kg</td><td>" + p.lead + T("일","天","d") +
-      '</td><td><input class="price-input" id="pr-'+p.sku+'-p1" type="number" step="0.01" value="'+p.p1+'" aria-label="sample 1 price"></td><td><input class="price-input" id="pr-'+p.sku+'-p5" type="number" step="0.01" value="'+p.p5+'" aria-label="6-99 price"></td><td><input class="price-input" id="pr-'+p.sku+'-p20" type="number" step="0.01" value="'+p.p20+'" aria-label="100-499 price"></td><td><input class="price-input" id="pr-'+p.sku+'-p50" type="number" step="0.01" value="'+p.p50+'" aria-label="500+ price"></td></tr>';
+      '</td><td><input class="price-input" id="pr-'+p.sku+'-p1" type="number" step="0.01" value="'+p.p1+'" aria-label="'+tierRange(p,0)+' price"></td><td><input class="price-input" id="pr-'+p.sku+'-p5" type="number" step="0.01" value="'+p.p5+'" aria-label="'+tierRange(p,1)+' price"></td><td><input class="price-input" id="pr-'+p.sku+'-p20" type="number" step="0.01" value="'+p.p20+'" aria-label="'+tierRange(p,2)+' price"></td><td><input class="price-input" id="pr-'+p.sku+'-p50" type="number" step="0.01" value="'+p.p50+'" aria-label="'+tierRange(p,3)+' price"></td></tr>';
   }).join("");
   var autoN = S.catalogs.filter(function(c){ return c.auto; }).length;
   var catRows = S.catalogs.length ? S.catalogs.map(function(c){
@@ -4621,9 +4622,9 @@ function vSettings(){
         "In this showcase, uploads live only in this browser and vanish on refresh. In production they are stored on the server and attached by AI when sending.") + "</p></section>" +
     vKnowledgeSection() + catalog1688Card() +
     '<section class="card" id="price-rules"><h2>' + T("수출 단가표 (수량 구간) — 가격 규칙","出口价目表（阶梯）— 价格规则","Export price tiers — price rules") + ' <span class="badge">' + PRODUCTS.length + '</span> <span class="badge">USD · FOB</span> ' + demoBadge() + '</h2>' +
-      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. 수량 구간은 Alibaba 등록과 같은 샘플 1 · 6–99 · 100–499 · 500+예요. 지게차 레이저 경고등은 Alibaba 기준 샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78로 바이어 페이지와 통일했어요.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。数量阶梯与 Alibaba 登记一致：样品 1 · 6–99 · 100–499 · 500+。叉车激光警示灯已按 Alibaba 标准与买家页统一：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Quantity tiers match the Alibaba listing: sample 1 · 6–99 · 100–499 · 500+. The forklift laser warning light matches the buyer page at Alibaba tiers: sample $102 · 6–99 pcs $100 · 100–499 pcs $85 · 500+ pcs $78.")+"</p>"+ddpNote()+
+      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. 수량 구간·단가는 제품별 Alibaba 실제 판매가와 똑같이 맞췄어요 — 레이저 라인 XRLL1334X: 샘플 $65 · 2–199 $81.65 · 200–1,999 $70.16 · 2,000+ $63.82 / 천장 크레인등 XRL1081O: 샘플 $84.60 · 2–199 $84.60 · 200+ $69.30 / AI 감지 XRL-1341: 샘플 $265 · 5–99 $265 · 100+ $230 / U자 구역등 XRL1334: 샘플 $38 · 6–99 $37 · 100–499 $35 · 500+ $32.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。数量阶梯与单价已与各产品在 Alibaba 的实际售价一致——激光线 XRLL1334X：样品 $65 · 2–199 $81.65 · 200–1,999 $70.16 · 2,000+ $63.82 / 天车灯 XRL1081O：样品 $84.60 · 2–199 $84.60 · 200+ $69.30 / AI 检测 XRL-1341：样品 $265 · 5–99 $265 · 100+ $230 / U 形区域灯 XRL1334：样品 $38 · 6–99 $37 · 100–499 $35 · 500+ $32。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Quantity tiers and prices match each product\'s actual Alibaba listing — laser line XRLL1334X: sample $65 · 2–199 $81.65 · 200–1,999 $70.16 · 2,000+ $63.82 / overhead crane light XRL1081O: sample $84.60 · 2–199 $84.60 · 200+ $69.30 / AI detection XRL-1341: sample $265 · 5–99 $265 · 100+ $230 / U-shaped zone light XRL1334: sample $38 · 6–99 $37 · 100–499 $35 · 500+ $32.")+"</p>"+ddpNote()+
       '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + "</th><th>SKU</th><th>" + T("무게","重量","Weight") + "</th><th>" + T("납기","交期","Lead") +
-      "</th><th>" + T("샘플 1","样品 1","Sample 1") + "</th><th>6–99</th><th>100–499</th><th>500+</th></tr></thead><tbody>" + rows + '</tbody></table></div><button class="btn pri" data-act="save-prices">'+T("단가 저장 (이 화면에만)","保存价格（仅本页）","Save prices (this page only)")+"</button></section>" +
+      "</th><th>" + T("샘플","样品","Sample") + "</th><th>" + T("구간 1","阶梯 1","Tier 1") + "</th><th>" + T("구간 2","阶梯 2","Tier 2") + "</th><th>" + T("구간 3","阶梯 3","Tier 3") + "</th></tr></thead><tbody>" + rows + '</tbody></table></div><button class="btn pri" data-act="save-prices">'+T("단가 저장 (이 화면에만)","保存价格（仅本页）","Save prices (this page only)")+"</button></section>" +
     '<section class="card"><h2>' + T("요금제·공장 설정","方案与工厂设置","Plan & factory settings") +
       ' <span class="badge">' + T("커미션은 AION 요금제 · 수정 불가","佣金为 AION 方案价 · 不可修改","Commission is AION plan pricing · locked") + "</span></h2>" +
       '<div class="grid g2">' +
@@ -4718,9 +4719,9 @@ var NEWS = [
   ko:"경쟁 가격 공개: RioV360 4카메라 시스템 대당 $1,795, 파일럿 $1,295 (12/31까지)",
   zh:"竞品公开价：RioV360四摄像头系统每台$1,795，试点价$1,295（至12/31）",
   en:"Rival pricing public: RioV360 4-camera system $1,795/truck, $1,295 pilot through Dec 31",
-  iko:"우리 AI 감지 시스템 100–499대 $235와 비교하면 가격 격차가 커요.",
-  izh:"与我方AI检测系统100–499台 $235相比价差明显。",
-  ien:"Versus our $235 at 100–499 units, the price gap is large.",
+  iko:"우리 AI 감지 시스템 100대 이상 $230과 비교하면 가격 격차가 커요.",
+  izh:"与我方AI检测系统100台以上 $230相比价差明显。",
+  ien:"Versus our $230 at 100+ units, the price gap is large.",
   tko:"개발 메일에 가격 비교표를 넣는 것 검토",
   tzh:"开发信中可考虑附价格对比表",
   ten:"Consider adding a price comparison table to outreach"},
@@ -5338,7 +5339,7 @@ document.addEventListener("click", function(e){
     var b = S.buyers[Number(val("o-buyer")) || 0], p = PRODUCTS[Number(val("o-product")) || 0];
     S.outreachDraft = "Hello " + b.company + " team,\n\nWe supply the " + p.en + " (" + p.sku + ") to " + b.type.toLowerCase() +
       " operations: " + p.specs + ". Certifications on file: " + p.certs + ". Pricing from " + money(p.p20) +
-      "/unit at 100–499 pcs, lead time " + p.lead + " days, MOQ " + p.moq + ".\n\nThe catalog is attached. May I also send a DDP quote for your site?\n\nBest regards,\nAION Industrial Supply" + attachLine(p.sku);
+      "/unit at " + tierRange(p,2) + " pcs, lead time " + p.lead + " days, MOQ " + p.moq + ".\n\nThe catalog is attached. May I also send a DDP quote for your site?\n\nBest regards,\nAION Industrial Supply" + attachLine(p.sku);
     S.outreachSku = p.sku;
     render();
   }
@@ -5346,10 +5347,10 @@ document.addEventListener("click", function(e){
     var q = S.inquiries.filter(function(x){ return x.id === Number(id); })[0];
     var p0 = PRODUCTS[0], p1 = PRODUCTS[1];
     if (q && q.id === 1) S.draft = "Dear Mr. Johnson,\n\nYes — the AI Forklift Pedestrian Detection System (" + p0.sku + ") is " + p0.certs +
-      " certified. Lead time is " + p0.lead + " days; for 240 units the unit price is " + money(p0.p20) + " (100–499 tier). " + payPolicyEn() +
+      " certified. Lead time is " + p0.lead + " days; for 240 units the unit price is " + money(p0.p20) + " (" + tierRange(p0,2) + " tier). " + payPolicyEn() +
       ".\n\nCertificates and the datasheet are attached. Shall we proceed with the PI?\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd.";
     else if (q && q.id === 3) S.draft = "Hello,\n\nYes — the Virtual Laser Safety Line Projector (" + p1.sku + ") runs on 10–80V DC, so a 48V forklift battery is within range. " +
-      "It is " + p1.certs + ", IP67, lead time " + p1.lead + " days, from " + money(p1.p20) + "/unit at 100–499 pcs.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd.";
+      "It is " + p1.certs + ", IP67, lead time " + p1.lead + " days, from " + money(p1.p20) + "/unit at " + tierRange(p1,2) + " pcs.\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd.";
     else S.draft = "Hello,\n\nThank you for your inquiry. We are preparing a DDP quote including duty and VAT handling from our registered product data, and will confirm shortly. " +
       "Payment policy: " + payPolicyEn() + ".\n\nBest regards,\nFoshan Xinruilai Lighting & Electrical Co., Ltd.";
     S.draftSku = q && q.id === 1 ? "AIS-AI1341" : q && q.id === 3 ? "AIS-LP1350" : "AIS-CW1081";
@@ -5424,7 +5425,7 @@ document.addEventListener("click", function(e){
     S.script = T("[30초 스크립트] ","[30 秒脚本] ","[30s script] ") + angle + "\n" +
       "0–3s HOOK: " + T("지게차가 코너를 도는 순간, 보행자가 사각지대에 들어갑니다.","叉车转弯瞬间，行人进入盲区。","The forklift turns the corner — a pedestrian steps into the blind spot.") + "\n" +
       "3–12s DEMO: " + mp.en + " — " + mp.specs + ".\n" +
-      "12–22s PROOF: " + T("인증 ","认证 ","Certified: ") + mp.certs + " · " + T("납기 ","交期 ","Lead time ") + mp.lead + T("일"," 天"," days") + " · " + money(mp.p20) + " (100–499)\n" +
+      "12–22s PROOF: " + T("인증 ","认证 ","Certified: ") + mp.certs + " · " + T("납기 ","交期 ","Lead time ") + mp.lead + T("일"," 天"," days") + " · " + money(mp.p20) + " (" + tierRange(mp,2) + ")\n" +
       "22–30s CTA: " + T("샘플 1대부터 테스트하세요. 프로필 링크에서 견적 요청.","先测一台样品，点主页链接询价。","Test one sample unit first — request a quote via the profile link.");
     render();
   }
@@ -6262,8 +6263,8 @@ function assistAnswer(raw){
         T("확정 판매","确认销售","Confirmed sales") + ": <b>" + pa.confQty + "</b>" + T("개","个"," pcs") + " · <b>" + money(pa.confSales) + "</b>" +
           " · " + T("입금","到账","received") + " " + money(pa.paid) + " / " + T("미수","未收","outstanding") + " " + money(pa.out),
         T("파이프라인(문의·견적·샘플)","管道（询盘·报价·样品）","Pipeline (RFQ/quote/sample)") + ": " + pa.pipeQty + T("개","个"," pcs") + " · " + money(pa.pipeAmt),
-        T("단가","单价","Unit price") + ": " + T("샘플","样品","sample") + " " + money(pr.p1) + " · 6–99 " + money(pr.p5) +
-          " · 100–499 " + money(pr.p20) + " · 500+ " + money(pr.p50),
+        T("단가","单价","Unit price") + ": " + T("샘플","样品","sample") + " " + money(pr.p1) + " · " + tierRange(pr,1) + " " + money(pr.p5) +
+          " · " + tierRange(pr,2) + " " + money(pr.p20) + " · " + tierRange(pr,3) + " " + money(pr.p50),
         T("납기·인증","交期·认证","Lead time · certs") + ": " + pr.lead + T("일","天"," days") + " · " + esc(pr.certs),
         '<span class="mut">' + esc(pr.specs) + "</span>"
       ]) + aNav([aTabBtn("insights"), aTabBtn("quotes")]) };
@@ -6405,7 +6406,7 @@ function assistAnswer(raw){
         "报价·询盘管道为 <b>" + money(pipeline()) + "</b>（" + quoteOrders.length + " 单），尚未计入确认销售。",
         "The quote/RFQ pipeline is <b>" + money(pipeline()) + "</b> (" + quoteOrders.length + " items), not yet in confirmed sales.") + "</p>" +
       aList(quoteOrders.map(aOrderLine).concat(PRODUCTS.map(function(pr){
-        return esc(prodName(pr)) + " · " + T("샘플","样品","sample") + " " + money(pr.p1) + " · 6–99 " + money(pr.p5) + " · 100–499 " + money(pr.p20) + " · 500+ " + money(pr.p50);
+        return esc(prodName(pr)) + " · " + T("샘플","样品","sample") + " " + money(pr.p1) + " · " + tierRange(pr,1) + " " + money(pr.p5) + " · " + tierRange(pr,2) + " " + money(pr.p20) + " · " + tierRange(pr,3) + " " + money(pr.p50);
       }))) + aNav([aTabBtn("quotes")]) };
   }
 

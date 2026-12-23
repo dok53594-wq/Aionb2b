@@ -1,101 +1,68 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AION C2C 셀러 콘솔</title><meta name="description" content="AION C2C seller console: dashboard, independent store, Product Radar, SNS export.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AION C2C"}</script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f1e3;color:#171410}
-.layout{display:flex;min-height:100vh}
-aside{width:150px;flex:0 0 150px;background:#171410;color:#fff;padding:14px 10px;position:sticky;top:0;height:100vh}
-aside .brand{color:#c9a24b;font-weight:800;font-size:20px}aside .sub{font-size:12px;opacity:.8;margin:4px 0 16px}
-aside button{display:block;width:100%;margin:8px 0;padding:12px 10px;border-radius:14px;border:2px solid #c9a24b;background:linear-gradient(160deg,#12836f,#0a4d3f);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.45)}
-aside button.on{background:linear-gradient(160deg,#e8c877,#b98a2e);color:#171410}
-main{flex:1;padding:16px;min-width:0}
-.quick{position:sticky;top:0;z-index:5;display:flex;gap:10px;background:#f7f1e3;padding:8px 0 12px}
-.quick button{flex:1;position:relative;aspect-ratio:1.15;border-radius:20px;border:3px solid #c9a24b;background:radial-gradient(circle at 30% 20%,#2fbf9b,#0f766e 55%,#083f35);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.3),inset 0 3px 6px rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.35)}
-.quick button.gold{background:radial-gradient(circle at 30% 20%,#ffe9a8,#e0aa3e 55%,#9a6d1d);color:#171410}
-.badge{position:absolute;top:-8px;right:-6px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d99a26);color:#171410;border:2px solid #fff;border-radius:50%;width:34px;height:34px;line-height:30px;font-size:17px;font-weight:900}
-section{background:#fffdf7;border:1px solid #e3d5b5;border-radius:20px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(23,20,16,.08)}
-h1{font-size:26px;margin:0 0 6px}h2{font-size:22px;margin:0 0 8px}
-.demo{display:inline-block;background:#fff3d6;border:1px solid #c9a24b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}
-.real0{background:#171410;color:#ffe9a8;border-radius:14px;padding:12px 14px;font-weight:700;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.card{background:#fff;border:1px solid #e3d5b5;border-radius:16px;padding:16px}
-.card .v{font-size:28px;font-weight:900;color:#0f766e}
-.exp-btn{border:2px solid #c9a24b;background:linear-gradient(160deg,#12836f,#0a4d3f);color:#fff;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
-.exp{display:none;background:#f7f1e3;border-radius:12px;padding:12px;margin-top:10px}
-.store-frame{border:3px solid #171410;border-radius:18px;overflow:hidden}
-.store-head{background:#171410;color:#fff;padding:14px}.store-head b{color:#c9a24b}
-.store-body{padding:16px;background:#fff}
-.btn{display:inline-block;border:3px solid #c9a24b;background:radial-gradient(circle at 30% 20%,#2fbf9b,#0f766e 60%,#083f35);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;cursor:pointer;text-decoration:none;box-shadow:0 8px 16px rgba(0,0,0,.25),inset 0 2px 4px rgba(255,255,255,.5)}
-.prod{border:2px solid #e3d5b5;border-radius:16px;padding:16px;background:#fff}
-.prod.sel{border-color:#0f766e;box-shadow:0 0 0 3px #9adbc9}
-.verdict{font-weight:900;padding:3px 12px;border-radius:999px;color:#fff}
-.GO{background:#0f766e}.HOLD{background:#b98a2e}.PASS{background:#9a3b2e}
-table{width:100%;border-collapse:collapse}td{padding:5px 0;border-bottom:1px dashed #e3d5b5}
-.filters button{margin:4px;padding:9px 16px;border-radius:999px;border:2px solid #c9a24b;background:#fff;font-weight:700;cursor:pointer}
-.filters button.on{background:#0f766e;color:#fff}
-.adv-head{background:linear-gradient(90deg,#083f35,#0f766e);color:#fff;border-radius:14px;padding:14px}
-.judge{background:linear-gradient(90deg,#e8c877,#c9a24b);border-radius:12px;padding:12px;font-weight:900;text-align:center;margin:12px 0}
-#aiBtn{position:fixed;right:16px;bottom:16px;z-index:9;border:3px solid #c9a24b;border-radius:999px;padding:16px 24px;font-weight:900;font-size:16px;background:radial-gradient(circle at 30% 20%,#2fbf9b,#0f766e 60%,#083f35);color:#fff;cursor:pointer;box-shadow:0 12px 24px rgba(0,0,0,.35)}
-#aiBox{position:fixed;right:16px;bottom:84px;z-index:9;width:min(360px,90vw);background:#fffdf7;border:3px solid #c9a24b;border-radius:20px;padding:16px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.3)}
-footer{padding:20px;text-align:center;opacity:.75}
-@media(max-width:640px){aside{width:104px;flex-basis:104px}.quick button{font-size:12px}}
-</style></head><body>
-<div class="layout"><aside><div class="brand">AION C2C</div><div class="sub">한국 셀러 · 해외 판매 원스톱</div><button data-go="dashboard" class="on">현황 대시보드</button><button data-go="store" class="">내 독립몰</button><button data-go="radar" class="">레이더 엔진</button><button data-go="sns" class="">SNS 내보내기</button><button data-go="pricing" class="">요금제</button><button data-go="advisor" class="">셀러 참모</button></aside>
-<main><div class="quick"><button data-go="dashboard" class="">오늘 현황</button><button data-go="store" class="">독립몰</button><button data-go="radar" class="">제품 선택<span class=badge>6</span></button><button data-go="sns" class="">SNS 게시<span class=badge>2</span></button><button data-go="pricing" class="">요금제</button><button data-go="advisor" class="gold">셀러 참모<span class=badge>5</span></button></div>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AION C2C 셀러 콘솔</title><meta name="description" content="AION C2C seller console: dashboard, independent store, Product Radar, SNS content.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AION C2C"}</script><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f1e3;color:#171410}.layout{display:flex;min-height:100vh}aside{width:170px;flex:0 0 170px;background:#171410;color:#fff;padding:16px 12px;position:sticky;top:0;height:100vh}aside .brand{color:#c9a24b;font-weight:800;font-size:20px}aside .sub{font-size:12px;opacity:.8;margin:4px 0 16px}aside button{display:block;width:100%;margin:8px 0;padding:12px 10px;border-radius:14px;border:2px solid #c9a24b;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;text-align:left}aside button.on{background:#c9a24b;color:#171410}main{flex:1;padding:16px;min-width:0;max-width:1100px}section{background:#fffdf7;border:1px solid #e3d5b5;border-radius:20px;padding:20px;margin:0 0 18px}h1{font-size:26px;margin:0 0 8px}h2{font-size:22px;margin:0 0 8px}.real0{background:#171410;color:#ffe9a8;border-radius:14px;padding:12px 14px;font-weight:700;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#fff;border:1px solid #e3d5b5;border-radius:16px;padding:16px}.card .v{font-size:30px;font-weight:900;color:#0f766e}.demo{display:inline-block;background:#fff3d6;border:1px solid #c9a24b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}details{margin-top:14px;background:#f7f1e3;border-radius:12px;padding:12px}summary{cursor:pointer;font-weight:800}.btn{display:inline-block;border:2px solid #c9a24b;background:#0f766e;color:#fff;font-weight:800;border-radius:14px;padding:11px 18px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}iframe{width:100%;height:820px;border:1px solid #e3d5b5;border-radius:16px;background:#fff}input,select,textarea{width:100%;padding:10px;border:1px solid #cbbd97;border-radius:10px;margin:4px 0 10px;font:inherit}label{font-weight:700;font-size:14px}.qr{border:2px dashed #c9a24b;border-radius:14px;padding:22px;text-align:center;background:#fff}footer{padding:20px;text-align:center;opacity:.8}@media(max-width:640px){aside{width:112px;flex-basis:112px}iframe{height:640px}}</style></head><body>
+<div class="layout"><aside><div class="brand">AION C2C</div><div class="sub">한국 셀러 · 해외 판매 원스톱</div>
+<button data-go="dashboard" class="on">현황 대시보드</button><button data-go="store">내 독립몰</button><button data-go="radar">Product Radar</button><button data-go="sns">SNS 콘텐츠</button></aside>
+<main>
+<div class="real0">유료 셀러 0건 · 실결제 0건 · PocketHaul 실주문 0건</div>
 
-<section id="dashboard"><h1>현황 대시보드</h1><span class="demo">DEMO · 예시 숫자</span>
-<div class="real0">실제 현황: 유료 셀러·실결제 현재 0건, PocketHaul 실주문 0건. 아래는 예시입니다.</div><div class="grid"><div class="card"><div>누적 매출(예시)</div><div class="v">$12,480</div></div><div class="card"><div>주문(예시)</div><div class="v">186</div></div><div class="card"><div>독립몰 조회(예시)</div><div class="v">8,420</div></div><div class="card"><div>게시 숏폼(예시)</div><div class="v">42</div></div><div class="card"><div>처리할 문의</div><div class="v">5</div></div><div class="card"><div>게시 큐</div><div class="v">2</div></div></div>
-<p><button class="exp-btn" data-exp="e1">ⓘ 설명</button></p><div class="exp" id="e1">글로벌 성과 자동 동기화 대시보드: 해외 채널 지표와 주문이 자동 동기화됩니다.</div></section>
+<section id="dashboard"><h1>현황 대시보드</h1>
+<p>글로벌 성과 자동 동기화 대시보드: 해외 채널 지표와 주문이 자동 동기화됩니다.</p>
+<div class="grid">
+<div class="card"><div>유료 셀러</div><div class="v">0</div></div>
+<div class="card"><div>실결제</div><div class="v">0</div></div>
+<div class="card"><div>PocketHaul 실주문</div><div class="v">0</div></div>
+<div class="card"><div>게시 숏폼</div><div class="v">0</div></div></div>
+<p>PocketHaul은 PayPal Business 실결제 링크 6개가 열려 있으나 실주문은 0건입니다. YouTube 누적 약 5,929뷰 (2026-12-22 기준).</p>
+<details><summary>DEMO 미리보기 (예시 숫자)</summary>
+<div class="grid" style="margin-top:12px"><div class="card"><div>누적 매출(예시)</div><div class="v">$12,480</div></div><div class="card"><div>주문(예시)</div><div class="v">186</div></div><div class="card"><div>독립몰 조회(예시)</div><div class="v">8,420</div></div><div class="card"><div>게시 숏폼(예시)</div><div class="v">42</div></div></div></details></section>
 
-<section id="store"><h2>연동해서 만들어진 독립몰</h2><span class="demo">DEMO · 예시 숫자</span>
-<p><button class="exp-btn" data-exp="e2">ⓘ 설명</button></p><div class="exp" id="e2">제품 선택 후 영문 독립몰 + GEO(JSON-LD·llms.txt·sitemap)가 자동 생성됩니다. 아래는 예시 미리보기입니다.</div>
-<div class="store-frame"><div class="store-head"><b>PocketHaul</b> · English Store · GEO ready</div>
-<div class="store-body"><h3 id="storeProd">Multi-Function Vegetable Chopper</h3><p id="storePrice">$69.99 · DDP shipping · Link in bio</p>
-<a class="btn" href="https://pockethaul.vercel.app/" target="_blank" rel="noopener">예시 독립몰 PocketHaul 열기</a></div></div></section>
+<section id="store"><h2>내 독립몰</h2><span class="demo">DEMO</span>
+<p>선택 제품으로 만든 영문 독립몰 미리보기입니다. 예시는 PocketHaul이며 PayPal 실결제 링크 6개 오픈, 실주문 0건입니다.</p>
+<p><a class="btn" href="https://pockethaul.vercel.app/" target="_blank" rel="noopener">예시 독립몰 PocketHaul 열기</a></p></section>
 
-<section id="radar"><h2>Product Radar 엔진</h2><span class="demo">DEMO · 예시 숫자</span>
-<p><button class="exp-btn" data-exp="e3">ⓘ 설명</button></p><div class="exp" id="e3">타오바오·1688 샘플 데이터(예시). 순마진 최소 $30 이상만 GO, 상한 없음, 높을수록 좋습니다. 샘플 가격은 실측이 아닙니다.</div>
-<div class="filters" id="filters"></div><div class="grid" id="prodGrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div></section>
+<section id="radar"><h2>Product Radar</h2>
+<p><b>샘플 데이터 16건 · 실측 아님 · 유료 API 연동 전</b></p>
+<p>판정 규칙: 순마진 $30+ 이고 해외가 근거가 있어야 GO, 해외가 근거 없으면 HOLD, 가격대별 GO 상한 30%.</p>
+<iframe src="radar/dashboard.html?lang=ko" title="Product Radar" loading="lazy"></iframe>
+<p><a href="radar/dashboard.html?lang=ko" target="_blank" rel="noopener">Product Radar 새 창으로 열기</a></p></section>
 
-<section id="sns"><h2>SNS 게시물 내보내기</h2><span class="demo">DEMO · 예시 숫자</span>
-<p><button class="exp-btn" data-exp="e4">ⓘ 설명</button></p><div class="exp" id="e4">선택 제품을 영문 카피·자막 마스킹 숏폼 대본·게시 큐로 바꿉니다. 실제 게시는 계정 연결 전이라 큐까지만 됩니다.</div>
-<div class="card"><h3 id="snsProd">—</h3><p><b>3초 훅:</b> <span id="snsHook"></span></p>
-<p><b>영문 카피:</b> <span id="snsCopy"></span></p><p>자막 마스킹 → 영어 자막·더빙 대본 생성(큐)</p>
-<button class="btn" id="queueBtn">게시 큐에 넣기</button> <span id="queueMsg"></span>
-<ul id="queueList"></ul></div></section>
+<section id="sns"><h2>SNS 콘텐츠</h2>
+<p>선택 제품 → 3초 훅 · 영문 카피 · 자막 마스킹 대본 → YouTube Shorts / TikTok 전송 큐. 계정 연결 전이라 큐까지만 됩니다.</p>
+<label>제품 영문명</label><input id="snsProd" value="Multi-Function Vegetable Chopper">
+<button class="btn" id="genBtn">콘텐츠 생성</button>
+<div class="card"><p><b>3초 훅:</b> <span id="snsHook"></span></p><p><b>영문 카피:</b> <span id="snsCopy"></span></p><p>자막 마스킹 → 영어 자막·더빙 대본 생성(큐)</p>
+<button class="btn" id="queueBtn">전송 큐에 넣기</button> <span id="queueMsg"></span><ul id="queueList"></ul></div></section>
 
-<section id="pricing"><h2>요금제</h2><div class="grid"><div class="card"><h3>첫 런칭 올인원</h3><div class="v">350,000원</div><p>1회 · 5개</p></div><div class="card"><h3>스타터</h3><div class="v">월 149,000원</div><p>5개</p></div><div class="card"><h3>프로</h3><div class="v">월 290,000원</div><p>20개</p></div><div class="card"><h3>맥스</h3><div class="v">월 590,000원</div><p>무제한 · 순차 큐</p></div></div></section>
+<section id="pricing"><h2>요금제와 예약</h2><div class="grid"><div class="card"><h3>첫 런칭 올인원</h3><div class="v">350,000원</div><p>1회 · 5개</p></div><div class="card"><h3>스타터</h3><div class="v">월 149,000원</div><p>5개</p></div><div class="card"><h3>프로</h3><div class="v">월 290,000원</div><p>20개</p></div><div class="card"><h3>맥스</h3><div class="v">월 590,000원</div><p>무제한 · 순차 큐</p></div></div>
+<h3>예약 상담 (복사해서 보내기)</h3>
+<label>상담할 요금제</label><select id="plan"><option>첫 런칭 올인원 350,000원</option><option>스타터 월 149,000원</option><option>프로 월 290,000원</option><option>맥스 월 590,000원</option><option>아직 모르겠음, 먼저 상담</option></select>
+<label>이름/호칭</label><input id="nm"><label>연락처 (카톡 / 전화 / 이메일)</label><input id="ct">
+<label>상품 링크 (선택)</label><input id="lk"><label>질문 (선택)</label><textarea id="qs"></textarea>
+<button class="btn" id="copyBtn">예약 내용 복사</button> <span id="copyMsg"></span>
+<p>이 페이지는 입력값을 업로드하지 않습니다. 복사해서 AION 상담 채널로 보내주세요.</p>
+<div class="grid"><div class="qr">위챗 상담 QR (준비 중)</div><div class="qr">알리페이 상담 QR (준비 중)</div><div class="qr">카카오톡 상담 QR (준비 중)</div></div>
+<p><a class="btn" href="#pricing">상담하기</a></p>
+<h3>환불 규정</h3><p>서비스 시작 전 취소: 전액 환불. 진행 중 취소: 기납품분 정산 후 미납품분 환불. 전부 납품 후 주관적 선호로는 환불 불가; 약정과 다르면 무료 재작업 또는 해당 부분 환불.</p>
+<h3>추천인 안내</h3><p>기존 고객이 신규 고객을 추천해 요금제 구매·납품이 완료되면 추천인에게 ₩20,000을 지급합니다 (1단계 직추천만). 추천 금액은 정식 오픈 시 최종 확정되며, 확정 전 신청분에도 확정 금액이 적용됩니다. 주문·추천 관계 검수 후 지급됩니다.</p></section>
 
-<section id="advisor"><div class="adv-head"><h2>셀러 참모</h2></div>
-<div class="judge">최종 판단은 셀러 본인이 합니다.</div><div class="grid"><div class="card">관세·인증 변경: 미국 소액면세 폐지, DDP 라인 필수.</div><div class="card">운임·환율: 주문 전 DDP 견적 재확인.</div><div class="card">경쟁업체 동향: 같은 카테고리 가격대 변화 시 조정.</div><div class="card">플랫폼 정책: 숏폼 플랫폼 규칙 변경 확인 후 게시.</div><div class="card">선정 팁: 순마진 $30 이상·70점 이상 우선.</div></div></section>
+<section id="tools"><h2>무료 도구 3종</h2>
+<div class="grid">
+<div class="card"><h3>마진 계산기</h3>
+<label>원가 $</label><input id="mc" type="number" value="8.2"><label>국제배송비 $</label><input id="ms" type="number" value="12"><label>수수료 등 $</label><input id="mf" type="number" value="6.5"><label>해외 판매가 $</label><input id="mp" type="number" value="69.99">
+<button class="btn" id="calcBtn">계산</button><p id="calcOut"></p><p>추정치이며 수익 보장이 아닙니다.</p></div>
+<div class="card"><h3>영문 카피 / 숏폼 대본</h3><p>위 SNS 콘텐츠에서 제품 영문명을 넣으면 훅과 영문 카피가 생성됩니다.</p><a class="btn" href="#sns">생성하러 가기</a></div>
+<div class="card"><h3>단독몰 미리보기</h3><p>영문 단독몰 예시 PocketHaul을 확인하세요.</p><a class="btn" href="#store">미리보기</a></div>
+</div></section>
 
-<footer>AION C2C · 가격과 수익은 참고 시뮬레이션이며 주문 확정 전 재확인합니다.</footer></main></div>
-<button id="aiBtn">💬 AI 상담</button>
-<div id="aiBox"><b>AI 상담</b><p>안녕하세요, AION 상담입니다. 제품 선택·독립몰·SNS 게시를 물어보세요. (DEMO 예시 답변)</p></div>
+<footer>AION C2C · 가격과 수익은 참고 시뮬레이션이며 주문 확정 전 재확인합니다.</footer>
+</main></div>
 <script>
-var PRODUCTS=[{"id": "p1", "cat": "kitchen", "src": "1688", "name_en": "Multi-Function Vegetable Chopper", "cost": 8.2, "ship": 12.0, "fee": 6.5, "price": 69.99, "score": 88, "slot": "2/5", "margin": 43.29, "verdict": "GO", "hook": "Stop scrolling — this multi-function vegetable chopper sells itself in 3 seconds.", "copy": "Multi-Function Vegetable Chopper — ships DDP to your door. Link in bio to order."}, {"id": "p2", "cat": "kitchen", "src": "Taobao", "name_en": "Electric Garlic Mincer USB", "cost": 6.4, "ship": 10.5, "fee": 5.2, "price": 54.99, "score": 82, "slot": "1/5", "margin": 32.89, "verdict": "GO", "hook": "Stop scrolling — this electric garlic mincer usb sells itself in 3 seconds.", "copy": "Electric Garlic Mincer USB — ships DDP to your door. Link in bio to order."}, {"id": "p3", "cat": "car", "src": "1688", "name_en": "Car Seat Gap Organizer LED", "cost": 9.8, "ship": 13.0, "fee": 7.0, "price": 74.99, "score": 79, "slot": "3/5", "margin": 45.19, "verdict": "GO", "hook": "Stop scrolling — this car seat gap organizer led sells itself in 3 seconds.", "copy": "Car Seat Gap Organizer LED — ships DDP to your door. Link in bio to order."}, {"id": "p4", "cat": "interior", "src": "Taobao", "name_en": "Sunset Lamp Projector 180°", "cost": 7.1, "ship": 11.0, "fee": 5.8, "price": 49.99, "score": 71, "slot": "2/5", "margin": 26.09, "verdict": "HOLD", "hook": "Stop scrolling — this sunset lamp projector 180° sells itself in 3 seconds.", "copy": "Sunset Lamp Projector 180° — ships DDP to your door. Link in bio to order."}, {"id": "p5", "cat": "kitchen", "src": "1688", "name_en": "Silicone Sink Organizer", "cost": 3.2, "ship": 9.0, "fee": 3.5, "price": 29.99, "score": 52, "slot": "-", "margin": 14.29, "verdict": "PASS", "hook": "Stop scrolling — this silicone sink organizer sells itself in 3 seconds.", "copy": "Silicone Sink Organizer — ships DDP to your door. Link in bio to order."}, {"id": "p6", "cat": "car", "src": "Taobao", "name_en": "Heavy Steel Car Jack 3T", "cost": 28.0, "ship": 45.0, "fee": 9.0, "price": 89.99, "score": 30, "slot": "-", "margin": 7.99, "verdict": "PASS", "hook": "Stop scrolling — this heavy steel car jack 3t sells itself in 3 seconds.", "copy": "Heavy Steel Car Jack 3T — ships DDP to your door. Link in bio to order."}];var CATS={"kitchen": "주방용품", "car": "차량용품", "interior": "인테리어 소품"};var L={select:"이 제품 선택",selected:"선택됨",margin:"순마진",score:"판매 적합 점수",slot:"슬롯",src:"출처",price:"해외 판매가",cost:"원가+배송+수수료",queued:"큐에 들어감",all:"전체"};
-var curCat="all",sel=PRODUCTS[0];
-function go(id){var e=document.getElementById(id);if(e){e.scrollIntoView({behavior:"smooth"});}}
-document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"));});});
-document.querySelectorAll("[data-exp]").forEach(function(b){b.addEventListener("click",function(){var e=document.getElementById(b.getAttribute("data-exp"));e.style.display=e.style.display==="block"?"none":"block";});});
-function renderFilters(){var f=document.getElementById("filters");f.innerHTML="";[["all",L.all]].concat(Object.keys(CATS).map(function(k){return[k,CATS[k]];})).forEach(function(pair){var b=document.createElement("button");b.textContent=pair[1];if(curCat===pair[0])b.className="on";b.addEventListener("click",function(){curCat=pair[0];renderFilters();renderProds();});f.appendChild(b);});}
-function renderProds(){var g=document.getElementById("prodGrid");g.innerHTML="";PRODUCTS.filter(function(p){return curCat==="all"||p.cat===curCat;}).forEach(function(p){var d=document.createElement("div");d.className="prod"+(sel.id===p.id?" sel":"");
-d.innerHTML="<span class='verdict "+p.verdict+"'>"+p.verdict+"</span> <b>"+p.name_en+"</b><table>"+
-"<tr><td>"+L.src+"</td><td>"+p.src+" · "+CATS[p.cat]+"</td></tr>"+
-"<tr><td>"+L.price+"</td><td>$"+p.price+"</td></tr>"+
-"<tr><td>"+L.cost+"</td><td>$"+(p.cost+p.ship+p.fee).toFixed(2)+"</td></tr>"+
-"<tr><td>"+L.margin+"</td><td><b>$"+p.margin+"</b></td></tr>"+
-"<tr><td>"+L.score+"</td><td>"+p.score+"/100</td></tr>"+
-"<tr><td>"+L.slot+"</td><td>"+p.slot+"</td></tr></table>";
-var b=document.createElement("button");b.className="btn";b.textContent=sel.id===p.id?L.selected:L.select;
-b.addEventListener("click",function(){sel=p;sync();renderProds();});d.appendChild(b);g.appendChild(d);});}
-function sync(){document.getElementById("storeProd").textContent=sel.name_en;
-document.getElementById("storePrice").textContent="$"+sel.price+" · DDP shipping · Link in bio";
-document.getElementById("snsProd").textContent=sel.name_en;
-document.getElementById("snsHook").textContent=sel.hook;
-document.getElementById("snsCopy").textContent=sel.copy;}
-document.getElementById("queueBtn").addEventListener("click",function(){var li=document.createElement("li");li.textContent=sel.name_en+" — YouTube Shorts / TikTok (queue)";document.getElementById("queueList").appendChild(li);document.getElementById("queueMsg").textContent=L.queued;});
-document.getElementById("aiBtn").addEventListener("click",function(){var e=document.getElementById("aiBox");e.style.display=e.style.display==="block"?"none":"block";});
-renderFilters();renderProds();sync();
+function go(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-go]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');go(b.getAttribute('data-go'));});});
+function gen(){var n=document.getElementById('snsProd').value||'this product';document.getElementById('snsHook').textContent='Stop scrolling — this '+n.toLowerCase()+' sells itself in 3 seconds.';document.getElementById('snsCopy').textContent=n+' — ships DDP to your door. Link in bio to order.';}
+document.getElementById('genBtn').addEventListener('click',gen);gen();
+document.getElementById('queueBtn').addEventListener('click',function(){var li=document.createElement('li');li.textContent=document.getElementById('snsProd').value+' — YouTube Shorts / TikTok (queue)';document.getElementById('queueList').appendChild(li);document.getElementById('queueMsg').textContent='큐에 들어감 (큐까지만)';});
+document.getElementById('calcBtn').addEventListener('click',function(){var c=+document.getElementById('mc').value||0,s=+document.getElementById('ms').value||0,f=+document.getElementById('mf').value||0,p=+document.getElementById('mp').value||0;var m=p-c-s-f;document.getElementById('calcOut').textContent='예상 건당 순마진 $'+m.toFixed(2)+' (마진율 '+(p?(m/p*100).toFixed(1):0)+'%)';});
+document.getElementById('copyBtn').addEventListener('click',function(){var txt='AION C2C 예약 상담\n요금제: '+document.getElementById('plan').value+'\n이름: '+document.getElementById('nm').value+'\n연락처: '+document.getElementById('ct').value+'\n상품 링크: '+document.getElementById('lk').value+'\n질문: '+document.getElementById('qs').value;function done(){document.getElementById('copyMsg').textContent='복사됨';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){window.prompt('Copy',txt);});}else{window.prompt('Copy',txt);}});
 </script></body></html>

@@ -1,101 +1,68 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AION C2C 卖家控制台</title><meta name="description" content="AION C2C seller console: dashboard, independent store, Product Radar, SNS export.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AION C2C"}</script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f1e3;color:#171410}
-.layout{display:flex;min-height:100vh}
-aside{width:150px;flex:0 0 150px;background:#171410;color:#fff;padding:14px 10px;position:sticky;top:0;height:100vh}
-aside .brand{color:#c9a24b;font-weight:800;font-size:20px}aside .sub{font-size:12px;opacity:.8;margin:4px 0 16px}
-aside button{display:block;width:100%;margin:8px 0;padding:12px 10px;border-radius:14px;border:2px solid #c9a24b;background:linear-gradient(160deg,#12836f,#0a4d3f);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.45)}
-aside button.on{background:linear-gradient(160deg,#e8c877,#b98a2e);color:#171410}
-main{flex:1;padding:16px;min-width:0}
-.quick{position:sticky;top:0;z-index:5;display:flex;gap:10px;background:#f7f1e3;padding:8px 0 12px}
-.quick button{flex:1;position:relative;aspect-ratio:1.15;border-radius:20px;border:3px solid #c9a24b;background:radial-gradient(circle at 30% 20%,#2fbf9b,#0f766e 55%,#083f35);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.3),inset 0 3px 6px rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.35)}
-.quick button.gold{background:radial-gradient(circle at 30% 20%,#ffe9a8,#e0aa3e 55%,#9a6d1d);color:#171410}
-.badge{position:absolute;top:-8px;right:-6px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d99a26);color:#171410;border:2px solid #fff;border-radius:50%;width:34px;height:34px;line-height:30px;font-size:17px;font-weight:900}
-section{background:#fffdf7;border:1px solid #e3d5b5;border-radius:20px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(23,20,16,.08)}
-h1{font-size:26px;margin:0 0 6px}h2{font-size:22px;margin:0 0 8px}
-.demo{display:inline-block;background:#fff3d6;border:1px solid #c9a24b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}
-.real0{background:#171410;color:#ffe9a8;border-radius:14px;padding:12px 14px;font-weight:700;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.card{background:#fff;border:1px solid #e3d5b5;border-radius:16px;padding:16px}
-.card .v{font-size:28px;font-weight:900;color:#0f766e}
-.exp-btn{border:2px solid #c9a24b;background:linear-gradient(160deg,#12836f,#0a4d3f);color:#fff;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
-.exp{display:none;background:#f7f1e3;border-radius:12px;padding:12px;margin-top:10px}
-.store-frame{border:3px solid #171410;border-radius:18px;overflow:hidden}
-.store-head{background:#171410;color:#fff;padding:14px}.store-head b{color:#c9a24b}
-.store-body{padding:16px;background:#fff}
-.btn{display:inline-block;border:3px solid #c9a24b;background:radial-gradient(circle at 30% 20%,#2fbf9b,#0f766e 60%,#083f35);color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;cursor:pointer;text-decoration:none;box-shadow:0 8px 16px rgba(0,0,0,.25),inset 0 2px 4px rgba(255,255,255,.5)}
-.prod{border:2px solid #e3d5b5;border-radius:16px;padding:16px;background:#fff}
-.prod.sel{border-color:#0f766e;box-shadow:0 0 0 3px #9adbc9}
-.verdict{font-weight:900;padding:3px 12px;border-radius:999px;color:#fff}
-.GO{background:#0f766e}.HOLD{background:#b98a2e}.PASS{background:#9a3b2e}
-table{width:100%;border-collapse:collapse}td{padding:5px 0;border-bottom:1px dashed #e3d5b5}
-.filters button{margin:4px;padding:9px 16px;border-radius:999px;border:2px solid #c9a24b;background:#fff;font-weight:700;cursor:pointer}
-.filters button.on{background:#0f766e;color:#fff}
-.adv-head{background:linear-gradient(90deg,#083f35,#0f766e);color:#fff;border-radius:14px;padding:14px}
-.judge{background:linear-gradient(90deg,#e8c877,#c9a24b);border-radius:12px;padding:12px;font-weight:900;text-align:center;margin:12px 0}
-#aiBtn{position:fixed;right:16px;bottom:16px;z-index:9;border:3px solid #c9a24b;border-radius:999px;padding:16px 24px;font-weight:900;font-size:16px;background:radial-gradient(circle at 30% 20%,#2fbf9b,#0f766e 60%,#083f35);color:#fff;cursor:pointer;box-shadow:0 12px 24px rgba(0,0,0,.35)}
-#aiBox{position:fixed;right:16px;bottom:84px;z-index:9;width:min(360px,90vw);background:#fffdf7;border:3px solid #c9a24b;border-radius:20px;padding:16px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.3)}
-footer{padding:20px;text-align:center;opacity:.75}
-@media(max-width:640px){aside{width:104px;flex-basis:104px}.quick button{font-size:12px}}
-</style></head><body>
-<div class="layout"><aside><div class="brand">AION C2C</div><div class="sub">中国卖家 · 海外销售一站式</div><button data-go="dashboard" class="on">现状看板</button><button data-go="store" class="">我的独立站</button><button data-go="radar" class="">选品引擎</button><button data-go="sns" class="">SNS 发布</button><button data-go="pricing" class="">套餐价格</button><button data-go="advisor" class="">卖家参谋</button></aside>
-<main><div class="quick"><button data-go="dashboard" class="">今日现状</button><button data-go="store" class="">独立站</button><button data-go="radar" class="">选产品<span class=badge>6</span></button><button data-go="sns" class="">发SNS<span class=badge>2</span></button><button data-go="pricing" class="">套餐</button><button data-go="advisor" class="gold">卖家参谋<span class=badge>5</span></button></div>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AION 卖家控制台</title><meta name="description" content="AION C2C seller console: dashboard, independent store, Product Radar, SNS content.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AION C2C"}</script><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f1e3;color:#171410}.layout{display:flex;min-height:100vh}aside{width:170px;flex:0 0 170px;background:#171410;color:#fff;padding:16px 12px;position:sticky;top:0;height:100vh}aside .brand{color:#c9a24b;font-weight:800;font-size:20px}aside .sub{font-size:12px;opacity:.8;margin:4px 0 16px}aside button{display:block;width:100%;margin:8px 0;padding:12px 10px;border-radius:14px;border:2px solid #c9a24b;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;text-align:left}aside button.on{background:#c9a24b;color:#171410}main{flex:1;padding:16px;min-width:0;max-width:1100px}section{background:#fffdf7;border:1px solid #e3d5b5;border-radius:20px;padding:20px;margin:0 0 18px}h1{font-size:26px;margin:0 0 8px}h2{font-size:22px;margin:0 0 8px}.real0{background:#171410;color:#ffe9a8;border-radius:14px;padding:12px 14px;font-weight:700;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#fff;border:1px solid #e3d5b5;border-radius:16px;padding:16px}.card .v{font-size:30px;font-weight:900;color:#0f766e}.demo{display:inline-block;background:#fff3d6;border:1px solid #c9a24b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}details{margin-top:14px;background:#f7f1e3;border-radius:12px;padding:12px}summary{cursor:pointer;font-weight:800}.btn{display:inline-block;border:2px solid #c9a24b;background:#0f766e;color:#fff;font-weight:800;border-radius:14px;padding:11px 18px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}iframe{width:100%;height:820px;border:1px solid #e3d5b5;border-radius:16px;background:#fff}input,select,textarea{width:100%;padding:10px;border:1px solid #cbbd97;border-radius:10px;margin:4px 0 10px;font:inherit}label{font-weight:700;font-size:14px}.qr{border:2px dashed #c9a24b;border-radius:14px;padding:22px;text-align:center;background:#fff}footer{padding:20px;text-align:center;opacity:.8}@media(max-width:640px){aside{width:112px;flex-basis:112px}iframe{height:640px}}</style></head><body>
+<div class="layout"><aside><div class="brand">AION C2C</div><div class="sub">中国卖家 · 海外销售一站式</div>
+<button data-go="dashboard" class="on">现状看板</button><button data-go="store">我的独立站</button><button data-go="radar">Product Radar</button><button data-go="sns">SNS 内容</button></aside>
+<main>
+<div class="real0">付费卖家 0 · 实际付款 0 · PocketHaul 实际订单 0</div>
 
-<section id="dashboard"><h1>现状看板</h1><span class="demo">DEMO · 示例数字</span>
-<div class="real0">真实情况：付费卖家与真实结算目前 0 件，PocketHaul 真实订单 0 件。以下为示例。</div><div class="grid"><div class="card"><div>累计销售额(示例)</div><div class="v">$12,480</div></div><div class="card"><div>订单(示例)</div><div class="v">186</div></div><div class="card"><div>独立站访问(示例)</div><div class="v">8,420</div></div><div class="card"><div>已发布短视频(示例)</div><div class="v">42</div></div><div class="card"><div>待处理询盘</div><div class="v">5</div></div><div class="card"><div>发布队列</div><div class="v">2</div></div></div>
-<p><button class="exp-btn" data-exp="e1">ⓘ 说明</button></p><div class="exp" id="e1">全球成果自动同步看板：海外渠道指标与订单自动同步，在国内即可查看。</div></section>
+<section id="dashboard"><h1>现状看板</h1>
+<p>全球成果自动同步看板：海外渠道指标与订单自动同步。</p>
+<div class="grid">
+<div class="card"><div>付费卖家</div><div class="v">0</div></div>
+<div class="card"><div>实际付款</div><div class="v">0</div></div>
+<div class="card"><div>PocketHaul 实际订单</div><div class="v">0</div></div>
+<div class="card"><div>已发布短视频</div><div class="v">0</div></div></div>
+<p>PocketHaul 已开放 6 个 PayPal Business 实际付款链接，实际订单仍为 0。YouTube 累计约 5,929 次观看（2026-12-22）。</p>
+<details><summary>DEMO 预览（示例数字）</summary>
+<div class="grid" style="margin-top:12px"><div class="card"><div>累计销售额（示例）</div><div class="v">$12,480</div></div><div class="card"><div>订单（示例）</div><div class="v">186</div></div><div class="card"><div>独立站浏览（示例）</div><div class="v">8,420</div></div><div class="card"><div>已发布短视频（示例）</div><div class="v">42</div></div></div></details></section>
 
-<section id="store"><h2>连动生成的独立站</h2><span class="demo">DEMO · 示例数字</span>
-<p><button class="exp-btn" data-exp="e2">ⓘ 说明</button></p><div class="exp" id="e2">选品后自动生成英文独立站 + GEO(JSON-LD·llms.txt·sitemap)。下方为示例预览。</div>
-<div class="store-frame"><div class="store-head"><b>PocketHaul</b> · English Store · GEO ready</div>
-<div class="store-body"><h3 id="storeProd">Multi-Function Vegetable Chopper</h3><p id="storePrice">$69.99 · DDP shipping · Link in bio</p>
-<a class="btn" href="https://pockethaul.vercel.app/" target="_blank" rel="noopener">打开示例独立站 PocketHaul</a></div></div></section>
+<section id="store"><h2>我的独立站</h2><span class="demo">DEMO</span>
+<p>用所选商品生成的英文独立站预览。示例为 PocketHaul，已开放 6 个 PayPal 实际付款链接，实际订单 0。</p>
+<p><a class="btn" href="https://pockethaul.vercel.app/" target="_blank" rel="noopener">打开示例独立站 PocketHaul</a></p></section>
 
-<section id="radar"><h2>Product Radar 选品引擎</h2><span class="demo">DEMO · 示例数字</span>
-<p><button class="exp-btn" data-exp="e3">ⓘ 说明</button></p><div class="exp" id="e3">淘宝·1688 样本数据(示例)。纯利润最低 $30 以上才 GO，无上限，越高越好。样本价格非实测。</div>
-<div class="filters" id="filters"></div><div class="grid" id="prodGrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div></section>
+<section id="radar"><h2>Product Radar</h2>
+<p><b>样本数据 16 条 · 非实测 · 付费 API 接入前</b></p>
+<p>判定规则：净毛利 $30+ 且有海外价格依据才 GO；无海外价格依据为 HOLD；各价格带 GO 上限 30%。</p>
+<iframe src="radar/dashboard.html?lang=zh" title="Product Radar" loading="lazy"></iframe>
+<p><a href="radar/dashboard.html?lang=zh" target="_blank" rel="noopener">在新窗口打开 Product Radar</a></p></section>
 
-<section id="sns"><h2>SNS 发布导出</h2><span class="demo">DEMO · 示例数字</span>
-<p><button class="exp-btn" data-exp="e4">ⓘ 说明</button></p><div class="exp" id="e4">选中产品后生成英文文案、字幕遮罩短视频脚本与发布队列。实际发布需连接账号，连接前仅到队列为止。</div>
-<div class="card"><h3 id="snsProd">—</h3><p><b>3秒钩子:</b> <span id="snsHook"></span></p>
-<p><b>英文文案:</b> <span id="snsCopy"></span></p><p>字幕遮罩 → 英文字幕·配音脚本生成(队列)</p>
-<button class="btn" id="queueBtn">加入发布队列</button> <span id="queueMsg"></span>
-<ul id="queueList"></ul></div></section>
+<section id="sns"><h2>SNS 内容</h2>
+<p>所选商品 → 3 秒钩子 · 英文文案 · 字幕遮罩脚本 → YouTube Shorts / TikTok 发送队列。账号连接前仅到队列为止。</p>
+<label>商品英文名</label><input id="snsProd" value="Multi-Function Vegetable Chopper">
+<button class="btn" id="genBtn">生成内容</button>
+<div class="card"><p><b>3 秒钩子:</b> <span id="snsHook"></span></p><p><b>英文文案:</b> <span id="snsCopy"></span></p><p>字幕遮罩 → 英文字幕·配音脚本（队列）</p>
+<button class="btn" id="queueBtn">加入发送队列</button> <span id="queueMsg"></span><ul id="queueList"></ul></div></section>
 
-<section id="pricing"><h2>套餐价格</h2><div class="grid"><div class="card"><h3>Starter</h3><div class="v">¥1,499</div><p>一次启动 · 5个产品</p></div><div class="card"><h3>Pro</h3><div class="v">¥2,699 / 月</div><p>20个产品 · 主力</p></div><div class="card"><h3>Max</h3><div class="v">¥4,999 / 月</div><p>无限 · 顺序队列</p></div></div></section>
+<section id="pricing"><h2>套餐与预约</h2><div class="grid"><div class="card"><h3>Starter</h3><div class="v">¥1,499</div><p>一次性 · 5 个商品</p></div><div class="card"><h3>Pro</h3><div class="v">¥2,699/月</div><p>每月 20 个商品</p></div><div class="card"><h3>Max</h3><div class="v">¥4,999/月</div><p>不限数量 · 顺序排队</p></div></div>
+<h3>预约咨询（复制发送）</h3>
+<label>想咨询的套餐</label><select id="plan"><option>Starter ¥1,499</option><option>Pro ¥2,699/月</option><option>Max ¥4,999/月</option><option>还没想好，先咨询</option></select>
+<label>称呼</label><input id="nm"><label>联系方式（微信 / 电话 / 邮箱）</label><input id="ct">
+<label>商品链接（可选）</label><input id="lk"><label>想问的问题（可选）</label><textarea id="qs"></textarea>
+<button class="btn" id="copyBtn">复制预约内容</button> <span id="copyMsg"></span>
+<p>本页不会上传你的填写内容。复制后粘贴发送给 AION 客服即可。</p>
+<div class="grid"><div class="qr">微信咨询二维码（准备中）</div><div class="qr">支付宝咨询二维码（准备中）</div><div class="qr">KakaoTalk 咨询二维码（准备中）</div></div>
+<p><a class="btn" href="#pricing">咨询</a></p>
+<h3>退款规则</h3><p>服务开始前取消：全额退款。服务进行中取消：按已交付部分结算，退还未交付部分。全部交付后因主观喜好不退款；交付内容与约定不符的，免费补做或退还对应部分。</p>
+<h3>推荐奖励</h3><p>老客户推荐新客户购买套餐并完成交付后，推荐人可获得 ¥88 奖励（仅一级直推）。推荐金额在正式上线时最终确定，确定前申请的也适用确定金额；须经核验订单与推荐关系后发放。</p></section>
 
-<section id="advisor"><div class="adv-head"><h2>卖家参谋</h2></div>
-<div class="judge">最终判断由卖家本人作出。</div><div class="grid"><div class="card">关税·认证变更：美国小额免税取消，DDP 线路为必需。</div><div class="card">运费·汇率：下单前复核 DDP 报价。</div><div class="card">竞品动向：同类产品价格带变化时及时调整。</div><div class="card">平台政策：短视频平台规则变更先确认再发布。</div><div class="card">选品提示：纯利润 $30 以上、70分以上优先。</div></div></section>
+<section id="tools"><h2>免费工具</h2>
+<div class="grid">
+<div class="card"><h3>利润计算器</h3>
+<label>进货成本 $</label><input id="mc" type="number" value="8.2"><label>国际运费 $</label><input id="ms" type="number" value="12"><label>手续费等 $</label><input id="mf" type="number" value="6.5"><label>海外售价 $</label><input id="mp" type="number" value="69.99">
+<button class="btn" id="calcBtn">计算</button><p id="calcOut"></p><p>估算值，非收益承诺。</p></div>
+<div class="card"><h3>英文文案 / 短视频脚本</h3><p>在上方 SNS 内容区输入商品英文名即可生成钩子与英文文案。</p><a class="btn" href="#sns">去生成</a></div>
+<div class="card"><h3>独立站预览</h3><p>查看英文独立站示例 PocketHaul。</p><a class="btn" href="#store">看预览</a></div>
+</div></section>
 
-<footer>AION C2C · 价格与收益为参考模拟，订单确认前复核。</footer></main></div>
-<button id="aiBtn">💬 AI 顾问</button>
-<div id="aiBox"><b>AI 顾问</b><p>你好，我是 AION 顾问。选品、独立站、SNS 发布都可以问我。(DEMO 示例回答)</p></div>
+<footer>AION C2C · 价格与收益为参考模拟，订单确认前请再次核对。</footer>
+</main></div>
 <script>
-var PRODUCTS=[{"id": "p1", "cat": "kitchen", "src": "1688", "name_en": "Multi-Function Vegetable Chopper", "cost": 8.2, "ship": 12.0, "fee": 6.5, "price": 69.99, "score": 88, "slot": "2/5", "margin": 43.29, "verdict": "GO", "hook": "Stop scrolling — this multi-function vegetable chopper sells itself in 3 seconds.", "copy": "Multi-Function Vegetable Chopper — ships DDP to your door. Link in bio to order."}, {"id": "p2", "cat": "kitchen", "src": "Taobao", "name_en": "Electric Garlic Mincer USB", "cost": 6.4, "ship": 10.5, "fee": 5.2, "price": 54.99, "score": 82, "slot": "1/5", "margin": 32.89, "verdict": "GO", "hook": "Stop scrolling — this electric garlic mincer usb sells itself in 3 seconds.", "copy": "Electric Garlic Mincer USB — ships DDP to your door. Link in bio to order."}, {"id": "p3", "cat": "car", "src": "1688", "name_en": "Car Seat Gap Organizer LED", "cost": 9.8, "ship": 13.0, "fee": 7.0, "price": 74.99, "score": 79, "slot": "3/5", "margin": 45.19, "verdict": "GO", "hook": "Stop scrolling — this car seat gap organizer led sells itself in 3 seconds.", "copy": "Car Seat Gap Organizer LED — ships DDP to your door. Link in bio to order."}, {"id": "p4", "cat": "interior", "src": "Taobao", "name_en": "Sunset Lamp Projector 180°", "cost": 7.1, "ship": 11.0, "fee": 5.8, "price": 49.99, "score": 71, "slot": "2/5", "margin": 26.09, "verdict": "HOLD", "hook": "Stop scrolling — this sunset lamp projector 180° sells itself in 3 seconds.", "copy": "Sunset Lamp Projector 180° — ships DDP to your door. Link in bio to order."}, {"id": "p5", "cat": "kitchen", "src": "1688", "name_en": "Silicone Sink Organizer", "cost": 3.2, "ship": 9.0, "fee": 3.5, "price": 29.99, "score": 52, "slot": "-", "margin": 14.29, "verdict": "PASS", "hook": "Stop scrolling — this silicone sink organizer sells itself in 3 seconds.", "copy": "Silicone Sink Organizer — ships DDP to your door. Link in bio to order."}, {"id": "p6", "cat": "car", "src": "Taobao", "name_en": "Heavy Steel Car Jack 3T", "cost": 28.0, "ship": 45.0, "fee": 9.0, "price": 89.99, "score": 30, "slot": "-", "margin": 7.99, "verdict": "PASS", "hook": "Stop scrolling — this heavy steel car jack 3t sells itself in 3 seconds.", "copy": "Heavy Steel Car Jack 3T — ships DDP to your door. Link in bio to order."}];var CATS={"kitchen": "厨房", "car": "汽车", "interior": "家居"};var L={select:"选这个产品",selected:"已选中",margin:"纯利润",score:"销售适配分",slot:"名额",src:"来源",price:"海外售价",cost:"成本+运费+费用",queued:"已加入队列",all:"全部"};
-var curCat="all",sel=PRODUCTS[0];
-function go(id){var e=document.getElementById(id);if(e){e.scrollIntoView({behavior:"smooth"});}}
-document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"));});});
-document.querySelectorAll("[data-exp]").forEach(function(b){b.addEventListener("click",function(){var e=document.getElementById(b.getAttribute("data-exp"));e.style.display=e.style.display==="block"?"none":"block";});});
-function renderFilters(){var f=document.getElementById("filters");f.innerHTML="";[["all",L.all]].concat(Object.keys(CATS).map(function(k){return[k,CATS[k]];})).forEach(function(pair){var b=document.createElement("button");b.textContent=pair[1];if(curCat===pair[0])b.className="on";b.addEventListener("click",function(){curCat=pair[0];renderFilters();renderProds();});f.appendChild(b);});}
-function renderProds(){var g=document.getElementById("prodGrid");g.innerHTML="";PRODUCTS.filter(function(p){return curCat==="all"||p.cat===curCat;}).forEach(function(p){var d=document.createElement("div");d.className="prod"+(sel.id===p.id?" sel":"");
-d.innerHTML="<span class='verdict "+p.verdict+"'>"+p.verdict+"</span> <b>"+p.name_en+"</b><table>"+
-"<tr><td>"+L.src+"</td><td>"+p.src+" · "+CATS[p.cat]+"</td></tr>"+
-"<tr><td>"+L.price+"</td><td>$"+p.price+"</td></tr>"+
-"<tr><td>"+L.cost+"</td><td>$"+(p.cost+p.ship+p.fee).toFixed(2)+"</td></tr>"+
-"<tr><td>"+L.margin+"</td><td><b>$"+p.margin+"</b></td></tr>"+
-"<tr><td>"+L.score+"</td><td>"+p.score+"/100</td></tr>"+
-"<tr><td>"+L.slot+"</td><td>"+p.slot+"</td></tr></table>";
-var b=document.createElement("button");b.className="btn";b.textContent=sel.id===p.id?L.selected:L.select;
-b.addEventListener("click",function(){sel=p;sync();renderProds();});d.appendChild(b);g.appendChild(d);});}
-function sync(){document.getElementById("storeProd").textContent=sel.name_en;
-document.getElementById("storePrice").textContent="$"+sel.price+" · DDP shipping · Link in bio";
-document.getElementById("snsProd").textContent=sel.name_en;
-document.getElementById("snsHook").textContent=sel.hook;
-document.getElementById("snsCopy").textContent=sel.copy;}
-document.getElementById("queueBtn").addEventListener("click",function(){var li=document.createElement("li");li.textContent=sel.name_en+" — YouTube Shorts / TikTok (queue)";document.getElementById("queueList").appendChild(li);document.getElementById("queueMsg").textContent=L.queued;});
-document.getElementById("aiBtn").addEventListener("click",function(){var e=document.getElementById("aiBox");e.style.display=e.style.display==="block"?"none":"block";});
-renderFilters();renderProds();sync();
+function go(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-go]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');go(b.getAttribute('data-go'));});});
+function gen(){var n=document.getElementById('snsProd').value||'this product';document.getElementById('snsHook').textContent='Stop scrolling — this '+n.toLowerCase()+' sells itself in 3 seconds.';document.getElementById('snsCopy').textContent=n+' — ships DDP to your door. Link in bio to order.';}
+document.getElementById('genBtn').addEventListener('click',gen);gen();
+document.getElementById('queueBtn').addEventListener('click',function(){var li=document.createElement('li');li.textContent=document.getElementById('snsProd').value+' — YouTube Shorts / TikTok (queue)';document.getElementById('queueList').appendChild(li);document.getElementById('queueMsg').textContent='已加入队列（仅队列）';});
+document.getElementById('calcBtn').addEventListener('click',function(){var c=+document.getElementById('mc').value||0,s=+document.getElementById('ms').value||0,f=+document.getElementById('mf').value||0,p=+document.getElementById('mp').value||0;var m=p-c-s-f;document.getElementById('calcOut').textContent='预计每单利润 $'+m.toFixed(2)+' (利润率 '+(p?(m/p*100).toFixed(1):0)+'%)';});
+document.getElementById('copyBtn').addEventListener('click',function(){var txt='AION C2C 预约咨询\n套餐: '+document.getElementById('plan').value+'\n称呼: '+document.getElementById('nm').value+'\n联系方式: '+document.getElementById('ct').value+'\n商品链接: '+document.getElementById('lk').value+'\n问题: '+document.getElementById('qs').value;function done(){document.getElementById('copyMsg').textContent='已复制';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){window.prompt('Copy',txt);});}else{window.prompt('Copy',txt);}});
 </script></body></html>

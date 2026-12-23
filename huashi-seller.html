@@ -1713,96 +1713,47 @@ var QUEUE_SEED = [
 var S = {
   factory: "", commission: 3,
   autoSend: false, autoConfirm: false, autoSentToday: 0, overdueDemo: false,
-  approvals: [
-    { id:1, kind:"reply", queuedAt:Date.now() - 5 * 3600000, company:"Great Lakes 3PL Warehousing", country:"US", type:"ndt", sku:"HS-G5-360", score:96,
-      title:["Great Lakes 3PL — 360° 굴절 내시경 납기·인증 문의 회신","Great Lakes 3PL — 转向内窥镜交期与认证咨询回复","Great Lakes 3PL — reply on articulating borescope lead time & certificates"],
-      reason:["바이어가 먼저 납기와 인증을 문의해서 AI가 회신 초안을 만들었어요. AI가 수집한 기업에 보내는 영업 메일이 아니에요.",
-        "买家先咨询了交期与认证，AI 才起草了这封回复。这不是发给 AI 收集企业的开发信。",
-        "The buyer asked about lead time and certification first, so AI drafted this reply. It is not outreach to a collected company."],
-      summary:["바이어가 차량 고정장치(360° 굴절 내시경) 24세트의 납기와 인증을 물었어요. 회신 내용: 10세트+ 구간 단가 $2,049 · 모델별 인증서 PDF는 요청 시 제공 · 출고 일정은 정식 프로포마에서 확정. 승인하면 이 내용으로 발송돼요.",
-        "买家问了 24 套车辆约束装置（转向内窥镜）的交期与证书。回复内容：10 套+ 阶梯单价 $2,049 · 型号证书 PDF 按需提供 · 发货时间在正式形式发票中确认。批准后按此内容发送。",
-        "Buyer asked about lead time and certificates for 24 articulating borescopes (articulating borescopes). Reply: $2,049/unit at the 10+ set tier · model certificate PDFs on request · dispatch timing confirmed on the formal proforma."],
-      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The Electric Vehicle Restraint (Articulating borescope, HS-G5-360) has a 15,000 kg holding force and is $2,049 per set for 10+ sets. Huashi does not publish certificate numbers online; the model certificate and test-report PDFs can be attached to the formal proforma on request. Dispatch timing is confirmed on the proforma.\n\nBest regards,\nHuashi (Shenzhen) Videoscope Industry Co., Ltd." },
-    { id:2, kind:"outreach", queuedAt:Date.now() - 2 * 3600000, company:"Pacific Warehouse Sales & Service", country:"US", type:"automotive", sku:"HS-G5-FLEX", score:92,
-      title:["Pacific Warehouse Sales — 3D 측정 3D 측정 비디오스코프 영업 메일","Pacific Warehouse Sales — 液压3D测量内窥镜开发信","Pacific Warehouse Sales — hydraulic 3D measurement videoscope outreach"],
-      reason:["AI가 자체 수집한 기업이에요. 창고 딜러라 고객 창고에 산업용 내시경를 함께 제안할 수 있어 적합도 92점이에요.",
-        "这是 AI 自行收集的企业。作为仓储经销商，可向其客户一并推荐月台设备，匹配度 92 分。",
-        "Collected by AI. As a warehouse dealer it can recommend dock equipment to its customers — fit score 92."],
-      summary:["AI가 고른 미국 창고 딜러에게 보내는 첫 영업 메일이에요. 3D 측정 3D 측정 비디오스코프(6–12t, ±300mm, 400mm 립)를 소개하고, 가격은 Alibaba와 같은 구간(1–5세트 $1,215 · 6세트+ $1,070), 인증서 PDF는 요청 시 프로포마에 첨부한다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.",
-        "这是发给 AI 选中的美国仓储经销商的第一封开发信。介绍液压3D测量内窥镜（6–12 吨、±300mm、400mm 唇板）；价格与 Alibaba 一致：1–5 套 $1,215 · 6+ 套 $1,070；证书 PDF 按需随形式发票附上；最后询问能否发送资料与样品报价。",
-        "First outreach to a US warehouse dealer AI selected. Presents the hydraulic 3D measurement videoscope (6–12 t, ±300 mm, 400 mm lip); tiers match Alibaba (1–5 sets $1,215 · 6+ sets $1,070); certificate PDFs attached to the proforma on request; asks to send the datasheet and a sample quote."],
-      body:"Hello Pacific Warehouse team,\n\nOur hydraulic 3D measurement videoscope (HS-G5-FLEX) has 6–12 t capacity, ±300 mm adjustment and a 400 mm flip or telescopic lip: $1,215 per set for 1–5 sets and $1,070 per set for 6+ sets (same tiers as our Alibaba.com listing). Model certificate and test-report PDFs can be attached to the formal proforma on request.\n\nMay I send the datasheet and a sample quote?\n\nHuashi (Shenzhen) Videoscope Industry Co., Ltd." }
-  ],
+  approvals: [{"id":1,"kind":"reply","queuedAt":Date.now() - 5 * 3600000,"company":"Great Lakes NDT Services","country":"US","type":"ndt","sku":"HS-G5-360","score":96,"title":["Great Lakes NDT — G5 360° 납기·인증 문의 회신","Great Lakes NDT — G5 360° 交期与认证咨询回复","Great Lakes NDT — reply on G5 360° lead time & certificates"],"reason":["바이어가 먼저 납기와 인증을 문의해서 AI가 회신 초안을 만들었어요. AI가 수집한 기업에 보내는 영업 메일이 아니에요.","买家先咨询了交期与认证，AI 才起草了这封回复。这不是发给 AI 收集企业的开发信。","The buyer asked about lead time and certification first, so AI drafted this reply. It is not outreach to a collected company."],"summary":["바이어가 G5 360° 굴절 내시경 24세트의 납기와 인증을 물었어요. 회신 내용: $800/세트 · 모델별 인증서 PDF는 요청 시 제공 · 출고 일정은 정식 프로포마에서 확정. 승인하면 이 내용으로 발송돼요.","买家询问 24 套 G5 360° 转向内窥镜的交期与证书。回复内容：$800/套 · 型号证书 PDF 按需提供 · 发货时间在正式形式发票中确认。批准后按此内容发送。","Buyer asked about lead time and certificates for 24 × G5 360° articulating borescopes. Reply: $800/set · certificate PDFs on request · dispatch timing confirmed on the formal proforma."],"body":"Dear Great Lakes NDT team,\n\nThank you for your inquiry. The G5 360° Articulating Borescope (HS-G5-360) has a 4.5-inch IPS display, 360° joystick articulation, 5X zoom and IP65 protection. The listed price is $800 per set with MOQ 1 set. Model certificate and test-report PDFs can be attached to the formal proforma on request; dispatch timing is confirmed on the proforma.\n\nBest regards,\nShenzhen Huashi Videoscope Co., Ltd."},{"id":2,"kind":"outreach","queuedAt":Date.now() - 2 * 3600000,"company":"Pacific NDT Sales & Service","country":"US","type":"distributor","sku":"HS-G10-6MM","score":92,"title":["Pacific NDT Sales — G10 6mm 듀얼뷰 영업 메일","Pacific NDT Sales — G10 6mm 双镜头开发信","Pacific NDT Sales — G10 6mm dual-view outreach"],"reason":["AI가 자체 수집한 기업이에요. 미국 NDT·검사장비 유통사라 고객에게 G10 듀얼뷰를 함께 제안할 수 있어 적합도 92점이에요.","这是 AI 自行收集的企业。作为美国 NDT 检测设备经销商，可向客户一并推荐 G10 双镜头，匹配度 92 分。","Collected by AI. As a US NDT equipment distributor it can recommend the G10 dual-view to its customers — fit score 92."],"summary":["AI가 고른 미국 NDT 장비 유통사에 보내는 첫 영업 메일이에요. G10 6mm 듀얼뷰 내시경(5.2″ IPS · 8배 줌 · 100,000 lux 광파이버 · IP65)을 소개하고, $2,392.20/세트 · MOQ 1세트, 인증서 PDF는 요청 시 프로포마에 첨부한다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.","这是发给 AI 选中的美国 NDT 设备经销商的第一封开发信。介绍 G10 6mm 双镜头内窥镜（5.2″ IPS、8倍变焦、100,000 lux 光纤、IP65）；$2,392.20/套 · MOQ 1 套；证书 PDF 按需随形式发票附上；最后询问能否发送资料与样品报价。","First outreach to a US NDT equipment distributor AI selected. Presents the G10 6mm dual-view endoscope (5.2″ IPS, 8X zoom, 100,000 lux fiber light, IP65); $2,392.20/set · MOQ 1 set; certificate PDFs attached to the proforma on request; asks to send the datasheet and a sample quote."],"body":"Hello Pacific NDT Sales team,\n\nOur G10 6mm Dual-View Endoscope (HS-G10-6MM) has a 5.2-inch IPS display, 8X zoom, front + side-view cameras and up to 100,000 lux fiber-optic illumination: $2,392.20 per set with MOQ 1 set. Model certificate and test-report PDFs can be attached to the formal proforma on request.\n\nMay I send the datasheet and a sample quote?\n\nShenzhen Huashi Videoscope Co., Ltd."}],
   queue: QUEUE_SEED.map(function(q,i){ return { id:i+1, source:"ai", company:q[0], country:q[1], type:q[2], product:q[3], score:q[4], status:q[5], time:q[6] }; }),
   queueSeq: 100, queueSent: 24, excluded: [], excludedSeq: 1, sendFilter: "all", sendLog: [],
   buyers: [
-    { company:"Great Lakes 3PL Warehousing", contact:"Mr. Johnson · Operations", country:"US", type:"ndt", stage:"production", grade:"HOT", next:"today" },
-    { company:"Pacific Warehouse Sales & Service", contact:"Sales team", country:"US", type:"automotive", stage:"sample_sent", grade:"HOT", next:"tomorrow" },
-    { company:"Rheinland Fördertechnik GmbH", contact:"Einkauf", country:"DE", type:"automotive", stage:"quoted", grade:"WARM", next:"week" },
-    { company:"Midwest 3PL Logistics Inc.", contact:"Procurement", country:"US", type:"ndt", stage:"rfq", grade:"WARM", next:"today" },
-    { company:"NorthStar Logistics", contact:"Fleet manager", country:"US", type:"ndt", stage:"shipped", grade:"HOT", next:"week" },
-    { company:"RheinMain Fördertechnik", contact:"Einkauf", country:"DE", type:"automotive", stage:"production", grade:"HOT", next:"tomorrow" },
-    { company:"Portside Cranes Ltd", contact:"Engineering", country:"GB", type:"wind_om", stage:"inspection", grade:"HOT", next:"today" },
-    { company:"Maple Distribution Inc", contact:"Procurement", country:"CA", type:"distributor", stage:"deposit", grade:"HOT", next:"week" },
-    { company:"Bayern Lagertechnik GmbH", contact:"Betriebsleitung", country:"DE", type:"aerospace", stage:"production", grade:"HOT", next:"tomorrow" },
-    { company:"Gulf Industrial Supply", contact:"Purchasing", country:"AE", type:"distributor", stage:"production", grade:"HOT", next:"week" },
-    { company:"Kansai Material Handling", contact:"Purchasing", country:"JP", type:"distributor", stage:"deposit", grade:"WARM", next:"week" },
-    { company:"Harbourview 3PL", contact:"Warehouse manager", country:"AU", type:"ndt", stage:"arrived", grade:"WARM", next:"week" }
+    { company:"Great Lakes NDT Services", contact:"Mr. Johnson · Operations", country:"US", type:"ndt", stage:"production", grade:"HOT", next:"today" },
+    { company:"Pacific NDT Sales & Service", contact:"Sales team", country:"US", type:"automotive", stage:"sample_sent", grade:"HOT", next:"tomorrow" },
+    { company:"Rheinland Wind Service GmbH", contact:"Einkauf", country:"DE", type:"automotive", stage:"quoted", grade:"WARM", next:"week" },
+    { company:"Midwest Turbine Inspection Inc.", contact:"Procurement", country:"US", type:"ndt", stage:"rfq", grade:"WARM", next:"today" },
+    { company:"NorthStar Aviation MRO", contact:"Fleet manager", country:"US", type:"ndt", stage:"shipped", grade:"HOT", next:"week" },
+    { company:"RheinMain Inspektion GmbH", contact:"Einkauf", country:"DE", type:"automotive", stage:"production", grade:"HOT", next:"tomorrow" },
+    { company:"Portside Wind O&M Ltd", contact:"Engineering", country:"GB", type:"wind_om", stage:"inspection", grade:"HOT", next:"today" },
+    { company:"Maple Automotive Diagnostics", contact:"Procurement", country:"CA", type:"distributor", stage:"deposit", grade:"HOT", next:"week" },
+    { company:"Bayern Power Plant Service", contact:"Betriebsleitung", country:"DE", type:"aerospace", stage:"production", grade:"HOT", next:"tomorrow" },
+    { company:"Gulf Energy Inspection", contact:"Purchasing", country:"AE", type:"distributor", stage:"production", grade:"HOT", next:"week" },
+    { company:"Kansai Plant Inspection", contact:"Purchasing", country:"JP", type:"distributor", stage:"deposit", grade:"WARM", next:"week" },
+    { company:"Harbourview NDT", contact:"Warehouse manager", country:"AU", type:"ndt", stage:"arrived", grade:"WARM", next:"week" }
   ],
   inquiries: [
-    { id:1, from:"Great Lakes 3PL Warehousing (US)", status:"draft_ready", q:"Can the articulating borescope secure 24 dock videoscopes, and what is the lead time to Ohio?" },
-    { id:2, from:"Rheinland Fördertechnik GmbH (DE)", status:"new", q:"Do you have certificate documentation for the hydraulic 3D measurement videoscope, and DDP pricing to Duisburg for 8 sets?" },
-    { id:3, from:"Midwest 3PL Logistics Inc. (US)", status:"new", q:"What is the price for 10 hydraulic 3D measurement videoscopes delivered to Chicago?" },
-    { id:4, from:"Iberia Almacenes SA (ES)", status:"new", q:"We need 30 industrial videoscopes for three distribution centers. What is your best DDP price to Valencia?" },
-    { id:5, from:"Lyon Manutention SAS (FR)", status:"new", q:"Can you supply 25 articulating borescopes with French manuals and certificate documents?" },
-    { id:6, from:"Seoul Logistics Systems (KR)", status:"new", q:"Please quote 20 industrial videoscopes, CIF Incheon, with installation guidance." }
+    { id:1, from:"Great Lakes NDT Services (US)", status:"draft_ready", q:"Can the articulating borescope secure 24 dock videoscopes, and what is the lead time to Ohio?" },
+    { id:2, from:"Rheinland Wind Service GmbH (DE)", status:"new", q:"Do you have certificate documentation for the hydraulic 3D measurement videoscope, and DDP pricing to Duisburg for 8 sets?" },
+    { id:3, from:"Midwest Turbine Inspection Inc. (US)", status:"new", q:"What is the price for 10 hydraulic 3D measurement videoscopes delivered to Chicago?" },
+    { id:4, from:"Iberia Wind Service SA (ES)", status:"new", q:"We need 30 industrial videoscopes for three distribution centers. What is your best DDP price to Valencia?" },
+    { id:5, from:"Lyon Maintenance SAS (FR)", status:"new", q:"Can you supply 25 articulating borescopes with French manuals and certificate documents?" },
+    { id:6, from:"Seoul NDT Solutions (KR)", status:"new", q:"Please quote 20 industrial videoscopes, CIF Incheon, with installation guidance." }
   ],
   draft: "", draftSku: "", outreachDraft: "", outreachSku: "", tpl: 0,
   /* 전시용 예시 주문 — 이해를 돕기 위해 임의로 넣은 숫자이며 실제 매출·주문이 아니다.
      금액은 수량 × 구간 단가와 일치하게 맞췄다. */
-  orders: [
-    { code:"RFQ-20261212-8K2M", company:"Great Lakes 3PL Warehousing", country:"US", sku:"HS-G5-360", qty:24, amount:49176.00, paid:14752.80, stage:"production", terms:"T/T 30/70", due:"2027-01-08", tracking:"", note:"", confirmedAt:"2026-12-15" },
-    { code:"RFQ-20261208-N7P4", company:"NorthStar Logistics", country:"US", sku:"HS-G5-FLEX", qty:12, amount:12840.00, paid:12840.00, stage:"shipped", terms:"T/T 30/70", due:"2026-12-30", tracking:"", note:"", confirmedAt:"2026-12-08" },
-    { code:"RFQ-20261211-R2D8", company:"RheinMain Fördertechnik", country:"DE", sku:"HS-G5-360", qty:40, amount:81960.00, paid:24588.00, stage:"production", terms:"T/T 30/70", due:"2027-01-06", tracking:"", note:"", confirmedAt:"2026-12-11" },
-    { code:"RFQ-20261213-P9C1", company:"Portside Cranes Ltd", country:"GB", sku:"HS-G10-6MM", qty:30, amount:17340.00, paid:5202.00, stage:"inspection", terms:"T/T 30/70", due:"2027-01-04", tracking:"", note:"", confirmedAt:"2026-12-13" },
-    { code:"RFQ-20261217-M6A3", company:"Maple Distribution Inc", country:"CA", sku:"HS-G5-FLEX", qty:8, amount:8560.00, paid:2568.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-12", tracking:"", note:"", confirmedAt:"2026-12-17" },
-    { code:"RFQ-20261218-B4L7", company:"Bayern Lagertechnik GmbH", country:"DE", sku:"HS-G5-360", qty:60, amount:122940.00, paid:36882.00, stage:"production", terms:"T/T 30/70", due:"2027-01-14", tracking:"", note:"", confirmedAt:"2026-12-18" },
-    { code:"RFQ-20261219-K8J2", company:"Kansai Material Handling", country:"JP", sku:"HS-G10-6MM", qty:25, amount:14450.00, paid:4335.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-15", tracking:"", note:"", confirmedAt:"2026-12-19" },
-    { code:"RFQ-20261220-G5S9", company:"Gulf Industrial Supply", country:"AE", sku:"HS-G5-FLEX", qty:20, amount:21400.00, paid:6420.00, stage:"production", terms:"T/T 30/70", due:"2027-01-16", tracking:"", note:"", confirmedAt:"2026-12-20" },
-    { code:"RFQ-20261124-H3V6", company:"Harbourview 3PL", country:"AU", sku:"HS-G5-360", qty:18, amount:36882.00, paid:36882.00, stage:"arrived", terms:"T/T 30/70", due:"2026-12-18", tracking:"", note:"", confirmedAt:"2026-11-24" },
-    { code:"RFQ-20261118-S1F5", company:"Summit Warehouse Co", country:"US", sku:"HS-G5-FLEX", qty:15, amount:16050.00, paid:16050.00, stage:"closed", terms:"T/T 30/70", due:"2026-12-10", tracking:"", note:"", confirmedAt:"2026-11-18" },
-    { code:"RFQ-20261214-M4T9", company:"Pacific Warehouse Sales & Service", country:"US", sku:"HS-G5-360", qty:1, amount:2139.00, paid:0.00, stage:"sample_sent", terms:"T/T 30/70", due:"2027-01-05", tracking:"", note:"",  },
-    { code:"RFQ-20261219-P7B2", company:"Pacific Warehouse Sales & Service", country:"US", sku:"HS-G5-360", qty:12, amount:24588.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-20", tracking:"", note:"",  },
-    { code:"RFQ-20261218-Q7X3", company:"Rheinland Fördertechnik GmbH", country:"DE", sku:"HS-G10-6MM", qty:40, amount:23120.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-22", tracking:"", note:"",  },
-    { code:"RFQ-20261219-A3K7", company:"Midwest 3PL Logistics Inc.", country:"US", sku:"HS-G5-FLEX", qty:10, amount:10700.00, paid:0.00, stage:"rfq", terms:"T/T 30/70", due:"2027-01-25", tracking:"", note:"",  },
-    { code:"RFQ-20261220-L9M4", company:"Lyon Manutention SAS", country:"FR", sku:"HS-G5-360", qty:25, amount:51225.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-26", tracking:"", note:"",  },
-    { code:"RFQ-20261221-I6E8", company:"Iberia Almacenes SA", country:"ES", sku:"HS-G5-FLEX", qty:18, amount:19260.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-28", tracking:"", note:"",  },
-    { code:"RFQ-20261221-S2K9", company:"Seoul Logistics Systems", country:"KR", sku:"HS-G10-6MM", qty:20, amount:11560.00, paid:0.00, stage:"rfq", terms:"T/T 30/70", due:"2027-01-29", tracking:"", note:"",  }
-  ],
+  orders: [{"code":"RFQ-20261212-8K2M","company":"Great Lakes NDT Services","country":"US","sku":"HS-G5-360","qty":24,"amount":19200.0,"paid":5760.0,"stage":"production","terms":"T/T 30/70","due":"2027-01-08","tracking":"","note":"","confirmedAt":"2026-12-15"},{"code":"RFQ-20261208-N7P4","company":"NorthStar Aviation MRO","country":"US","sku":"HS-G10-6MM","qty":4,"amount":9568.8,"paid":9568.8,"stage":"shipped","terms":"T/T 30/70","due":"2026-12-30","tracking":"","note":"","confirmedAt":"2026-12-08"},{"code":"RFQ-20261211-R2D8","company":"RheinMain Inspektion GmbH","country":"DE","sku":"HS-G20-3D","qty":2,"amount":42000.0,"paid":12600.0,"stage":"production","terms":"T/T 30/70","due":"2027-01-06","tracking":"","note":"","confirmedAt":"2026-12-11"},{"code":"RFQ-20261213-P9C1","company":"Portside Wind O&M Ltd","country":"GB","sku":"HS-MAC8","qty":2,"amount":24800.0,"paid":7440.0,"stage":"inspection","terms":"T/T 30/70","due":"2027-01-04","tracking":"","note":"","confirmedAt":"2026-12-13"},{"code":"RFQ-20261217-M6A3","company":"Maple Automotive Diagnostics","country":"CA","sku":"HS-VS52","qty":5,"amount":9000.0,"paid":2700.0,"stage":"deposit","terms":"T/T 30/70","due":"2027-01-12","tracking":"","note":"","confirmedAt":"2026-12-17"},{"code":"RFQ-20261218-B4L7","company":"Bayern Power Plant Service","country":"DE","sku":"HS-G10-360","qty":10,"amount":14500.0,"paid":4350.0,"stage":"production","terms":"T/T 30/70","due":"2027-01-14","tracking":"","note":"","confirmedAt":"2026-12-18"},{"code":"RFQ-20261219-K8J2","company":"Kansai Plant Inspection","country":"JP","sku":"HS-MAC8","qty":3,"amount":37200.0,"paid":11160.0,"stage":"deposit","terms":"T/T 30/70","due":"2027-01-15","tracking":"","note":"","confirmedAt":"2026-12-19"},{"code":"RFQ-20261220-G5S9","company":"Gulf Energy Inspection","country":"AE","sku":"HS-G20-3D","qty":1,"amount":21000.0,"paid":6300.0,"stage":"production","terms":"T/T 30/70","due":"2027-01-16","tracking":"","note":"","confirmedAt":"2026-12-20"},{"code":"RFQ-20261124-H3V6","company":"Harbourview NDT","country":"AU","sku":"HS-G5-4MM","qty":4,"amount":7200.0,"paid":7200.0,"stage":"arrived","terms":"T/T 30/70","due":"2026-12-18","tracking":"","note":"","confirmedAt":"2026-11-24"},{"code":"RFQ-20261118-S1F5","company":"Summit Quality Labs","country":"US","sku":"HS-G5-FLEX","qty":6,"amount":3600.0,"paid":3600.0,"stage":"closed","terms":"T/T 30/70","due":"2026-12-10","tracking":"","note":"","confirmedAt":"2026-11-18"},{"code":"RFQ-20261214-M4T9","company":"Pacific NDT Sales & Service","country":"US","sku":"HS-G5-360","qty":1,"amount":800.0,"paid":0.0,"stage":"sample_sent","terms":"T/T 30/70","due":"2027-01-05","tracking":"","note":"","confirmedAt":""},{"code":"RFQ-20261219-P7B2","company":"Pacific NDT Sales & Service","country":"US","sku":"HS-G10-6MM","qty":8,"amount":19137.6,"paid":0.0,"stage":"quoted","terms":"T/T 30/70","due":"2027-01-20","tracking":"","note":"","confirmedAt":""},{"code":"RFQ-20261218-Q7X3","company":"Rheinland Wind Service GmbH","country":"DE","sku":"HS-G10-360","qty":5,"amount":7250.0,"paid":0.0,"stage":"quoted","terms":"T/T 30/70","due":"2027-01-22","tracking":"","note":"","confirmedAt":""},{"code":"RFQ-20261219-A3K7","company":"Midwest Turbine Inspection Inc.","country":"US","sku":"HS-MAC8","qty":3,"amount":37200.0,"paid":0.0,"stage":"rfq","terms":"T/T 30/70","due":"2027-01-25","tracking":"","note":"","confirmedAt":""},{"code":"RFQ-20261220-L9M4","company":"Lyon Maintenance SAS","country":"FR","sku":"HS-VS52","qty":4,"amount":7200.0,"paid":0.0,"stage":"quoted","terms":"T/T 30/70","due":"2027-01-26","tracking":"","note":"","confirmedAt":""},{"code":"RFQ-20261221-I6E8","company":"Iberia Wind Service SA","country":"ES","sku":"HS-MAC8","qty":5,"amount":62000.0,"paid":0.0,"stage":"quoted","terms":"T/T 30/70","due":"2027-01-28","tracking":"","note":"","confirmedAt":""},{"code":"RFQ-20261221-S2K9","company":"Seoul NDT Solutions","country":"KR","sku":"HS-G10-6MM","qty":3,"amount":7176.6,"paid":0.0,"stage":"rfq","terms":"T/T 30/70","due":"2027-01-29","tracking":"","note":"","confirmedAt":""}],
   certs: [],
   certMarket: "US", certTab: "HS-G5-360",
-  claims: [
-    { id:"CLM-001", company:"Pacific Warehouse Sales & Service", issue:"Sample articulating borescope mounting bracket arrived bent — photo received", status:"investigating", warranty:12 }
-  ],
+  claims: [{"id":"CLM-001","company":"Pacific NDT Sales & Service","issue":"Sample G5 360° carrying case arrived with a cracked latch — photo received","status":"investigating","warranty":12}],
   contents: [
     { title:["360° 굴절 내시경 15초 시연","转向内窥镜 15 秒演示","Dock lock 15-second demo"], channel:"YouTube Shorts · TikTok", stage:"filming" },
     { title:["3D 측정 3D 측정 비디오스코프 설치 전후","液压3D测量内窥镜安装前后","Hydraulic 3D measurement videoscope before / after"], channel:"YouTube Shorts · TikTok", stage:"script" },
     { title:["산업용 비디오스코프 개폐 속도 비교","高速门开闭速度对比","High-speed videoscope opening speed demo"], channel:"LinkedIn", stage:"editing" },
     { title:["공장 생산 라인 소개","工厂生产线介绍","Factory production line intro"], channel:"Instagram", stage:"idea" }
   ],
-  videos: [
-    { id:1, title:["Huashi 회사 소개 (공식)","Huashi 公司介绍（官方）","Huashi company introduction (official)"], desc:["Huashi (Shenzhen) Videoscope Industry 공식 회사 소개 영상이에요.","Huashi（深圳）内窥镜官方公司介绍视频。","Official company introduction from Huashi (Shenzhen) Videoscope Industry."], product:"ALL", orient:"horiz", status:"published", demo:false, dur:"", date:"2026-12-23", link:"", fileName:"" },
-    { id:2, title:["3D 측정 3D 측정 비디오스코프 (공식)","液压3D测量内窥镜（官方）","Hydraulic 3D measurement videoscope (official)"], desc:["HS-3D measurement videoscope — 6–12t, ±300mm, 400mm 립.","HUASHI 3D测量内窥镜——6–12 吨、±300mm、400mm 唇板。","HS-3D measurement videoscope — 6–12 t, ±300 mm, 400 mm lip."], product:"HS-G5-FLEX", orient:"horiz", status:"published", demo:false, dur:"", date:"2026-12-23", link:"", fileName:"" },
-    { id:3, title:["스펀지 OEM/ODM 프로브 (공식)","海绵式月台雨棚（官方）","Sponge dock shelter (official)"], desc:["HS-Sponge Dock Shelter — 3400×3400mm 또는 맞춤.","HUASHI 海绵式月台雨棚——3400×3400mm 或定制。","HS-Sponge Dock Shelter — 3400×3400 mm or customized."], product:"ALL", orient:"horiz", status:"published", demo:false, dur:"", date:"2026-12-23", link:"", fileName:"" },
-    { id:4, title:["산업용 비디오스코프","高速工业内窥镜","Industrial videoscope"], desc:["0.8–2.0 m/s, PVC 또는 알루미늄 합금 커튼.","0.8–2.0 m/s，PVC 或铝合金门帘。","0.8–2.0 m/s, PVC or aluminium alloy curtain."], product:"HS-G10-6MM", orient:"vert", status:"published", demo:true, dur:"0:25", date:"2026-12-17", link:"", fileName:"" },
-    { id:5, title:["공장 출하 검수 과정","工厂出货检验过程","Factory pre-shipment inspection"], desc:["출하 전 검수 장면이에요.","出货前检验画面。","Pre-shipment inspection at the factory."], product:"ALL", orient:"horiz", status:"published", demo:true, dur:"1:02", date:"2026-12-16", link:"", fileName:"" },
-    { id:6, title:["360° 굴절 내시경 구조 도면 설명","转向内窥镜结构说明","Dock lock structure walkthrough"], desc:["후크·레일·장착부 구조를 설명해요.","讲解钢钩、滑轨与安装结构。","Explains the hook, rail and mounting structure."], product:"HS-G5-360", orient:"vert", status:"published", demo:true, dur:"0:20", date:"2026-12-15", link:"", fileName:"" }
-  ],
+  videos: [{"id":1,"title":["G5 360° 시연 (DEMO)","G5 360° 演示（DEMO）","G5 360° walkthrough (DEMO)"],"desc":["4.5″ IPS · 360° 굴절 · 5배 줌 · IP65.","4.5″ IPS · 360° 转向 · 5倍变焦 · IP65。","4.5″ IPS · 360° articulation · 5X zoom · IP65."],"product":"HS-G5-360","orient":"vert","status":"published","demo":true,"dur":"0:25","date":"2026-12-17","link":"","fileName":""},{"id":2,"title":["G20 3D 측정 시연 (DEMO)","G20 3D 测量演示（DEMO）","G20 3D measurement demo (DEMO)"],"desc":["5.2″ FHD 터치 · 3D 측정 · 360°.","5.2″ FHD 触控 · 3D 测量 · 360°。","5.2″ FHD touch · 3D measurement · 360°."],"product":"HS-G20-3D","orient":"horiz","status":"published","demo":true,"dur":"0:30","date":"2026-12-16","link":"","fileName":""},{"id":3,"title":["공장 출하 검수 (DEMO)","工厂出货检验（DEMO）","Factory pre-shipment inspection (DEMO)"],"desc":["출하 전 검수 장면 예시입니다.","出货前检验示例画面。","Example pre-shipment inspection scene."],"product":"ALL","orient":"horiz","status":"published","demo":true,"dur":"1:02","date":"2026-12-15","link":"","fileName":""}],
   videoSeq: 100, snsByVideo: {}, snsGen: null,
-  catalogs: [
-    { id:1, name:"Huashi_Dock_Equipment_Catalog_EN.pdf", product:"ALL", lang:"EN", size:8808038, date:"2026-12-20", auto:true, demo:true, memo:"" },
-    { id:2, name:"HS-G5-360_Datasheet_EN.pdf", product:"HS-G5-360", lang:"EN", size:1258291, date:"2026-12-20", auto:true, demo:true }
-  ],
+  catalogs: [{"id":1,"name":"Huashi_Videoscope_Catalog_EN.pdf","product":"ALL","lang":"EN","size":8808038,"date":"2026-12-20","auto":true,"demo":true,"memo":""},{"id":2,"name":"HS-G5-360_Datasheet_EN.pdf","product":"HS-G5-360","lang":"EN","size":1258291,"date":"2026-12-20","auto":true,"demo":true}],
   catSeq: 100,
   knowledge: {
     tab:"1688", shop1688:"https://www.videoscope.com.cn/en/", sync1688:{ status:"learned", lastAt:"2026-12-21 22:18" }, savedAt:"2026-12-21", editSku:null, docSeq:100,
@@ -1827,7 +1778,7 @@ var S = {
   partnerSeq: 100, partnerCat: "logistics", partnerEditId: null, partnerFormOpen: false,
   qProduct: 0, qQty: 240, qDest: "US", quote: null,
   toolProduct: 0, toolQty: 240, toolDest: "US",
-  docBuyer: "Great Lakes 3PL Warehousing", docProduct: 0, docQty: 240, docDest: "US", docBoxes: 48,
+  docBuyer: "Great Lakes NDT Services", docProduct: 0, docQty: 240, docDest: "US", docBoxes: 48,
   docL: 60, docW: 40, docH: 40, docSku: "HS-G5-FLEX", docPartnerId: 1, docAttach: true,
   genDocs: {}, plDoc: "", plFile: "", quoteDoc: "", quoteFile: "", pi: "",
   logiStep: 1, logiTool: "", logiOut: "",
@@ -2535,9 +2486,9 @@ function bossDashboard(){
       val: todayBuyers.length + T("곳", "家", ""), act: T("바이어 보기 →", "看买家 →", "View buyers →") },
     { hot: true, attrs: 'data-tab="orders"',
       title: T("급한 주문·경고 3건", "紧急订单·预警 3 件", "Urgent orders & warnings: 3"),
-      detail: T((insp ? "검수 단계 " + insp.company + " · " : "") + "샘플 미입금 Pacific Warehouse " + money(sampleOrderAmount()) + " · 인증서 요청 필요",
-                (insp ? "验货阶段 " + insp.company + " · " : "") + "样品未付款 Pacific Warehouse " + money(sampleOrderAmount()) + " · 需索取证书",
-                (insp ? "In inspection: " + insp.company + " · " : "") + "Sample unpaid: Pacific Warehouse " + money(sampleOrderAmount()) + " · request certificates"),
+      detail: T((insp ? "검수 단계 " + insp.company + " · " : "") + "샘플 미입금 Pacific NDT Sales " + money(sampleOrderAmount()) + " · 인증서 요청 필요",
+                (insp ? "验货阶段 " + insp.company + " · " : "") + "样品未付款 Pacific NDT Sales " + money(sampleOrderAmount()) + " · 需索取证书",
+                (insp ? "In inspection: " + insp.company + " · " : "") + "Sample unpaid: Pacific NDT Sales " + money(sampleOrderAmount()) + " · request certificates"),
       val: T("3건", "3件", "3"), act: T("주문 확인 →", "查订单 →", "Check orders →") },
     { hot: false, attrs: 'data-tab="payments"',
       title: T("오늘 돈 확인", "今日资金确认", "Money check today"),
@@ -2667,7 +2618,7 @@ function vOverview(){
       '<p class="small mut">' + T("연락 5,400곳에서 샘플 신청 47건까지, 단계별 전환을 그대로 보여줘요. (예시 숫자)","从联系 5,400 家到样品申请 47 单，逐步转化一目了然。（示例数字）","From 5,400 contacted to 47 sample requests, step by step. (Example figures)") + "</p></section>" +
     '<section class="card"><h2>' + T("리스크 알림","风险提醒","Risk alerts") + " " + demoBadge() + "</h2>" +
       '<ul class="check"><li><span class="ic wait">!</span><span><b>' + T("인증서 확인 필요","认证需确认","Certificates to confirm") + "</b> — " + T("Alibaba·웹사이트에 인증 표기 없음 — 모델별 인증서 PDF는 요청 시 프로포마에 첨부","Alibaba/网站未标注认证——型号证书 PDF 按需随形式发票附上","No certificates listed on Alibaba/website — model certificate PDFs on request with the proforma") + '</span></li>' +
-      '<li><span class="ic wait">!</span><span><b>' + T("샘플 미입금","样品未付款","Sample unpaid") + "</b> — Pacific Warehouse " + money(sampleOrderAmount()) + " (" + T("샘플 단계 · 확정 매출·미수금 아님","样品阶段 · 不是确认销售或未收款","sample stage · not confirmed sales or outstanding") + ")</span></li>" +
+      '<li><span class="ic wait">!</span><span><b>' + T("샘플 미입금","样品未付款","Sample unpaid") + "</b> — Pacific NDT Sales " + money(sampleOrderAmount()) + " (" + T("샘플 단계 · 확정 매출·미수금 아님","样品阶段 · 不是确认销售或未收款","sample stage · not confirmed sales or outstanding") + ")</span></li>" +
       '<li><span class="ic ok">✓</span><span>' + T("연체 미결제 없음","无逾期未付","No overdue payments") + "</span></li></ul>" +
       '<h2 style="margin-top:18px">' + T("오늘 팔로업할 바이어","今日跟进买家","Follow up today") + "</h2>" +
       S.buyers.filter(function(b){return b.next==="today";}).map(function(b){
@@ -2840,7 +2791,7 @@ function vBuyers(){
       (S.outreachDraft ? '<pre class="doc" style="margin-top:12px">' + esc(S.outreachDraft) + "</pre>" + attachChips(S.outreachSku || "") + '<button class="btn sm" style="margin-top:10px" data-act="copy" data-text="' + esc(S.outreachDraft) + '">' + T("복사","复制","Copy") + "</button>" : "") +
       '<p class="small mut" style="margin-top:10px">' + T("발송은 공장 승인 후에만 실행하고, 오픈·클릭·회신 기록을 남겨요.","发送需工厂批准，并留痕追踪。","Sending happens only after factory approval, fully logged.") + "</p>"+
       '<h2 style="margin-top:18px">'+T("재주문 자동 제안","复购自动提议","Auto reorder prompts")+" "+demoBadge()+"</h2>"+
-      '<div class="rowline"><b>Pacific Warehouse</b><span class="mut">'+T("소진 주기 추정 45일 · 재주문 시점 D-7","消耗周期约45天 · 复购时点D-7","~45-day cycle · reorder in 7 days")+'</span><span class="badge demo" style="margin-left:auto">'+T("제안 메일 예약됨","提议邮件已预约","Email scheduled")+"</span></div>"+
+      '<div class="rowline"><b>Pacific NDT Sales</b><span class="mut">'+T("소진 주기 추정 45일 · 재주문 시점 D-7","消耗周期约45天 · 复购时点D-7","~45-day cycle · reorder in 7 days")+'</span><span class="badge demo" style="margin-left:auto">'+T("제안 메일 예약됨","提议邮件已预约","Email scheduled")+"</span></div>"+
       '<div class="rowline"><b>Great Lakes 3PL</b><span class="mut">'+T("소진 주기 추정 60일 · 재주문 시점 D-18","消耗周期约60天 · 复购时点D-18","~60-day cycle · reorder in 18 days")+'</span><span class="badge" style="margin-left:auto">'+T("추적 중","追踪中","Tracking")+"</span></div>"+
       "</section></div>" +
     '<section class="card"><h2>' + T("발굴 퍼널","开发漏斗","Outreach funnel") + " " + demoBadge() + "</h2>" +
@@ -3557,7 +3508,7 @@ function logiToolsHtml(){
   var pi = '<p class="term-note" style="margin-top:12px"><b>PI</b> ' + T("선적 전에 가격·수량·결제 조건을 확정하는 가송장이에요. 바이어가 이걸 보고 선금을 보내요. AION 커미션은 공장 내부 장부에만 있고 바이어 문서(PI·견적서)에는 표시하지 않아요.",
       "发货前确认价格、数量与付款条件的形式发票，买家凭此付定金。AION 佣金只记在工厂内部台账，不出现在买家文件（PI·报价单）中。",
       "the pre-shipment invoice that locks price, quantity and payment terms; the buyer pays the deposit against it. AION commission lives only in the factory ledger and never appears on buyer documents (PI / quotation).") + "</p>" +
-    '<div class="grid g3"><label class="f">' + T("바이어 회사명","买家公司","Buyer company") + '<input id="pi-buyer" value="Great Lakes 3PL Warehousing"></label>' +
+    '<div class="grid g3"><label class="f">' + T("바이어 회사명","买家公司","Buyer company") + '<input id="pi-buyer" value="Great Lakes NDT Services"></label>' +
     '<label class="f">' + T("제품","产品","Product") + '<select id="pi-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(p.en) + " · " + unitShortS(p) + " · MOQ " + p.moq + "</option>";}).join("") + "</select></label>" +
     '<label class="f">' + T("수량","数量","Quantity") + '<input id="pi-qty" type="number" min="1" value="12"></label></div>' +
     '<button class="btn pri" data-act="pi">' + T("PI 만들기","生成 PI","Generate PI") + "</button>" +
@@ -5122,13 +5073,13 @@ document.addEventListener("click", function(e){
   }
   else if (act === "report") {
     S.report = T("[AI 주간 리포트 · DEMO]\n진행 중 문의/주문 " + S.orders.length + "건 · 파이프라인(문의·견적·샘플만, 확정 매출 아님) " + money(pipeline()) + " · 확정 주문 " + money(confirmedTotal()) +
-      " · 미수금(확정 주문만) " + money(outstanding()) + "\n리스크: 모델별 인증서 PDF 요청 필요, Pacific Warehouse 샘플 미입금(확정 매출 아님) " + money(sampleOrderAmount()) +
+      " · 미수금(확정 주문만) " + money(outstanding()) + "\n리스크: 모델별 인증서 PDF 요청 필요, Pacific NDT Sales 샘플 미입금(확정 매출 아님) " + money(sampleOrderAmount()) +
       "\n다음 주: ① Great Lakes 생산 사진 공유 ② Rheinland 견적 팔로업 ③ 인증 갱신 착수",
       "[AI 周报 · DEMO]\n活跃询盘/订单 " + S.orders.length + " 单 · 管道（仅询盘·报价·样品，非确认销售）" + money(pipeline()) + " · 确认订单 " + money(confirmedTotal()) + " · 未收款（仅确认订单）" + money(outstanding()) +
-      "\n风险：需索取型号证书 PDF，Pacific Warehouse 样品未付款（非确认销售）" + money(sampleOrderAmount()) +
+      "\n风险：需索取型号证书 PDF，Pacific NDT Sales 样品未付款（非确认销售）" + money(sampleOrderAmount()) +
       "\n下周：① 分享 Great Lakes 生产照片 ② 跟进 Rheinland 报价 ③ 启动认证续期",
       "[AI weekly report · DEMO]\nActive RFQs/orders " + S.orders.length + " · Pipeline (RFQ/quote/sample only, not confirmed sales) " + money(pipeline()) + " · Confirmed " + money(confirmedTotal()) + " · Outstanding (confirmed only) " + money(outstanding()) +
-      "\nRisks: model certificate PDFs on request; Pacific Warehouse sample unpaid (not confirmed sales) " + money(sampleOrderAmount()) +
+      "\nRisks: model certificate PDFs on request; Pacific NDT Sales sample unpaid (not confirmed sales) " + money(sampleOrderAmount()) +
       "\nNext week: 1) Share Great Lakes production photos 2) Follow up Rheinland quote 3) Start cert renewal");
     render();
   }
@@ -6029,12 +5980,12 @@ function assistAnswer(raw){
 
   /* 특정 바이어 회사명을 물으면 그 회사 현황만 모아 답한다 */
   var companyKeys = [
-    ["great lakes","그레이트","Great Lakes 3PL Warehousing"],
-    ["pacific","퍼시픽","Pacific Warehouse Sales & Service"],
-    ["rheinland","라인란트","Rheinland Fördertechnik GmbH"],
-    ["midwest","미드웨스트","Midwest 3PL Logistics Inc."],
-    ["portside","포트사이드","Portside Cranes Ltd"],
-    ["harbourview","하버뷰","Harbourview 3PL"]
+    ["great lakes","그레이트","Great Lakes NDT Services"],
+    ["pacific","퍼시픽","Pacific NDT Sales & Service"],
+    ["rheinland","라인란트","Rheinland Wind Service GmbH"],
+    ["midwest","미드웨스트","Midwest Turbine Inspection Inc."],
+    ["portside","포트사이드","Portside Wind O&M Ltd"],
+    ["harbourview","하버뷰","Harbourview NDT"]
   ];
   for (var ci = 0; ci < companyKeys.length; ci++) {
     if (q.indexOf(companyKeys[ci][0]) >= 0 || q.indexOf(companyKeys[ci][1]) >= 0) {

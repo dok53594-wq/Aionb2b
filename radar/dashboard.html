@@ -543,9 +543,17 @@ footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--faint)}
       actions.appendChild(btn);
     });
   }
-  var _render = render;
-  render = function(){ _render(); addLaunchButtons(); var cur = document.querySelector('[data-lang].active');
-    if (cur && cur.getAttribute('data-lang') !== 'ko') applyLang(cur.getAttribute('data-lang')); };
+  function wrapRender(){
+    if (typeof render === 'function' && !render.__wrapped) {
+      var _render = render;
+      render = function(){ _render(); addLaunchButtons(); var cur = document.querySelector('[data-lang].active');
+        if (cur && cur.getAttribute('data-lang') !== 'ko') applyLang(cur.getAttribute('data-lang')); };
+      render.__wrapped = true;
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ wrapRender(); render(); });
+  } else { wrapRender(); }
   if (/^https?:$/.test(location.protocol)) {
     fetch('progress.json').then(function(r){return r.json()}).then(function(p){
       document.getElementById('collectProgress').textContent =

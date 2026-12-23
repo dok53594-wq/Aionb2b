@@ -1375,53 +1375,49 @@ function insightQuestionKind(text, forHq){
 
 /* ---------- 기준 데이터 (원본 콘솔과 동일) ---------- */
 var PRODUCTS = [
-  { sku:"AIS-AI1341", ko:"AI 창고 보행자 감지 시스템", zh:"AI仓储行人检测系统", en:"AI Warehouse Pedestrian Detection System", hs:"8531.80", kg:6.5, moq:1, lead:20,
-    specs:"3 AI cameras 360°, 2–7m zone, red-zone lights + voice alarm, 10–80V DC, IP67", certs:"CE, EMC", p1:269, p5:249, p20:235, p50:219 },
-  { sku:"AIS-LP1350", ko:"가상 도크 안전선 프로젝터", zh:"虚拟装卸平台安全线投影仪", en:"Truck / Warehouse Dock Lock", hs:"8512.20", kg:0.8, moq:1, lead:15,
-    specs:"10-80V DC, IP67 die-cast aluminium, line 1-5m, -30C to +55C, dock class per certificate (to confirm before order)", certs:"CE, EMC", p1:102, p5:100, p20:85, p50:78 },
-  { sku:"AIS-CW1081", ko:"천장 크레인 LED 안전 경고등", zh:"天车LED安全工业门", en:"Overhead Crane LED Safety Warning Light", hs:"8531.80", kg:5.0, moq:1, lead:15,
-    specs:"72W/120W Cree LED, 10–80V DC, IP67, line or spot beam, −40°C to +80°C", certs:"CE, IP67", p1:149, p5:135, p20:125, p50:115 },
-  { sku:"AIS-ZL1081", ko:"창고 레드/블루 구역 경고등", zh:"仓储红蓝区域工业门", en:"Warehouse Red/Blue Zone LED Safety Light", hs:"8512.20", kg:1.2, moq:1, lead:12,
-    specs:"OSRAM LED 15W/18W, U-shaped arch or line beam, IP68, 10–80V DC, 12-month warranty", certs:"CE, EMC, E9 E-mark", p1:39, p5:35, p20:31, p50:28 }
+  { sku:"OLAND-DL15", ko:"전동 차량 고정장치 (도크 락)", zh:"电动车辆约束装置（月台锁车器）", en:"Electric Vehicle Restraint — Truck / Warehouse Dock Lock", hs:"8479.89", kg:95, moq:1, lead:15,
+    specs:"15,000 kg holding force, 30 mm Q345 steel hook, 730×420×650 mm, 260–680 mm stroke (420 mm), 95 kg, PLC DC24V / 2.5A, Pmax 0.5 kW, IP56 external traffic signal", certs:"Certificate PDF on request",
+    tiers:[213900,204900], tierMins:[1,10], p1:213900, p5:213900, p20:204900, p50:204900 },
+  { sku:"OLAND-HDL", ko:"유압 도크 레벨러", zh:"液压登车桥", en:"Hydraulic Dock Leveler", hs:"8428.90", kg:600, moq:1, lead:20,
+    specs:"6 / 8 / 10 / 12 t, 2000×2000×600 mm (customizable), ±300 mm adjust, 400 mm lip (flip or telescopic), 0.75–2.2 kW, 1Ph 220V / 3Ph 380V, velocity fuses", certs:"Certificate PDF on request",
+    tiers:[121500,107000], tierMins:[1,6], p1:121500, p5:121500, p20:107000, p50:107000 },
+  { sku:"OLAND-HSD", ko:"고속 산업용 도어", zh:"高速工业门", en:"High-Speed Industrial Door", hs:"7308.30", kg:150, moq:1, lead:20,
+    specs:"0.8–2.0 m/s adjustable, PVC tarpaulin or aluminium alloy curtain, sealing strips and brush seals, radar/remote/geometric sensor controls, safety radar / photoelectric / airbag / warning light options", certs:"Certificate PDF on request",
+    tiers:[65300,57800], tierMins:[1,10], p1:65300, p5:65300, p20:57800, p50:57800 }
 ];
 function prodName(p){ var u = uiLang(); return u === "zh" ? p.zh : u === "ko" ? p.ko : p.en; }
-/* 수량 구간은 Alibaba 등록 기준: 샘플 1 · 6–99 · 100–499 · 500+ */
-function tierPrice(p, q){ return q >= 500 ? p.p50 : q >= 100 ? p.p20 : q >= 6 ? p.p5 : p.p1; }
-/* ---------- 1688에서 확인한 실제 공장 정보: 洛阳欧兰德门业有限公司 ----------
+/* 수량 구간: Oland Alibaba 표시 기준 — 도크 락 1–9 / 10+ / 레벨러 1–5 / 6+ / 고속 도어 1–9 / 10+ */
+function tierPrice(p, q){ if (p.tierMins) { var idx = 0; for (var i = 0; i < p.tierMins.length; i++) if (q >= p.tierMins[i]) idx = i; return p.tiers[idx]; } return q >= 500 ? p.p50 : q >= 100 ? p.p20 : q >= 6 ? p.p5 : p.p1; }
+/* ---------- Oland (Luoyang) Door Industry — Alibaba.com 공개 정보 기준 ----------
    확인된 내용만 반영한다. 확인 안 된 스펙·인증 번호·만료일은 지어내지 않는다. */
 var FACTORY1688 = {
-  nameZh:"洛阳欧兰德门业有限公司", nameEn:"Luoyang Oland Door & Electrical Co., Ltd.",
-  founded:2012, area:"6,500㎡", staff:80, revenue:"¥50,000,000", machines:17, lines:8, daily:10000,
-  certs:["ISO 9001","CE","RoHS","CQC"], patents:4, brands:1,
-  shop:"https://qr.1688.com/s/JlX3jDFD"
+  nameZh:"洛阳欧兰德门业有限公司", nameEn:"Oland (Luoyang) Door Industry Co., Ltd.",
+  founded:null, area:"15,000+ m²", staff:"60+", revenue:"", machines:"", lines:"", daily:"",
+  certs:[], patents:0, brands:1,
+  shop:"https://olandoor.en.alibaba.com/",
+  site:"https://olandoor.com/",
+  email:"info@olandoor.com", whatsapp:"+86 17737967068"
 };
 var PRODUCTS1688 = [
-  { sku:"XRL-1688-01", ko:"문자 표시 산업 구역 도크 경고등", zh:"文字指示工业区域装卸平台工业门", en:"Text-indicating industrial zone dock warning light", priceCny:153 },
-  { sku:"XRL-1688-02", ko:"산업 도크 구역 경고등", zh:"工业装卸平台区域工业门", en:"Industrial dock zone warning light", priceCny:142 },
-  { sku:"XRL-1688-03", ko:"농기계 레드 도크 경고등", zh:"农机红色装卸平台工业门", en:"Agricultural machinery red dock warning light", priceCny:160 },
-  { sku:"XRL-1688-04", ko:"기중기·천장크레인 도크 경고등", zh:"起重机行车装卸平台工业门", en:"Crane / overhead travelling crane dock warning light", priceCny:142 },
-  { sku:"XRL-1688-05", ko:"승강 플랫폼 아크형 구역 경고등", zh:"升降平台弧形区域工业门", en:"Lifting platform arc zone warning light", priceCny:160 },
-  { sku:"XRL-1688-06", ko:"고공 작업차 블루 아크형 구역 경고등", zh:"高空作业车蓝色弧形区域工业门", en:"Aerial work platform blue arc zone warning light", priceCny:160 },
-  { sku:"XRL-1688-07", ko:"창고 도크 경고등", zh:"液压登车桥", en:"Warehouse dock warning light", priceCny:153 },
-  { sku:"XRL-1688-08", ko:"창고 블루 아크형 구역 경고등", zh:"仓储蓝色弧形区域工业门", en:"Warehouse blue arc zone warning light", priceCny:95 },
-  { sku:"XRL-1688-09", ko:"구역 도크 안전 경고등", zh:"区域装卸平台安全工业门", en:"Zone dock safety warning light", priceCny:142 },
-  { sku:"XRL-1688-10", ko:"창고 구역 도크 경고등", zh:"仓储区域装卸平台工业门", en:"Warehouse zone dock warning light", priceCny:142 }
+  { sku:"OLAND-DL15", ko:"전동 차량 고정장치 (도크 락)", zh:"电动车辆约束装置（月台锁车器）", en:"Electric Vehicle Restraint — Truck / Warehouse Dock Lock", priceCny:2139 },
+  { sku:"OLAND-HDL", ko:"유압 도크 레벨러", zh:"液压登车桥", en:"Hydraulic Dock Leveler", priceCny:1215 },
+  { sku:"OLAND-HSD", ko:"고속 산업용 도어", zh:"高速工业门", en:"High-Speed Industrial Door", priceCny:653 }
 ];
 function prod1688Name(p){ var u = uiLang(); return u === "zh" ? p.zh : u === "ko" ? p.ko : p.en; }
 function factoryFacts(){
   return [
-    [T("설립","成立","Founded"), "2012"],
-    [T("소재지","所在地","Location"), T("중국 광둥성 포산시 남해구","中国河南省洛阳市南海区","Nanhai, Luoyang, Henan, China")],
-    [T("주력 제품","主营产品","Main products"), T("LED 차량등 · 공정기계 경고등","LED 车灯 · 工程机械工业门","LED vehicle lights · construction-machinery warning lights")],
-    [T("공장 면적","厂房面积","Factory area"), "6,500㎡"],
-    [T("직원","员工","Staff"), "80" + T("명","人","")],
-    [T("연생산액","年产值","Annual output value"), "¥50,000,000"],
-    [T("설비 · 생산 라인","设备 · 生产线","Machines · lines"), "17" + T("대","台","") + " · 8" + T("개 라인","条线"," lines")],
-    [T("일 생산량","日产量","Daily output"), "10,000" + T("개","个"," pcs")],
-    [T("인증","认证","Certifications"), "ISO 9001 · CE · RoHS · CQC"],
-    [T("특허 · 브랜드","专利 · 品牌","Patents · brands"), T("특허 4개 · 브랜드 1개","专利 4 项 · 品牌 1 个","4 patents · 1 brand")],
-    [T("맞춤 제작","定制","Customization"), "OEM / ODM · " + T("샘플 1개부터 · 맞춤 10개부터","样品 1 个起 · 定制 10 个起","samples from 1 pc · custom from 10 pcs")],
-    [T("출고 · 품질보증","发货 · 质保","Dispatch · warranty"), T("48시간 출고 · 질보 1년","48 小时发货 · 质保 1 年","48-hour dispatch · 1-year warranty")]
+    [T("회사명","公司名称","Company"), "Oland (Luoyang) Door Industry Co., Ltd."],
+    [T("소재지","所在地","Location"), T("중국 허난성 뤄양시","中国河南省洛阳市","Luoyang, Henan, China")],
+    [T("Alibaba.com 스토어","Alibaba.com 店铺","Alibaba.com store"), "olandoor.en.alibaba.com · 2 yrs Custom Manufacturer (" + T("인증 수출 0.5년","认证出口 0.5 年","verified export 0.5 yr") + ")"],
+    [T("주력 제품","主营产品","Main products"), T("차량 고정장치(도크 락) · 유압 도크 레벨러 · 고속 산업용 도어","车辆约束装置（月台锁车器）· 液压登车桥 · 高速工业门","Vehicle restraint (dock lock) · hydraulic dock leveler · high-speed industrial door")],
+    [T("공장 면적","厂房面积","Factory area"), "15,000+ m²"],
+    [T("직원","员工","Staff"), "60+" + T("명","人","")],
+    [T("평점","评分","Rating"), "4.9 / 5 (" + T("리뷰 7건","7 条评价","7 reviews") + ")"],
+    [T("평균 응답 · 정시 출고","平均响应 · 准时发货","Avg response · on-time dispatch"), "≤ 1 h · 94.7%"],
+    [T("공식 연락처","官方联系方式","Official contact"), "info@olandoor.com · WhatsApp +86 17737967068"],
+    [T("인증","认证","Certificates"), T("Alibaba·웹사이트 표기 없음 — 모델별 인증서 PDF는 요청 시","Alibaba/网站未标注——按需提供型号证书 PDF","Not listed on Alibaba/site — model certificate PDFs on request")],
+    [T("맞춤 제작","定制","Customization"), T("크기·색상·제어 방식 맞춤 (사양서 요청)","尺寸、颜色、控制方式可定制（索取规格书）","Size, colour and control customizable (request spec sheet)")],
+    [T("해외 에이전트","海外代理","Overseas agents"), T("없음","无","None")]
   ];
 }
 function factoryProfileCard(){
@@ -1429,35 +1425,36 @@ function factoryProfileCard(){
     return '<div class="kv"><span class="mut">' + esc(f[0]) + '</span><b>' + esc(f[1]) + "</b></div>";
   }).join("");
   return '<details class="card profile-details"><summary>' + esc(uiLang() === "en" ? FACTORY1688.nameEn : FACTORY1688.nameZh) +
-    " " + realBadge() + ' <span class="badge green">1688</span><span class="chev">' + T("공장 프로필 펼치기 ▾","展开工厂资料 ▾","Expand factory profile ▾") + "</span></summary>" +
-    '<p class="mut small">' + T("1688 공장 페이지에서 확인한 회사 정보예요. AI 상담·카탈로그·인증 화면에 같은 내용이 반영돼요.",
-      "这是从 1688 工厂页面核实的公司信息，已同步到 AI 咨询、产品目录与认证页面。",
-      "Company information verified on the factory's 1688 page, reflected in AI consultation, the catalog and certifications.") +
-    ' <a href="' + FACTORY1688.shop + '" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:800">1688 ↗</a></p>' +
+    " " + realBadge() + ' <span class="badge green">Alibaba.com</span><span class="chev">' + T("공장 프로필 펼치기 ▾","展开工厂资料 ▾","Expand factory profile ▾") + "</span></summary>" +
+    '<p class="mut small">' + T("Alibaba.com 스토어와 olandoor.com에서 확인한 회사 정보예요. AI 상담·카탈로그·인증 화면에 같은 내용이 반영돼요.",
+      "这是从 Alibaba.com 店铺与 olandoor.com 核实的公司信息，已同步到 AI 咨询、产品目录与认证页面。",
+      "Company information verified on the factory's Alibaba.com store and olandoor.com, reflected in AI consultation, the catalog and certifications.") +
+    ' <a href="' + FACTORY1688.shop + '" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:800">Alibaba.com ↗</a> · <a href="' + FACTORY1688.site + '" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:800">olandoor.com ↗</a></p>' +
     '<div class="grid g2"><div>' + facts + "</div><div>" +
-    '<div class="empty"><b>' + T("도크 제품 확인 스펙","装卸平台产品已核实规格","Verified dock specs") + "</b><br>" +
-    T("도크 라인 길이는 수동으로 조절해요. 1688 표기 출력은 레드 700mW · 그린 300mW · 블루 1500mW, DC 10–80V예요. 이 출력은 눈 안전 등급(Class 2)과 양립하지 않으니, 도크 등급은 인증서로 확인하기 전에는 상담에서 말하지 않아요.",
-      "装卸平台线长度可手动调节。1688 标注功率为红色 700mW · 绿色 300mW · 蓝色 1500mW，DC 10–80V。该功率与人眼安全等级（Class 2）不兼容，装卸平台等级在证书核实前不在咨询中提及。",
-      "Dock line length is manually adjustable. 1688-stated output is red 700mW · green 300mW · blue 1500mW, DC 10-80V. That output is not compatible with an eye-safe Class 2 rating, so the dock class is not quoted until the certificate is checked.") +
+    '<div class="empty"><b>' + T("확인된 제품 스펙","已核实产品规格","Verified product specs") + "</b><br>" +
+    T("차량 고정장치(도크 락): 15,000kg 고정력 · 30mm Q345 후크 · 730×420×650mm · 260–680mm 스트로크 · 95kg · PLC DC24V · IP56 외부 신호등. 유압 도크 레벨러: 6–12t · ±300mm · 2000×2000×600mm · 400mm 립 · 0.75–2.2kW · 1상 220V / 3상 380V. 고속 도어: 0.8–2.0 m/s · PVC 또는 알루미늄 합금 · 크기·색상·제어 맞춤. 인증서는 확인 전까지 상담에서 주장하지 않아요.",
+      "车辆约束装置（月台锁车器）：15,000kg 保持力 · 30mm Q345 钢钩 · 730×420×650mm · 260–680mm 行程 · 95kg · PLC DC24V · IP56 外部信号灯。液压登车桥：6–12t · ±300mm · 2000×2000×600mm · 400mm 唇板 · 0.75–2.2kW · 单相 220V / 三相 380V。高速门：0.8–2.0 m/s · PVC 或铝合金 · 尺寸、颜色、控制方式可定制。证书在核实前不在咨询中主张。",
+      "Vehicle restraint (dock lock): 15,000 kg holding force · 30 mm Q345 hook · 730×420×650 mm · 260–680 mm stroke · 95 kg · PLC DC24V · IP56 external signal. Hydraulic dock leveler: 6–12 t · ±300 mm · 2000×2000×600 mm · 400 mm lip · 0.75–2.2 kW · 1Ph 220V / 3Ph 380V. High-speed door: 0.8–2.0 m/s · PVC or aluminium alloy · size, colour and control customizable. Certificates are not claimed in consultation until checked.") +
     "</div></div></div></details>";
 }
 function catalog1688Card(){
   var rows = PRODUCTS1688.map(function(p){
     return "<tr><td><b>" + esc(prod1688Name(p)) + '</b><div class="small mut">' + esc(p.sku) + '</div></td>' +
-      '<td class="mono bold">¥' + num(p.priceCny) + '</td><td>1</td><td>' + T("48시간 출고","48 小时发货","48h dispatch") + "</td></tr>";
+      '<td class="mono bold">$' + num(p.priceCny) + '</td><td>1 ' + T("세트","套","set") + '</td><td>' + T("프로포마에서 확정","以形式发票为准","Confirmed on proforma") + "</td></tr>";
   }).join("");
-  return '<section class="card"><h2>' + T("1688 제품 카탈로그","1688 产品目录","1688 product catalog") +
-    ' <span class="badge">' + PRODUCTS1688.length + '</span> ' + realBadge() + ' <span class="badge green">CNY · MOQ 1</span></h2>' +
-    '<p class="term-note">' + T("아래 위안 가격은 공장 내부 확인용이에요. 해외 바이어에게는 말하지 않아요.","下方人民币价格仅供工厂内部核对，不对海外买家公开。","The CNY prices below are for internal factory reference only — never shown to overseas buyers.") + "</p>" +
-    '<p class="mut small">' + T("洛阳欧兰德门业有限公司 1688 페이지에서 확인한 제품과 가격이에요. 샘플은 1개부터, OEM/ODM 맞춤은 10개부터 가능하고 질보는 1년이에요.",
-      "这是从洛阳欧兰德门业有限公司 1688 页面核实的产品与价格。样品 1 个起，OEM/ODM 定制 10 个起，质保 1 年。",
-      "Products and prices verified on the 1688 page of Luoyang Oland Door & Electrical Co., Ltd. Samples from 1 pc, OEM/ODM custom from 10 pcs, 1-year warranty.") + "</p>" +
-
-    '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + '</th><th>1688 ¥</th><th>MOQ</th><th>' +
-    T("출고","发货","Dispatch") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
-    '<p class="small mut">' + T("위안 가격은 공장 내부 확인용이며 해외 바이어에게는 공개하지 않아요. 수출 제품과 달러 단가는 Alibaba 국제站 기준으로 따로 관리해요.",
-      "人民币价格仅供工厂内部核对，不对海外买家公开。出口产品与美元单价按 Alibaba 国际站另行管理。",
-      "CNY prices are internal only and never shown to overseas buyers. Export products and USD tiers are managed from the Alibaba listing.") + "</p></section>";
+  return '<section class="card"><h2>' + T("Alibaba.com 제품 카탈로그","Alibaba.com 产品目录","Alibaba.com product catalog") +
+    ' <span class="badge">' + PRODUCTS1688.length + '</span> ' + realBadge() + ' <span class="badge green">USD · MOQ 1 ' + T("세트","套","set") + '</span></h2>' +
+    '<p class="term-note">' + T("아래 달러 가격은 Alibaba.com 표시 샘플 구간 가격이에요. 구간 단가는 수량에 따라 달라지고 최종 가격은 정식 프로포마에서 확정돼요.",
+      "下方美元价格为 Alibaba.com 显示的样品档价格，阶梯价随数量变化，最终价格在正式形式发票中确认。",
+      "The USD prices below are the Alibaba.com sample-tier prices. Volume tiers vary with quantity and the final price is confirmed on the formal proforma.") + "</p>" +
+    '<p class="mut small">' + T("Oland (Luoyang) Door Industry Co., Ltd.의 Alibaba.com 스토어 공개 가격이에요. MOQ 1세트, 포장 중량과 출고 일정은 프로포마에서 확정돼요.",
+      "这是 Oland (Luoyang) Door Industry Co., Ltd. 的 Alibaba.com 店铺公开价格。MOQ 1 套，包装重量与发货时间在形式发票中确认。",
+      "Public prices from the Alibaba.com store of Oland (Luoyang) Door Industry Co., Ltd. MOQ 1 set; packed weight and dispatch are confirmed on the proforma.") + "</p>" +
+    '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + '</th><th>USD</th><th>MOQ</th><th>' +
+    T("가격","价格","Price") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+    '<p class="small mut">' + T("수출 가격과 달러 단가는 Alibaba.com 스토어 기준으로 관리해요.",
+      "出口价格与美元单价按 Alibaba.com 店铺管理。",
+      "Export prices and USD tiers are managed from the Alibaba.com store.") + "</p></section>";
 }
 /* 목적국 데이터: 확인된 세율은 est:false, 나머지는 추정치로 표시한다. */
 var DESTS = {
@@ -1629,7 +1626,7 @@ function outstanding(){ return Math.max(0, confirmedTotal() - confirmedPaid()); 
 function commissionDue(){ return confirmedTotal() * S.commission / 100; }
 /* 파이프라인은 확정 전(문의·견적·샘플)만 센다. 확정 매출과 중복 계산하지 않는다. */
 function pipeline(){ return S.orders.filter(function(o){ return !isConfirmed(o) && o.stage!=="lost"; }).reduce(function(s,o){ return s+o.amount; },0); }
-var BUYER_PAGE_URL = "https://muse.ai/s/aion-industrial-supply-baieo-peiji-xvi713hzxjovp/OOMH0ItDil6Oks94jKfgkoxobV4fbNVa_nhLVYWah0Y";
+var BUYER_PAGE_URL = "https://dok53594-wq.github.io/Aionb2b/oland-buyer.html";
 var CATALOG_URLS = {};
 function fmtSize(n){ if (!n) return "—"; if (n < 1024) return n+" B"; if (n < 1048576) return (n/1024).toFixed(0)+" KB"; return (n/1048576).toFixed(1)+" MB"; }
 function demoBadge(){ return '<span class="badge demo">DEMO · '+T("예시","示例","example")+"</span>"; }
@@ -1688,44 +1685,44 @@ var FUNNEL = [
 
 /* 전시용 DEMO 상태. 실제 매출·주문이 아니며 새로고침하면 초기값으로 돌아간다. */
 var QUEUE_SEED = [
-  ["Apex Warehousing LLC","US","3pl","AIS-AI1341",94,"sent","09:00"],["NorthStar Logistics","US","3pl","AIS-ZL1081",91,"opened","09:20"],
-  ["RheinMain Fördertechnik","DE","warehouse_dealer","AIS-LP1350",90,"sent","09:40"],["Portside Cranes Ltd","GB","crane","AIS-CW1081",89,"queued","10:00"],
-  ["Maple Distribution Inc","CA","distributor","AIS-AI1341",88,"queued","10:20"],["Harbourview 3PL","AU","3pl","AIS-ZL1081",87,"queued","10:40"],
-  ["Bayern Lagertechnik GmbH","DE","warehouse","AIS-AI1341",87,"queued","11:00"],["Summit Warehouse Co","US","warehouse_dealer","AIS-LP1350",86,"queued","11:20"],
-  ["Kansai Material Handling","JP","distributor","AIS-CW1081",85,"queued","11:40"],["Seoul Logistics Systems","KR","3pl","AIS-AI1341",85,"queued","12:00"],
-  ["Gulf Industrial Supply","AE","distributor","AIS-CW1081",84,"queued","12:20"],["Riyadh Warehouse Group","SA","warehouse","AIS-ZL1081",84,"queued","12:40"],
-  ["Lyon Manutention SAS","FR","warehouse_dealer","AIS-LP1350",83,"queued","13:00"],["Milano Logistica Srl","IT","3pl","AIS-AI1341",83,"queued","13:20"],
-  ["Warsaw Warehouse Sp zoo","PL","warehouse_dealer","AIS-ZL1081",82,"queued","13:40"],["Iberia Almacenes SA","ES","warehouse","AIS-CW1081",82,"queued","14:00"],
-  ["Nordic Crane AB","SE","crane","AIS-CW1081",81,"queued","14:20"],["Benelux Handling BV","NL","distributor","AIS-AI1341",81,"queued","14:40"],
-  ["Sao Paulo Movimentacao","BR","distributor","AIS-LP1350",80,"queued","15:00"],["Monterrey Industrial SA","MX","factory","AIS-ZL1081",80,"queued","15:20"],
-  ["Mumbai Warehousing Ltd","IN","3pl","AIS-AI1341",79,"queued","15:40"],["Bangkok Logistics Co","TH","3pl","AIS-ZL1081",79,"queued","16:00"],
-  ["Jakarta Material Handling","ID","distributor","AIS-CW1081",78,"queued","16:20"],["Istanbul Depo Sistemleri","TR","warehouse","AIS-AI1341",78,"queued","16:40"],
-  ["Cape Town Warehouses","ZA","warehouse_dealer","AIS-LP1350",77,"queued","17:00"],["Auckland Handling Ltd","NZ","distributor","AIS-ZL1081",77,"queued","17:20"],
-  ["Dublin Warehouse Systems","IE","warehouse","AIS-AI1341",76,"queued","17:40"],["Prague Logistika sro","CZ","3pl","AIS-CW1081",76,"queued","18:00"],
-  ["Helsinki Nostolaitteet Oy","FI","crane","AIS-CW1081",75,"queued","18:20"]
+  ["Apex Warehousing LLC","US","3pl","OLAND-HDL",94,"sent","09:00"],["NorthStar Logistics","US","3pl","OLAND-DL15",91,"opened","09:20"],
+  ["RheinMain Fördertechnik","DE","warehouse_dealer","OLAND-DL15",90,"sent","09:40"],["Portside Cranes Ltd","GB","crane","OLAND-HSD",89,"queued","10:00"],
+  ["Maple Distribution Inc","CA","distributor","OLAND-HDL",88,"queued","10:20"],["Harbourview 3PL","AU","3pl","OLAND-DL15",87,"queued","10:40"],
+  ["Bayern Lagertechnik GmbH","DE","warehouse","OLAND-HDL",87,"queued","11:00"],["Summit Warehouse Co","US","warehouse_dealer","OLAND-DL15",86,"queued","11:20"],
+  ["Kansai Material Handling","JP","distributor","OLAND-HSD",85,"queued","11:40"],["Seoul Logistics Systems","KR","3pl","OLAND-HDL",85,"queued","12:00"],
+  ["Gulf Industrial Supply","AE","distributor","OLAND-HSD",84,"queued","12:20"],["Riyadh Warehouse Group","SA","warehouse","OLAND-DL15",84,"queued","12:40"],
+  ["Lyon Manutention SAS","FR","warehouse_dealer","OLAND-DL15",83,"queued","13:00"],["Milano Logistica Srl","IT","3pl","OLAND-HDL",83,"queued","13:20"],
+  ["Warsaw Warehouse Sp zoo","PL","warehouse_dealer","OLAND-DL15",82,"queued","13:40"],["Iberia Almacenes SA","ES","warehouse","OLAND-HSD",82,"queued","14:00"],
+  ["Nordic Crane AB","SE","crane","OLAND-HSD",81,"queued","14:20"],["Benelux Handling BV","NL","distributor","OLAND-HDL",81,"queued","14:40"],
+  ["Sao Paulo Movimentacao","BR","distributor","OLAND-DL15",80,"queued","15:00"],["Monterrey Industrial SA","MX","factory","OLAND-DL15",80,"queued","15:20"],
+  ["Mumbai Warehousing Ltd","IN","3pl","OLAND-HDL",79,"queued","15:40"],["Bangkok Logistics Co","TH","3pl","OLAND-DL15",79,"queued","16:00"],
+  ["Jakarta Material Handling","ID","distributor","OLAND-HSD",78,"queued","16:20"],["Istanbul Depo Sistemleri","TR","warehouse","OLAND-HDL",78,"queued","16:40"],
+  ["Cape Town Warehouses","ZA","warehouse_dealer","OLAND-DL15",77,"queued","17:00"],["Auckland Handling Ltd","NZ","distributor","OLAND-DL15",77,"queued","17:20"],
+  ["Dublin Warehouse Systems","IE","warehouse","OLAND-HDL",76,"queued","17:40"],["Prague Logistika sro","CZ","3pl","OLAND-HSD",76,"queued","18:00"],
+  ["Helsinki Nostolaitteet Oy","FI","crane","OLAND-HSD",75,"queued","18:20"]
 ];
 var S = {
   factory: "", commission: 3,
   autoSend: false, autoConfirm: false, autoSentToday: 0, overdueDemo: false,
   approvals: [
-    { id:1, kind:"reply", queuedAt:Date.now() - 5 * 3600000, company:"Great Lakes 3PL Warehousing", country:"US", type:"3pl", sku:"AIS-AI1341", score:96,
-      title:["Great Lakes 3PL — AI 감지 시스템 납기·인증 문의 회신","Great Lakes 3PL — AI 检测系统交期与认证咨询回复","Great Lakes 3PL — reply on AI detection lead time & certs"],
+    { id:1, kind:"reply", queuedAt:Date.now() - 5 * 3600000, company:"Great Lakes 3PL Warehousing", country:"US", type:"3pl", sku:"OLAND-DL15", score:96,
+      title:["Great Lakes 3PL — 도크 락 납기·인증 문의 회신","Great Lakes 3PL — 月台锁车器交期与认证咨询回复","Great Lakes 3PL — reply on dock lock lead time & certificates"],
       reason:["바이어가 먼저 납기와 인증을 문의해서 AI가 회신 초안을 만들었어요. AI가 수집한 기업에 보내는 영업 메일이 아니에요.",
         "买家先咨询了交期与认证，AI 才起草了这封回复。这不是发给 AI 收集企业的开发信。",
         "The buyer asked about lead time and certification first, so AI drafted this reply. It is not outreach to a collected company."],
-      summary:["바이어가 AI 감지 시스템의 CE 인증과 240대 납기를 물었어요. 회신 내용: CE/EMC 인증 보유 · 납기 20일 · 240대 단가 $235 (100–499 구간) · 샘플 이번 주 발송 가능. 승인하면 이 내용으로 발송돼요.",
-        "买家问了 AI 检测系统的 CE 认证与 240 台交期。回复内容：有 CE/EMC 认证 · 交期 20 天 · 240 台单价 $235（100–499 阶梯）· 样品本周可发。批准后按此内容发送。",
-        "Buyer asked about CE certification and lead time for 240 units. Reply: CE/EMC certified · 20-day lead time · $235/unit for 240 (100–499 tier) · sample can ship this week."],
-      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Warehouse Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 1 unit for trial. For 240 units the unit price is $235 (100–499 tier). A sample unit can ship this week.\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd." },
-    { id:2, kind:"outreach", queuedAt:Date.now() - 2 * 3600000, company:"Pacific Warehouse Sales & Service", country:"US", type:"warehouse_dealer", sku:"AIS-LP1350", score:92,
-      title:["Pacific Warehouse Sales — 도크 프로젝터 영업 메일","Pacific Warehouse Sales — 装卸平台投影仪开发信","Pacific Warehouse Sales — dock projector outreach"],
-      reason:["AI가 자체 수집한 기업이에요. 창고 딜러라 고객 창고에 안전 제품을 함께 제안할 수 있어 적합도 92점이에요.",
-        "这是 AI 自行收集的企业。作为仓储经销商，可向其客户一并推荐仓库安全产品，匹配度 92 分。",
-        "Collected by AI. As a warehouse dealer it can recommend warehouse safety products to its customers — fit score 92."],
-      summary:["AI가 고른 미국 창고 딜러에게 보내는 첫 영업 메일이에요. 가상 도크 안전선으로 바닥 도색 없이 보행자 사고를 줄인다고 소개하고, 가격은 Alibaba와 같은 구간(샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78), CE/EMC 보유와 도크 등급은 인증서 확인 후 알려준다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.",
-        "这是发给 AI 选中的美国仓储经销商的第一封开发信。介绍虚拟装卸平台安全线不用刷地面漆就能减少行人事故；价格与 Alibaba 一致：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78；说明持有 CE/EMC，装卸平台等级在证书核实后告知；最后询问能否发送资料与样品报价。",
-        "First outreach to a US warehouse dealer AI selected. Virtual dock safety lines cut pedestrian near-misses without repainting; tiers match Alibaba (sample $102 · 6–99 $100 · 100–499 $85 · 500+ $78); CE/EMC on file, dock class confirmed from the certificate before any order; asks to send the datasheet and a sample quote."],
-      body:"Hello Pacific Warehouse team,\n\nWarehouses using virtual dock safety lines cut pedestrian near-misses without repainting floors. Our projector (IP67) is $102 for a sample, $100/unit for 6–99 pcs, $85 for 100–499 pcs and $78 for 500+ pcs (same tiers as our Alibaba listing), CE/EMC on file; dock class will be confirmed from the certificate before any order.\n\nMay I send the datasheet and a sample quote?\n\nAION Industrial Supply" }
+      summary:["바이어가 차량 고정장치(도크 락) 24세트의 납기와 인증을 물었어요. 회신 내용: 10세트+ 구간 단가 $2,049 · 모델별 인증서 PDF는 요청 시 제공 · 출고 일정은 정식 프로포마에서 확정. 승인하면 이 내용으로 발송돼요.",
+        "买家问了 24 套车辆约束装置（月台锁车器）的交期与证书。回复内容：10 套+ 阶梯单价 $2,049 · 型号证书 PDF 按需提供 · 发货时间在正式形式发票中确认。批准后按此内容发送。",
+        "Buyer asked about lead time and certificates for 24 vehicle restraints (dock locks). Reply: $2,049/unit at the 10+ set tier · model certificate PDFs on request · dispatch timing confirmed on the formal proforma."],
+      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The Electric Vehicle Restraint (Dock Lock, OLAND-DL15) has a 15,000 kg holding force and is $2,049 per set for 10+ sets. Oland does not publish certificate numbers online; the model certificate and test-report PDFs can be attached to the formal proforma on request. Dispatch timing is confirmed on the proforma.\n\nBest regards,\nOland (Luoyang) Door Industry Co., Ltd." },
+    { id:2, kind:"outreach", queuedAt:Date.now() - 2 * 3600000, company:"Pacific Warehouse Sales & Service", country:"US", type:"warehouse_dealer", sku:"OLAND-HDL", score:92,
+      title:["Pacific Warehouse Sales — 유압 도크 레벨러 영업 메일","Pacific Warehouse Sales — 液压登车桥开发信","Pacific Warehouse Sales — hydraulic dock leveler outreach"],
+      reason:["AI가 자체 수집한 기업이에요. 창고 딜러라 고객 창고에 도크 장비를 함께 제안할 수 있어 적합도 92점이에요.",
+        "这是 AI 自行收集的企业。作为仓储经销商，可向其客户一并推荐月台设备，匹配度 92 分。",
+        "Collected by AI. As a warehouse dealer it can recommend dock equipment to its customers — fit score 92."],
+      summary:["AI가 고른 미국 창고 딜러에게 보내는 첫 영업 메일이에요. 유압 도크 레벨러(6–12t, ±300mm, 400mm 립)를 소개하고, 가격은 Alibaba와 같은 구간(1–5세트 $1,215 · 6세트+ $1,070), 인증서 PDF는 요청 시 프로포마에 첨부한다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.",
+        "这是发给 AI 选中的美国仓储经销商的第一封开发信。介绍液压登车桥（6–12 吨、±300mm、400mm 唇板）；价格与 Alibaba 一致：1–5 套 $1,215 · 6+ 套 $1,070；证书 PDF 按需随形式发票附上；最后询问能否发送资料与样品报价。",
+        "First outreach to a US warehouse dealer AI selected. Presents the hydraulic dock leveler (6–12 t, ±300 mm, 400 mm lip); tiers match Alibaba (1–5 sets $1,215 · 6+ sets $1,070); certificate PDFs attached to the proforma on request; asks to send the datasheet and a sample quote."],
+      body:"Hello Pacific Warehouse team,\n\nOur hydraulic dock leveler (OLAND-HDL) has 6–12 t capacity, ±300 mm adjustment and a 400 mm flip or telescopic lip: $1,215 per set for 1–5 sets and $1,070 per set for 6+ sets (same tiers as our Alibaba.com listing). Model certificate and test-report PDFs can be attached to the formal proforma on request.\n\nMay I send the datasheet and a sample quote?\n\nOland (Luoyang) Door Industry Co., Ltd." }
   ],
   queue: QUEUE_SEED.map(function(q,i){ return { id:i+1, source:"ai", company:q[0], country:q[1], type:q[2], product:q[3], score:q[4], status:q[5], time:q[6] }; }),
   queueSeq: 100, queueSent: 24, excluded: [], excludedSeq: 1, sendFilter: "all", sendLog: [],
@@ -1744,81 +1741,76 @@ var S = {
     { company:"Harbourview 3PL", contact:"Warehouse manager", country:"AU", type:"3pl", stage:"arrived", grade:"WARM", next:"week" }
   ],
   inquiries: [
-    { id:1, from:"Great Lakes 3PL Warehousing (US)", status:"draft_ready", q:"Can the AI detection system cover 240 warehouses across our 6 warehouses, and what is the lead time to Ohio?" },
-    { id:2, from:"Rheinland Fördertechnik GmbH (DE)", status:"new", q:"Do you have CE documentation for the crane warning light, and DDP pricing to Duisburg for 380 units?" },
-    { id:3, from:"Midwest 3PL Logistics Inc. (US)", status:"new", q:"What is the price for 1,500 warehouse zone lights delivered to Chicago?" },
-    { id:4, from:"Iberia Almacenes SA (ES)", status:"new", q:"We need 520 crane warning lights for three distribution centers. What is your best DDP price to Valencia?" },
-    { id:5, from:"Lyon Manutention SAS (FR)", status:"new", q:"Can you supply 150 AI pedestrian detection systems with French manuals and CE documents?" },
-    { id:6, from:"Seoul Logistics Systems (KR)", status:"new", q:"Please quote 90 AI warehouse detection systems, CIF Incheon, with installation guidance." }
+    { id:1, from:"Great Lakes 3PL Warehousing (US)", status:"draft_ready", q:"Can the vehicle restraint secure 24 dock doors, and what is the lead time to Ohio?" },
+    { id:2, from:"Rheinland Fördertechnik GmbH (DE)", status:"new", q:"Do you have certificate documentation for the hydraulic dock leveler, and DDP pricing to Duisburg for 8 sets?" },
+    { id:3, from:"Midwest 3PL Logistics Inc. (US)", status:"new", q:"What is the price for 10 hydraulic dock levelers delivered to Chicago?" },
+    { id:4, from:"Iberia Almacenes SA (ES)", status:"new", q:"We need 30 high-speed industrial doors for three distribution centers. What is your best DDP price to Valencia?" },
+    { id:5, from:"Lyon Manutention SAS (FR)", status:"new", q:"Can you supply 25 vehicle restraints with French manuals and certificate documents?" },
+    { id:6, from:"Seoul Logistics Systems (KR)", status:"new", q:"Please quote 20 high-speed industrial doors, CIF Incheon, with installation guidance." }
   ],
   draft: "", draftSku: "", outreachDraft: "", outreachSku: "", tpl: 0,
   /* 전시용 예시 주문 — 이해를 돕기 위해 임의로 넣은 숫자이며 실제 매출·주문이 아니다.
      금액은 수량 × 구간 단가와 일치하게 맞췄다. */
   orders: [
-    { code:"RFQ-20261212-8K2M", company:"Great Lakes 3PL Warehousing", country:"US", sku:"AIS-AI1341", qty:240, amount:56400.00, paid:16920.00, stage:"production", terms:"T/T 30/70", due:"2027-01-08", tracking:"", note:"", confirmedAt:"2026-12-15" },
-    { code:"RFQ-20261208-N7P4", company:"NorthStar Logistics", country:"US", sku:"AIS-ZL1081", qty:1800, amount:50400.00, paid:50400.00, stage:"shipped", terms:"T/T 30/70", due:"2026-12-30", tracking:"", note:"", confirmedAt:"2026-12-08" },
-    { code:"RFQ-20261211-R2D8", company:"RheinMain Fördertechnik", country:"DE", sku:"AIS-LP1350", qty:650, amount:50700.00, paid:15210.00, stage:"production", terms:"T/T 30/70", due:"2027-01-06", tracking:"", note:"", confirmedAt:"2026-12-11" },
-    { code:"RFQ-20261213-P9C1", company:"Portside Cranes Ltd", country:"GB", sku:"AIS-CW1081", qty:420, amount:52500.00, paid:15750.00, stage:"inspection", terms:"T/T 30/70", due:"2027-01-04", tracking:"", note:"", confirmedAt:"2026-12-13" },
-    { code:"RFQ-20261217-M6A3", company:"Maple Distribution Inc", country:"CA", sku:"AIS-AI1341", qty:180, amount:42300.00, paid:12690.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-12", tracking:"", note:"", confirmedAt:"2026-12-17" },
-    { code:"RFQ-20261218-B4L7", company:"Bayern Lagertechnik GmbH", country:"DE", sku:"AIS-AI1341", qty:320, amount:75200.00, paid:22560.00, stage:"production", terms:"T/T 30/70", due:"2027-01-14", tracking:"", note:"", confirmedAt:"2026-12-18" },
-    { code:"RFQ-20261219-K8J2", company:"Kansai Material Handling", country:"JP", sku:"AIS-CW1081", qty:260, amount:32500.00, paid:9750.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-15", tracking:"", note:"", confirmedAt:"2026-12-19" },
-    { code:"RFQ-20261220-G5S9", company:"Gulf Industrial Supply", country:"AE", sku:"AIS-ZL1081", qty:2400, amount:67200.00, paid:20160.00, stage:"production", terms:"T/T 30/70", due:"2027-01-16", tracking:"", note:"", confirmedAt:"2026-12-20" },
-    { code:"RFQ-20261124-H3V6", company:"Harbourview 3PL", country:"AU", sku:"AIS-ZL1081", qty:1200, amount:33600.00, paid:33600.00, stage:"arrived", terms:"T/T 30/70", due:"2026-12-18", tracking:"", note:"", confirmedAt:"2026-11-24" },
-    { code:"RFQ-20261118-S1F5", company:"Summit Warehouse Co", country:"US", sku:"AIS-LP1350", qty:900, amount:70200.00, paid:70200.00, stage:"closed", terms:"T/T 30/70", due:"2026-12-10", tracking:"", note:"", confirmedAt:"2026-11-18" },
-    { code:"RFQ-20261214-M4T9", company:"Pacific Warehouse Sales & Service", country:"US", sku:"AIS-LP1350", qty:30, amount:3000.00, paid:0, stage:"sample_sent", terms:"T/T 30/70", due:"2027-01-05", tracking:"", note:"" },
-    { code:"RFQ-20261219-P7B2", company:"Pacific Warehouse Sales & Service", country:"US", sku:"AIS-LP1350", qty:600, amount:46800.00, paid:0, stage:"quoted", terms:"T/T 30/70", due:"2027-01-20", tracking:"", note:"" },
-    { code:"RFQ-20261218-Q7X3", company:"Rheinland Fördertechnik GmbH", country:"DE", sku:"AIS-CW1081", qty:380, amount:47500.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-22", tracking:"", note:"" },
-    { code:"RFQ-20261219-A3K7", company:"Midwest 3PL Logistics Inc.", country:"US", sku:"AIS-ZL1081", qty:1500, amount:42000.00, paid:0, stage:"rfq", terms:"FOB", due:"2027-01-25", tracking:"", note:"" },
-    { code:"RFQ-20261220-L9M4", company:"Lyon Manutention SAS", country:"FR", sku:"AIS-AI1341", qty:150, amount:35250.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-26", tracking:"", note:"" },
-    { code:"RFQ-20261221-I6E8", company:"Iberia Almacenes SA", country:"ES", sku:"AIS-CW1081", qty:520, amount:59800.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-28", tracking:"", note:"" },
-    { code:"RFQ-20261221-S2K9", company:"Seoul Logistics Systems", country:"KR", sku:"AIS-AI1341", qty:90, amount:22410.00, paid:0, stage:"rfq", terms:"FOB", due:"2027-01-29", tracking:"", note:"" }
+    { code:"RFQ-20261212-8K2M", company:"Great Lakes 3PL Warehousing", country:"US", sku:"OLAND-DL15", qty:24, amount:49176.00, paid:14752.80, stage:"production", terms:"T/T 30/70", due:"2027-01-08", tracking:"", note:"", confirmedAt:"2026-12-15" },
+    { code:"RFQ-20261208-N7P4", company:"NorthStar Logistics", country:"US", sku:"OLAND-HDL", qty:12, amount:12840.00, paid:12840.00, stage:"shipped", terms:"T/T 30/70", due:"2026-12-30", tracking:"", note:"", confirmedAt:"2026-12-08" },
+    { code:"RFQ-20261211-R2D8", company:"RheinMain Fördertechnik", country:"DE", sku:"OLAND-DL15", qty:40, amount:81960.00, paid:24588.00, stage:"production", terms:"T/T 30/70", due:"2027-01-06", tracking:"", note:"", confirmedAt:"2026-12-11" },
+    { code:"RFQ-20261213-P9C1", company:"Portside Cranes Ltd", country:"GB", sku:"OLAND-HSD", qty:30, amount:17340.00, paid:5202.00, stage:"inspection", terms:"T/T 30/70", due:"2027-01-04", tracking:"", note:"", confirmedAt:"2026-12-13" },
+    { code:"RFQ-20261217-M6A3", company:"Maple Distribution Inc", country:"CA", sku:"OLAND-HDL", qty:8, amount:8560.00, paid:2568.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-12", tracking:"", note:"", confirmedAt:"2026-12-17" },
+    { code:"RFQ-20261218-B4L7", company:"Bayern Lagertechnik GmbH", country:"DE", sku:"OLAND-DL15", qty:60, amount:122940.00, paid:36882.00, stage:"production", terms:"T/T 30/70", due:"2027-01-14", tracking:"", note:"", confirmedAt:"2026-12-18" },
+    { code:"RFQ-20261219-K8J2", company:"Kansai Material Handling", country:"JP", sku:"OLAND-HSD", qty:25, amount:14450.00, paid:4335.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-15", tracking:"", note:"", confirmedAt:"2026-12-19" },
+    { code:"RFQ-20261220-G5S9", company:"Gulf Industrial Supply", country:"AE", sku:"OLAND-HDL", qty:20, amount:21400.00, paid:6420.00, stage:"production", terms:"T/T 30/70", due:"2027-01-16", tracking:"", note:"", confirmedAt:"2026-12-20" },
+    { code:"RFQ-20261124-H3V6", company:"Harbourview 3PL", country:"AU", sku:"OLAND-DL15", qty:18, amount:36882.00, paid:36882.00, stage:"arrived", terms:"T/T 30/70", due:"2026-12-18", tracking:"", note:"", confirmedAt:"2026-11-24" },
+    { code:"RFQ-20261118-S1F5", company:"Summit Warehouse Co", country:"US", sku:"OLAND-HDL", qty:15, amount:16050.00, paid:16050.00, stage:"closed", terms:"T/T 30/70", due:"2026-12-10", tracking:"", note:"", confirmedAt:"2026-11-18" },
+    { code:"RFQ-20261214-M4T9", company:"Pacific Warehouse Sales & Service", country:"US", sku:"OLAND-DL15", qty:1, amount:2139.00, paid:0.00, stage:"sample_sent", terms:"T/T 30/70", due:"2027-01-05", tracking:"", note:"",  },
+    { code:"RFQ-20261219-P7B2", company:"Pacific Warehouse Sales & Service", country:"US", sku:"OLAND-DL15", qty:12, amount:24588.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-20", tracking:"", note:"",  },
+    { code:"RFQ-20261218-Q7X3", company:"Rheinland Fördertechnik GmbH", country:"DE", sku:"OLAND-HSD", qty:40, amount:23120.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-22", tracking:"", note:"",  },
+    { code:"RFQ-20261219-A3K7", company:"Midwest 3PL Logistics Inc.", country:"US", sku:"OLAND-HDL", qty:10, amount:10700.00, paid:0.00, stage:"rfq", terms:"T/T 30/70", due:"2027-01-25", tracking:"", note:"",  },
+    { code:"RFQ-20261220-L9M4", company:"Lyon Manutention SAS", country:"FR", sku:"OLAND-DL15", qty:25, amount:51225.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-26", tracking:"", note:"",  },
+    { code:"RFQ-20261221-I6E8", company:"Iberia Almacenes SA", country:"ES", sku:"OLAND-HDL", qty:18, amount:19260.00, paid:0.00, stage:"quoted", terms:"T/T 30/70", due:"2027-01-28", tracking:"", note:"",  },
+    { code:"RFQ-20261221-S2K9", company:"Seoul Logistics Systems", country:"KR", sku:"OLAND-HSD", qty:20, amount:11560.00, paid:0.00, stage:"rfq", terms:"T/T 30/70", due:"2027-01-29", tracking:"", note:"",  }
   ],
-  certs: [
-    { product:"ALL", name:"ISO 9001", no:"1688", expiry:"" },
-    { product:"ALL", name:"CE", no:"1688", expiry:"" },
-    { product:"ALL", name:"RoHS", no:"1688", expiry:"" },
-    { product:"ALL", name:"CQC", no:"1688", expiry:"" }
-  ],
-  certMarket: "US", certTab: "ai",
+  certs: [],
+  certMarket: "US", certTab: "OLAND-DL15",
   claims: [
-    { id:"CLM-001", company:"Pacific Warehouse Sales & Service", issue:"Sample unit bracket arrived bent — photo received", status:"investigating", warranty:12 }
+    { id:"CLM-001", company:"Pacific Warehouse Sales & Service", issue:"Sample dock lock mounting bracket arrived bent — photo received", status:"investigating", warranty:12 }
   ],
   contents: [
-    { title:["창고 사각지대 3초 데모","仓储盲区 3 秒演示","Warehouse blind-spot 3-second demo"], channel:"YouTube Shorts · TikTok", stage:"filming" },
-    { title:["가상 도크 안전선 설치 전후","虚拟装卸平台安全线安装前后","Virtual dock lock before / after"], channel:"YouTube Shorts · TikTok", stage:"script" },
-    { title:["크레인 경고등 야간 시연","天车工业门夜间演示","Crane warning light night demo"], channel:"LinkedIn", stage:"editing" },
+    { title:["도크 락 15초 시연","月台锁车器 15 秒演示","Dock lock 15-second demo"], channel:"YouTube Shorts · TikTok", stage:"filming" },
+    { title:["유압 도크 레벨러 설치 전후","液压登车桥安装前后","Hydraulic dock leveler before / after"], channel:"YouTube Shorts · TikTok", stage:"script" },
+    { title:["고속 도어 개폐 속도 비교","高速门开闭速度对比","High-speed door opening speed demo"], channel:"LinkedIn", stage:"editing" },
     { title:["공장 생산 라인 소개","工厂生产线介绍","Factory production line intro"], channel:"Instagram", stage:"idea" }
   ],
   videos: [
-    { id:1, title:["AI 창고 보행자 감지 데모","AI 仓储行人检测演示","AI warehouse pedestrian detection demo"], desc:["사람이 접근하면 즉시 경고해요.","有人接近立即报警。","Warns instantly when a person approaches."], product:"AIS-AI1341", orient:"vert", status:"published", demo:true, dur:"0:30", date:"2026-12-20", link:"", fileName:"" },
-    { id:2, title:["가상 도크 안전선 설치","虚拟装卸平台安全线安装","Virtual dock safety line setup"], desc:["바닥 도색 없이 안전 구역을 표시해요.","不用刷地漆也能划出安全区。","Marks safety zones without floor paint."], product:"AIS-LP1350", orient:"vert", status:"published", demo:true, dur:"0:28", date:"2026-12-19", link:"", fileName:"" },
-    { id:3, title:["오버헤드 크레인 경고등","天车 LED 安全工业门","Overhead crane warning light"], desc:["크레인 이동 구역을 바닥에 투사해요.","把天车移动区域投射到地面。","Projects the crane travel zone onto the floor."], product:"AIS-CW1081", orient:"horiz", status:"published", demo:true, dur:"0:45", date:"2026-12-18", link:"", fileName:"" },
-    { id:4, title:["창고 적·청 구역등","仓储红蓝区域工业门","Warehouse red/blue zone light"], desc:["창고 주변 위험 구역을 표시해요.","标示仓储周围危险区域。","Marks the danger zone around the warehouse."], product:"AIS-ZL1081", orient:"vert", status:"published", demo:true, dur:"0:25", date:"2026-12-17", link:"", fileName:"" },
+    { id:1, title:["Oland 회사 소개 (공식)","Oland 公司介绍（官方）","Oland company introduction (official)"], desc:["Oland (Luoyang) Door Industry 공식 회사 소개 영상이에요.","Oland（洛阳）门业官方公司介绍视频。","Official company introduction from Oland (Luoyang) Door Industry."], product:"ALL", orient:"horiz", status:"published", demo:false, dur:"", date:"2026-12-23", link:"https://www.youtube.com/watch?v=rHeeIxpoMv0", fileName:"" },
+    { id:2, title:["유압 도크 레벨러 (공식)","液压登车桥（官方）","Hydraulic dock leveler (official)"], desc:["OLAND-Dock Leveler — 6–12t, ±300mm, 400mm 립.","OLAND 登车桥——6–12 吨、±300mm、400mm 唇板。","OLAND-Dock Leveler — 6–12 t, ±300 mm, 400 mm lip."], product:"OLAND-HDL", orient:"horiz", status:"published", demo:false, dur:"", date:"2026-12-23", link:"https://www.youtube.com/watch?v=2YoYp33INw4", fileName:"" },
+    { id:3, title:["스펀지 도크 셸터 (공식)","海绵式月台雨棚（官方）","Sponge dock shelter (official)"], desc:["OLAND-Sponge Dock Shelter — 3400×3400mm 또는 맞춤.","OLAND 海绵式月台雨棚——3400×3400mm 或定制。","OLAND-Sponge Dock Shelter — 3400×3400 mm or customized."], product:"ALL", orient:"horiz", status:"published", demo:false, dur:"", date:"2026-12-23", link:"https://www.youtube.com/watch?v=HXUZonKaQIM", fileName:"" },
+    { id:4, title:["고속 산업용 도어","高速工业门","High-speed industrial door"], desc:["0.8–2.0 m/s, PVC 또는 알루미늄 합금 커튼.","0.8–2.0 m/s，PVC 或铝合金门帘。","0.8–2.0 m/s, PVC or aluminium alloy curtain."], product:"OLAND-HSD", orient:"vert", status:"published", demo:true, dur:"0:25", date:"2026-12-17", link:"", fileName:"" },
     { id:5, title:["공장 출하 검수 과정","工厂出货检验过程","Factory pre-shipment inspection"], desc:["출하 전 검수 장면이에요.","出货前检验画面。","Pre-shipment inspection at the factory."], product:"ALL", orient:"horiz", status:"published", demo:true, dur:"1:02", date:"2026-12-16", link:"", fileName:"" },
-    { id:6, title:["IP67 방수 테스트","IP67 防水测试","IP67 water-resistance test"], desc:["물에 담가도 동작해요.","浸水也能工作。","Keeps working after immersion."], product:"AIS-LP1350", orient:"vert", status:"published", demo:true, dur:"0:20", date:"2026-12-15", link:"", fileName:"" }
+    { id:6, title:["도크 락 구조 도면 설명","月台锁车器结构说明","Dock lock structure walkthrough"], desc:["후크·레일·장착부 구조를 설명해요.","讲解钢钩、滑轨与安装结构。","Explains the hook, rail and mounting structure."], product:"OLAND-DL15", orient:"vert", status:"published", demo:true, dur:"0:20", date:"2026-12-15", link:"", fileName:"" }
   ],
   videoSeq: 100, snsByVideo: {}, snsGen: null,
   catalogs: [
-    { id:1, name:"AION_Industrial_Safety_Catalog_2026_EN.pdf", product:"ALL", lang:"EN", size:8808038, date:"2026-12-20", auto:true, demo:true, memo:"" },
-    { id:2, name:"AIS-AI1341_Datasheet_EN.pdf", product:"AIS-AI1341", lang:"EN", size:1258291, date:"2026-12-20", auto:true, demo:true }
+    { id:1, name:"Oland_Dock_Equipment_Catalog_EN.pdf", product:"ALL", lang:"EN", size:8808038, date:"2026-12-20", auto:true, demo:true, memo:"" },
+    { id:2, name:"OLAND-DL15_Datasheet_EN.pdf", product:"OLAND-DL15", lang:"EN", size:1258291, date:"2026-12-20", auto:true, demo:true }
   ],
   catSeq: 100,
   knowledge: {
-    tab:"1688", shop1688:"https://qr.1688.com/s/JlX3jDFD", sync1688:{ status:"learned", lastAt:"2026-12-21 22:18" }, savedAt:"2026-12-21", editSku:null, docSeq:100,
+    tab:"1688", shop1688:"https://olandoor.en.alibaba.com/", sync1688:{ status:"learned", lastAt:"2026-12-21 22:18" }, savedAt:"2026-12-21", editSku:null, docSeq:100,
     items1688: [],
     docs: [
-      { id:1, name:"AIS-AI1341_Manual_EN.pdf", kind:"manual", size:2411724, date:"2026-12-20", status:"learned", demo:true },
-      { id:2, name:"Factory_Profile_EN.pdf", kind:"profile", size:1048576, date:"2026-12-20", status:"learned", demo:true }
+      { id:1, name:"OLAND-HDL_Manual_EN.pdf", kind:"manual", size:2411724, date:"2026-12-20", status:"learned", demo:true },
+      { id:2, name:"Oland_Factory_Profile_EN.pdf", kind:"profile", size:1048576, date:"2026-12-20", status:"learned", demo:true }
     ]
   },
   mail: { status:"none", email:"", provider:"tencent", connectedAt:"" },
   payAcct: { status:"none", link:"", provider:"", formOpen:false },
   priceRulesConfirmed: false,
   partners: [
-    { id:1, cat:"logistics", name:"Shenzhen Brightway Logistics (DEMO)", contact:"Ms. Chen", email:"ops@brightway-demo.example", demo:true, memo:"" },
+    { id:1, cat:"logistics", name:"Luoyang Freight Forwarding (DEMO)", contact:"Ms. Chen", email:"ops@brightway-demo.example", demo:true, memo:"" },
     { id:2, cat:"materials", name:"Luoyang Parts Supply (DEMO)", contact:"Mr. Liu", email:"sales@parts-demo.example", demo:true, memo:"" },
     { id:3, cat:"cert", name:"Henan Testing Lab (DEMO)", contact:"Lab desk", email:"cert@lab-demo.example", demo:true, memo:"" },
-    { id:4, cat:"packaging", name:"Nanhai Packaging Co (DEMO)", contact:"Ms. Wang", email:"order@pack-demo.example", demo:true, memo:"" },
+    { id:4, cat:"packaging", name:"Luoyang Packaging Co (DEMO)", contact:"Ms. Wang", email:"order@pack-demo.example", demo:true, memo:"" },
     { id:5, cat:"tax", name:"Luoyang Tax Agency (DEMO)", contact:"Accountant", email:"tax@agency-demo.example", demo:true, memo:"" },
     { id:6, cat:"insurance", name:"Cargo Insurance Desk (DEMO)", contact:"Underwriter", email:"cargo@insurance-demo.example", demo:true, memo:"" },
     { id:7, cat:"bank", name:"Factory Bank Branch (DEMO)", contact:"Trade desk", email:"trade@bank-demo.example", demo:true, memo:"" }
@@ -1827,7 +1819,7 @@ var S = {
   qProduct: 0, qQty: 240, qDest: "US", quote: null,
   toolProduct: 0, toolQty: 240, toolDest: "US",
   docBuyer: "Great Lakes 3PL Warehousing", docProduct: 0, docQty: 240, docDest: "US", docBoxes: 48,
-  docL: 60, docW: 40, docH: 40, docSku: "AIS-AI1341", docPartnerId: 1, docAttach: true,
+  docL: 60, docW: 40, docH: 40, docSku: "OLAND-HDL", docPartnerId: 1, docAttach: true,
   genDocs: {}, plDoc: "", plFile: "", quoteDoc: "", quoteFile: "", pi: "",
   logiStep: 1, logiTool: "", logiOut: "",
   payLink: "", settle: "", fxOut: "", rebateDoc: "", grantDoc: "", qcReport: "", script: "", report: "",
@@ -1836,48 +1828,24 @@ var S = {
 /* 1688 사전 학습 항목: 제품별 스펙을 따로 적는다. 아크형 등 도크가 아닌
    제품에 직선 도크 스펙을 복사하지 않고, 확인 전에는 상담 근거에서 뺀다. */
 var KB1688_SPEC = {
-  "XRL-1688-01":["문자 표시 산업 구역 도크 경고등. 바닥·구역에 문자 지시를 투사하는 제품으로, 투사 문자·도크 등급은 인증서와 제품 사양 확인 전 상담에서 말하지 않음.",
-    "文字指示工业区域装卸平台工业门。在地面·区域投射文字指示，投射文字与装卸平台等级在证书与产品规格核实前不在咨询中提及。",
-    "Text-indicating industrial zone dock warning light. It projects text guidance onto floors/zones; projected text and dock class are not quoted until the certificate and product spec are checked."],
-  "XRL-1688-02":["산업 도크 구역 경고등. 산업 현장 구역 표시용이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "工业装卸平台区域工业门。用于工业现场区域标示，装卸平台等级在证书核实前不在咨询中提及。",
-    "Industrial dock zone warning light for marking zones on industrial sites; dock class is not quoted until the certificate is checked."],
-  "XRL-1688-03":["농기계 레드 도크 경고등. 농업기계용 레드 도크 제품으로, 그린·블루 출력 수치를 이 제품에 인용하지 않음.",
-    "农机红色装卸平台工业门。农业机械用红色装卸平台产品，不把绿色·蓝色功率数值套用到本产品。",
-    "Agricultural machinery red dock warning light. A red-dock product for farm machinery; green/blue output figures are never quoted for this item."],
-  "XRL-1688-04":["기중기·천장크레인 도크 경고등. 크레인 이동 구역 표시용이며, 장착 위치·전압은 주문 전 확인 필요.",
-    "起重机行车装卸平台工业门。用于标示起重机移动区域，安装位置与电压需在下单前确认。",
-    "Crane / overhead travelling crane dock warning light for marking the crane travel zone; mounting position and voltage to confirm before order."],
-  "XRL-1688-05":["승강 플랫폼 아크형 구역 경고등. 아크형(곡선) 빔 제품이라 직선 도크 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
-    "升降平台弧形区域工业门。弧形光束产品，不适用直线装卸平台规格 — 光束形态与功率需确认。",
-    "Lifting platform arc zone warning light. Arc-beam product — straight-dock specs do not apply; beam shape and output to confirm."],
-  "XRL-1688-06":["고공 작업차 블루 아크형 구역 경고등. 아크형(곡선) 블루 빔 제품이라 직선 도크 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
-    "高空作业车蓝色弧形区域工业门。弧形蓝色光束产品，不适用直线装卸平台规格 — 光束形态与功率需确认。",
-    "Aerial work platform blue arc zone warning light. Blue arc-beam product — straight-dock specs do not apply; beam shape and output to confirm."],
-  "XRL-1688-07":["창고 도크 경고등. 창고 구역 표시용 도크 제품이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "液压登车桥。仓储区域标示用装卸平台产品，装卸平台等级在证书核实前不在咨询中提及。",
-    "Warehouse dock warning light for marking warehouse zones; dock class is not quoted until the certificate is checked."],
-  "XRL-1688-08":["창고 블루 아크형 구역 경고등. 아크형(곡선) 블루 빔 제품이라 직선 도크 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
-    "仓储蓝色弧形区域工业门。弧形蓝色光束产品，不适用直线装卸平台规格 — 光束形态与功率需确认。",
-    "Warehouse blue arc zone warning light. Blue arc-beam product — straight-dock specs do not apply; beam shape and output to confirm."],
-  "XRL-1688-09":["구역 도크 안전 경고등. 안전 구역 표시용 도크 제품이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "区域装卸平台安全工业门。安全区域标示用装卸平台产品，装卸平台等级在证书核实前不在咨询中提及。",
-    "Zone dock safety warning light for marking safety zones; dock class is not quoted until the certificate is checked."],
-  "XRL-1688-10":["창고 구역 도크 경고등. 창고 주변 구역 표시용이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "仓储区域装卸平台工业门。用于标示仓储周围区域，装卸平台等级在证书核实前不在咨询中提及。",
-    "Warehouse zone dock warning light for marking the area around a warehouse; dock class is not quoted until the certificate is checked."]
+  "OLAND-DL15":["전동 차량 고정장치(도크 락). 15,000kg 고정력, 30mm Q345 후크, 730×420×650mm, 260–680mm 스트로크, 95kg, PLC DC24V, Pmax 0.5kW, IP56 외부 신호등. 인증서는 Alibaba·웹사이트 표기 없음 — 모델별 PDF 요청.",
+    "电动车辆约束装置（月台锁车器）。15,000kg 保持力、30mm Q345 钢钩、730×420×650mm、260–680mm 行程、95kg、PLC DC24V、Pmax 0.5kW、IP56 外部信号灯。认证未在 Alibaba/网站标注——按需索取型号 PDF。",
+    "Electric vehicle restraint (dock lock). 15,000 kg holding force, 30 mm Q345 hook, 730×420×650 mm, 260–680 mm stroke, 95 kg, PLC DC24V, Pmax 0.5 kW, IP56 external signal. Certificates not listed on Alibaba/website — request model PDFs."],
+  "OLAND-HDL":["유압 도크 레벨러. 6/8/10/12t, 2000×2000×600mm(맞춤 가능), ±300mm, 400mm 립(플립/텔레스코픽), 0.75–2.2kW, 1상 220V/3상 380V. 포장 중량은 계획 추정치로 프로포마에서 확정.",
+    "液压登车桥。6/8/10/12t，2000×2000×600mm（可定制），±300mm，400mm 唇板（翻转式/伸缩式），0.75–2.2kW，单相 220V/三相 380V。包装重量为计划估算，以形式发票确认。",
+    "Hydraulic dock leveler. 6/8/10/12 t, 2000×2000×600 mm (customizable), ±300 mm, 400 mm lip (flip/telescopic), 0.75–2.2 kW, 1Ph 220V / 3Ph 380V. Packed weight is a planning estimate confirmed on the proforma."],
+  "OLAND-HSD":["고속 산업용 도어. 0.8–2.0 m/s 조절, PVC 타폴린 또는 알루미늄 합금 커튼, 실링 스트립·브러시, 레이더·리모컨 등 제어, 안전 레이더·광전·에어백·경고등 옵션. 크기·색상·제어 맞춤은 사양서 요청.",
+    "高速工业门。0.8–2.0 m/s 可调，PVC 涂层布或铝合金门帘，密封条与毛刷，雷达/遥控等控制方式，安全雷达、光电、气囊、警示灯选项。尺寸、颜色、控制方式定制请索取规格书。",
+    "High-speed industrial door. 0.8–2.0 m/s adjustable, PVC tarpaulin or aluminium alloy curtain, sealing strips and brush seals, radar/remote controls, safety radar / photoelectric / airbag / warning light options. Size, colour and control customization — request spec sheet."]
 };
 S.knowledge.items1688 = PRODUCTS1688.map(function(p){
-  var arc = ["XRL-1688-05","XRL-1688-06","XRL-1688-08"].indexOf(p.sku) >= 0;
-  return { sku:p.sku, name:[p.ko,p.zh,p.en], priceCny:p.priceCny, moq:1, lead:12,
+  return { sku:p.sku, name:[p.ko,p.zh,p.en], priceCny:p.priceCny, moq:1, lead:15,
     spec:KB1688_SPEC[p.sku] || p.en,
-    certs:["ISO 9001 · CE · RoHS · CQC (공장 보유 표기 · 제품별 인증서 확인 필요)",
-      "ISO 9001 · CE · RoHS · CQC（工厂持有标注 · 需逐产品核对证书）",
-      "ISO 9001 · CE · RoHS · CQC (factory-listed · verify certificate per product)"],
-    use:true, status:arc ? "check" : "active", demo:true,
-    checkNote:arc ? ["아크형 빔 제품이라 직선 도크 스펙이 맞지 않아요. 빔 형태와 출력을 확인한 뒤 상담에 써요.",
-      "弧形光束产品，直线装卸平台规格不适用。确认光束形态与功率后再用于咨询。",
-      "Arc-beam product — straight-dock specs do not apply. Confirm beam shape and output before using in consultation."] : null };
+    certs:["Alibaba·웹사이트 인증 표기 없음 — 모델별 인증서 PDF 요청",
+      "Alibaba/网站未标注认证——按需索取型号证书 PDF",
+      "No certificate listed on Alibaba/website — request model PDFs"],
+    use:true, status:"active", demo:true,
+    checkNote:null };
 });
 function sendStats(){
   var pending = S.approvals.filter(function(a){ return a.kind === "outreach"; }).length;
@@ -2549,9 +2517,9 @@ function bossDashboard(){
       val: todayBuyers.length + T("곳", "家", ""), act: T("바이어 보기 →", "看买家 →", "View buyers →") },
     { hot: true, attrs: 'data-tab="orders"',
       title: T("급한 주문·경고 3건", "紧急订单·预警 3 件", "Urgent orders & warnings: 3"),
-      detail: T((insp ? "검수 단계 " + insp.company + " · " : "") + "샘플 미입금 Pacific Warehouse " + money(sampleOrderAmount()) + " · 인증 만료일 확인",
-                (insp ? "验货阶段 " + insp.company + " · " : "") + "样品未付款 Pacific Warehouse " + money(sampleOrderAmount()) + " · 认证到期日待确认",
-                (insp ? "In inspection: " + insp.company + " · " : "") + "Sample unpaid: Pacific Warehouse " + money(sampleOrderAmount()) + " · cert expiry to confirm"),
+      detail: T((insp ? "검수 단계 " + insp.company + " · " : "") + "샘플 미입금 Pacific Warehouse " + money(sampleOrderAmount()) + " · 인증서 요청 필요",
+                (insp ? "验货阶段 " + insp.company + " · " : "") + "样品未付款 Pacific Warehouse " + money(sampleOrderAmount()) + " · 需索取证书",
+                (insp ? "In inspection: " + insp.company + " · " : "") + "Sample unpaid: Pacific Warehouse " + money(sampleOrderAmount()) + " · request certificates"),
       val: T("3건", "3件", "3"), act: T("주문 확인 →", "查订单 →", "Check orders →") },
     { hot: false, attrs: 'data-tab="payments"',
       title: T("오늘 돈 확인", "今日资金确认", "Money check today"),
@@ -2680,7 +2648,7 @@ function vOverview(){
     '<div class="grid g2"><section class="card"><h2>' + T("바이어 퍼널","买家漏斗","Buyer funnel") + " " + demoBadge() + "</h2>" + funnel +
       '<p class="small mut">' + T("연락 5,400곳에서 샘플 신청 47건까지, 단계별 전환을 그대로 보여줘요. (예시 숫자)","从联系 5,400 家到样品申请 47 单，逐步转化一目了然。（示例数字）","From 5,400 contacted to 47 sample requests, step by step. (Example figures)") + "</p></section>" +
     '<section class="card"><h2>' + T("리스크 알림","风险提醒","Risk alerts") + " " + demoBadge() + "</h2>" +
-      '<ul class="check"><li><span class="ic wait">!</span><span><b>' + T("인증 만료일 확인 필요","认证到期日待确认","Cert expiry to confirm") + "</b> — CE / ISO 9001 / RoHS / CQC " + T("만료일이 1688에 표기되지 않았어요","到期日未在 1688 标注","expiry not stated on 1688") + '</span></li>' +
+      '<ul class="check"><li><span class="ic wait">!</span><span><b>' + T("인증서 확인 필요","认证需确认","Certificates to confirm") + "</b> — " + T("Alibaba·웹사이트에 인증 표기 없음 — 모델별 인증서 PDF는 요청 시 프로포마에 첨부","Alibaba/网站未标注认证——型号证书 PDF 按需随形式发票附上","No certificates listed on Alibaba/website — model certificate PDFs on request with the proforma") + '</span></li>' +
       '<li><span class="ic wait">!</span><span><b>' + T("샘플 미입금","样品未付款","Sample unpaid") + "</b> — Pacific Warehouse " + money(sampleOrderAmount()) + " (" + T("샘플 단계 · 확정 매출·미수금 아님","样品阶段 · 不是确认销售或未收款","sample stage · not confirmed sales or outstanding") + ")</span></li>" +
       '<li><span class="ic ok">✓</span><span>' + T("연체 미결제 없음","无逾期未付","No overdue payments") + "</span></li></ul>" +
       '<h2 style="margin-top:18px">' + T("오늘 팔로업할 바이어","今日跟进买家","Follow up today") + "</h2>" +
@@ -2795,11 +2763,11 @@ function vSending(){
 
 /* ---------- 2. 바이어 레이더 (바이어 발굴) ---------- */
 var MAIL_TEMPLATES=[
- {ko:"신규 소개",zh:"新品介绍",en:"New introduction",body:["Hello {company} team,","","We supply factory-direct industrial safety lighting: AI pedestrian detection, dock safety lines and crane warning lights - CE/EMC certified, MOQ 1 sample, lead time 12-20 days.","","May I send the catalog and a DDP quote for your site?","","AION Industrial Supply"].join(String.fromCharCode(10))},
- {ko:"샘플 제안",zh:"样品提议",en:"Sample offer",body:["Hello {company} team,","","Test one unit first: a sample of our AI Warehouse Pedestrian Detection System ships this week, prepaid, with datasheet and certificates attached.","","Shall I reserve a sample unit for your warehouse?","","AION Industrial Supply"].join(String.fromCharCode(10))},
- {ko:"가격표 첨부",zh:"附价格表",en:"Price list attached",body:["Hello {company} team,","","Attached is our tier price list (sample 1 / 6–99 / 100–499 / 500+ pcs, FOB) with DDP landed-cost examples for your country, duty and VAT itemised.","","Tell me your quantity and destination and I will confirm the exact landed price.","","AION Industrial Supply"].join(String.fromCharCode(10))},
- {ko:"전시회 초대",zh:"展会邀请",en:"Expo invitation",body:["Hello {company} team,","","We will demo our dock safety line and AI detection system live at the next material-handling expo. Visit our booth for a hands-on test and expo-only sample pricing.","","May I send you an invitation?","","AION Industrial Supply"].join(String.fromCharCode(10))},
- {ko:"재주문 제안",zh:"复购提议",en:"Reorder proposal",body:["Hello {company} team,","","Based on your last order cycle, your stock may run low soon. Reorder now to lock the same tier price and production slot - no price increase on this round.","","Shall I prepare the PI?","","AION Industrial Supply"].join(String.fromCharCode(10))}
+ {ko:"신규 소개",zh:"新品介绍",en:"New introduction",body:["Hello {company} team,","","We supply factory-direct loading-dock equipment and industrial doors from Oland (Luoyang) Door Industry: electric vehicle restraints (dock locks), hydraulic dock levelers and high-speed industrial doors — MOQ 1 set, 15,000 kg holding force dock lock, 6–12 t dock leveler.","","May I send the catalog and a DDP quote for your site?","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"샘플 제안",zh:"样品提议",en:"Sample offer",body:["Hello {company} team,","","Test one set first: a sample of our Vehicle Restraint (Dock Lock, OLAND-DL15) can be reserved for you at the sample tier, $2,139 per set, with datasheet attached and certificate PDFs on request.","","Shall I reserve a sample set for your dock?","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"가격표 첨부",zh:"附价格表",en:"Price list attached",body:["Hello {company} team,","","Attached is our export tier price list — vehicle restraint (1–9 sets $2,139 / 10+ sets $2,049), hydraulic dock leveler (1–5 sets $1,215 / 6+ sets $1,070), high-speed door (1–9 sets $653 / 10+ sets $578), FOB — with DDP landed-cost examples for your country, duty and VAT itemised.","","Tell me your quantity and destination and I will confirm the exact landed price.","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"전시회 초대",zh:"展会邀请",en:"Expo invitation",body:["Hello {company} team,","","We will demo our vehicle restraint (dock lock) and hydraulic dock leveler live at the next logistics expo. Visit our booth for a hands-on test.","","May I send you an invitation?","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"재주문 제안",zh:"复购提议",en:"Reorder proposal",body:["Hello {company} team,","","Based on your last order cycle, your dock equipment stock may run low soon. Reorder now to lock the same tier price and production slot.","","Shall I prepare the PI?","","AION Industrial Supply"].join(String.fromCharCode(10))}
 ];
 function tplName(t){var u=uiLang();return u==="zh"?t.zh:u==="ko"?t.ko:t.en;}
 function queueStatus(st){
@@ -2948,7 +2916,7 @@ function vCerts(){
     var hasExpiry = !!c.expiry;
     var days = hasExpiry ? Math.round((new Date(c.expiry + "T00:00:00") - Date.now()) / 86400000) : null;
     var tone = !hasExpiry ? "demo" : days <= 90 ? "red" : days <= 365 ? "demo" : "green";
-    var src = c.no === "1688" ? T("1688 공장 페이지에 보유 표기 · 인증 번호 미표기","1688 工厂页面标注持有 · 未标注证书编号","Listed as held on 1688 · certificate number not stated")
+    var src = c.no === "1688" ? T("Alibaba·웹사이트 표기 없음","Alibaba/网站未标注","Not listed on Alibaba/website")
       : c.no === "factory-registered" ? T("공장 직접 등록","工厂手动登记","Factory-registered") : c.no;
     return "<tr><td class=\"mono\">" + esc(c.product === "ALL" ? T("공장 전체","全厂","Factory-wide") : c.product) + "</td><td><b>" + esc(c.name) + '</b><div class="small mut">' + esc(src) + "</div></td><td>" +
       esc(hasExpiry ? c.expiry : T("미표기 · 확인 필요","未标注 · 待确认","Not stated · to confirm")) +
@@ -2977,18 +2945,18 @@ function vCerts(){
     var icon = st === "onfile" ? "ok" : st === "listed" ? "wait" : "no";
     var mark = st === "onfile" ? "✓" : "!";
     var label = st === "onfile" ? T("공장 등록 인증 보유","工厂登记认证持有","Factory-registered cert on file")
-      : st === "listed" ? T("1688 보유 표기 · 인증서 번호·만료일 확인 필요","1688 标注持有 · 证书编号与到期日待确认","Listed as held on 1688 · certificate no./expiry to confirm")
+      : st === "listed" ? T("Alibaba·웹사이트 표기 없음 · 확인 필요","Alibaba/网站未标注 · 需确认","Not listed on Alibaba/website · confirm")
       : T("미보유 · 주문 전 확인 필요","未持有 · 下单前需确认","Missing · confirm before order");
     return '<li><span class="ic ' + icon + '">' + mark + "</span><span><b>" + esc(req) + "</b> — " + label + "</span></li>";
   }).join("");
   return head(T("인증·컴플라이언스","认证合规","Certifications & Compliance"),
-      T("산업안전용품은 인증 없이는 못 팔아요. 제품별 보유 인증과 만료일, 목적국별 필요 인증을 주문 전에 자동 점검해요.","工业安全用品无认证不可售。按产品管理认证与到期日，下单前自动核查目的国要求。","No certification, no sale. Track certs and expiry per product, and auto-check destination requirements before ordering.")) +
-    '<section class="card"><h2>' + T("보유 인증","持有认证","Certificates on file") + ' <span class="badge green">1688 ' + T("확인","核实","verified") + "</span></h2>" +
-      '<p class="mut small">' + T("洛阳欧兰德门业有限公司는 ISO 9001 · CE · RoHS · CQC 인증과 특허 4개, 브랜드 1개를 보유해요. 인증 번호와 만료일은 1688에 표기되지 않아 지어내지 않고 확인 필요로 표시해요.","洛阳欧兰德门业有限公司持有 ISO 9001 · CE · RoHS · CQC 认证、专利 4 项、品牌 1 个。证书编号与到期日 1688 未标注，不编造，标为待确认。","Luoyang Oland Door & Electrical Co., Ltd. holds ISO 9001, CE, RoHS and CQC, with 4 patents and 1 brand. Certificate numbers and expiry dates are not stated on 1688, so they are marked to-confirm, never invented.") + "</p>" +
+      T("Oland는 Alibaba·웹사이트에 인증서를 공개하지 않아요. 제품별 인증과 목적국별 필요 인증을 주문 전에 자동 점검하고, 인증서 PDF는 RFQ에서 요청해 프로포마 회신에 첨부받아요.","Oland 未在 Alibaba 或官网公布证书。系统在产品与目的国层面自动核查要求；证书 PDF 请在 RFQ 中索取，随形式发票回复附上。","Oland does not publish certificates on Alibaba or its site. Requirements are checked per product and destination; request certificate PDFs in the RFQ — they are attached to the proforma reply.")) +
+    '<section class="card"><h2>' + T("보유 인증","持有认证","Certificates on file") + ' <span class="badge">' + T("인증서 PDF는 요청 시","证书 PDF 按需提供","Certificate PDFs on request") + "</span></h2>" +
+      '<p class="mut small">' + T("Oland (Luoyang) Door Industry는 Alibaba.com과 olandoor.com에 인증서 번호를 공개하지 않아요. 따라서 여기서 인증을 보유로 표시하지 않고, RFQ에서 요청하면 모델별 인증서·시험 성적서 PDF를 프로포마 회신에 첨부해요.","Oland (Luoyang) Door Industry 未在 Alibaba.com 与 olandoor.com 公布证书编号，因此此处不标注持有认证；在 RFQ 中索取，工厂会将型号证书与测试报告 PDF 随形式发票回复附上。","Oland (Luoyang) Door Industry does not publish certificate numbers on Alibaba.com or olandoor.com, so no certificate is marked as held here. Request them in the RFQ — the factory attaches model certificate and test-report PDFs to the proforma reply.") + "</p>" +
       '<p class="term-note"><b>' + T("HS 코드","HS 编码","HS code") + '</b> ' + T("제품 종류를 정하는 국제 분류 번호예요. 관세율이 이 번호로 정해져요.","决定产品类别的国际编码，关税率按此确定。","the international product classification code that sets the duty rate.") + "</p>" +
       (S.certs.length ? '<div class="tbl-wrap"><table><thead><tr><th>SKU</th><th>' +
       T("인증","认证","Certificate") + "</th><th>" + T("만료일","到期日","Expiry") + "</th><th>" + T("남은 기간","剩余","Remaining") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>"
-      : '<div class="empty"><b>' + T("등록된 인증이 없어요.","暂无已登记认证。","No certificates registered.") + "</b> " + T("AI가 1688에서 확인한 인증을 올리거나, 아래에서 공장이 직접 추가하면 여기에 표시돼요.","AI 核验的认证或工厂手动添加的认证会显示在这里。","AI-verified or factory-added certs will appear here.") + "</div>") +
+      : '<div class="empty"><b>' + T("등록된 인증이 없어요.","暂无已登记认证。","No certificates registered.") + "</b> " + T("Oland 인증서 PDF는 RFQ에서 요청해 프로포마 회신에 첨부받으세요.","请在 RFQ 中索取 Oland 证书 PDF，随形式发票回复附上。","Request Oland certificate PDFs in the RFQ — they are attached to the proforma reply.") + "</div>") +
       '<p class="small mut">' + T("만료 90일 전부터 알림이 뜨고, 바이어가 요청하면 인증서 파일이 자동 첨부돼요.","到期前 90 天提醒，买家索要时自动附上证书文件。","Alerts start 90 days before expiry; certificate files auto-attach on buyer request.") + "</p></section>" +
     '<section class="card"><h2>'+T("인증 등록 방식","认证登记方式","How certs get registered")+"</h2>"+
       '<div class="tabs"><button data-act="cert-tab" data-id="ai" class="'+(S.certTab==="ai"?"on":"")+'">'+T("AI 1688 확인 인증","AI 1688核验认证","AI-verified via 1688")+'</button>'+
@@ -3142,8 +3110,8 @@ function vPayments(){
       '<div id="fx-out" style="margin-top:10px">'+S.fxOut+"</div>"+
       '<p class="small mut">'+T("손실이 크면 가격 조정·환율 조항 제안을 자동으로 띄워요. 2026-12-21 기준환율 6.7083은 사장 참모(老板参谋) 스냅샷 참조.","损失较大时自动提示调价或汇率条款。2026-12-21中间价6.7083见老板参谋快照。","Large losses trigger price/FX-clause suggestions. The 2026-12-21 fix of 6.7083 is in the Boss Advisor snapshot.")+"</p></section></div>"+
     '<section class="card"><h2>' + T("수출환급 신청 진행","出口退税进度","Export rebate status") + " " + demoBadge() + "</h2>" +
-      '<div class="rowline"><b>AIS-AI1341 ×240</b><span class="badge sky">' + T("신청 완료","已申请","Applied") + '</span><span class="mut small">' + T("세무기관 확정 대기","等待税务机关核定","Awaiting tax authority") + "</span></div>" +
-      '<div class="rowline"><b>AIS-LP1350 ×650</b><span class="badge">' + T("미신청","未申请","Not started") + '</span><span class="mut small">' + T("선적 후 신청","发货后申请","Apply after shipment") + "</span></div></section>";
+      '<div class="rowline"><b>OLAND-HDL ×240</b><span class="badge sky">' + T("신청 완료","已申请","Applied") + '</span><span class="mut small">' + T("세무기관 확정 대기","等待税务机关核定","Awaiting tax authority") + "</span></div>" +
+      '<div class="rowline"><b>OLAND-DL15 ×650</b><span class="badge">' + T("미신청","未申请","Not started") + '</span><span class="mut small">' + T("선적 후 신청","发货后申请","Apply after shipment") + "</span></div></section>";
 }
 /* ---------- 8. 물류·PI ---------- */
 /* 협력 업체 이메일 주소록 (7종) + 종류별 AI 문서 미리보기 → 주소록 업체로 바로 발송.
@@ -3362,7 +3330,7 @@ function partnerStepBody(){
           return '<option value="' + c.id + '"' + (c.id === formCat ? " selected" : "") + ">" + esc(catLabel(c.id)) + " · " + esc(catDocLabel(c.id)) + "</option>";
         }).join("") + "</select></label>" +
       '<label class="f">' + T("회사명","公司名","Company name") +
-        '<input id="car-name" value="' + esc(editing ? editing.name : "") + '" placeholder="' + T("예: 선전 OO국제물류","如：深圳XX国际物流","e.g. Shenzhen XX Logistics") + '"></label>' +
+        '<input id="car-name" value="' + esc(editing ? editing.name : "") + '" placeholder="' + T("예: Oland Door","例如：Oland Door","e.g. Oland Door") + '"></label>' +
       '<label class="f">' + T("이메일 주소 (문서가 여기로 가요)","邮箱地址（文件发到这里）","Email address (documents go here)") +
         '<input id="car-email" type="email" value="' + esc(editing ? editing.email : "") + '" placeholder="quote@partner.com"></label>' +
       '<label class="f">' + T("담당자 이름 (선택)","联系人（选填）","Contact name (optional)") +
@@ -3695,10 +3663,9 @@ function snsMatchProduct(skuHint, text){
   if (bySku) return bySku;
   var t = String(text || "").toLowerCase();
   var rules = [
-    ["AIS-AI1341", ["ai1341","pedestrian","blind","行人","盲区","사각","보행자","camera","摄像头","카메라"]],
-    ["AIS-CW1081", ["cw1081","crane","天车","起重","크레인","overhead"]],
-    ["AIS-LP1350", ["lp1350","dock","装卸平台","도크","safety line","安全线","안전선","projector","投影"]],
-    ["AIS-ZL1081", ["zl1081","zone light","区域警示","구역","red zone","红色区域","빨간 구역","revers","倒车","후진"]]
+    ["OLAND-HDL", ["leveler","leveller","登车桥","登车台","레벨러","ドックレベラー","hydraulic"]],
+    ["OLAND-HSD", ["high-speed","high speed","speed door","高速门","고속 도어","고속도어","高速ドア","door","도어"]],
+    ["OLAND-DL15", ["dock lock","dock-lock","vehicle restraint","도크 락","도크락","차량 고정","月台锁","锁车","ドックロック"]]
   ];
   for (var i = 0; i < rules.length; i++) {
     for (var j = 0; j < rules[i][1].length; j++) {
@@ -4320,8 +4287,8 @@ function kbKindLabel(k){
 function kbDefault(key){
   if (key === "discount") return T("표시 단가에서 최대 5%까지만 할인 가능해요. 그 이상은 공장주 승인이 필요해요.",
     "最多在标价基础上优惠5%，超过需工厂批准。","Up to 5% off list price; anything more needs factory approval.");
-  if (key === "sample") return T("샘플은 1개부터 가능해요. OEM/ODM 맞춤은 10개부터, 출고는 48시간, 질보는 1년이에요.",
-    "样品 1 个起，OEM/ODM 定制 10 个起，48 小时发货，质保 1 年。","Samples from 1 pc; OEM/ODM custom from 10 pcs; 48-hour dispatch; 1-year warranty.");
+  if (key === "sample") return T("샘플은 1세트부터 가능해요(MOQ 1세트). 크기·색상·제어 방식은 맞춤 가능하며 사양서를 요청하면 안내해요. 출고 일정과 보증 조건은 정식 프로포마에서 확정돼요.",
+    "样品 1 套起（MOQ 1 套）。尺寸、颜色、控制方式可定制，索取规格书后提供。发货时间与保修条件在正式形式发票中确认。","Samples from 1 set (MOQ 1 set). Size, colour and control are customizable — request the spec sheet. Dispatch timing and warranty terms are confirmed on the formal proforma.");
   if (key === "never") return T("원가·마진, 다른 바이어의 거래 가격, 공장 내부 사정, 아직 받지 않은 인증",
     "成本与利润、其他买家的成交价、工厂内部情况、尚未取得的认证",
     "Cost and margin, other buyers' deal prices, internal factory matters, certifications not yet held");
@@ -4621,7 +4588,7 @@ function vSettings(){
         "In this showcase, uploads live only in this browser and vanish on refresh. In production they are stored on the server and attached by AI when sending.") + "</p></section>" +
     vKnowledgeSection() + catalog1688Card() +
     '<section class="card" id="price-rules"><h2>' + T("수출 단가표 (수량 구간) — 가격 규칙","出口价目表（阶梯）— 价格规则","Export price tiers — price rules") + ' <span class="badge">' + PRODUCTS.length + '</span> <span class="badge">USD · FOB</span> ' + demoBadge() + '</h2>' +
-      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. 수량 구간은 Alibaba 등록과 같은 샘플 1 · 6–99 · 100–499 · 500+예요. 창고 도크 경고등은 Alibaba 기준 샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78로 바이어 페이지와 통일했어요.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。数量阶梯与 Alibaba 登记一致：样品 1 · 6–99 · 100–499 · 500+。液压登车桥已按 Alibaba 标准与买家页统一：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Quantity tiers match the Alibaba listing: sample 1 · 6–99 · 100–499 · 500+. The hydraulic dock leveler matches the buyer page at Alibaba tiers: sample $102 · 6–99 pcs $100 · 100–499 pcs $85 · 500+ pcs $78.")+"</p>"+ddpNote()+
+      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. Oland Alibaba.com 구간: 도크 락 1–9세트 $2,139 · 10세트+ $2,049 / 유압 도크 레벨러 1–5세트 $1,215 · 6세트+ $1,070 / 고속 도어 1–9세트 $653 · 10세트+ $578.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。Oland Alibaba.com 阶梯：月台锁车器 1–9 套 $2,139 · 10+ 套 $2,049 / 液压登车桥 1–5 套 $1,215 · 6+ 套 $1,070 / 高速门 1–9 套 $653 · 10+ 套 $578。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Oland Alibaba.com tiers: dock lock 1–9 sets $2,139 · 10+ sets $2,049 / hydraulic dock leveler 1–5 sets $1,215 · 6+ sets $1,070 / high-speed door 1–9 sets $653 · 10+ sets $578.")+"</p>"+ddpNote()+
       '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + "</th><th>SKU</th><th>" + T("무게","重量","Weight") + "</th><th>" + T("납기","交期","Lead") +
       "</th><th>" + T("샘플 1","样品 1","Sample 1") + "</th><th>6–99</th><th>100–499</th><th>500+</th></tr></thead><tbody>" + rows + '</tbody></table></div><button class="btn pri" data-act="save-prices">'+T("단가 저장 (이 화면에만)","保存价格（仅本页）","Save prices (this page only)")+"</button></section>" +
     '<section class="card"><h2>' + T("요금제·공장 설정","方案与工厂设置","Plan & factory settings") +
@@ -4643,191 +4610,10 @@ function vSettings(){
    '판단은 공장주가 하는 것입니다'는 박스 상단 금색 띠에 한 번만 크게 넣고, 글마다 반복하지 않는다.
    2026-12-14~22 스냅샷(출처 링크 포함), 실시간 수집·딥시크 분석 연결 전 DEMO ---------- */
 var NEWS_AS_OF = "2026-12-23 08:10 (Asia/Shanghai)";
-var NEWS = [
- {cat:"material", lvl:"high", date:"2026-12-14", src:"中国国家统计局 (NBS)", url:"https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
-  ko:"국내 원자재(12월 상순, 11월 하순 대비): 전기동 +3.0%(톤당 ¥99,512.5)·폴리에틸렌 +7.7%·폴리프로필렌 +6.1% 상승, 알루미늄 주괴 −2.6%(¥22,088.8) 하락",
-  zh:"国内原材料（12月上旬，环比11月下旬）：电解铜+3.0%（¥99,512.5/吨）、聚乙烯+7.7%、聚丙烯+6.1%上涨，铝锭−2.6%（¥22,088.8）下跌",
-  en:"Domestic materials (early Dec vs late Nov): copper +3.0% (¥99,512.5/t), polyethylene +7.7%, polypropylene +6.1%; aluminium ingot −2.6% (¥22,088.8)",
-  iko:"전선·케이블(동)과 플라스틱 하우징·포장 원가는 오르고, 알루미늄 방열·하우징 원가는 부담이 줄어요. 같은 제품 안에서도 원가 방향이 갈려요.",
-  izh:"电线电缆（铜）与塑料外壳·包装成本上升，铝散热·外壳成本压力减小。同一产品内成本方向分化。",
-  ien:"Copper wire/cable and plastic housing/packaging costs rise, while aluminium heatsink/housing pressure eases — costs split within one product.",
-  tko:"오르는 동·플라스틱은 필요한 물량을 미리 확보하는 것 검토, 내리는 알루미늄은 급히 대량으로 사지 말고 나눠 사기 검토",
-  tzh:"上涨的铜·塑料可考虑提前备足所需量，下跌的铝不宜急于大批采购、可分批买入",
-  ten:"For rising copper/plastics, consider securing needed volume early; for falling aluminium, consider buying in tranches, not one big lot"},
- {cat:"material", lvl:"mid", date:"2026-11-24", src:"TrendForce", url:"https://www.trendforce.com/presscenter/news/20261124-13318.html",
-  ko:"PCB 4층 기판 가격 분기 +10~15% 상승(AI용 유리섬유 천 부족), LED 칩·패키지는 보합, 전원공급장치는 −5~15% 하락",
-  zh:"四层PCB价格季度上涨10~15%（AI用电子玻纤布紧缺），LED芯片·封装持平，电源下降5~15%",
-  en:"4-layer PCB prices up 10–15% QoQ (AI glass-cloth squeeze); LED chips/packages flat, power supplies down 5–15%",
-  iko:"드라이버 기판 원가와 납기가 압박을 받아요. 기판 비중이 큰 모델부터 원가가 먼저 올라요.",
-  izh:"驱动板成本与交期承压，基板占比高的型号成本先涨。",
-  ien:"Driver-board cost and lead time come under pressure; board-heavy models feel it first.",
-  tko:"기판 발주를 앞당기고 대체 공급처 견적을 받아 두는 것 검토",
-  tzh:"可考虑提前下单基板，并预先取得替代供应商报价",
-  ten:"Consider pulling board orders forward and getting backup-supplier quotes"},
- {cat:"tariff", lvl:"high", date:"2026-12-13", src:"China Landed Cost (HTS 2026 Rev.24)", url:"https://chinalandedcost.com/import-duty-from-china-to-us/",
-  ko:"중국산 미국 관세: MFN + 강제노동 12.5%, 섹션301 목록 해당 시 7.5~25% 추가",
-  zh:"中国输美关税：MFN + 强迫劳动12.5%，若在301清单再加7.5%~25%",
-  en:"China-to-US duty: MFN + 12.5% forced-labor, plus 7.5–25% if on a Section 301 list",
-  iko:"DDP 견적에 관세 층을 빠뜨리면 마진이 사라져요.",
-  izh:"DDP报价若漏掉关税层，利润会被吃掉。",
-  ien:"Missing a duty layer in a DDP quote wipes out margin.",
-  tko:"견적 전에 HS 코드별 목록 해당 여부를 확인하는 것 검토",
-  tzh:"报价前可按HS编码核查是否在清单内",
-  ten:"Consider checking list status by HS code before quoting"},
- {cat:"tariff", lvl:"high", date:"2026-12-03", src:"JD Supra / Baker Donelson (USTR)", url:"https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/",
-  ko:"USTR, 중국산에 최대 20%(대안 40%) 과잉생산 관세 제안 — 의견 마감 2027-01-05",
-  zh:"USTR提议对中国商品征收最高20%（备选40%）产能过剩关税，意见截止2027-01-05",
-  en:"USTR proposes up to 20% (alt. 40%) excess-capacity tariff on China; comments due Jan 5, 2027",
-  iko:"아직 미시행이지만 시행되면 미국 DDP 가격이 크게 올라요.",
-  izh:"尚未生效，但一旦实施美国DDP价格将大幅上升。",
-  ien:"Not in force yet, but US DDP prices would jump if adopted.",
-  tko:"미국 견적 유효기간을 짧게 잡고 관세 변동 조항을 넣는 것 검토",
-  tzh:"美国报价有效期可缩短，并加入关税变动条款",
-  ten:"Consider shorter US quote validity and a duty-change clause"},
- {cat:"rival", lvl:"high", date:"2026-12-10", src:"Carolina Industrial Trucks / PressAdvantage", url:"https://markets.financialcontent.com/wapakdailynews/article/pressadvantage-2026-12-10-carolina-industrial-trucks-introduces-hivision-warehouse-safety-technology-for-hyundai-lift-trucks",
-  ko:"현대 창고용 HiVision AI 충돌방지 출시 — 태그 없이 카메라로 보행자 감지·자동 감속",
-  zh:"现代仓储HiVision AI防撞系统发布：无标签摄像头识别行人并自动减速",
-  en:"HiVision AI collision avoidance for Hyundai warehouses: tag-free camera detection with auto slowdown",
-  iko:"OEM 순정 탑재가 경쟁 축이 되고 있어요. 개조 장착 시장이 상대적으로 비어요.",
-  izh:"OEM原厂搭载成为竞争主轴，改装市场相对空缺。",
-  ien:"OEM factory-fit is becoming the battleground; the retrofit market is comparatively open.",
-  tko:"개조 장착 가격·납기·인증을 앞세워 딜러 채널부터 공략하는 것 검토",
-  tzh:"可考虑以改装价格、交期与认证优势先攻经销商渠道",
-  ten:"Consider leading with retrofit price, lead time and certs via dealers"},
- {cat:"world", lvl:"mid", date:"2026-12-09", src:"J.P. Morgan Chase", url:"https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
-  ko:"미 연준, 기준금리 0.25%p 인상해 4.00~4.25% — 2027년 추가 인상 전망",
-  zh:"美联储加息0.25个百分点至4.00%~4.25%，预计2027年再加息",
-  en:"Fed raises rates 25bp to 4.00–4.25%, signals more hikes in 2027",
-  iko:"미국 바이어의 자금 조달 비용이 올라 설비 투자 심사가 길어질 수 있어요.",
-  izh:"美国买家融资成本上升，设备投资审批可能变长。",
-  ien:"US buyers face higher financing costs and slower capex approvals.",
-  tko:"샘플·소량을 먼저 제안하고 선금 비율을 높여 잡는 것 검토",
-  tzh:"可考虑先推样品小单并提高定金比例",
-  ten:"Consider leading with samples/small orders and firmer deposits"},
- {cat:"freight", lvl:"mid", date:"2026-12-21", src:"FXStreet (PBOC)", url:"https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67083-vs-67060-previous-202612210115",
-  ko:"중국 인민은행 USD/CNY 기준환율 6.7083 (전일 6.7060)",
-  zh:"中国央行USD/CNY中间价6.7083（前日6.7060）",
-  en:"PBOC sets USD/CNY reference rate at 6.7083 vs 6.7060 previous",
-  iko:"견적 환율과 입금 환율이 벌어지면 위안으로 받는 금액이 달라져요.",
-  izh:"报价汇率与收款汇率拉开时，实际到账人民币会变化。",
-  ien:"A gap between quote and receipt FX changes the CNY actually received.",
-  tko:"견적 환율과 입금 환율 차이를 매일 확인하는 것 검토",
-  tzh:"可考虑每日核对报价汇率与收款汇率差",
-  ten:"Consider checking quote-vs-receipt FX daily"},
- {cat:"rival", lvl:"mid", date:"2026-12-13", src:"SaaSPicks (vendor pages checked)", url:"https://saaspicks.org/blog/best-warehouse-safety-systems/",
-  ko:"경쟁 가격 공개: RioV360 4카메라 시스템 대당 $1,795, 파일럿 $1,295 (12/31까지)",
-  zh:"竞品公开价：RioV360四摄像头系统每台$1,795，试点价$1,295（至12/31）",
-  en:"Rival pricing public: RioV360 4-camera system $1,795/truck, $1,295 pilot through Dec 31",
-  iko:"우리 AI 감지 시스템 100–499대 $235와 비교하면 가격 격차가 커요.",
-  izh:"与我方AI检测系统100–499台 $235相比价差明显。",
-  ien:"Versus our $235 at 100–499 units, the price gap is large.",
-  tko:"개발 메일에 가격 비교표를 넣는 것 검토",
-  tzh:"开发信中可考虑附价格对比表",
-  ten:"Consider adding a price comparison table to outreach"},
- {cat:"tariff", lvl:"high", isNew:true, date:"2026-12-21", src:"Arthur Cox (EU Machinery Regulation)", url:"https://www.arthurcox.com/knowledge/eu-machinery-regulation-preparing-for-20-january-2027/",
-  ko:"EU 기계 규정(2023/1230) 2027-01-20부터 적용 — 기존 기계 지침 대체, 안전 부품·소프트웨어까지 규정 범위 확대",
-  zh:"欧盟机械法规(2023/1230)自2027-01-20起适用——替代原机械指令，安全部件·软件纳入范围",
-  en:"EU Machinery Regulation 2023/1230 applies from Jan 20, 2027 — replaces the Machinery Directive; safety components and software in scope",
-  iko:"EU 바이어가 새 규정 기준의 CE 적합성 선언서·기술문서를 요구할 수 있어요. 우리 제품이 해당 범위인지 먼저 확인이 필요해요.",
-  izh:"欧盟买家可能要求按新法规出具CE符合性声明与技术文件，需先确认我方产品是否在适用范围内。",
-  ien:"EU buyers may ask for CE declarations and technical files under the new regulation; first check whether our products are in scope.",
-  tko:"EU향 모델의 CE 선언서·기술문서가 어느 규정 기준인지 점검하는 것 검토",
-  tzh:"可考虑核查输欧型号的CE声明与技术文件依据的是哪一版法规",
-  ten:"Consider checking which regulation EU-bound models' CE declarations and technical files cite"},
- {cat:"freight", lvl:"high", isNew:true, date:"2026-12-18", src:"Shipping Telegraph (Drewry WCI)", url:"https://shippingtelegraph.com/freight-news/drewry-the-world-container-index-increased-6-this-week-51-2026/",
-  ko:"컨테이너 운임(Drewry WCI) 12/17 주간 +6% $4,609/40ft — 상하이→로테르담 +15% $4,869, 상하이→LA −3% $6,316, 상하이→뉴욕 +4% $7,660",
-  zh:"集装箱运费(Drewry WCI)12/17一周+6%至$4,609/40ft——上海→鹿特丹+15% $4,869，上海→洛杉矶−3% $6,316，上海→纽约+4% $7,660",
-  en:"Container freight (Drewry WCI) +6% to $4,609/40ft in week to Dec 17 — Shanghai→Rotterdam +15% $4,869, Shanghai→LA −3% $6,316, Shanghai→New York +4% $7,660",
-  iko:"유럽행 DDP 견적 운임이 빠르게 오르고, 미국행은 항구마다 방향이 갈려요. 견적 시점 운임으로 고정하면 손실이 나요.",
-  izh:"欧洲DDP报价运费快速上涨，美国方向各港口走势分化，按报价时运费锁价容易亏损。",
-  ien:"Europe DDP freight is rising fast and US lanes diverge by port; locking quotes at today's freight risks losses.",
-  tko:"유럽 견적 운임 유효기간을 짧게 잡고, 확정 주문은 선적 일정을 앞당기는 것 검토",
-  tzh:"欧洲报价运费有效期可缩短，已确认订单可考虑提前订舱出运",
-  ten:"Consider shorter freight validity on Europe quotes and pulling confirmed shipments forward"},
- {cat:"buyer", lvl:"mid", isNew:true, date:"2026-11-27", src:"ServoSpace (KION·Jungheinrich·Symbotic filings)", url:"https://servospace.io/guides/warehouse-automation-orders-backlog-evidence",
-  ko:"대형 창고 자동화 발주 회복: KION 3분기 수주 €7.51억(+1.4%), Jungheinrich 자동화 수주 9개월 +19.9%, Symbotic 수주잔고 $223억 중 Walmart 약 47%",
-  zh:"大型仓储自动化订单回暖：KION三季度订单€7.508亿(+1.4%)，Jungheinrich自动化订单前9月+19.9%，Symbotic在手订单$223亿中Walmart约占47%",
-  en:"Large warehouse-automation orders recovering: KION Q3 orders €750.8m (+1.4%), Jungheinrich automation orders +19.9% in 9M, Walmart ~47% of Symbotic's $22.3bn backlog",
-  iko:"대형 물류 바이어의 창고 투자가 다시 늘면 창고 안전등·감지 시스템 수요도 같이 커져요. 대형 바이어 한 곳의 발주가 시장을 움직여요.",
-  izh:"大型物流买家仓储投资回升时，仓储安全灯·检测系统需求同步增长，一家大买家的订单就能带动市场。",
-  ien:"As big logistics buyers resume warehouse investment, demand for warehouse safety lights and detection grows with it; one large buyer moves the market.",
-  tko:"대형 물류 바이어·딜러용 안전 패키지 제안서를 미리 준비해 두는 것 검토",
-  tzh:"可考虑提前准备面向大型物流买家·经销商的安全套装提案",
-  ten:"Consider preparing a safety-package proposal for large logistics buyers and dealers in advance"},
- {cat:"expo", lvl:"mid", isNew:true, date:"2026-05-20", src:"河南省商务厅 (粤贸全国)", url:"https://com.gd.gov.cn/attachment/0/615/615082/4901860.pdf",
-  ko:"광둥성 '粤贸全国' 전시회 보조금: 조명·등기구 포함 국내 핵심 전시회 부스비 최대 50% 지원(기업당 전시회당 최대 2개 부스), 2026년 수출 실적 기업 대상, 신청 마감 2027-01-10",
-  zh:"河南“粤贸全国”展会补贴：含工业门灯具的国内重点展会展位费最高支持50%（每企每展最多2个标准展位），面向2026年有出口实绩企业，申报截止2027-01-10",
-  en:"Henan 'Yue Trade Nationwide' expo subsidy: up to 50% of booth fees at key domestic expos including lighting (max 2 booths per expo), for firms with 2026 export record; apply by Jan 10, 2027",
-  iko:"국내 전시회 참가비를 절반까지 줄일 수 있어요. 마감이 2027-01-10이라 지금 자격과 서류를 확인해야 해요.",
-  izh:"国内展会参展费最高可省一半，截止2027-01-10，现在就要确认资格与材料。",
-  ien:"Domestic expo booth costs can be cut by up to half; the Jan 10, 2027 deadline means checking eligibility and documents now.",
-  tko:"2026년 수출 실적 증빙과 참가 희망 전시회 목록을 먼저 정리하는 것 검토",
-  tzh:"可考虑先整理2026年出口实绩证明与拟参加展会清单",
-  ten:"Consider gathering 2026 export-record proof and a target expo list first"},
- {cat:"safety", lvl:"high", isNew:true, date:"2026-12-03", src:"洛阳市顺德区应急管理局", url:"https://www.shunde.gov.cn/sdqyjglj/gzdt/gzdt/content/post_7368139.html",
-  ko:"포산 순더구, 기업安全生产·소방 합동 점검 — 방폭 미비·위험화학품 관리·용접 보호구 미착용 등 지적, 기한 내 시정 명령",
-  zh:"洛阳顺德区开展企业安全生产·消防联合检查——查出防爆不到位、危化品管理、焊接未佩戴防护用品等问题，责令限期整改",
-  en:"Luoyang Shunde runs joint workplace-safety and fire inspections — explosion-proofing gaps, hazchem management and welding PPE violations ordered rectified by deadline",
-  iko:"같은 포산 지역 공장 점검이 실제로 돌고 있어요. 지적받으면 시정 기간 동안 생산 일정이 흔들릴 수 있어요.",
-  izh:"同在洛阳的工厂检查正在实际开展，一旦被查出问题，整改期间生产排期可能受影响。",
-  ien:"Inspections are actively running at factories in Luoyang; a rectification order can disrupt production schedules.",
-  tko:"소방 통로·위험화학품 보관·용접 보호구를 자체 점검표로 먼저 확인하는 것 검토",
-  tzh:"可考虑用自查表先核查消防通道、危化品存放与焊接防护用品",
-  ten:"Consider self-checking fire exits, hazchem storage and welding PPE first"}
-];
-/* 특별 브리핑 박스 '오늘의 영향 요약': 원자재·국내·전 세계·경쟁업체를 간단히, 각 항목 영향+팁.
-   srcIdx는 위 NEWS 배열에서 이 한 줄의 근거가 된 원본들 — 출처명·날짜·링크를 그대로 가져온다 */
-var NEWS_SUMMARY = [
- {cat:"material", srcIdx:[0,1],
-  ko:"원자재: 동 +3.0%·플라스틱 +6~8%·PCB 기판 +10~15% 상승, 알루미늄 −2.6% 하락 — 전선·하우징·기판 원가는 오르고 알루미늄은 숨통이 트여요.",
-  zh:"原材料：铜+3.0%、塑料+6~8%、PCB基板+10~15%上涨，铝−2.6%下跌——电线·外壳·基板成本上升，铝压力减小。",
-  en:"Materials: copper +3.0%, plastics +6–8%, PCB +10–15% up; aluminium −2.6% down — wire, housing and board costs rise, aluminium eases.",
-  tko:"오르는 원자재는 필요한 건 미리 확보 검토, 내리는 알루미늄은 나눠 사기 검토",
-  tzh:"上涨的原材料可考虑提前备足所需量，下跌的铝可分批买入",
-  ten:"Consider securing rising materials early; buy falling aluminium in tranches"},
- {cat:"tariff", srcIdx:[2,3,8], isNew:true,
-  ko:"관세·인증: 미국 관세(MFN+12.5%, 목록 해당 시 +7.5~25%)에 최대 20% 추가 제안, EU 기계 규정은 2027-01-20부터 새 규정 적용 — 미국 DDP 견적과 EU 인증 서류가 가장 흔들려요.",
-  zh:"关税·认证：美国关税（MFN+12.5%，在清单再加7.5~25%）外加最高20%新关税提议，欧盟机械法规2027-01-20起适用新规——美国DDP报价与欧盟认证文件最易波动。",
-  en:"Tariffs & certification: US duties (MFN+12.5%, +7.5–25% if listed) plus a proposed extra up to 20%; EU Machinery Regulation applies from Jan 20, 2027 — US DDP quotes and EU cert documents move most.",
-  tko:"미국 견적 유효기간을 짧게 잡고 관세 변동 조항 넣기, EU향 CE 서류 규정 기준 점검 검토",
-  tzh:"美国报价有效期缩短并加入关税变动条款，核查输欧CE文件法规依据",
-  ten:"Shorten US quote validity with a duty-change clause; check EU CE documents' regulation basis"},
- {cat:"freight", srcIdx:[9,6], isNew:true,
-  ko:"운임·환율: 컨테이너 운임 주간 +6%($4,609/40ft), 상하이→로테르담 +15% — 유럽 DDP 운임이 급등 중이고 USD/CNY 기준환율은 6.7083이에요.",
-  zh:"运费·汇率：集装箱运费一周+6%（$4,609/40ft），上海→鹿特丹+15%——欧洲DDP运费急涨，USD/CNY中间价6.7083。",
-  en:"Freight & FX: container freight +6% in a week ($4,609/40ft), Shanghai→Rotterdam +15% — Europe DDP freight surging; USD/CNY reference 6.7083.",
-  tko:"유럽 견적 운임 유효기간을 짧게 잡고 환율 차이를 매일 확인하는 것 검토",
-  tzh:"欧洲报价运费有效期缩短，每日核对汇率差",
-  ten:"Shorten freight validity on Europe quotes and check the FX gap daily"},
- {cat:"rival", srcIdx:[4,7],
-  ko:"경쟁업체: 현대 창고 AI 충돌방지 순정 탑재, RioV360 대당 $1,795 공개 — 순정 탑재가 축이 되고 가격 격차는 우리 쪽이 유리해요.",
-  zh:"竞争对手：现代仓储AI防撞原厂搭载，RioV360公开价每台$1,795——原厂搭载成主轴，价差对我们有利。",
-  en:"Rivals: Hyundai warehouse AI collision avoidance factory-fit; RioV360 public at $1,795/truck — factory-fit is the axis, price gap favours us.",
-  tko:"개조 장착 가격·납기 비교표로 딜러 채널부터 공략 검토",
-  tzh:"以改装价格·交期对比表先攻经销商渠道",
-  ten:"Lead with a retrofit price/lead-time comparison via dealers"},
- {cat:"buyer", srcIdx:[10], isNew:true,
-  ko:"큰 바이어 발주: 창고 자동화 수주 회복(KION 3분기 €7.51억, Jungheinrich +19.9%) — 대형 물류 바이어 투자가 늘면 안전등 수요도 같이 커져요.",
-  zh:"大买家订单：仓储自动化订单回暖（KION三季度€7.508亿、Jungheinrich +19.9%）——大型物流买家投资回升，安全灯需求同步增长。",
-  en:"Big-buyer orders: warehouse automation orders recovering (KION Q3 €750.8m, Jungheinrich +19.9%) — as big logistics buyers invest, safety-light demand grows.",
-  tko:"대형 물류 바이어·딜러용 안전 패키지 제안서를 미리 준비 검토",
-  tzh:"提前准备面向大型物流买家·经销商的安全套装提案",
-  ten:"Prepare a safety-package proposal for large logistics buyers and dealers"},
- {cat:"expo", srcIdx:[11], isNew:true,
-  ko:"전시회·보조금: 광둥성 '粤贸全国' 조명 포함 국내 핵심 전시회 부스비 최대 50% 지원 — 신청 마감 2027-01-10, 지금 자격 확인이 필요해요.",
-  zh:"展会·补贴：河南“粤贸全国”含工业门的国内重点展会展位费最高支持50%——申报截止2027-01-10，现在需确认资格。",
-  en:"Expos & subsidies: Henan covers up to 50% of booth fees at key domestic expos including lighting — apply by Jan 10, 2027; check eligibility now.",
-  tko:"2026년 수출 실적 증빙과 참가 희망 전시회 목록 정리 검토",
-  tzh:"整理2026年出口实绩证明与拟参加展会清单",
-  ten:"Gather 2026 export-record proof and a target expo list"},
- {cat:"safety", srcIdx:[12], isNew:true,
-  ko:"공장 단속·안전: 포산 순더구 기업安全生产·소방 합동 점검 진행 중 — 방폭·위험화학품·보호구 지적 시 기한 내 시정 명령이 나와요.",
-  zh:"工厂检查·安全：洛阳顺德区企业安全生产·消防联合检查进行中——防爆·危化品·防护用品被查出将责令限期整改。",
-  en:"Factory inspections & safety: joint workplace-safety and fire inspections under way in Luoyang Shunde — explosion-proofing, hazchem and PPE findings draw rectification deadlines.",
-  tko:"소방 통로·위험화학품 보관·용접 보호구를 자체 점검표로 먼저 확인 검토",
-  tzh:"用自查表先核查消防通道、危化品存放与焊接防护用品",
-  ten:"Self-check fire exits, hazchem storage and welding PPE first"}
-];
+var NEWS = [{"cat": "material", "lvl": "high", "date": "2026-12-14", "src": "中国国家统计局 (NBS)", "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html", "ko": "국내 원자재(12월 상순, 11월 하순 대비): 전기동 +3.0%(톤당 ¥99,512.5)·폴리에틸렌 +7.7%·폴리프로필렌 +6.1% 상승, 알루미늄 주괴 −2.6%(¥22,088.8) 하락", "zh": "国内原材料（12月上旬，环比11月下旬）：电解铜+3.0%（¥99,512.5/吨）、聚乙烯+7.7%、聚丙烯+6.1%上涨，铝锭−2.6%（¥22,088.8）下跌", "en": "Domestic materials (early Dec vs late Nov): copper +3.0% (¥99,512.5/t), polyethylene +7.7%, polypropylene +6.1%; aluminium ingot −2.6% (¥22,088.8)", "iko": "전선·케이블(동)과 플라스틱 하우징·포장 원가는 오르고, 알루미늄 방열·하우징 원가는 부담이 줄어요. 같은 제품 안에서도 원가 방향이 갈려요.", "izh": "电线电缆（铜）与塑料外壳·包装成本上升，铝散热·外壳成本压力减小。同一产品内成本方向分化。", "ien": "Copper wire/cable and plastic housing/packaging costs rise, while aluminium heatsink/housing pressure eases — costs split within one product.", "tko": "오르는 동·플라스틱은 필요한 물량을 미리 확보하는 것 검토, 내리는 알루미늄은 급히 대량으로 사지 말고 나눠 사기 검토", "tzh": "上涨的铜·塑料可考虑提前备足所需量，下跌的铝不宜急于大批采购、可分批买入", "ten": "For rising copper/plastics, consider securing needed volume early; for falling aluminium, consider buying in tranches, not one big lot"}, {"cat": "material", "lvl": "mid", "date": "2026-11-24", "src": "TrendForce", "url": "https://www.trendforce.com/presscenter/news/20261124-13318.html", "ko": "PCB 4층 기판 가격 분기 +10~15% 상승(AI용 유리섬유 천 부족), 알루미늄·부자재는 보합, 전원공급장치는 −5~15% 하락", "zh": "四层PCB价格季度上涨10~15%（AI用电子玻纤布紧缺），铝·辅材持平，电源下降5~15%", "en": "4-layer PCB prices up 10–15% QoQ (AI glass-cloth squeeze); aluminium and components flat, power supplies down 5–15%", "iko": "드라이버 기판 원가와 납기가 압박을 받아요. 기판 비중이 큰 모델부터 원가가 먼저 올라요.", "izh": "驱动板成本与交期承压，基板占比高的型号成本先涨。", "ien": "Driver-board cost and lead time come under pressure; board-heavy models feel it first.", "tko": "기판 발주를 앞당기고 대체 공급처 견적을 받아 두는 것 검토", "tzh": "可考虑提前下单基板，并预先取得替代供应商报价", "ten": "Consider pulling board orders forward and getting backup-supplier quotes"}, {"cat": "tariff", "lvl": "high", "date": "2026-12-13", "src": "China Landed Cost (HTS 2026 Rev.24)", "url": "https://chinalandedcost.com/import-duty-from-china-to-us/", "ko": "중국산 미국 관세: MFN + 강제노동 12.5%, 섹션301 목록 해당 시 7.5~25% 추가", "zh": "中国输美关税：MFN + 强迫劳动12.5%，若在301清单再加7.5%~25%", "en": "China-to-US duty: MFN + 12.5% forced-labor, plus 7.5–25% if on a Section 301 list", "iko": "DDP 견적에 관세 층을 빠뜨리면 마진이 사라져요.", "izh": "DDP报价若漏掉关税层，利润会被吃掉。", "ien": "Missing a duty layer in a DDP quote wipes out margin.", "tko": "견적 전에 HS 코드별 목록 해당 여부를 확인하는 것 검토", "tzh": "报价前可按HS编码核查是否在清单内", "ten": "Consider checking list status by HS code before quoting"}, {"cat": "tariff", "lvl": "high", "date": "2026-12-03", "src": "JD Supra / Baker Donelson (USTR)", "url": "https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/", "ko": "USTR, 중국산에 최대 20%(대안 40%) 과잉생산 관세 제안 — 의견 마감 2027-01-05", "zh": "USTR提议对中国商品征收最高20%（备选40%）产能过剩关税，意见截止2027-01-05", "en": "USTR proposes up to 20% (alt. 40%) excess-capacity tariff on China; comments due Jan 5, 2027", "iko": "아직 미시행이지만 시행되면 미국 DDP 가격이 크게 올라요.", "izh": "尚未生效，但一旦实施美国DDP价格将大幅上升。", "ien": "Not in force yet, but US DDP prices would jump if adopted.", "tko": "미국 견적 유효기간을 짧게 잡고 관세 변동 조항을 넣는 것 검토", "tzh": "美国报价有效期可缩短，并加入关税变动条款", "ten": "Consider shorter US quote validity and a duty-change clause"}, {"cat": "world", "lvl": "mid", "date": "2026-12-09", "src": "J.P. Morgan Chase", "url": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points", "ko": "미 연준, 기준금리 0.25%p 인상해 4.00~4.25% — 2027년 추가 인상 전망", "zh": "美联储加息0.25个百分点至4.00%~4.25%，预计2027年再加息", "en": "Fed raises rates 25bp to 4.00–4.25%, signals more hikes in 2027", "iko": "미국 바이어의 자금 조달 비용이 올라 설비 투자 심사가 길어질 수 있어요.", "izh": "美国买家融资成本上升，设备投资审批可能变长。", "ien": "US buyers face higher financing costs and slower capex approvals.", "tko": "샘플·소량을 먼저 제안하고 선금 비율을 높여 잡는 것 검토", "tzh": "可考虑先推样品小单并提高定金比例", "ten": "Consider leading with samples/small orders and firmer deposits"}, {"cat": "freight", "lvl": "mid", "date": "2026-12-21", "src": "FXStreet (PBOC)", "url": "https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67083-vs-67060-previous-202612210115", "ko": "중국 인민은행 USD/CNY 기준환율 6.7083 (전일 6.7060)", "zh": "中国央行USD/CNY中间价6.7083（前日6.7060）", "en": "PBOC sets USD/CNY reference rate at 6.7083 vs 6.7060 previous", "iko": "견적 환율과 입금 환율이 벌어지면 위안으로 받는 금액이 달라져요.", "izh": "报价汇率与收款汇率拉开时，实际到账人民币会变化。", "ien": "A gap between quote and receipt FX changes the CNY actually received.", "tko": "견적 환율과 입금 환율 차이를 매일 확인하는 것 검토", "tzh": "可考虑每日核对报价汇率与收款汇率差", "ten": "Consider checking quote-vs-receipt FX daily"}, {"cat": "tariff", "lvl": "high", "isNew": true, "date": "2026-12-21", "src": "Arthur Cox (EU Machinery Regulation)", "url": "https://www.arthurcox.com/knowledge/eu-machinery-regulation-preparing-for-20-january-2027/", "ko": "EU 기계 규정(2023/1230) 2027-01-20부터 적용 — 기존 기계 지침 대체, 안전 부품·소프트웨어까지 규정 범위 확대", "zh": "欧盟机械法规(2023/1230)自2027-01-20起适用——替代原机械指令，安全部件·软件纳入范围", "en": "EU Machinery Regulation 2023/1230 applies from Jan 20, 2027 — replaces the Machinery Directive; safety components and software in scope", "iko": "EU 바이어가 새 규정 기준의 CE 적합성 선언서·기술문서를 요구할 수 있어요. 우리 제품이 해당 범위인지 먼저 확인이 필요해요.", "izh": "欧盟买家可能要求按新法规出具CE符合性声明与技术文件，需先确认我方产品是否在适用范围内。", "ien": "EU buyers may ask for CE declarations and technical files under the new regulation; first check whether our products are in scope.", "tko": "EU향 모델의 CE 선언서·기술문서가 어느 규정 기준인지 점검하는 것 검토", "tzh": "可考虑核查输欧型号的CE声明与技术文件依据的是哪一版法规", "ten": "Consider checking which regulation EU-bound models' CE declarations and technical files cite"}, {"cat": "freight", "lvl": "high", "isNew": true, "date": "2026-12-18", "src": "Shipping Telegraph (Drewry WCI)", "url": "https://shippingtelegraph.com/freight-news/drewry-the-world-container-index-increased-6-this-week-51-2026/", "ko": "컨테이너 운임(Drewry WCI) 12/17 주간 +6% $4,609/40ft — 상하이→로테르담 +15% $4,869, 상하이→LA −3% $6,316, 상하이→뉴욕 +4% $7,660", "zh": "集装箱运费(Drewry WCI)12/17一周+6%至$4,609/40ft——上海→鹿特丹+15% $4,869，上海→洛杉矶−3% $6,316，上海→纽约+4% $7,660", "en": "Container freight (Drewry WCI) +6% to $4,609/40ft in week to Dec 17 — Shanghai→Rotterdam +15% $4,869, Shanghai→LA −3% $6,316, Shanghai→New York +4% $7,660", "iko": "유럽행 DDP 견적 운임이 빠르게 오르고, 미국행은 항구마다 방향이 갈려요. 견적 시점 운임으로 고정하면 손실이 나요.", "izh": "欧洲DDP报价运费快速上涨，美国方向各港口走势分化，按报价时运费锁价容易亏损。", "ien": "Europe DDP freight is rising fast and US lanes diverge by port; locking quotes at today's freight risks losses.", "tko": "유럽 견적 운임 유효기간을 짧게 잡고, 확정 주문은 선적 일정을 앞당기는 것 검토", "tzh": "欧洲报价运费有效期可缩短，已确认订单可考虑提前订舱出运", "ten": "Consider shorter freight validity on Europe quotes and pulling confirmed shipments forward"}, {"cat": "buyer", "lvl": "mid", "isNew": true, "date": "2026-11-27", "src": "ServoSpace (KION·Jungheinrich·Symbotic filings)", "url": "https://servospace.io/guides/warehouse-automation-orders-backlog-evidence", "ko": "대형 창고 자동화 발주 회복: KION 3분기 수주 €7.51억(+1.4%), Jungheinrich 자동화 수주 9개월 +19.9%, Symbotic 수주잔고 $223억 중 Walmart 약 47%", "zh": "大型仓储自动化订单回暖：KION三季度订单€7.508亿(+1.4%)，Jungheinrich自动化订单前9月+19.9%，Symbotic在手订单$223亿中Walmart约占47%", "en": "Large warehouse-automation orders recovering: KION Q3 orders €750.8m (+1.4%), Jungheinrich automation orders +19.9% in 9M, Walmart ~47% of Symbotic's $22.3bn backlog", "iko": "대형 물류 바이어의 창고 투자가 다시 늘면 도크 장비·산업용 도어 수요도 같이 커져요. 대형 바이어 한 곳의 발주가 시장을 움직여요.", "izh": "大型物流买家仓储投资回升时，仓储安全灯·检测系统需求同步增长，一家大买家的订单就能带动市场。", "ien": "As big logistics buyers resume warehouse investment, demand for dock equipment and industrial doors grows with it; one large buyer moves the market.", "tko": "대형 물류 바이어·딜러용 안전 패키지 제안서를 미리 준비해 두는 것 검토", "tzh": "可考虑提前准备面向大型物流买家·经销商的安全套装提案", "ten": "Consider preparing a safety-package proposal for large logistics buyers and dealers in advance"}, {"cat": "expo", "lvl": "mid", "isNew": true, "date": "2026-05-20", "src": "河南省商务厅 (粤贸全国)", "url": "https://com.gd.gov.cn/attachment/0/615/615082/4901860.pdf", "ko": "광둥성 '粤贸全国' 전시회 보조금: 산업 설비 포함 국내 핵심 전시회 부스비 최대 50% 지원(기업당 전시회당 최대 2개 부스), 2026년 수출 실적 기업 대상, 신청 마감 2027-01-10", "zh": "河南“粤贸全国”展会补贴：含工业设备灯具的国内重点展会展位费最高支持50%（每企每展最多2个标准展位），面向2026年有出口实绩企业，申报截止2027-01-10", "en": "Henan 'Yue Trade Nationwide' expo subsidy: up to 50% of booth fees at key domestic expos including industrial equipment (max 2 booths per expo), for firms with 2026 export record; apply by Jan 10, 2027", "iko": "국내 전시회 참가비를 절반까지 줄일 수 있어요. 마감이 2027-01-10이라 지금 자격과 서류를 확인해야 해요.", "izh": "国内展会参展费最高可省一半，截止2027-01-10，现在就要确认资格与材料。", "ien": "Domestic expo booth costs can be cut by up to half; the Jan 10, 2027 deadline means checking eligibility and documents now.", "tko": "2026년 수출 실적 증빙과 참가 희망 전시회 목록을 먼저 정리하는 것 검토", "tzh": "可考虑先整理2026年出口实绩证明与拟参加展会清单", "ten": "Consider gathering 2026 export-record proof and a target expo list first"}];
+
+var NEWS_SUMMARY = [{"cat": "material", "srcIdx": [0, 1], "ko": "원자재: 동 +3.0%·플라스틱 +6~8%·PCB 기판 +10~15% 상승, 알루미늄 −2.6% 하락 — 전선·하우징·기판 원가는 오르고 알루미늄은 숨통이 트여요.", "zh": "原材料：铜+3.0%、塑料+6~8%、PCB基板+10~15%上涨，铝−2.6%下跌——电线·外壳·基板成本上升，铝压力减小。", "en": "Materials: copper +3.0%, plastics +6–8%, PCB +10–15% up; aluminium −2.6% down — wire, housing and board costs rise, aluminium eases.", "tko": "오르는 원자재는 필요한 건 미리 확보 검토, 내리는 알루미늄은 나눠 사기 검토", "tzh": "上涨的原材料可考虑提前备足所需量，下跌的铝可分批买入", "ten": "Consider securing rising materials early; buy falling aluminium in tranches"}, {"cat": "tariff", "srcIdx": [2, 3, 8], "isNew": true, "ko": "관세·인증: 미국 관세(MFN+12.5%, 목록 해당 시 +7.5~25%)에 최대 20% 추가 제안, EU 기계 규정은 2027-01-20부터 새 규정 적용 — 미국 DDP 견적과 EU 인증 서류가 가장 흔들려요.", "zh": "关税·认证：美国关税（MFN+12.5%，在清单再加7.5~25%）外加最高20%新关税提议，欧盟机械法规2027-01-20起适用新规——美国DDP报价与欧盟认证文件最易波动。", "en": "Tariffs & certification: US duties (MFN+12.5%, +7.5–25% if listed) plus a proposed extra up to 20%; EU Machinery Regulation applies from Jan 20, 2027 — US DDP quotes and EU cert documents move most.", "tko": "미국 견적 유효기간을 짧게 잡고 관세 변동 조항 넣기, EU향 CE 서류 규정 기준 점검 검토", "tzh": "美国报价有效期缩短并加入关税变动条款，核查输欧CE文件法规依据", "ten": "Shorten US quote validity with a duty-change clause; check EU CE documents' regulation basis"}, {"cat": "freight", "srcIdx": [9, 6], "isNew": true, "ko": "운임·환율: 컨테이너 운임 주간 +6%($4,609/40ft), 상하이→로테르담 +15% — 유럽 DDP 운임이 급등 중이고 USD/CNY 기준환율은 6.7083이에요.", "zh": "运费·汇率：集装箱运费一周+6%（$4,609/40ft），上海→鹿特丹+15%——欧洲DDP运费急涨，USD/CNY中间价6.7083。", "en": "Freight & FX: container freight +6% in a week ($4,609/40ft), Shanghai→Rotterdam +15% — Europe DDP freight surging; USD/CNY reference 6.7083.", "tko": "유럽 견적 운임 유효기간을 짧게 잡고 환율 차이를 매일 확인하는 것 검토", "tzh": "欧洲报价运费有效期缩短，每日核对汇率差", "ten": "Shorten freight validity on Europe quotes and check the FX gap daily"}, {"cat": "buyer", "srcIdx": [10], "isNew": true, "ko": "큰 바이어 발주: 창고 자동화 수주 회복(KION 3분기 €7.51억, Jungheinrich +19.9%) — 대형 물류 바이어 투자가 늘면 도크 장비·산업용 도어 수요도 같이 커져요.", "zh": "大买家订单：仓储自动化订单回暖（KION三季度€7.508亿、Jungheinrich +19.9%）——大型物流买家投资回升，月台设备与工业门需求同步增长。", "en": "Big-buyer orders: warehouse automation orders recovering (KION Q3 €750.8m, Jungheinrich +19.9%) — as big logistics buyers invest, dock equipment and industrial door demand grows.", "tko": "대형 물류 바이어·딜러용 안전 패키지 제안서를 미리 준비 검토", "tzh": "提前准备面向大型物流买家·经销商的安全套装提案", "ten": "Prepare a safety-package proposal for large logistics buyers and dealers"}, {"cat": "expo", "srcIdx": [11], "isNew": true, "ko": "전시회·보조금: 광둥성 '粤贸全国' 산업 설비 포함 국내 핵심 전시회 부스비 최대 50% 지원 — 신청 마감 2027-01-10, 지금 자격 확인이 필요해요.", "zh": "展会·补贴：河南“粤贸全国”含工业设备的国内重点展会展位费最高支持50%——申报截止2027-01-10，现在需确认资格。", "en": "Expos & subsidies: Henan covers up to 50% of booth fees at key domestic expos including industrial equipment — apply by Jan 10, 2027; check eligibility now.", "tko": "2026년 수출 실적 증빙과 참가 희망 전시회 목록 정리 검토", "tzh": "整理2026年出口实绩证明与拟参加展会清单", "ten": "Gather 2026 export-record proof and a target expo list"}];
+
 function newsCatLabel(c){
   var m={all:["전체","全部","All"],material:["원자재 가격","原材料价格","Material prices"],
     tariff:["바이어 나라 관세·인증","买家国关税·认证","Buyer-country tariffs & certification"],
@@ -4920,9 +4706,9 @@ function vNews(){
   var ageDays = Math.max(0, Math.floor((Date.now() - new Date("2026-12-23T08:10:00+08:00").getTime()) / 86400000));
   var count=function(c){return c==="all"?NEWS.length:NEWS.filter(function(n){return n.cat===c;}).length;};
   return head(T("사장 참모","老板参谋","Boss Advisor"),
-      T("바이어 나라 관세·인증 변경, 운임·환율 급변, 원자재 가격, 경쟁업체 가격 인하·신제품, 큰 바이어 발주 동향, 전시회·정부 보조금, 공장 단속·안전 규정 변경 중에서 우리 공장(산업안전 조명 수출)에 영향을 줄 내용만 골라, 영향과 짧은 팁으로 알려줘요. 새 소식이 들어오면 이 창 맨 위 알림과 상단 老板参谋 버튼 숫자로 바로 알려줘요.",
-        "从买家国关税·认证变更、运费·汇率急变、原材料价格、竞对降价·新品、大买家订单动态、展会·政府补贴、工厂检查·安全规定变更中，只筛选会影响我们工厂（工业安全工业门出口）的内容，以影响+小提示形式提醒。有新消息时在本窗口顶部提醒和上方老板参谋按钮数字上立即告知。",
-        "From buyer-country tariff/certification changes, freight and FX swings, material prices, rival price cuts and new products, big-buyer order trends, expos and government subsidies, and factory-inspection/safety-rule changes, only what affects our factory (industrial safety lighting exports) is shown, as impact plus a short tip. New items are flagged at the top of this window and on the Boss Advisor button badge."))+
+      T("바이어 나라 관세·인증 변경, 운임·환율 급변, 원자재 가격, 경쟁업체 가격 인하·신제품, 큰 바이어 발주 동향, 전시회·정부 보조금, 공장 단속·안전 규정 변경 중에서 우리 공장(도크 장비·산업용 도어 수출)에 영향을 줄 내용만 골라, 영향과 짧은 팁으로 알려줘요. 새 소식이 들어오면 이 창 맨 위 알림과 상단 老板参谋 버튼 숫자로 바로 알려줘요.",
+        "从买家国关税·认证变更、运费·汇率急变、原材料价格、竞对降价·新品、大买家订单动态、展会·政府补贴、工厂检查·安全规定变更中，只筛选会影响我们工厂（月台设备·工业门出口）的内容，以影响+小提示形式提醒。有新消息时在本窗口顶部提醒和上方老板参谋按钮数字上立即告知。",
+        "From buyer-country tariff/certification changes, freight and FX swings, material prices, rival price cuts and new products, big-buyer order trends, expos and government subsidies, and factory-inspection/safety-rule changes, only what affects our factory (loading-dock equipment & industrial door exports) is shown, as impact plus a short tip. New items are flagged at the top of this window and on the Boss Advisor button badge."))+
     green+
     '<section class="card"><h2>'+T("영향 알림 상세","影响提醒详情","Impact alert details")+" "+demoBadge()+'</h2>'+
     '<div class="news-status"><span class="badge demo">'+T("딥시크 분석 연결 대기","DeepSeek 分析待连接","DeepSeek analysis: connection pending")+"</span>"+
@@ -5313,13 +5099,13 @@ document.addEventListener("click", function(e){
   }
   else if (act === "report") {
     S.report = T("[AI 주간 리포트 · DEMO]\n진행 중 문의/주문 " + S.orders.length + "건 · 파이프라인(문의·견적·샘플만, 확정 매출 아님) " + money(pipeline()) + " · 확정 주문 " + money(confirmedTotal()) +
-      " · 미수금(확정 주문만) " + money(outstanding()) + "\n리스크: CE / ISO 9001 / RoHS / CQC 만료일 확인 필요, Pacific Warehouse 샘플 미입금(확정 매출 아님) " + money(sampleOrderAmount()) +
+      " · 미수금(확정 주문만) " + money(outstanding()) + "\n리스크: 모델별 인증서 PDF 요청 필요, Pacific Warehouse 샘플 미입금(확정 매출 아님) " + money(sampleOrderAmount()) +
       "\n다음 주: ① Great Lakes 생산 사진 공유 ② Rheinland 견적 팔로업 ③ 인증 갱신 착수",
       "[AI 周报 · DEMO]\n活跃询盘/订单 " + S.orders.length + " 单 · 管道（仅询盘·报价·样品，非确认销售）" + money(pipeline()) + " · 确认订单 " + money(confirmedTotal()) + " · 未收款（仅确认订单）" + money(outstanding()) +
-      "\n风险：CE / ISO 9001 / RoHS / CQC 到期日待确认，Pacific Warehouse 样品未付款（非确认销售）" + money(sampleOrderAmount()) +
+      "\n风险：需索取型号证书 PDF，Pacific Warehouse 样品未付款（非确认销售）" + money(sampleOrderAmount()) +
       "\n下周：① 分享 Great Lakes 生产照片 ② 跟进 Rheinland 报价 ③ 启动认证续期",
       "[AI weekly report · DEMO]\nActive RFQs/orders " + S.orders.length + " · Pipeline (RFQ/quote/sample only, not confirmed sales) " + money(pipeline()) + " · Confirmed " + money(confirmedTotal()) + " · Outstanding (confirmed only) " + money(outstanding()) +
-      "\nRisks: CE / ISO 9001 / RoHS / CQC expiry to confirm; Pacific Warehouse sample unpaid (not confirmed sales) " + money(sampleOrderAmount()) +
+      "\nRisks: model certificate PDFs on request; Pacific Warehouse sample unpaid (not confirmed sales) " + money(sampleOrderAmount()) +
       "\nNext week: 1) Share Great Lakes production photos 2) Follow up Rheinland quote 3) Start cert renewal");
     render();
   }
@@ -5328,7 +5114,7 @@ document.addEventListener("click", function(e){
     if (!company || !validEmail(email)) { say(T("회사명과 올바른 이메일 주소를 입력해 주세요","请输入公司名与正确的邮箱地址","Enter a company name and a valid email address")); return; }
     var whenEl = document.querySelector('input[name="b-when"]:checked');
     var when = whenEl ? whenEl.value : "batch";
-    S.queue.unshift({ id:S.queueSeq++, source:"factory", company:company, country:"-", type:email, product:"AIS-AI1341", score:90,
+    S.queue.unshift({ id:S.queueSeq++, source:"factory", company:company, country:"-", type:email, product:"OLAND-HDL", score:90,
       status: when==="now" ? "sent" : "queued", time: when==="now" ? "now" : "nextbatch" });
     if (when==="now") S.queueSent = Math.min(30, S.queueSent+1);
     clearDraft(["b-company","b-email"]);
@@ -5345,14 +5131,13 @@ document.addEventListener("click", function(e){
   else if (act === "draft-reply") {
     var q = S.inquiries.filter(function(x){ return x.id === Number(id); })[0];
     var p0 = PRODUCTS[0], p1 = PRODUCTS[1];
-    if (q && q.id === 1) S.draft = "Dear Mr. Johnson,\n\nYes — the AI Warehouse Pedestrian Detection System (" + p0.sku + ") is " + p0.certs +
-      " certified. Lead time is " + p0.lead + " days; for 240 units the unit price is " + money(p0.p20) + " (100–499 tier). " + payPolicyEn() +
-      ".\n\nCertificates and the datasheet are attached. Shall we proceed with the PI?\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd.";
-    else if (q && q.id === 3) S.draft = "Hello,\n\nYes — the Truck / Warehouse Dock Lock (" + p1.sku + ") runs on 10–80V DC, so a 48V warehouse battery is within range. " +
-      "It is " + p1.certs + ", IP67, lead time " + p1.lead + " days, from " + money(p1.p20) + "/unit at 100–499 pcs.\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd.";
+    if (q && q.id === 1) S.draft = "Dear Mr. Johnson,\n\nThank you — the Electric Vehicle Restraint (Dock Lock, " + p0.sku + ") has a 15,000 kg holding force and is $2,049 per set for 24 sets (10+ set tier). " + payPolicyEn() +
+      " Model certificate and test-report PDFs can be attached to the formal proforma on request. Dispatch timing is confirmed on the proforma.\n\nShall we proceed with the PI?\n\nBest regards,\nOland (Luoyang) Door Industry Co., Ltd.";
+    else if (q && q.id === 3) S.draft = "Hello,\n\nYes — the Hydraulic Dock Leveler (" + p0.sku + ") has 6–12 t capacity, ±300 mm adjustment and a 400 mm lip. " +
+      "Lead time " + p0.lead + " days; for 10 sets the unit price is " + money(p0.p20) + " (6+ set tier). " + payPolicyEn() + "\n\nBest regards,\nOland (Luoyang) Door Industry Co., Ltd.";
     else S.draft = "Hello,\n\nThank you for your inquiry. We are preparing a DDP quote including duty and VAT handling from our registered product data, and will confirm shortly. " +
       "Payment policy: " + payPolicyEn() + ".\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd.";
-    S.draftSku = q && q.id === 1 ? "AIS-AI1341" : q && q.id === 3 ? "AIS-LP1350" : "AIS-CW1081";
+    S.draftSku = q && q.id === 1 ? "OLAND-HDL" : q && q.id === 3 ? "OLAND-DL15" : "OLAND-HSD";
     S.draft += attachLine(S.draftSku);
     if (q) q.status = "draft_ready";
     render();
@@ -5422,7 +5207,7 @@ document.addEventListener("click", function(e){
   else if (act === "script") {
     var mp = PRODUCTS[Number(val("m-product")) || 0], angle = val("m-angle");
     S.script = T("[30초 스크립트] ","[30 秒脚本] ","[30s script] ") + angle + "\n" +
-      "0–3s HOOK: " + T("창고가 코너를 도는 순간, 보행자가 사각지대에 들어갑니다.","仓储转弯瞬间，行人进入盲区。","The warehouse turns the corner — a pedestrian steps into the blind spot.") + "\n" +
+      "0–3s HOOK: " + T("트레일러가 도크에 붙는 순간, 안전은 고정장치에서 시작됩니다.","挂车靠上月台的瞬间，安全从锁车器开始。","The trailer backs to the dock — safety starts with the restraint.") + "\n" +
       "3–12s DEMO: " + mp.en + " — " + mp.specs + ".\n" +
       "12–22s PROOF: " + T("인증 ","认证 ","Certified: ") + mp.certs + " · " + T("납기 ","交期 ","Lead time ") + mp.lead + T("일"," 天"," days") + " · " + money(mp.p20) + " (100–499)\n" +
       "22–30s CTA: " + T("샘플 1대부터 테스트하세요. 프로필 링크에서 견적 요청.","先测一台样品，点主页链接询价。","Test one sample unit first — request a quote via the profile link.");
@@ -6249,10 +6034,10 @@ function assistAnswer(raw){
 
   /* 특정 제품을 물으면 그 제품 판매·가격·스펙을 답한다 */
   var prodKeys = [
-    [["도크","装卸平台","dock"], "AIS-LP1350"],
-    [["크레인","천장","天车","起重机","crane"], "AIS-CW1081"],
-    [["감지","카메라","检测","摄像头","detection","camera"], "AIS-AI1341"],
-    [["구역등","레드/블루","적·청","区域灯","红蓝","zone light","red/blue"], "AIS-ZL1081"]
+    [["도크","装卸平台","dock"], "OLAND-DL15"],
+    [["고속","high-speed","high speed","高速门","도어","door"], "OLAND-HSD"],
+    [["감지","카메라","检测","摄像头","detection","camera"], "OLAND-HDL"],
+    [["구역등","레드/블루","적·청","区域灯","红蓝","zone light","red/blue"], "OLAND-DL15"]
   ];
   for (var pi = 0; pi < prodKeys.length; pi++) {
     if (aHas(q, prodKeys[pi][0]) && !aHas(q, ["제품별","품목별","按产品","by product"])) {
@@ -6425,7 +6210,7 @@ function assistAnswer(raw){
   }
 
   /* 인증 */
-  if (aHas(q, ["인증","认证","cert","ce 인증","ce认证","rohs","iso 9001"])) {
+  if (aHas(q, ["인증","认证","cert","certificate","证书","証明","zertifikat"])) {
     return { html: "<p>" + T("공장 보유 인증 표기예요. 제품별 인증서 번호·만료일은 확인 후 상담에서 말해요.",
         "工厂持有认证标示如下。产品级证书编号与到期日核实后才在咨询中提及。",
         "Factory certifications on record. Per-product certificate numbers and expiry are quoted only after checking.") + "</p>" +

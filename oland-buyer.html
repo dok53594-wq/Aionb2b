@@ -1,61 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oland Door — Buyer Portal | AION Industrial Supply</title><meta name="description" content="Demo Portal prepared for Oland Door. Dock locks, hydraulic dock levelers, high-speed industrial doors. Request a quotation.">
-<style>:root{--ivory:#f7f1e3;--paper:#fffdf7;--gold:#8a6d2f;--gold2:#c9a24b;--ink:#171410;--em:#0f766e;--em2:#064e3b}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ivory);color:var(--ink)}
-.layout{display:flex;min-height:100vh}aside{width:200px;flex:0 0 200px;background:linear-gradient(180deg,#171410,#241d12);color:#f7f1e3;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-aside a{display:block;color:#f7f1e3;text-decoration:none;padding:11px 10px;border-radius:12px;margin:4px 0}aside a:hover{background:#2f2718}
-.brand{font-weight:900;letter-spacing:.08em;color:var(--gold2);margin-bottom:6px}.sub{font-size:12px;opacity:.8;margin-bottom:18px}
-main{flex:1;padding:26px;max-width:1150px;min-width:0}
-.card{background:var(--paper);border:1px solid #e5d9bd;border-radius:20px;padding:24px;margin:16px 0;box-shadow:0 10px 28px rgba(23,20,16,.09)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.btn{display:inline-block;background:linear-gradient(180deg,#15917f,#0b5f58);color:#fff;padding:12px 18px;border:2px solid var(--gold2);border-radius:14px;text-decoration:none;font-weight:800;box-shadow:0 6px 14px rgba(6,78,59,.35),inset 0 1px 0 rgba(255,255,255,.5);cursor:pointer}
-.btn.gold{background:linear-gradient(180deg,#e8c96a,#b98a2e);color:#241a05}
-.badge{display:inline-block;background:#efe3c2;color:var(--gold);padding:4px 11px;border-radius:999px;font-size:13px;font-weight:800}
-.price{font-size:26px;font-weight:900;color:var(--gold)}
-input,select,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1px solid #d8c9a3;border-radius:10px;background:#fff}label{font-weight:700}
-.quick{position:sticky;top:0;z-index:20;display:flex;gap:10px;background:rgba(247,241,227,.95);padding:10px 0;overflow-x:auto}
-.quick a{flex:1;min-width:96px;text-align:center;background:linear-gradient(180deg,#128579,#064e3b);color:#fff;text-decoration:none;font-weight:800;padding:16px 6px;border:2px solid var(--gold2);border-radius:18px;box-shadow:0 8px 16px rgba(6,78,59,.35),inset 0 2px 0 rgba(255,255,255,.45);position:relative}
-.quick a.special{background:linear-gradient(180deg,#f0d27a,#b98a2e);color:#241a05}
-.num{position:absolute;top:6px;right:8px;background:#fff;color:#064e3b;border-radius:999px;padding:2px 9px;font-size:16px;font-weight:900}
-details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--gold)}
-.kpi{font-size:30px;font-weight:900;color:var(--em2)}
-.ai{position:fixed;right:18px;bottom:18px;z-index:30}
-#chat{display:none;position:fixed;right:18px;bottom:84px;width:min(360px,90vw);background:linear-gradient(180deg,#0b5f58,#064e3b);color:#fff;border:2px solid var(--gold2);border-radius:22px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:31}
-footer{padding:30px;text-align:center;color:#6b5d3f}
-@media(max-width:700px){aside{width:92px;flex-basis:92px;padding:16px 8px;font-size:13px}main{padding:16px}}
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Oland Door — AION Industrial Supply</title><meta name=description content='Dock locks, hydraulic dock levelers and high-speed industrial doors from Luoyang, China.'><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f1e3;color:#171410}
+a{color:#0f766e}.layout{display:flex;min-height:100vh}
+.side{width:190px;flex:0 0 190px;background:#171410;color:#f7f1e3;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.side h1{font-size:18px;color:#c9a24b;margin:0 0 4px}.side p{font-size:12px;opacity:.8}
+.nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border:1px solid #8a6d2f;border-radius:14px;background:linear-gradient(145deg,#14532d,#0f766e);color:#fff;cursor:pointer;box-shadow:inset 0 2px 3px #ffffff55,0 4px 10px #0006}
+.nav button.on{background:linear-gradient(145deg,#c9a24b,#8a6d2f);color:#171410;font-weight:700}
+main{flex:1;padding:18px;max-width:1180px;margin:auto;min-width:0}
+.quick{position:sticky;top:0;z-index:5;display:flex;gap:10px;padding:10px;background:#fffdf7ee;border:1px solid #c9a24b;border-radius:18px;overflow:auto}
+.quick button{position:relative;flex:1;min-width:104px;aspect-ratio:1.25;border:2px solid #c9a24b;border-radius:22px;background:linear-gradient(145deg,#16a34a,#065f46);color:#fff;font-weight:700;cursor:pointer;box-shadow:inset 0 3px 5px #fff8,0 6px 14px #0005}
+.quick button.gold{background:linear-gradient(145deg,#f6d365,#b8860b);color:#171410}
+.badge{position:absolute;top:6px;right:6px;background:#facc15;color:#171410;border:2px solid #fff;border-radius:999px;min-width:34px;height:34px;line-height:30px;font-size:18px;font-weight:900}
+.card{background:#fffdf7;border:1px solid #d8c690;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 8px 24px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.btn{border:2px solid #c9a24b;border-radius:14px;padding:11px 16px;background:linear-gradient(145deg,#16a34a,#065f46);color:#fff;font-weight:700;cursor:pointer;box-shadow:inset 0 2px 3px #fff7,0 4px 10px #0004}
+.btn.gold{background:linear-gradient(145deg,#f6d365,#b8860b);color:#171410}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9a24b;border-radius:12px;margin:6px 0;background:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e5d9b8;text-align:left}
+.tab{display:none}.tab.on{display:block}.explain{display:none;background:#f7f1e3;padding:12px;border-radius:12px}.explain.on{display:block}
+.kpi{font-size:30px;font-weight:900;color:#065f46}.small{font-size:13px;opacity:.85}
+.newshead{background:#065f46;color:#fff;border-radius:16px;padding:16px}.judge{background:#facc15;color:#171410;font-weight:900;padding:12px;border-radius:12px;margin:10px 0}
+.chat{position:fixed;right:18px;bottom:18px;z-index:20}.chatbox{display:none;width:min(380px,90vw);background:#fffdf7;border:2px solid #c9a24b;border-radius:22px;padding:16px;box-shadow:0 18px 50px #0006}
+.chatbox.on{display:block}.prodimg{height:150px;border-radius:16px;background:linear-gradient(145deg,#065f46,#c9a24b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:52px}
+@media(max-width:760px){.side{width:92px;flex-basis:92px;padding:10px 6px}.side h1{font-size:13px}.nav button{font-size:12px;padding:9px 6px}main{padding:10px}.quick button{min-width:86px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Oland (Luoyang) Door Industry Co., Ltd.","email":"info@olandoor.com","address":{"@type":"PostalAddress","addressLocality":"Luoyang","addressRegion":"Henan","addressCountry":"CN"}}</script></head>
-<body><div class="layout"><aside><div class="brand">AION</div><div class="sub">Industrial Supply</div>
-<a href="#home">Home</a><a href="#products">Products</a><a href="#quote">Quote Calculator</a><a href="#rfq">RFQ</a><a href="#factory">Factory</a>
-<a href="oland-seller.html">Seller Console</a></aside>
-<main id="home"><span class="badge">AION Pilot Showcase · Demo Portal prepared for Oland Door</span>
-<h1>Oland Door — Industrial Door Systems</h1>
-<p>Sectional doors, roller shutter doors, high-speed doors, hangar doors, dock shelters and dock levelers for factories and logistics. Customized size and opening mode supported.</p>
-<p><b>Luoyang, Henan, China</b> · 60+ staff · 15,000+ m² · Rating 4.9/5 (7 reviews) · Response ≤1h · On-time shipment 94.7%</p>
-<section id="products"><h2>Products</h2><div class="grid"><div class="card"><span class="badge">MOQ 1 set</span><h3>Truck / Warehouse Dock Lock</h3><p>Vehicle Restraint System</p><p class="price">$2,049 – $2,139</p><p>Hook locking with red/green safety interlock signal for loading docks.</p><button class="btn" onclick="pick('Truck / Warehouse Dock Lock')">Request quote</button></div><div class="card"><span class="badge">MOQ 1 set</span><h3>Hydraulic Dock Leveler</h3><p>Fixed hydraulic loading platform</p><p class="price">$1,070 – $1,215</p><p>Adjustable lip for docking with multiple vehicle types; custom sizes supported.</p><button class="btn" onclick="pick('Hydraulic Dock Leveler')">Request quote</button></div><div class="card"><span class="badge">MOQ 1 set</span><h3>High-Speed Industrial Door</h3><p>Fast door for warehouses & clean rooms</p><p class="price">$578 – $653</p><p>Galvanized steel / aluminum alloy profiles, safety collision avoidance and intelligent control.</p><button class="btn" onclick="pick('High-Speed Industrial Door')">Request quote</button></div></div>
-<p>Prices are Alibaba-listed USD ranges. Final price is confirmed by size, quantity and specification.</p></section>
-<section id="quote" class="card"><h2>Quote Calculator (reference estimate)</h2>
-<label>Product</label><select id="prod"><option value="2094">Dock Lock</option><option value="1142">Hydraulic Dock Leveler</option><option value="615">High-Speed Industrial Door</option></select>
-<label>Quantity (sets)</label><input id="qty" type="number" value="1" min="1">
-<label>Freight & duty estimate %</label><input id="pct" type="number" value="18" min="0">
-<button class="btn" onclick="calc()">Calculate</button><p id="res" class="price"></p>
-<p>Reference estimate only. Official invoice is confirmed separately after specification review.</p></section>
-<section id="rfq" class="card"><h2>Request for Quotation</h2>
-<form onsubmit="return sendRFQ(event)"><label>Product</label><input id="rprod" required>
-<label>Quantity / size</label><input id="rqty" required placeholder="e.g. 2 sets, door 3000×3000mm">
-<label>Destination country / port</label><input id="rdest" required>
-<label>Your email</label><input id="remail" type="email" required>
-<label>Message</label><textarea id="rmsg"></textarea>
-<button class="btn gold" type="submit">Send RFQ by email</button></form></section>
-<section id="factory" class="card"><h2>Factory</h2><p>Oland (Luoyang) Door Industry Co., Ltd. — professional industrial door systems made of galvanized steel / aluminum alloy profiles with safety collision avoidance and intelligent control.</p>
-<details><summary>ⓘ More details</summary><p>Alibaba store: <a href="https://olandoor.en.alibaba.com/">olandoor.en.alibaba.com</a>. Certifications and test reports are provided by the factory on request; none are claimed here without documents.</p></details></section>
-<footer>AION GLOBAL B2B SUPPLY · AION partner factory</footer></main></div>
-<div id="chat"><h3>AI Assistant</h3><p>Ask about products, MOQ or quotation steps. For a firm price, send an RFQ with size and quantity.</p><input id="q" placeholder="Your question"><button class="btn gold" onclick="ask()">Ask</button><p id="a"></p></div>
-<button class="btn gold ai" onclick="toggleChat()">✦ AI</button>
+<script type='application/ld+json'>{"@context":"https://schema.org","@type":"Organization","name":"Oland (Luoyang) Door Industry Co., Ltd.","email":"info@olandoor.com","address":"Luoyang, Henan, China"}</script></head><body><div class=layout>
+<aside class=side><select><option>English</option><option>中文</option><option>한국어</option></select><h1>AION</h1><p>Oland Door</p><nav class=nav>
+<button class=on onclick="tab('home',this)">Home</button><button onclick="tab('products',this)">Products</button><button onclick="tab('quote',this)">Quote</button><button onclick="tab('rfq',this)">RFQ</button><button onclick="tab('videos',this)">Videos</button><button onclick="tab('cert',this)">Certificates</button><button onclick="tab('factory',this)">Factory</button><button onclick="tab('share',this)">Share</button></nav></aside>
+<main><section id=home class='tab on'><div class=card><p class=small>AION Pilot Showcase / Demo Portal prepared for Oland Door</p><h2>Dock Equipment & Industrial Doors</h2><p>Luoyang, Henan, China · 60+ staff · 15,000+ m² · 4.9/5 (7 reviews) · Response ≤1h · On-time delivery 94.7%</p>
+<div class=grid><button class=btn onclick="tab('products')">Dock Locks</button><button class=btn onclick="tab('products')">Dock Levelers</button><button class=btn onclick="tab('products')">High-Speed Doors</button></div></div><div class=grid><div class=card><div class=prodimg>🚛</div><h3>Truck / Warehouse Dock Lock</h3><p>Vehicle Restraint System</p><p class=kpi>$2,049–2,139</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div><div class=card><div class=prodimg>🏭</div><h3>Hydraulic Dock Leveler</h3><p>Warehouse dock equipment</p><p class=kpi>$1,070–1,215</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div><div class=card><div class=prodimg>🚪</div><h3>High-Speed Industrial Door</h3><p>Industrial door system</p><p class=kpi>$578–653</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div></div></section>
+<section id=products class=tab><h2>Products</h2><div class=grid><div class=card><div class=prodimg>🚛</div><h3>Truck / Warehouse Dock Lock</h3><p>Vehicle Restraint System</p><p class=kpi>$2,049–2,139</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div><div class=card><div class=prodimg>🏭</div><h3>Hydraulic Dock Leveler</h3><p>Warehouse dock equipment</p><p class=kpi>$1,070–1,215</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div><div class=card><div class=prodimg>🚪</div><h3>High-Speed Industrial Door</h3><p>Industrial door system</p><p class=kpi>$578–653</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div></div></section>
+<section id=quote class=tab><div class=card><h2>Quote Calculator</h2><input id=cp placeholder='Unit price USD'><input id=cn placeholder='Quantity'><input id=cf placeholder='Freight USD'><input id=ct placeholder='Duty %'><button class=btn onclick=calc()>Calculate</button><p id=cr></p><p class=small>Reference estimate only; final invoice confirmed separately.</p></div></section>
+<section id=rfq class=tab><div class=card><h2>Request for Quotation</h2><form action='mailto:info@olandoor.com' method=post enctype='text/plain'><input name=name placeholder='Name' required><input name=email placeholder='Email' required><select name=product><option>Dock Lock</option><option>Hydraulic Dock Leveler</option><option>High-Speed Industrial Door</option></select><input name=qty placeholder='Quantity'><textarea name=msg placeholder='Destination, size, requirements'></textarea><button class=btn>Send RFQ</button></form><p>WhatsApp: +86 17737967068 · <a href='https://olandoor.en.alibaba.com/' target=_blank>Alibaba Store</a></p></div></section>
+<section id=videos class=tab><div class=card><h2>Product Videos</h2><div class=grid><div class=card><div class=prodimg>▶</div>Dock Lock in operation</div><div class=card><div class=prodimg>▶</div>Dock Leveler loading</div><div class=card><div class=prodimg>▶</div>High-Speed Door cycle</div></div><p class=small>Videos supplied by the factory will be published here.</p></div></section>
+<section id=cert class=tab><div class=card><h2>Certificates</h2><p>Certificates are provided by the factory on request. No unverified certificate numbers are displayed.</p></div></section>
+<section id=factory class=tab><div class=card><h2>Oland (Luoyang) Door Industry Co., Ltd.</h2><p>Sectional doors, roller shutters, high-speed doors, dock shelters and dock levelers. Custom sizes and opening methods available.</p><button class=btn onclick="ex('e1')">ⓘ Details</button><div id=e1 class=explain>60+ staff, 15,000+ m², response within 1 hour, on-time delivery 94.7% (Alibaba store data).</div></div></section>
+<section id=share class=tab><div class=card><h2>Share</h2><button class=btn onclick=share()>Copy Link</button> <a class=btn href='https://wa.me/?text=Oland%20Door%20AION%20Portal' target=_blank>WhatsApp</a> <a class=btn href='mailto:?subject=Oland%20Door'>Email</a></div></section>
+<footer class=card>AION GLOBAL B2B SUPPLY · AION Partner Factory</footer></main></div>
+<div class=chat><div id=chatbox class=chatbox><h3>AI Assistant</h3><p id=ans>Hello, ask me about products, MOQ or pricing.</p><input id=q placeholder='Your question'><button class=btn onclick=ask()>Send</button></div><button class='btn gold' onclick=chat()>AI Chat</button></div>
 <script>
-function pick(n){document.getElementById('rprod').value=n;document.getElementById('rfq').scrollIntoView({behavior:'smooth'})}
-function calc(){let p=+prod.value,q=+qty.value,f=+pct.value;res.textContent='Estimated total: $'+Math.round(p*q*(1+f/100)).toLocaleString()}
-function sendRFQ(e){e.preventDefault();location.href='mailto:info@olandoor.com?subject='+encodeURIComponent('RFQ: '+rprod.value)+'&body='+encodeURIComponent('Product: '+rprod.value+'\nQty/size: '+rqty.value+'\nDestination: '+rdest.value+'\nEmail: '+remail.value+'\n'+rmsg.value);return false}
-function toggleChat(){chat.style.display=chat.style.display=='block'?'none':'block'}
-function ask(){a.textContent='MOQ is 1 set. Please send size, quantity and destination in the RFQ form for a confirmed quotation.'}
+function tab(id,btn){document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(e=>e.classList.remove('on'));if(btn)btn.classList.add('on');window.scrollTo(0,0)}
+function ex(id){document.getElementById(id).classList.toggle('on')}
+function chat(){document.getElementById('chatbox').classList.toggle('on')}
+function ask(){let q=document.getElementById('q').value,a=document.getElementById('ans');a.textContent='Oland Door: Dock Lock $2,049–2,139, Hydraulic Dock Leveler $1,070–1,215, High-Speed Industrial Door $578–653, MOQ 1 set. For a firm quote, send an RFQ to info@olandoor.com.'}
+function calc(){let p=+document.getElementById('cp').value||0,n=+document.getElementById('cn').value||1,f=+document.getElementById('cf').value||0,t=+document.getElementById('ct').value||0;let sub=p*n,total=sub+f+sub*t/100;document.getElementById('cr').textContent='Estimate total: $'+total.toFixed(2)+' (reference estimate only; final invoice confirmed separately)'}
+function fx(){let v=+document.getElementById('fxv').value||0;document.getElementById('fxr').textContent='$'+v+' ≈ ¥'+(v*6.7083).toFixed(2)+' (reference rate)'}
+function share(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied: '+location.href)}
 </script></body></html>

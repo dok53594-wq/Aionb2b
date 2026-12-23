@@ -1,50 +1,62 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oland Door 卖家控制台 | AION</title><style>:root{--ivory:#f7f1e3;--paper:#fffdf7;--gold:#8a6d2f;--gold2:#c9a24b;--ink:#171410;--em:#0f766e;--em2:#064e3b}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ivory);color:var(--ink)}
-.layout{display:flex;min-height:100vh}aside{width:200px;flex:0 0 200px;background:linear-gradient(180deg,#171410,#241d12);color:#f7f1e3;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-aside a{display:block;color:#f7f1e3;text-decoration:none;padding:11px 10px;border-radius:12px;margin:4px 0}aside a:hover{background:#2f2718}
-.brand{font-weight:900;letter-spacing:.08em;color:var(--gold2);margin-bottom:6px}.sub{font-size:12px;opacity:.8;margin-bottom:18px}
-main{flex:1;padding:26px;max-width:1150px;min-width:0}
-.card{background:var(--paper);border:1px solid #e5d9bd;border-radius:20px;padding:24px;margin:16px 0;box-shadow:0 10px 28px rgba(23,20,16,.09)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.btn{display:inline-block;background:linear-gradient(180deg,#15917f,#0b5f58);color:#fff;padding:12px 18px;border:2px solid var(--gold2);border-radius:14px;text-decoration:none;font-weight:800;box-shadow:0 6px 14px rgba(6,78,59,.35),inset 0 1px 0 rgba(255,255,255,.5);cursor:pointer}
-.btn.gold{background:linear-gradient(180deg,#e8c96a,#b98a2e);color:#241a05}
-.badge{display:inline-block;background:#efe3c2;color:var(--gold);padding:4px 11px;border-radius:999px;font-size:13px;font-weight:800}
-.price{font-size:26px;font-weight:900;color:var(--gold)}
-input,select,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1px solid #d8c9a3;border-radius:10px;background:#fff}label{font-weight:700}
-.quick{position:sticky;top:0;z-index:20;display:flex;gap:10px;background:rgba(247,241,227,.95);padding:10px 0;overflow-x:auto}
-.quick a{flex:1;min-width:96px;text-align:center;background:linear-gradient(180deg,#128579,#064e3b);color:#fff;text-decoration:none;font-weight:800;padding:16px 6px;border:2px solid var(--gold2);border-radius:18px;box-shadow:0 8px 16px rgba(6,78,59,.35),inset 0 2px 0 rgba(255,255,255,.45);position:relative}
-.quick a.special{background:linear-gradient(180deg,#f0d27a,#b98a2e);color:#241a05}
-.num{position:absolute;top:6px;right:8px;background:#fff;color:#064e3b;border-radius:999px;padding:2px 9px;font-size:16px;font-weight:900}
-details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--gold)}
-.kpi{font-size:30px;font-weight:900;color:var(--em2)}
-.ai{position:fixed;right:18px;bottom:18px;z-index:30}
-#chat{display:none;position:fixed;right:18px;bottom:84px;width:min(360px,90vw);background:linear-gradient(180deg,#0b5f58,#064e3b);color:#fff;border:2px solid var(--gold2);border-radius:22px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:31}
-footer{padding:30px;text-align:center;color:#6b5d3f}
-@media(max-width:700px){aside{width:92px;flex-basis:92px;padding:16px 8px;font-size:13px}main{padding:16px}}
-</style></head>
-<body><div class="layout"><aside><div class="brand">AION</div><div class="sub">Oland Door · 洛阳</div>
-<a href="#dash">老板工作台</a><a href="#inquiry">买家询盘</a><a href="#orders">订单</a><a href="#advisor">老板参谋</a><a href="#setup">首次设置</a>
-<a href="oland-buyer.html">买家页面</a></aside>
-<main><nav class="quick">
-<a href="#dash">今日待办<span class="num">3</span></a><a href="#inquiry">买家询盘<span class="num">5</span></a>
-<a href="#orders">订单</a><a href="#pay">收款未收</a><a href="#advisor" class="special">老板参谋<span class="num">4</span></a></nav>
-<section id="dash" class="card"><span class="badge">DEMO 示例数字</span><h1>老板工作台</h1>
-<div class="grid"><div><p>累计确认销售额（示例）</p><p class="kpi">$186,000</p></div>
-<div><p>进行中询盘（示例）</p><p class="kpi">42</p></div><div><p>待批准（示例）</p><p class="kpi">3</p></div></div>
-<details><summary>ⓘ 说明</summary><p>以上为演示示例数字，不是真实业绩。正式开通后显示真实询盘、报价与订单。服务佣金 3%，订阅费在咨询时确认。</p></details></section>
-<section id="inquiry" class="card"><h2>买家询盘</h2><p>海外买家通过买家页面提交 RFQ 后在此汇总，AI 先整理产品、数量、尺寸与目的地，老板一键批准回复。</p>
-<details><summary>ⓘ 说明</summary><p>Dock Lock $2,049–2,139 · Hydraulic Dock Leveler $1,070–1,215 · High-Speed Door $578–653，MOQ 1 set（Alibaba 标价）。</p></details></section>
-<section id="orders" class="card"><h2>订单</h2><p>报价确认后生成订单，生产、包装、装车进度在此跟踪。</p></section>
-<section id="pay" class="card"><h2>收款 · 未收</h2><p>平台收款与未收金额在此查看。佣金 3% 按月结算。</p></section>
-<section id="advisor" class="card"><h2>老板参谋</h2>
-<p style="background:#064e3b;color:#fff;padding:14px;border-radius:14px;border:2px solid var(--gold2)"><b>最终判断由工厂主决定。</b></p>
-<p>原材料、关税、运费、汇率与同行动态中，只推送对本厂有影响的消息，并附原文链接与小提示。</p>
-<details><summary>ⓘ 说明</summary><p>实时采集与 AI 分析开通前为 DEMO 快照。</p></details></section>
-<section id="setup" class="card"><h2>首次设置（只需 4 项）</h2><ol><li>企业邮箱连接批准（不是密码）</li><li>工厂名义收款账户</li><li>价格规则</li><li>合作方邮箱地址</li></ol>
-<p>产品资料由 AI 从 Alibaba 国际站整理。</p></section>
-<footer>AION GLOBAL B2B SUPPLY · AION 合作工厂</footer></main></div>
-<div id="chat"><h3>AI 顾问</h3><p>可以问询盘、订单、收款与老板参谋。</p><input id="q" placeholder="请输入问题"><button class="btn gold" onclick="ask()">提问</button><p id="a"></p></div>
-<button class="btn gold ai" onclick="toggleChat()">✦ AI 顾问</button>
-<script>function toggleChat(){chat.style.display=chat.style.display=='block'?'none':'block'}
-function ask(){a.textContent='演示环境：正式开通后 AI 会读取控制台数据回答。'}</script></body></html>
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Oland Door Seller Console</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f1e3;color:#171410}
+a{color:#0f766e}.layout{display:flex;min-height:100vh}
+.side{width:190px;flex:0 0 190px;background:#171410;color:#f7f1e3;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.side h1{font-size:18px;color:#c9a24b;margin:0 0 4px}.side p{font-size:12px;opacity:.8}
+.nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border:1px solid #8a6d2f;border-radius:14px;background:linear-gradient(145deg,#14532d,#0f766e);color:#fff;cursor:pointer;box-shadow:inset 0 2px 3px #ffffff55,0 4px 10px #0006}
+.nav button.on{background:linear-gradient(145deg,#c9a24b,#8a6d2f);color:#171410;font-weight:700}
+main{flex:1;padding:18px;max-width:1180px;margin:auto;min-width:0}
+.quick{position:sticky;top:0;z-index:5;display:flex;gap:10px;padding:10px;background:#fffdf7ee;border:1px solid #c9a24b;border-radius:18px;overflow:auto}
+.quick button{position:relative;flex:1;min-width:104px;aspect-ratio:1.25;border:2px solid #c9a24b;border-radius:22px;background:linear-gradient(145deg,#16a34a,#065f46);color:#fff;font-weight:700;cursor:pointer;box-shadow:inset 0 3px 5px #fff8,0 6px 14px #0005}
+.quick button.gold{background:linear-gradient(145deg,#f6d365,#b8860b);color:#171410}
+.badge{position:absolute;top:6px;right:6px;background:#facc15;color:#171410;border:2px solid #fff;border-radius:999px;min-width:34px;height:34px;line-height:30px;font-size:18px;font-weight:900}
+.card{background:#fffdf7;border:1px solid #d8c690;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 8px 24px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.btn{border:2px solid #c9a24b;border-radius:14px;padding:11px 16px;background:linear-gradient(145deg,#16a34a,#065f46);color:#fff;font-weight:700;cursor:pointer;box-shadow:inset 0 2px 3px #fff7,0 4px 10px #0004}
+.btn.gold{background:linear-gradient(145deg,#f6d365,#b8860b);color:#171410}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9a24b;border-radius:12px;margin:6px 0;background:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e5d9b8;text-align:left}
+.tab{display:none}.tab.on{display:block}.explain{display:none;background:#f7f1e3;padding:12px;border-radius:12px}.explain.on{display:block}
+.kpi{font-size:30px;font-weight:900;color:#065f46}.small{font-size:13px;opacity:.85}
+.newshead{background:#065f46;color:#fff;border-radius:16px;padding:16px}.judge{background:#facc15;color:#171410;font-weight:900;padding:12px;border-radius:12px;margin:10px 0}
+.chat{position:fixed;right:18px;bottom:18px;z-index:20}.chatbox{display:none;width:min(380px,90vw);background:#fffdf7;border:2px solid #c9a24b;border-radius:22px;padding:16px;box-shadow:0 18px 50px #0006}
+.chatbox.on{display:block}.prodimg{height:150px;border-radius:16px;background:linear-gradient(145deg,#065f46,#c9a24b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:52px}
+@media(max-width:760px){.side{width:92px;flex-basis:92px;padding:10px 6px}.side h1{font-size:13px}.nav button{font-size:12px;padding:9px 6px}main{padding:10px}.quick button{min-width:86px}}
+</style></head><body><div class=layout>
+<aside class=side><h1>AION</h1><p>Oland Door<br>洛阳 · 河南</p><nav class=nav>
+<button class=on onclick="tab('dash',this)">工作台</button><button onclick="tab('inquiry',this)">买家询盘</button><button onclick="tab('quote',this)">报价</button><button onclick="tab('orders',this)">订单</button><button onclick="tab('pay',this)">收款未收</button><button onclick="tab('logi',this)">物流</button><button onclick="tab('cert',this)">认证</button><button onclick="tab('video',this)">视频</button><button onclick="tab('insight',this)">洞察</button><button onclick="tab('advisor',this)">老板参谋</button><button onclick="tab('tools',this)">计算工具</button><button onclick="tab('setup',this)">首次设置</button></nav>
+<select><option>中文</option><option>한국어</option><option>English</option></select></aside>
+<main><div class=quick>
+<button onclick="tab('dash')">今日待办<span class=badge>5</span></button><button onclick="tab('inquiry')">买家询盘<span class=badge>5</span></button><button onclick="tab('quote')">待批准<span class=badge>2</span></button><button onclick="tab('orders')">订单</button><button onclick="tab('pay')">收款未收</button><button class=gold onclick="tab('advisor')">老板参谋<span class=badge>7</span></button></div>
+
+<section id=dash class='tab on'><div class=card><h2>老板工作台</h2><p class=small>DEMO 示例数字 · 非真实业绩</p><div class=grid>
+<div class=card>累计确认销售额<div class=kpi>$531,000</div></div><div class=card>销售管道<div class=kpi>$256,760</div></div><div class=card>买家联系<div class=kpi>5,400</div></div><div class=card>询盘<div class=kpi>186</div></div></div>
+<button class=btn onclick="ex('e1')">ⓘ 说明</button><div id=e1 class=explain>工厂只负责生产、包装、装车，其余买家开发、询盘、报价、收款、物流由AION平台处理。佣金3%，订阅费咨询时确认。</div></div>
+<div class=card><h3>今日处理</h3><table><tr><th>事项</th><th>状态</th><th>操作</th></tr><tr><td>新买家询盘</td><td>待回复</td><td><button class=btn onclick="tab('inquiry')">处理</button></td></tr><tr><td>报价批准</td><td>待批准</td><td><button class=btn onclick="tab('quote')">批准</button></td></tr><tr><td>订单出货</td><td>准备中</td><td><button class=btn onclick="tab('orders')">查看</button></td></tr></table></div></section>
+
+<section id=inquiry class=tab><div class=card><h2>买家询盘</h2><table><tr><th>买家</th><th>产品</th><th>数量</th><th>状态</th></tr><tr><td>DEMO Buyer A</td><td>Dock Lock</td><td>2 sets</td><td>新询盘</td></tr><tr><td>DEMO Buyer B</td><td>Dock Leveler</td><td>1 set</td><td>已回复</td></tr></table></div></section>
+<section id=quote class=tab><div class=card><h2>报价</h2><div class=card><div class=prodimg>🚛</div><h3>Truck / Warehouse Dock Lock</h3><p>Vehicle Restraint System</p><p class=kpi>$2,049–2,139</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div><div class=card><div class=prodimg>🏭</div><h3>Hydraulic Dock Leveler</h3><p>Warehouse dock equipment</p><p class=kpi>$1,070–1,215</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div><div class=card><div class=prodimg>🚪</div><h3>High-Speed Industrial Door</h3><p>Industrial door system</p><p class=kpi>$578–653</p><p>MOQ: 1 set</p><button class=btn onclick="tab('quote')">Get Quote</button></div><p>佣金 3% · 订阅费咨询时确认</p></div></section>
+<section id=orders class=tab><div class=card><h2>订单</h2><table><tr><th>订单</th><th>产品</th><th>金额</th><th>状态</th></tr><tr><td>DEMO-001</td><td>High-Speed Door</td><td>$1,220</td><td>生产中</td></tr></table></div></section>
+<section id=pay class=tab><div class=card><h2>收款·未收</h2><div class=grid><div class=card>已收款<div class=kpi>$128,400</div></div><div class=card>未收款<div class=kpi>$18,600</div></div></div><p class=small>DEMO 示例数字</p></div></section>
+<section id=logi class=tab><div class=card><h2>物流</h2><p>选择合作物流 → 生成单据 → 预览 → 发送，四步完成。</p><button class=btn>生成装箱单</button> <button class=btn>生成发票</button></div></section>
+<section id=cert class=tab><div class=card><h2>认证</h2><p>认证文件由工厂提供后在此管理；未确认的认证编号不展示。</p><input type=file></div></section>
+<section id=video class=tab><div class=card><h2>视频</h2><p>上传工厂视频，AION制作英文配音与字幕并发布海外SNS。</p><input type=file accept=video/*><button class=btn>上传并制作</button></div></section>
+<section id=insight class=tab><div class=card><h2>销售洞察</h2><p>按产品、国家查看销售表现（DEMO）。</p><table><tr><th>产品</th><th>询盘</th></tr><tr><td>Dock Lock</td><td>72</td></tr><tr><td>Dock Leveler</td><td>58</td></tr><tr><td>High-Speed Door</td><td>56</td></tr></table></div></section>
+
+<section id=advisor class=tab><div class=newshead><h2>老板参谋 · 特别简报</h2><div class=judge>最终判断由工厂主决定</div><p>DEMO快照 · 实时收集连接后自动更新并在此提醒</p></div><div class=card><h3>原材料价格</h3><p>铜·塑料·PCB等成本变化需关注</p><p>小提示：上涨品类可考虑提前备货</p><a href='https://www.stats.gov.cn/' target=_blank>查看原版来源</a></div><div class=card><h3>国内政策·动态</h3><p>汇率与出口政策影响报价</p><p>小提示：每日核对汇率差</p><a href='https://www.safe.gov.cn/' target=_blank>查看原版来源</a></div><div class=card><h3>全球动态·关税认证</h3><p>买家国家关税与认证变化</p><p>小提示：报价注明有效期</p><a href='https://www.wto.org/' target=_blank>查看原版来源</a></div><div class=card><h3>运费·汇率</h3><p>海运运价波动影响DDP</p><p>小提示：大单先锁运价</p><a href='https://www.drewry.co.uk/' target=_blank>查看原版来源</a></div><div class=card><h3>竞争对手动态</h3><p>同行价格与新品动向</p><p>小提示：用交期与服务对比</p><a href='https://olandoor.en.alibaba.com/' target=_blank>查看原版来源</a></div><div class=card><h3>买家发注·展会补贴</h3><p>仓储自动化需求与展会补贴</p><p>小提示：提前准备参展资料</p><a href='https://www.mofcom.gov.cn/' target=_blank>查看原版来源</a></div><div class=card><h3>工厂检查·安全规定</h3><p>安全生产与环保检查趋严</p><p>小提示：提前自查整改</p><a href='https://www.mem.gov.cn/' target=_blank>查看原版来源</a></div></section>
+
+<section id=tools class=tab><div class=card><h2>计算工具</h2><h3>报价/DDP估算</h3><input id=cp placeholder='单价 USD'><input id=cn placeholder='数量'><input id=cf placeholder='运费 USD'><input id=ct placeholder='关税 %'><button class=btn onclick=calc()>计算</button><p id=cr></p>
+<h3>汇率计算</h3><input id=fxv placeholder='USD'><button class=btn onclick=fx()>换算</button><p id=fxr></p></div></section>
+
+<section id=setup class=tab><div class=card><h2>首次设置（只需4项）</h2><ol><li>企业邮箱连接批准</li><li>收款账户（工厂名义）</li><li>价格规则</li><li>合作方邮箱地址</li></ol><p>产品资料由AION从Alibaba国际站收集。</p></div></section>
+<footer class=card>AION GLOBAL B2B SUPPLY · AION Partner Factory</footer></main></div>
+<div class=chat><div id=chatbox class=chatbox><h3>AI顾问</h3><p id=ans>您好，我是工厂主助理。</p><input id=q placeholder='输入问题'><button class=btn onclick=ask()>发送</button></div><button class='btn gold' onclick=chat()>AI顾问</button></div>
+<script>
+function tab(id,btn){document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(e=>e.classList.remove('on'));if(btn)btn.classList.add('on');window.scrollTo(0,0)}
+function ex(id){document.getElementById(id).classList.toggle('on')}
+function chat(){document.getElementById('chatbox').classList.toggle('on')}
+function ask(){let q=document.getElementById('q').value,a=document.getElementById('ans');a.textContent='Oland Door: Dock Lock $2,049–2,139, Hydraulic Dock Leveler $1,070–1,215, High-Speed Industrial Door $578–653, MOQ 1 set. For a firm quote, send an RFQ to info@olandoor.com.'}
+function calc(){let p=+document.getElementById('cp').value||0,n=+document.getElementById('cn').value||1,f=+document.getElementById('cf').value||0,t=+document.getElementById('ct').value||0;let sub=p*n,total=sub+f+sub*t/100;document.getElementById('cr').textContent='Estimate total: $'+total.toFixed(2)+' (reference estimate only; final invoice confirmed separately)'}
+function fx(){let v=+document.getElementById('fxv').value||0;document.getElementById('fxr').textContent='$'+v+' ≈ ¥'+(v*6.7083).toFixed(2)+' (reference rate)'}
+function share(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied: '+location.href)}
+</script></body></html>

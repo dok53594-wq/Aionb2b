@@ -1182,6 +1182,29 @@ nav button.on{color:#FFF3D0;border-color:rgba(231,193,92,.75);
   box-shadow:inset 0 3px 8px rgba(120,90,20,.12),0 0 0 3px rgba(231,193,92,.35)}
 .assist-voice-hint{padding-bottom:13px}
 @media(prefers-reduced-motion:reduce){.assist-fab{animation:none}}
+
+/* ===== 슬림 퀵바 (2026-12-23): 높이 축소·카드 간격 확대·아이콘/배지 아담하게 (색·배지 숫자·동작 유지) ===== */
+.quick-inner{max-width:640px}
+.quick-grid{gap:14px}
+.qbtn{aspect-ratio:auto;height:60px;border-radius:14px;padding:6px 4px;gap:3px;
+  box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1.5px rgba(255,238,175,.8),inset 0 1.5px 1.5px rgba(255,255,255,.6),
+    inset 0 -8px 12px rgba(0,0,0,.34),0 6px 12px -6px rgba(4,47,36,.6),0 2px 5px -2px rgba(4,47,36,.45)}
+.qbtn::before{top:6%;height:44%}
+.qbtn svg{width:20px;height:20px}
+.qbtn .ql{font-size:11.5px;line-height:1.1}
+.qbtn .qbadge{top:3px;right:3px;min-width:20px;height:20px;padding:0 5px;font-size:11.5px;border-width:1.5px}
+#quickbar{padding-top:10px;padding-bottom:9px}
+@media(min-width:640px){#quickbar{padding-top:12px;padding-bottom:11px}}
+@media(min-width:1024px){.quick-grid{gap:16px}}
+@media(max-width:1023px){.quick-grid{gap:12px}.qbtn{height:56px}}
+@media(max-width:767px){
+  #quickbar{padding:8px 8px 9px}
+  .quick-grid{gap:9px}
+  .qbtn{height:52px;border-radius:11px;padding:4px 2px}
+  .qbtn svg{width:16px;height:16px}
+  .qbtn .ql{font-size:8.5px}
+  .qbtn .qbadge{top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:9.5px;border-width:1.2px}
+}
 </style>
 </head>
 <body translate="no" class="notranslate">

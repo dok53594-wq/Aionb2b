@@ -74,7 +74,8 @@ details.demo .v{font-size:24px}
 /* radar */
 .frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
 .frame iframe{display:block;width:100%;height:760px;border:0}
-@media (max-width:640px){.frame iframe{height:560px}}
+.store-frame iframe{height:920px}
+@media (max-width:640px){.frame iframe{height:560px}.store-frame iframe{height:680px}}
 .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 .link{color:var(--emerald);font-weight:700;font-size:14px}
 /* forms */
@@ -151,15 +152,7 @@ footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:v
       <span class="tag">DEMO</span>
       <h2>내 독립몰</h2>
       <p class="sub">선택한 제품으로 만든 영문 독립몰입니다. 예시는 PocketHaul이며, JSON-LD · llms.txt · sitemap을 기본 탑재합니다.</p>
-      <div class="mock">
-        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">pockethaul.vercel.app</span></div>
-        <div class="mock-body">
-          <div class="store">PocketHaul<span>English Store · GEO ready</span></div>
-          <p>Multi-Function Vegetable Chopper — 예시 상품</p>
-          <span class="price-chip">$69.99 · DDP shipping · Link in bio</span>
-        </div>
-      </div>
-      <div class="row"><a class="link" href="https://pockethaul.vercel.app/" target="_blank" rel="noopener">예시 독립몰 PocketHaul 열기 →</a></div>
+      <div class="frame store-frame"><iframe src="https://pockethaul.vercel.app/" title="PocketHaul" loading="lazy"></iframe></div>
     </section>
 
     <section class="panel" id="p-radar">

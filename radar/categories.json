@@ -1,0 +1,520 @@
+{
+ "note": "AION Product Radar 통합 v1 — 12개 상위 카테고리·50:50 버킷 정의 (core/constants.py CATEGORY_GROUPS·FEED_BUCKETS 추출)",
+ "groups": [
+  {
+   "id": "collectible_display",
+   "label": "레고·건담 전시",
+   "label_zh": "收藏展示",
+   "label_en": "Collectible Display"
+  },
+  {
+   "id": "rc_diecast",
+   "label": "RC·합금 모형",
+   "label_zh": "RC合金模型",
+   "label_en": "RC & Diecast"
+  },
+  {
+   "id": "desk_gadgets",
+   "label": "데스크 가젯·닉시관",
+   "label_zh": "桌面极客",
+   "label_en": "Desk Gadgets"
+  },
+  {
+   "id": "kinetic_art",
+   "label": "자기부상·키네틱 아트",
+   "label_zh": "磁悬浮艺术",
+   "label_en": "Kinetic Art"
+  },
+  {
+   "id": "edc_tools",
+   "label": "티타늄 EDC·공구",
+   "label_zh": "钛合金EDC工具",
+   "label_en": "Titanium EDC & Tools"
+  },
+  {
+   "id": "retro_gaming_audio",
+   "label": "레트로 게이밍·오디오",
+   "label_zh": "复古游戏音频",
+   "label_en": "Retro Gaming & Audio"
+  },
+  {
+   "id": "camping_offroad",
+   "label": "캠핑·오프로드 LED",
+   "label_zh": "露营越野灯",
+   "label_en": "Camping & Off-road LED"
+  },
+  {
+   "id": "miniature_diorama",
+   "label": "미니어처·디오라마",
+   "label_zh": "微缩场景",
+   "label_en": "Miniature Diorama"
+  },
+  {
+   "id": "kitchen_storage",
+   "label": "주방·수납",
+   "label_zh": "厨房收纳",
+   "label_en": "Kitchen & Storage"
+  },
+  {
+   "id": "home_bath_cleaning",
+   "label": "생활·욕실·청소",
+   "label_zh": "生活浴室清洁",
+   "label_en": "Home & Cleaning"
+  },
+  {
+   "id": "car_accessories",
+   "label": "차량 용품",
+   "label_zh": "车载用品",
+   "label_en": "Car Accessories"
+  },
+  {
+   "id": "pet_supplies",
+   "label": "반려동물",
+   "label_zh": "宠物用品",
+   "label_en": "Pet Supplies"
+  }
+ ],
+ "other": {
+  "id": "other",
+  "label": "기타",
+  "label_zh": "其他",
+  "label_en": "Other"
+ },
+ "feed_buckets": [
+  {
+   "id": "popular",
+   "label": "인기 50%",
+   "label_zh": "热销 50%",
+   "label_en": "Popular 50%",
+   "badge": "🔥 인기"
+  },
+  {
+   "id": "new",
+   "label": "신상품 50%",
+   "label_zh": "新品 50%",
+   "label_en": "New 50%",
+   "badge": "🆕 신상품"
+  }
+ ],
+ "category_to_group": {
+  "레고/건담 벽걸이·아크릴 케이스": "collectible_display",
+  "1:64 RC·정밀 합금 모형": "rc_diecast",
+  "닉시관·기계식 데스크 가젯": "desk_gadgets",
+  "자기부상·키네틱 아트": "kinetic_art",
+  "티타늄 EDC": "edc_tools",
+  "정밀 공구·자전거 가젯": "edc_tools",
+  "레트로 아케이드·픽셀아트": "retro_gaming_audio",
+  "레트로 카메라·오디오": "retro_gaming_audio",
+  "감성 캠핑·오프로드 LED": "camping_offroad",
+  "미니어처 디오라마": "miniature_diorama",
+  "주방 수납·조리": "kitchen_storage",
+  "생활·욕실·청소": "home_bath_cleaning",
+  "차량 용품": "car_accessories",
+  "반려동물 스마트 용품": "pet_supplies",
+  "반려동물 용품": "pet_supplies"
+ },
+ "keywords": [
+  {
+   "keyword": "积木 展示框",
+   "category": "레고/건담 벽걸이·아크릴 케이스",
+   "preset": "niche",
+   "category_group": "collectible_display"
+  },
+  {
+   "keyword": "手办 展示盒 灯光",
+   "category": "레고/건담 벽걸이·아크릴 케이스",
+   "preset": "niche",
+   "category_group": "collectible_display"
+  },
+  {
+   "keyword": "亚克力 展示架",
+   "category": "레고/건담 벽걸이·아크릴 케이스",
+   "preset": "niche",
+   "category_group": "collectible_display"
+  },
+  {
+   "keyword": "积木 展示框 壁挂",
+   "category": "레고/건담 벽걸이·아크릴 케이스",
+   "preset": "niche",
+   "category_group": "collectible_display"
+  },
+  {
+   "keyword": "亚克力 展示盒 防尘",
+   "category": "레고/건담 벽걸이·아크릴 케이스",
+   "preset": "niche",
+   "category_group": "collectible_display"
+  },
+  {
+   "keyword": "高达 模型 展示柜",
+   "category": "레고/건담 벽걸이·아크릴 케이스",
+   "preset": "niche",
+   "category_group": "collectible_display"
+  },
+  {
+   "keyword": "乐高 画框 壁挂",
+   "category": "레고/건담 벽걸이·아크릴 케이스",
+   "preset": "niche",
+   "category_group": "collectible_display"
+  },
+  {
+   "keyword": "1:64 遥控 卡车",
+   "category": "1:64 RC·정밀 합금 모형",
+   "preset": "niche",
+   "category_group": "rc_diecast"
+  },
+  {
+   "keyword": "1:64 合金 车模",
+   "category": "1:64 RC·정밀 합금 모형",
+   "preset": "niche",
+   "category_group": "rc_diecast"
+  },
+  {
+   "keyword": "合金 遥控 挖掘机",
+   "category": "1:64 RC·정밀 합금 모형",
+   "preset": "niche",
+   "category_group": "rc_diecast"
+  },
+  {
+   "keyword": "遥控 漂移 车 模型",
+   "category": "1:64 RC·정밀 합금 모형",
+   "preset": "niche",
+   "category_group": "rc_diecast"
+  },
+  {
+   "keyword": "1:43 合金 车模",
+   "category": "1:64 RC·정밀 합금 모형",
+   "preset": "niche",
+   "category_group": "rc_diecast"
+  },
+  {
+   "keyword": "合金 工程车 模型",
+   "category": "1:64 RC·정밀 합금 모형",
+   "preset": "niche",
+   "category_group": "rc_diecast"
+  },
+  {
+   "keyword": "合金 消防车 模型",
+   "category": "1:64 RC·정밀 합금 모형",
+   "preset": "niche",
+   "category_group": "rc_diecast"
+  },
+  {
+   "keyword": "桌面 极客 摆件",
+   "category": "닉시관·기계식 데스크 가젯",
+   "preset": "niche",
+   "category_group": "desk_gadgets"
+  },
+  {
+   "keyword": "辉光管 时钟",
+   "category": "닉시관·기계식 데스크 가젯",
+   "preset": "niche",
+   "category_group": "desk_gadgets"
+  },
+  {
+   "keyword": "洞洞板 桌面 收纳",
+   "category": "닉시관·기계식 데스크 가젯",
+   "preset": "niche",
+   "category_group": "desk_gadgets"
+  },
+  {
+   "keyword": "磁悬浮 桌面 摆件",
+   "category": "닉시관·기계식 데스크 가젯",
+   "preset": "niche",
+   "category_group": "desk_gadgets"
+  },
+  {
+   "keyword": "机械 键盘 客制化 键帽",
+   "category": "닉시관·기계식 데스크 가젯",
+   "preset": "niche",
+   "category_group": "desk_gadgets"
+  },
+  {
+   "keyword": "创意 桌面 时钟 机械",
+   "category": "닉시관·기계식 데스크 가젯",
+   "preset": "niche",
+   "category_group": "desk_gadgets"
+  },
+  {
+   "keyword": "像素 时钟 桌面",
+   "category": "닉시관·기계식 데스크 가젯",
+   "preset": "niche",
+   "category_group": "desk_gadgets"
+  },
+  {
+   "keyword": "男士 EDC 钛合金",
+   "category": "티타늄 EDC",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "钛合金 钥匙扣",
+   "category": "티타늄 EDC",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "EDC 多功能 工具 钳",
+   "category": "티타늄 EDC",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "钛合金 开箱刀",
+   "category": "티타늄 EDC",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "钛合金 手电筒 EDC",
+   "category": "티타늄 EDC",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "复古 街机 游戏机",
+   "category": "레트로 아케이드·픽셀아트",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "迷你 街机 摇杆",
+   "category": "레트로 아케이드·픽셀아트",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "掌上 游戏机 复古",
+   "category": "레트로 아케이드·픽셀아트",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "像素 灯 拼豆",
+   "category": "레트로 아케이드·픽셀아트",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "越野 车顶 射灯",
+   "category": "감성 캠핑·오프로드 LED",
+   "preset": "niche",
+   "category_group": "camping_offroad"
+  },
+  {
+   "keyword": "汽车 内饰 改装 氛围灯",
+   "category": "감성 캠핑·오프로드 LED",
+   "preset": "niche",
+   "category_group": "camping_offroad"
+  },
+  {
+   "keyword": "露营 天幕 灯",
+   "category": "감성 캠핑·오프로드 LED",
+   "preset": "niche",
+   "category_group": "camping_offroad"
+  },
+  {
+   "keyword": "户外 便携 气泵",
+   "category": "감성 캠핑·오프로드 LED",
+   "preset": "niche",
+   "category_group": "camping_offroad"
+  },
+  {
+   "keyword": "露营 折叠 桌",
+   "category": "감성 캠핑·오프로드 LED",
+   "preset": "niche",
+   "category_group": "camping_offroad"
+  },
+  {
+   "keyword": "露营 氛围 灯 串灯",
+   "category": "감성 캠핑·오프로드 LED",
+   "preset": "niche",
+   "category_group": "camping_offroad"
+  },
+  {
+   "keyword": "车顶 帐篷 星空 灯",
+   "category": "감성 캠핑·오프로드 LED",
+   "preset": "niche",
+   "category_group": "camping_offroad"
+  },
+  {
+   "keyword": "磁悬浮 月球灯",
+   "category": "자기부상·키네틱 아트",
+   "preset": "niche",
+   "category_group": "kinetic_art"
+  },
+  {
+   "keyword": "磁悬浮 地球仪",
+   "category": "자기부상·키네틱 아트",
+   "preset": "niche",
+   "category_group": "kinetic_art"
+  },
+  {
+   "keyword": "摇臂 摆件 桌面",
+   "category": "자기부상·키네틱 아트",
+   "preset": "niche",
+   "category_group": "kinetic_art"
+  },
+  {
+   "keyword": "流体 沙漏 摆件",
+   "category": "자기부상·키네틱 아트",
+   "preset": "niche",
+   "category_group": "kinetic_art"
+  },
+  {
+   "keyword": "微缩 场景 模型",
+   "category": "미니어처 디오라마",
+   "preset": "niche",
+   "category_group": "miniature_diorama"
+  },
+  {
+   "keyword": "书立 微缩 场景 灯",
+   "category": "미니어처 디오라마",
+   "preset": "niche",
+   "category_group": "miniature_diorama"
+  },
+  {
+   "keyword": "迷你 小屋 模型 手工",
+   "category": "미니어처 디오라마",
+   "preset": "niche",
+   "category_group": "miniature_diorama"
+  },
+  {
+   "keyword": "树脂 微缩 摆件",
+   "category": "미니어처 디오라마",
+   "preset": "niche",
+   "category_group": "miniature_diorama"
+  },
+  {
+   "keyword": "复古 数码 相机",
+   "category": "레트로 카메라·오디오",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "胶片 相机 复古",
+   "category": "레트로 카메라·오디오",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "复古 收音机 蓝牙",
+   "category": "레트로 카메라·오디오",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "拍立得 相框 复古",
+   "category": "레트로 카메라·오디오",
+   "preset": "niche",
+   "category_group": "retro_gaming_audio"
+  },
+  {
+   "keyword": "精密 螺丝刀 套装",
+   "category": "정밀 공구·자전거 가젯",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "自行车 前灯 支架",
+   "category": "정밀 공구·자전거 가젯",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "迷你 电钻 套装",
+   "category": "정밀 공구·자전거 가젯",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "自行车 码表 支架",
+   "category": "정밀 공구·자전거 가젯",
+   "preset": "niche",
+   "category_group": "edc_tools"
+  },
+  {
+   "keyword": "宠物 智能 饮水机",
+   "category": "반려동물 스마트 용품",
+   "preset": "niche",
+   "category_group": "pet_supplies"
+  },
+  {
+   "keyword": "宠物 自动 喂食器",
+   "category": "반려동물 스마트 용품",
+   "preset": "niche",
+   "category_group": "pet_supplies"
+  },
+  {
+   "keyword": "厨房 收纳 置物架",
+   "category": "주방 수납·조리",
+   "preset": "general",
+   "category_group": "kitchen_storage"
+  },
+  {
+   "keyword": "厨房 沥水 碗架",
+   "category": "주방 수납·조리",
+   "preset": "general",
+   "category_group": "kitchen_storage"
+  },
+  {
+   "keyword": "硅胶 厨具 套装",
+   "category": "주방 수납·조리",
+   "preset": "general",
+   "category_group": "kitchen_storage"
+  },
+  {
+   "keyword": "免打孔 浴室 置物架",
+   "category": "생활·욕실·청소",
+   "preset": "general",
+   "category_group": "home_bath_cleaning"
+  },
+  {
+   "keyword": "衣物 收纳 箱",
+   "category": "생활·욕실·청소",
+   "preset": "general",
+   "category_group": "home_bath_cleaning"
+  },
+  {
+   "keyword": "静电 除尘 拖把",
+   "category": "생활·욕실·청소",
+   "preset": "general",
+   "category_group": "home_bath_cleaning"
+  },
+  {
+   "keyword": "车载 手机 支架",
+   "category": "차량 용품",
+   "preset": "general",
+   "category_group": "car_accessories"
+  },
+  {
+   "keyword": "车载 吸尘器",
+   "category": "차량 용품",
+   "preset": "general",
+   "category_group": "car_accessories"
+  },
+  {
+   "keyword": "后备箱 收纳 盒",
+   "category": "차량 용품",
+   "preset": "general",
+   "category_group": "car_accessories"
+  },
+  {
+   "keyword": "宠物 梳子 去浮毛",
+   "category": "반려동물 용품",
+   "preset": "general",
+   "category_group": "pet_supplies"
+  },
+  {
+   "keyword": "猫砂盆",
+   "category": "반려동물 용품",
+   "preset": "general",
+   "category_group": "pet_supplies"
+  },
+  {
+   "keyword": "宠物 玩具 耐咬",
+   "category": "반려동물 용품",
+   "preset": "general",
+   "category_group": "pet_supplies"
+  }
+ ]
+}

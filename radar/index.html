@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e3">
+  <title>AION Product Radar — 통합 v1 (24/7 · 50:50 · 초고속)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <div class="kicker">AION PRODUCT RADAR · UNIFIED v1</div>
+        <h1>오늘의 소싱 후보</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill live" title="24시간 연속 수집">● 24/7 LIVE</span>
+      <div class="lang-tabs" role="tablist" aria-label="언어 / 语言 / Language">
+        <button type="button" class="tab active" data-lang="ko">한국어</button>
+        <button type="button" class="tab" data-lang="zh">中文</button>
+        <button type="button" class="tab" data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel filters" aria-label="필터">
+      <div class="filter-row">
+        <label class="field grow">
+          <span data-i18n="category">카테고리</span>
+          <select id="categoryGroup" aria-label="카테고리 드롭다운">
+            <option value="">전체 카테고리</option>
+          </select>
+        </label>
+        <label class="field grow">
+          <span data-i18n="search">상품 검색</span>
+          <input id="searchInput" type="search" placeholder="상품명·키워드 검색" autocomplete="off">
+        </label>
+        <label class="field">
+          <span data-i18n="source">출처</span>
+          <select id="sourceSelect">
+            <option value="">전체 출처</option>
+            <option value="taobao">타오바오</option>
+            <option value="1688">1688</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="sort">정렬</span>
+          <select id="sortSelect">
+            <option value="rank">추천순 (GO 우선)</option>
+            <option value="score">판매 적합 점수순</option>
+            <option value="margin">순마진순</option>
+            <option value="newest">최신 업데이트순</option>
+            <option value="sales">판매량순</option>
+          </select>
+        </label>
+      </div>
+      <div class="filter-row chips-row">
+        <div class="seg" role="tablist" aria-label="수집 버킷 50:50 필터">
+          <button type="button" class="seg-btn active" data-bucket="">전체</button>
+          <button type="button" class="seg-btn" data-bucket="popular">🔥 인기 50%</button>
+          <button type="button" class="seg-btn" data-bucket="new">🆕 신상품 50%</button>
+        </div>
+        <div class="seg" role="tablist" aria-label="판정 필터">
+          <button type="button" class="seg-btn active" data-verdict="">전체 판정</button>
+          <button type="button" class="seg-btn" data-verdict="GO">GO 추천</button>
+          <button type="button" class="seg-btn" data-verdict="HOLD">HOLD 보류</button>
+          <button type="button" class="seg-btn" data-verdict="PASS">PASS 패스</button>
+        </div>
+      </div>
+      <div class="summary-bar">
+        <span id="summary">불러오는 중…</span>
+        <span class="muted">순마진 최소 $30 + 해외 시세 근거 필수 · 판매 적합 100점 · 인기 50% / 신상품 50%</span>
+      </div>
+    </section>
+
+    <section id="launchPanel" class="panel launch-panel" hidden></section>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <nav id="pagination" class="pagination" aria-label="페이지"></nav>
+  </main>
+
+  <footer class="footer">
+    <span>AION Product Radar unified v1 · 정적 경량 UI + JSON API</span>
+    <span>수집 출처: 타오바오·1688 (샤오홍슈 제외) · LINK IN BIO 원칙</span>
+  </footer>
+
+  <template id="cardTpl">
+    <article class="card">
+      <div class="thumb-wrap">
+        <img class="thumb" alt="" loading="lazy">
+        <div class="badges"></div>
+      </div>
+      <div class="card-body">
+        <div class="meta-line"></div>
+        <h3 class="title"></h3>
+        <p class="title-zh"></p>
+        <div class="metrics"></div>
+        <ul class="reasons"></ul>
+        <div class="actions"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

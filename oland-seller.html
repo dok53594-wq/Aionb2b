@@ -93,7 +93,14 @@ nav .cnt{position:absolute;top:4px;right:4px;background:var(--amber);color:#0F17
 .mail-status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .mail-approve{border:1.5px solid var(--emerald);background:var(--emerald-bg);border-radius:12px;padding:14px;margin-top:12px}
 .mail-approve h3{margin:0 0 6px;font-size:15px}
-section[id],.card[id],.sns-panel[id]{scroll-margin-top:12px}
+/* 상단 고정 핵심 바(한 줄) 높이만큼 앵커 스크롤 여백을 둔다 */
+section[id],.card[id],.sns-panel[id],.qanchor{scroll-margin-top:128px}
+@media(max-width:767px){section[id],.card[id],.sns-panel[id],.qanchor{scroll-margin-top:78px}}
+/* 핵심 버튼으로 도착한 섹션을 금색으로 잠깐 밝혀 어디로 왔는지 바로 보이게 한다 */
+.qanchor:focus{outline:none}
+.qflash{animation:qflash 1.6s ease-out}
+@keyframes qflash{0%{box-shadow:0 0 0 3px #E9C766,0 0 0 7px rgba(233,199,102,.45)}100%{box-shadow:0 0 0 0 rgba(233,199,102,0)}}
+@media(prefers-reduced-motion:reduce){.qflash{animation:none;box-shadow:0 0 0 3px #E9C766}}
 label.f input[readonly]{background:var(--chip);color:var(--mut);cursor:not-allowed}
 .pay-link-panel{border:1.5px solid var(--emerald);background:var(--emerald-bg);border-radius:12px;padding:14px;width:100%}
 .pay-link-panel label.f{margin-bottom:8px}
@@ -106,6 +113,89 @@ label.f input[readonly]{background:var(--chip);color:var(--mut);cursor:not-allow
 main{flex:1;min-width:0;padding:14px 12px 56px;background:var(--bg);color:var(--ink)}
 .wrap{max-width:1080px;margin:0 auto}
 @media(min-width:640px){main{padding:24px 28px 72px}}
+/* ---------- 상단 고정 핵심 바: 정사각형 아이콘 버튼 한 줄, 핵심 6개만 ----------
+   오늘 처리 · 바이어 문의 · 승인 대기 · 주문 · 결제/미수금 · AI 호출.
+   녹색(에메랄드) 유광 전체 + 금색 테두리 + 금색 라인 아이콘.
+   老板参谋 버튼 하나만 금색 유광으로 특별 메뉴처럼 구분한다. 스크롤해도 상단에 붙어 있는다. */
+#quickbar{position:sticky;top:0;z-index:30;margin:-14px -12px 14px;padding:9px 10px 10px;
+  background:linear-gradient(180deg,#FDFBF6 0%,#FAF7F0 78%,rgba(250,247,240,.94) 100%);
+  border-bottom:1px solid #E3D5B8;box-shadow:0 10px 22px -14px rgba(87,64,10,.45)}
+@media(min-width:640px){#quickbar{margin:-24px -28px 18px;padding:12px 28px 13px}}
+.quick-inner{max-width:612px;margin:0 auto}
+.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+@media(min-width:640px){.quick-grid{gap:8px}}
+.qbtn{position:relative;overflow:hidden;aspect-ratio:1/1;width:100%;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:1.5px solid #C9A227;border-radius:22%;padding:2px 1px;color:#F7E7BC;
+  background:linear-gradient(165deg,#12836B 0%,#0B5F4C 42%,#064E3B 68%,#04382B 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,232,168,.38),inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -12px 18px rgba(0,0,0,.32),0 5px 11px -4px rgba(4,47,36,.55);
+  transition:filter .15s ease,transform .15s ease,box-shadow .15s ease}
+/* 유광: 버튼 위쪽 절반에 빛이 비치는 층 */
+.qbtn::before{content:"";position:absolute;left:3%;right:3%;top:2%;height:52%;border-radius:20% 20% 46% 46%/26% 26% 60% 60%;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 62%,rgba(255,255,255,0));
+  pointer-events:none}
+.qbtn:hover{filter:brightness(1.14);transform:translateY(-1px)}
+.qbtn:active{transform:translateY(0) scale(.96);filter:brightness(1.05)}
+.qbtn:focus-visible{outline:2px solid #B8860B;outline-offset:2px}
+.qbtn svg{position:relative;z-index:1;width:clamp(19px,3.6vw,30px);height:clamp(19px,3.6vw,30px);flex-shrink:0;
+  color:#F5D67B;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.qbtn .ql{position:relative;z-index:1;max-width:100%;overflow:hidden;white-space:nowrap;
+  font-size:clamp(9px,1.8vw,12.5px);font-weight:850;letter-spacing:-.03em;line-height:1.15;color:#FDEFC8;
+  text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.qbtn.on{filter:brightness(1.24) saturate(1.12);
+  box-shadow:inset 0 0 0 1px rgba(255,240,190,.65),inset 0 1px 0 rgba(255,255,255,.6),
+    inset 0 -12px 18px rgba(0,0,0,.3),0 0 0 2px #E9C766,0 6px 16px -4px rgba(4,47,36,.65)}
+.qbtn .qbadge{position:absolute;z-index:2;top:2px;right:2px;min-width:16px;padding:0 4px;border-radius:999px;
+  background:linear-gradient(180deg,#FFE08A,#F5B921);color:#3D2A00;border:1px solid rgba(122,84,0,.55);
+  font-size:9.5px;font-weight:900;line-height:15px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+/* 老板参谋만 금색 유광 — 특별한 메뉴로 한눈에 구분 */
+.qbtn.qai{color:#4A2E00;border-color:#A87408;
+  background:linear-gradient(165deg,#FFF3C4 0%,#FFE08A 34%,#F5B921 64%,#C47F02 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -12px 18px rgba(146,90,0,.38),0 5px 13px -4px rgba(180,120,0,.65)}
+.qbtn.qai::before{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 62%,rgba(255,255,255,0))}
+.qbtn.qai svg{color:#6B4300;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55))}
+.qbtn.qai .ql{color:#4A2E00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+@media(max-width:767px){
+  #quickbar{padding:7px 8px 8px}
+  .quick-grid{gap:4px}
+  .qbtn{gap:1px;border-width:1.2px}
+  .qbtn svg{width:18px;height:18px}
+  .qbtn .ql{font-size:8.5px}
+  .qbtn .qbadge{top:1px;right:1px;min-width:13px;padding:0 3px;font-size:8.5px;line-height:12px}
+}
+@media(prefers-reduced-motion:reduce){.qbtn{transition:none}.qbtn:hover,.qbtn:active{transform:none}}
+/* 계산기 패널: 상단 바 아래로 펼쳐지는 작은 계산창 */
+.qpanel{margin-top:10px;background:var(--card);border:1px solid var(--line);border-top:2px solid #C9A227;
+  border-radius:14px;padding:12px 14px 13px;box-shadow:0 14px 28px -16px rgba(41,37,36,.4);
+  max-height:52vh;max-height:52dvh;overflow-y:auto;overscroll-behavior:contain}
+.qpanel-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.qpanel-head h2{font-size:14.5px;font-weight:900;margin:0;letter-spacing:-.01em;flex:1;min-width:0}
+.qpanel-close{flex-shrink:0;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:var(--chip);color:var(--ink);font-size:14px;font-weight:900}
+.qpanel .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.qpanel label.f{margin-bottom:0}
+.qpanel label.f input{font-size:16px}
+.qout{margin-top:11px;background:var(--emerald-bg);border:1px solid rgba(15,118,110,.35);border-radius:11px;
+  padding:10px 12px;font-size:13.5px;line-height:1.7}
+.qout b{color:var(--emerald);font-variant-numeric:tabular-nums}
+.qout .qbig{display:block;font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--emerald);
+  font-variant-numeric:tabular-nums;line-height:1.3;overflow-wrap:anywhere}
+.qpanel .qnote{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:var(--mut)}
+.qpanel .qgo{margin-top:10px}
+/* 일반 계산기 키패드 */
+.qdisplay{background:linear-gradient(165deg,#0B5F4C,#04382B);border:1.5px solid #C9A227;border-radius:12px;
+  color:#FDEFC8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:800;
+  text-align:right;padding:12px 14px;min-height:54px;overflow-x:auto;white-space:nowrap;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.45)}
+.qkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.qkeys button{min-height:46px;border-radius:11px;border:1px solid var(--line);background:var(--chip);
+  color:var(--ink);font-size:16px;font-weight:850}
+.qkeys button:hover{border-color:var(--emerald)}
+.qkeys button.qop{background:var(--emerald-bg);color:var(--emerald);border-color:rgba(15,118,110,.4)}
+.qkeys button.qeq{background:linear-gradient(165deg,#12836B,#064E3B);color:#FDEFC8;border:1.5px solid #C9A227}
+.qkeys button.qclr{background:var(--red-bg);color:var(--red);border-color:rgba(180,35,24,.35)}
 h1{font-size:21px;font-weight:850;margin:0 0 4px;letter-spacing:-.02em}
 @media(min-width:640px){h1{font-size:24px}}
 .lede{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 0 14px;max-width:760px}
@@ -146,6 +236,18 @@ h1{font-size:21px;font-weight:850;margin:0 0 4px;letter-spacing:-.02em}
 .actions .btn.approve{min-width:112px;min-height:42px;font-size:13.5px}
 .term-note{font-size:12px;color:var(--mut);line-height:1.55;margin:0 0 12px}
 .term-note b{color:var(--ink)}
+/* 설명 글은 기본 화면에서 접고, '설명' 버튼을 눌러야 펼쳐진다 — 기능·숫자·버튼만 한눈에 */
+.explain-hidden{display:none!important}
+.explain-btn{display:inline-flex;align-items:center;gap:4px;margin-left:auto;flex:none;cursor:pointer;
+  font-size:11.5px;font-weight:800;color:var(--emerald);background:linear-gradient(180deg,#FFFDF4,#F7EFD8);
+  border:1.5px solid #C9A227;border-radius:999px;padding:4px 11px;min-height:28px;line-height:1;
+  box-shadow:0 2px 5px rgba(120,90,10,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.explain-btn:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(120,90,10,.2)}
+.explain-btn[aria-expanded="true"]{background:linear-gradient(165deg,#12836B,#064E3B);color:#FDEFC8}
+.explain-btn.solo{margin:2px 0 10px}
+h1+.explain-btn{margin:0 0 10px}
+.explain-note{border-radius:10px}
+.explain-open-note{background:var(--chip);padding:10px 12px}
 .empty{background:var(--chip);border-radius:10px;padding:13px 14px;font-size:13px;line-height:1.6;color:var(--mut)}
 .empty b{color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:0 0 12px;line-height:1.5}
@@ -238,10 +340,80 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:20px;display
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
 .flow .st{background:var(--chip);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:800}
 .flow .ar{color:var(--mut);font-weight:900}
-.news-item{border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;background:var(--card)}
-.news-item h3{margin:6px 0 6px;font-size:15px;line-height:1.45}
-.news-item a{color:var(--emerald);font-weight:800;text-decoration:none}
-.impact{background:var(--amber-bg);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.6;margin-top:9px}
+.news-item{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;background:var(--card)}
+.news-item h3{margin:10px 0 10px;font-size:17px;line-height:1.55;letter-spacing:-.01em}
+.news-item h3 a{color:#1C1917;font-weight:850;text-decoration:none}
+.news-item h3 a:hover{color:#064E3B;text-decoration:underline;text-underline-offset:3px}
+.news-status{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px}
+.news-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.news-meta .when{margin-left:auto;font-size:13px;color:var(--mut);font-weight:800;text-align:right}
+@media(max-width:560px){.news-meta .when{margin-left:0;text-align:left;width:100%}}
+.impact{background:var(--amber-bg);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.65;margin-top:12px}
+/* 근거 원본 링크: 한 줄 뉴스마다 출처명을 단 큰 버튼 — 누르면 원본이 새 창으로 열린다 */
+.ng-srcs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ng-srcs .ng-src-k{font-size:13px;font-weight:900;color:#064E3B;white-space:nowrap}
+.ng-srcs .ng-src-hint{font-size:12.5px;font-weight:700;color:var(--mut)}
+a.ng-src{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 15px;
+  border:2px solid #0B5F4C;border-radius:999px;background:#fff;color:#064E3B;
+  font-size:14px;font-weight:900;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}
+a.ng-src:hover{background:#064E3B;color:#FDEFC8}
+a.ng-src:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+/* 老板参谋 특별 브리핑 박스: 어두운 녹색 머리띠 + 밝은 본문(검은 글씨)으로 대비를 키우고,
+   제목·본문·여백을 모두 키워 한눈에 읽히게 한다. 판단 문구는 맨 위 금색 띠에 한 번만. */
+.news-green{background:linear-gradient(180deg,#FFFEF9 0%,#FFF8E6 100%);color:#1C1917;
+  border:3px solid #C9A227;border-radius:20px;padding:0 18px 18px;margin:0 0 16px;overflow:hidden;
+  box-shadow:0 16px 34px -12px rgba(87,64,10,.38),inset 0 0 0 1px rgba(255,255,255,.9)}
+.news-green .ng-head{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;
+  margin:0 -18px 16px;padding:20px 20px 18px;color:#fff;
+  background:linear-gradient(165deg,#12836B 0%,#0B5F4C 45%,#04382B 100%);
+  border-bottom:3px solid #C9A227}
+.news-green .ng-title{flex:1 1 260px;min-width:0}
+.news-green .ng-kicker{display:block;font-size:13px;font-weight:900;letter-spacing:.14em;color:#F5D67B;margin-bottom:4px}
+.news-green .ng-head b{display:block;font-size:clamp(24px,5vw,30px);line-height:1.2;font-weight:900;letter-spacing:-.01em}
+.news-green .ng-sub{margin-top:6px;font-size:14.5px;line-height:1.55;font-weight:700;color:#FDEFC8}
+.news-green .ng-demo{font-size:12px;font-weight:800;background:rgba(255,255,255,.16);color:#fff;
+  border:1px dashed rgba(255,255,255,.7);border-radius:999px;padding:4px 11px}
+.news-green .ng-judge-top{display:flex;gap:12px;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,#FFE08A,#F5B921);color:#3D2A00;border:2px solid #92400E;
+  border-radius:14px;padding:15px 18px;margin-bottom:16px;
+  font-size:clamp(16.5px,3.6vw,19px);line-height:1.45;font-weight:900;letter-spacing:-.01em;
+  box-shadow:0 6px 14px -6px rgba(146,90,0,.55)}
+.news-green .ng-judge-ic{flex-shrink:0;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;
+  background:#3D2A00;color:#FFE08A;font-size:18px;font-weight:900;line-height:1}
+.news-green .ng-row{background:#fff;border:1.5px solid #E7DFD2;border-radius:16px;
+  padding:18px;margin-bottom:12px;box-shadow:0 4px 12px -6px rgba(41,37,36,.22)}
+.news-green .ng-row:last-child{margin-bottom:0}
+/* 실시간 업데이트 알림 줄: 새 소식이 들어오면 이 줄과 상단 老板参谋 버튼 숫자로 바로 알린다 */
+.news-green .ng-alert{display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;
+  background:#7C2D12;color:#FFF7ED;border:2px solid #FDBA74;border-radius:14px;
+  padding:13px 15px;margin-bottom:14px;font-size:15px;line-height:1.55;font-weight:800}
+.news-green .ng-alert.seen{background:#E6F2F0;color:#064E3B;border-color:rgba(11,95,76,.45)}
+.news-green .ng-alert .ng-alert-t{flex:1 1 240px;min-width:0}
+.news-green .ng-alert .ng-alert-sub{display:block;font-size:12.5px;font-weight:700;opacity:.92;margin-top:2px}
+.news-green .ng-alert button{flex-shrink:0;min-height:44px;border-radius:999px;border:2px solid #FFE08A;
+  background:#FFE08A;color:#3D2A00;font-size:14px;font-weight:900;padding:8px 16px}
+.ng-new{display:inline-block;background:#B42318;color:#fff;border-radius:999px;padding:3px 10px;
+  font-size:11.5px;font-weight:900;letter-spacing:.04em;vertical-align:2px;margin-left:7px}
+.news-green .ng-cat-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.news-green .ng-cat{display:inline-block;font-size:13px;font-weight:900;color:#FDEFC8;background:#064E3B;
+  border-radius:999px;padding:5px 13px}
+.news-green .ng-line{margin-top:10px;font-size:16.5px;line-height:1.65;font-weight:750;color:#1C1917}
+.ng-tip{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;font-size:15px;line-height:1.6}
+.news-green .ng-tip{background:#E6F2F0;border:1.5px solid rgba(11,95,76,.4);border-radius:12px;padding:12px 14px}
+.ng-tip .tip-k{font-weight:900;white-space:nowrap}
+.news-green .ng-tip .tip-k{color:#064E3B}
+.news-item .ng-tip{background:var(--emerald-bg);border:1px solid rgba(15,118,110,.35);
+  border-radius:12px;padding:12px 14px}
+.news-item .ng-tip .tip-k{color:var(--emerald)}
+@media(max-width:560px){
+  .news-green{padding:0 12px 12px;border-radius:18px}
+  .news-green .ng-head{margin:0 -12px 12px;padding:18px 16px 16px}
+  .news-green .ng-row{padding:16px 14px}
+  .news-green .ng-line{font-size:16px}
+  .news-green .ng-judge-top{padding:14px 12px;text-align:left;justify-content:flex-start}
+  .news-item{padding:16px 14px}
+  a.ng-src{font-size:13.5px}
+}
 .brief{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius);padding:13px 15px;margin-bottom:12px;line-height:1.65;font-size:13.5px}
 .brief b{color:var(--ink)}
 .price-input{width:92px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:var(--input-bg);color:var(--ink);font:inherit}
@@ -598,8 +770,420 @@ body.assist-open .assist-panel{display:flex}
 .assist-voice-hint{padding:0 14px 12px;background:var(--card);font-size:11.5px;line-height:1.55;color:var(--mut)}
 .assist-voice-hint.warn{color:var(--amber-ink)}
 @media(prefers-reduced-motion:reduce){.assist-fab,.assist-panel{transition:none}.assist-fab,.assist-mic.listening{animation:none}}
+/* ===== 입체감 통일 (2026-12-23): 알림 숫자 크게 · 녹색 유광 + 금색 테두리 · 모든 클릭 버튼 베벨 =====
+   상단 핵심 타일은 빛이 위에서 비치는 유광 + 아래쪽 반사 + 두 겹 금테 + 깊은 그림자로
+   눌리는 물건처럼 보이게 하고, 알림 숫자는 모서리에 크게 얹어 한눈에 들어오게 한다.
+   페이지 안 다른 버튼들도 같은 베벨(위 하이라이트·아래 두께·그림자, 누르면 가라앉음)로 맞춘다. */
+#quickbar{padding-top:17px}
+.quick-inner{max-width:624px}
+.quick-grid{gap:9px}
+section[id],.card[id],.sns-panel[id],.qanchor{scroll-margin-top:136px}
+.qbtn{overflow:visible;z-index:0;border:2px solid #E7C15C;
+  background:
+    radial-gradient(125% 95% at 27% 4%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%),
+    linear-gradient(162deg,#1AA37F 0%,#0D7357 36%,#065F46 63%,#03392A 100%);
+  box-shadow:
+    0 0 0 1px #7A5606,
+    inset 0 0 0 1.5px rgba(255,238,175,.8),
+    inset 0 2px 2px rgba(255,255,255,.65),
+    inset 0 -14px 20px rgba(0,0,0,.38),
+    inset 10px 0 16px -12px rgba(255,255,255,.35),
+    inset -10px 0 16px -12px rgba(0,0,0,.4),
+    0 12px 20px -9px rgba(4,47,36,.7),0 4px 8px -3px rgba(4,47,36,.5)}
+.qbtn:has(.qbadge){z-index:2}
+.qbtn::before{left:5%;right:5%;top:3.5%;height:47%;
+  border-radius:46% 46% 50% 50%/62% 62% 38% 38%;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.20) 58%,rgba(255,255,255,.02))}
+.qbtn::after{content:"";position:absolute;left:9%;right:9%;bottom:3.5%;height:27%;z-index:0;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(255,216,120,.34),rgba(255,216,120,0) 72%)}
+.qbtn:hover{filter:brightness(1.13) saturate(1.06);transform:translateY(-2px);
+  box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1.5px rgba(255,242,190,.9),
+    inset 0 2px 2px rgba(255,255,255,.7),inset 0 -14px 20px rgba(0,0,0,.34),
+    0 16px 24px -10px rgba(4,47,36,.75),0 6px 10px -4px rgba(4,47,36,.5)}
+.qbtn:active{transform:translateY(2px) scale(.97);filter:brightness(1.04);
+  box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1.5px rgba(255,238,175,.75),
+    inset 0 3px 9px rgba(0,0,0,.42),inset 0 -8px 14px rgba(0,0,0,.3),
+    0 4px 9px -5px rgba(4,47,36,.65)}
+.qbtn.on{filter:brightness(1.22) saturate(1.14);
+  box-shadow:0 0 0 1px #7A5606,0 0 0 3.5px #F2CE62,
+    inset 0 0 0 1.5px rgba(255,246,205,.95),inset 0 2px 2px rgba(255,255,255,.75),
+    inset 0 -14px 20px rgba(0,0,0,.32),0 13px 22px -9px rgba(4,47,36,.72)}
+.qbtn svg{width:clamp(21px,3.8vw,32px);height:clamp(21px,3.8vw,32px)}
+.qbtn .ql{font-size:clamp(10px,1.9vw,13.5px)}
+/* 알림 숫자: 타일 모서리에 크게 얹은 금색 배지 — 두 자리도 알약 모양으로 늘어난다 */
+.qbtn .qbadge{top:-11px;right:-7px;z-index:3;display:grid;place-items:center;
+  min-width:35px;height:35px;padding:0 9px;border-radius:999px;
+  background:radial-gradient(90% 90% at 32% 18%,#FFF6C9 0%,rgba(255,246,201,0) 55%),
+    linear-gradient(180deg,#FFE98A 0%,#F5B921 58%,#D98E04 100%);
+  color:#3A2500;border:2.5px solid #FFF8DC;
+  font-size:18.5px;font-weight:950;line-height:1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 1px rgba(122,84,0,.65),0 7px 15px -4px rgba(120,72,0,.6),
+    inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -5px 8px rgba(146,90,0,.5)}
+.qbtn.qai{border-color:#FFF0B8;
+  background:radial-gradient(125% 95% at 27% 4%,rgba(255,255,255,.75) 0%,rgba(255,255,255,.18) 40%,rgba(255,255,255,0) 60%),
+    linear-gradient(162deg,#FFF3C4 0%,#FFE08A 34%,#F5B921 66%,#B96F02 100%);
+  box-shadow:0 0 0 1px #8A5A00,inset 0 0 0 1.5px rgba(255,255,255,.8),
+    inset 0 2px 2px rgba(255,255,255,.9),inset 0 -14px 20px rgba(146,90,0,.42),
+    0 12px 22px -9px rgba(180,120,0,.72),0 4px 8px -3px rgba(180,120,0,.5)}
+.qbtn.qai::before{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.28) 58%,rgba(255,255,255,.03))}
+.qbtn.qai::after{background:radial-gradient(50% 100% at 50% 100%,rgba(255,255,255,.5),rgba(255,255,255,0) 72%)}
+.qbtn.qai:hover{box-shadow:0 0 0 1px #8A5A00,inset 0 0 0 1.5px rgba(255,255,255,.9),
+  inset 0 2px 2px rgba(255,255,255,.95),inset 0 -14px 20px rgba(146,90,0,.38),
+  0 16px 26px -10px rgba(180,120,0,.78),0 6px 10px -4px rgba(180,120,0,.5)}
+.qbtn.qai:active{box-shadow:0 0 0 1px #8A5A00,inset 0 0 0 1.5px rgba(255,255,255,.75),
+  inset 0 3px 9px rgba(146,90,0,.5),inset 0 -8px 14px rgba(146,90,0,.35),
+  0 4px 9px -5px rgba(180,120,0,.65)}
+@media(max-width:767px){
+  #quickbar{padding:15px 8px 9px}
+  .quick-grid{gap:6px}
+  section[id],.card[id],.sns-panel[id],.qanchor{scroll-margin-top:86px}
+  .qbtn{border-width:1.8px}
+  .qbtn svg{width:19px;height:19px}
+  .qbtn .ql{font-size:9px}
+  .qbtn .qbadge{top:-9px;right:-5px;min-width:28px;height:28px;padding:0 7px;
+    border-width:2px;font-size:15.5px}
+}
+/* 사이드 메뉴 알림 숫자도 같은 금색 배지로 크게 */
+nav .cnt{display:grid;place-items:center;top:1px;right:1px;min-width:26px;height:26px;padding:0 7px;
+  background:radial-gradient(90% 90% at 32% 18%,#FFF6C9 0%,rgba(255,246,201,0) 55%),
+    linear-gradient(180deg,#FFE98A,#F5B921 58%,#D98E04);
+  color:#3A2500;border:2px solid #FFF8DC;font-size:14px;font-weight:950;line-height:1;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 1px rgba(122,84,0,.6),0 5px 11px -3px rgba(0,0,0,.55),
+    inset 0 1px 1px rgba(255,255,255,.95),inset 0 -4px 7px rgba(146,90,0,.5)}
+/* 배지 종류별 색 구분은 유지한다: 노랑=승인 대기 · 회색=발송 대기 · 녹색=게시 중 */
+nav .cnt.queue{background:radial-gradient(90% 90% at 32% 18%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,#64748B,#334155 60%,#1E293B);
+  color:#F1F5F9;border-color:rgba(226,232,240,.85)}
+nav .cnt.live{background:radial-gradient(90% 90% at 32% 18%,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,#159A78,#065F46 60%,#04382B);
+  color:#ECFDF5;border-color:#E7C15C}
+@media(min-width:768px){
+  /* 데스크톱은 숫자+설명 두 조각이 한 줄에 들어가게 알약 높이를 내용에 맞춘다 */
+  nav .cnt{display:inline-flex;align-items:center;gap:5px;min-width:0;height:auto;min-height:29px;
+    padding:3px 11px;font-size:15px;white-space:nowrap;flex-shrink:0}
+  nav .cnt .cnt-l{font-size:11px;font-weight:850;letter-spacing:-.01em}
+}
+/* 사이드 메뉴 버튼: 눌리는 느낌 + 선택된 메뉴는 녹색 유광·금테 */
+nav button{border:1px solid transparent;transition:transform .13s ease,box-shadow .13s ease,background .13s ease}
+nav button:hover{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.28),0 5px 10px -6px rgba(0,0,0,.7)}
+nav button:active{transform:translateY(1.5px);box-shadow:inset 0 3px 8px rgba(0,0,0,.45)}
+nav button.on{color:#FFF3D0;border-color:rgba(231,193,92,.75);
+  background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),
+    linear-gradient(162deg,#12836B,#065F46 62%,#04382B);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.45),inset 0 1.5px 1px rgba(255,255,255,.5),
+    inset 0 -9px 14px rgba(0,0,0,.38),0 7px 14px -7px rgba(0,0,0,.8)}
+.buyer-link{border:1.5px solid rgba(231,193,92,.8);
+  background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.3),rgba(255,255,255,0) 55%),
+    linear-gradient(162deg,rgba(245,185,33,.34),rgba(217,142,4,.20));
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -8px 12px rgba(0,0,0,.3),0 7px 14px -7px rgba(0,0,0,.8);
+  transition:transform .13s ease,filter .13s ease,box-shadow .13s ease}
+.buyer-link:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.buyer-link:active{transform:translateY(1.5px);box-shadow:inset 0 3px 8px rgba(0,0,0,.4)}
+.lang-wrap{border-color:rgba(231,193,92,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -6px 10px rgba(0,0,0,.3),0 5px 10px -6px rgba(0,0,0,.7)}
+/* 페이지 안 클릭 버튼 공통 베벨: 위 하이라이트 + 아래 두께 + 그림자, 누르면 가라앉는다 */
+.btn,.tabs button,.assist-chips button,.assist-msg .a-nav button,.qkeys button,
+.wiz-progress button,.fx-swap,.qpanel-close,.assist-send,.assist-mic,
+.assist-close,.assist-voice-toggle,.boss-chip,.alert-row button,.prio-row,
+.boss-nums .bn-more,.notice button{
+  transition:transform .13s ease,box-shadow .13s ease,filter .13s ease,background .13s ease,border-color .13s ease}
+.btn{position:relative;border:1px solid #D8C69A;border-radius:11px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FAF5E9 55%,#F0E7D2 100%);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(120,90,20,.13),
+    0 2px 0 #CBB27A,0 7px 14px -7px rgba(87,64,10,.5)}
+.btn:hover{border-color:#C9A227;filter:brightness(1.03);transform:translateY(-1px);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(120,90,20,.11),
+    0 3px 0 #CBB27A,0 10px 18px -8px rgba(87,64,10,.55)}
+.btn:active{transform:translateY(1.5px);
+  box-shadow:inset 0 3px 8px rgba(120,90,20,.22),inset 0 -3px 6px rgba(120,90,20,.1),
+    0 0 0 #CBB27A,0 3px 8px -5px rgba(87,64,10,.5)}
+.btn.pri{color:#FFF7DC;border:1.5px solid #D9B84A;text-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:radial-gradient(120% 110% at 28% 0%,rgba(255,255,255,.38),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#159A78 0%,#0B6B52 52%,#054A38 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.5),inset 0 1.5px 1px rgba(255,255,255,.6),
+    inset 0 -8px 13px rgba(0,0,0,.34),0 2.5px 0 #7A5606,0 9px 18px -8px rgba(4,74,56,.7)}
+.btn.pri:hover{border-color:#E7C15C;filter:brightness(1.12);
+  box-shadow:inset 0 0 0 1px rgba(255,242,190,.65),inset 0 1.5px 1px rgba(255,255,255,.7),
+    inset 0 -8px 13px rgba(0,0,0,.3),0 3.5px 0 #7A5606,0 12px 20px -8px rgba(4,74,56,.75)}
+.btn.pri:active{box-shadow:inset 0 3px 9px rgba(0,0,0,.45),inset 0 -5px 10px rgba(0,0,0,.3),
+  0 0 0 #7A5606,0 4px 9px -5px rgba(4,74,56,.65)}
+.btn.amber{color:#3A2500;border:1.5px solid #B97F06;text-shadow:0 1px 0 rgba(255,255,255,.55);
+  background:radial-gradient(120% 110% at 28% 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#FFE98A 0%,#F5B921 56%,#D98E04 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 1.5px 1px rgba(255,255,255,.9),
+    inset 0 -8px 13px rgba(146,90,0,.4),0 2.5px 0 #8A5A00,0 9px 18px -8px rgba(180,120,0,.7)}
+.btn.amber:hover{border-color:#D98E04;filter:brightness(1.07);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1.5px 1px rgba(255,255,255,.95),
+    inset 0 -8px 13px rgba(146,90,0,.36),0 3.5px 0 #8A5A00,0 12px 20px -8px rgba(180,120,0,.75)}
+.btn.amber:active{box-shadow:inset 0 3px 9px rgba(146,90,0,.5),inset 0 -5px 10px rgba(146,90,0,.35),
+  0 0 0 #8A5A00,0 4px 9px -5px rgba(180,120,0,.65)}
+.btn.del{border-color:rgba(180,35,24,.4);
+  background:linear-gradient(180deg,#FFFFFF,#FDF0EF);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(180,35,24,.1),
+    0 2px 0 rgba(180,35,24,.45),0 7px 14px -7px rgba(120,30,20,.45)}
+.btn.del:hover{border-color:rgba(180,35,24,.65)}
+.btn:disabled{transform:none;filter:saturate(.4);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 1px 0 rgba(120,90,20,.3)}
+/* 탭·칩·단계 버튼 */
+.tabs button,.assist-chips button,.assist-msg .a-nav button{
+  border:1px solid #D8C69A;background:linear-gradient(180deg,#FFFFFF,#F1EAD8);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -4px 7px rgba(120,90,20,.12),
+    0 2px 0 #CBB27A,0 6px 12px -7px rgba(87,64,10,.5)}
+.tabs button:hover,.assist-chips button:hover{border-color:#C9A227;transform:translateY(-1px)}
+.tabs button:active,.assist-chips button:active,.assist-msg .a-nav button:active{
+  transform:translateY(1.5px);box-shadow:inset 0 3px 7px rgba(120,90,20,.22),0 0 0 #CBB27A}
+.tabs button.on{color:#FFF7DC;border:1.5px solid #D9B84A;text-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:radial-gradient(120% 110% at 28% 0%,rgba(255,255,255,.38),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#159A78,#0B6B52 52%,#054A38);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.5),inset 0 1.5px 1px rgba(255,255,255,.6),
+    inset 0 -7px 11px rgba(0,0,0,.34),0 2.5px 0 #7A5606,0 8px 16px -8px rgba(4,74,56,.7)}
+.assist-chips button.hq{border-color:#D9B84A;
+  background:linear-gradient(180deg,#FFF6D8,#FBE7AE);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -4px 7px rgba(146,90,0,.18),
+    0 2px 0 #C9971F,0 6px 12px -7px rgba(146,90,0,.55)}
+.wiz-progress button{border:1px solid #D8C69A;
+  background:linear-gradient(180deg,#FFFFFF,#F4EFE0);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(120,90,20,.11),
+    0 2px 0 #CBB27A,0 7px 14px -8px rgba(87,64,10,.5)}
+.wiz-progress button:hover{transform:translateY(-1px);border-color:#C9A227}
+.wiz-progress button:active{transform:translateY(1.5px);
+  box-shadow:inset 0 3px 8px rgba(120,90,20,.22),0 0 0 #CBB27A}
+.wiz-progress button.on{color:#FFF7DC;border:1.5px solid #D9B84A;
+  background:radial-gradient(120% 110% at 28% 0%,rgba(255,255,255,.38),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#159A78,#0B6B52 52%,#054A38);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.5),inset 0 1.5px 1px rgba(255,255,255,.6),
+    inset 0 -8px 13px rgba(0,0,0,.34),0 2.5px 0 #7A5606,0 9px 18px -8px rgba(4,74,56,.7)}
+.wiz-progress button.done{border-color:rgba(15,118,110,.55);
+  background:linear-gradient(180deg,#EFF8F5,#DCEEE8)}
+.wiz-progress button.on.done{color:#FFF7DC}
+/* 어두운 패널 위 버튼(사장 대시보드) */
+.boss-chip,.alert-row button,.prio-row,.boss-nums .bn-more{
+  border:1px solid rgba(231,193,92,.42);
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.28),inset 0 -7px 12px rgba(0,0,0,.32),
+    0 2px 0 rgba(0,0,0,.45),0 8px 16px -9px rgba(0,0,0,.8)}
+.boss-chip:hover,.alert-row button:hover,.prio-row:hover,.boss-nums .bn-more:hover{
+  border-color:rgba(231,193,92,.85);filter:brightness(1.16);transform:translateY(-1px)}
+.boss-chip:active,.alert-row button:active,.prio-row:active,.boss-nums .bn-more:active{
+  transform:translateY(1.5px);box-shadow:inset 0 3px 9px rgba(0,0,0,.5),0 0 0 rgba(0,0,0,.45)}
+.boss-nums .bn-more{color:#FDE68A;
+  background:radial-gradient(120% 110% at 28% 0%,rgba(255,255,255,.3),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,rgba(245,185,33,.32),rgba(217,142,4,.18))}
+/* 계산기 키·작은 원형/닫기 버튼 */
+.qkeys button{border:1px solid #D8C69A;background:linear-gradient(180deg,#FFFFFF,#F1EAD8);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(120,90,20,.12),
+    0 2.5px 0 #CBB27A,0 7px 13px -8px rgba(87,64,10,.5)}
+.qkeys button:hover{border-color:#C9A227;transform:translateY(-1px)}
+.qkeys button:active{transform:translateY(2px);
+  box-shadow:inset 0 3px 8px rgba(120,90,20,.24),0 0 0 #CBB27A}
+.qkeys button.qop{border-color:rgba(15,118,110,.5);
+  background:linear-gradient(180deg,#EFF8F5,#D5EAE3);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(6,95,70,.14),
+    0 2.5px 0 rgba(6,95,70,.5),0 7px 13px -8px rgba(6,95,70,.55)}
+.qkeys button.qeq{color:#FFF7DC;border:1.5px solid #D9B84A;text-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:radial-gradient(120% 110% at 28% 0%,rgba(255,255,255,.4),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#159A78,#0B6B52 52%,#054A38);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.5),inset 0 1.5px 1px rgba(255,255,255,.6),
+    inset 0 -8px 13px rgba(0,0,0,.34),0 2.5px 0 #7A5606,0 9px 18px -8px rgba(4,74,56,.7)}
+.qkeys button.qclr{border-color:rgba(180,35,24,.4);
+  background:linear-gradient(180deg,#FFFFFF,#FDF0EF);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(180,35,24,.1),
+    0 2.5px 0 rgba(180,35,24,.45),0 7px 13px -8px rgba(120,30,20,.45)}
+.fx-swap,.qpanel-close{border:1px solid #D8C69A;
+  background:linear-gradient(180deg,#FFFFFF,#F1EAD8);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -4px 7px rgba(120,90,20,.13),
+    0 2px 0 #CBB27A,0 6px 12px -7px rgba(87,64,10,.5)}
+.fx-swap:hover,.qpanel-close:hover{border-color:#C9A227;transform:translateY(-1px)}
+.fx-swap:active,.qpanel-close:active{transform:translateY(1.5px);
+  box-shadow:inset 0 3px 7px rgba(120,90,20,.24),0 0 0 #CBB27A}
+/* 펼침 머리·협력업체 행: 상자 모양은 유지하고 눌리는 느낌만 */
+.step-head,.tool-acc>button{box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  transition:background .13s ease,box-shadow .13s ease}
+.step-head:hover,.tool-acc>button:hover{
+  background:linear-gradient(180deg,#FFFDF6,#FAF3E2)}
+.step-head:active,.tool-acc>button:active{box-shadow:inset 0 3px 9px rgba(120,90,20,.18)}
+.partner-pick{border-radius:10px;transition:background .13s ease,box-shadow .13s ease}
+.partner-pick:hover{background:linear-gradient(180deg,#FFFDF6,#FAF3E2);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -4px 8px rgba(120,90,20,.1)}
+.notice button{border:1px solid #D8C69A;border-radius:8px;
+  background:linear-gradient(180deg,#FFFFFF,#F1EAD8);
+  box-shadow:inset 0 1px 1px #fff,0 1.5px 0 #CBB27A}
+.notice button:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(120,90,20,.25)}
+/* 토글 스위치 */
+.switch{border:1px solid #CBB27A;background:linear-gradient(180deg,#E9E0CB,#F7F1DF);
+  box-shadow:inset 0 3px 7px rgba(87,64,10,.32),inset 0 -1px 1px #fff}
+.switch .knob{background:radial-gradient(90% 90% at 32% 22%,#FFFFFF,#EDE4CF);
+  border:1px solid rgba(160,128,60,.5);
+  box-shadow:0 3px 7px rgba(87,64,10,.4),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(120,90,20,.2)}
+.auto-toggle.on .switch{border-color:#B97F06;
+  background:linear-gradient(180deg,#159A78,#054A38);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.42),inset 0 -1px 1px rgba(255,238,175,.6)}
+/* AI 상담사: 금색 유광 호출 버튼 + 큰 숫자 배지, 패널 안 버튼도 같은 베벨 */
+.assist-fab{border:2px solid #FFF3C4;
+  background:radial-gradient(120% 120% at 26% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#FFE98A,#F5B921 58%,#D98E04);
+  box-shadow:0 0 0 1px #8A5A00,inset 0 0 0 1px rgba(255,255,255,.7),
+    inset 0 2px 2px rgba(255,255,255,.9),inset 0 -10px 16px rgba(146,90,0,.42),
+    0 14px 28px -10px rgba(180,120,0,.75),0 5px 10px -4px rgba(146,90,0,.55);
+  transition:transform .13s ease,box-shadow .13s ease,filter .13s ease}
+.assist-fab:hover{filter:brightness(1.07);transform:translateY(-1.5px)}
+.assist-fab:active{transform:translateY(1.5px);
+  box-shadow:0 0 0 1px #8A5A00,inset 0 3px 9px rgba(146,90,0,.5),
+    inset 0 -6px 11px rgba(146,90,0,.35),0 5px 12px -6px rgba(180,120,0,.65)}
+.assist-fab .a-badge{display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;
+  border:2px solid rgba(255,243,196,.85);font-size:15.5px;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.4),inset 0 -4px 7px rgba(0,0,0,.5),
+    0 4px 9px -3px rgba(0,0,0,.5)}
+.assist-send{color:#FFF7DC;border:1.5px solid #D9B84A;text-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:radial-gradient(120% 110% at 28% 0%,rgba(255,255,255,.38),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#159A78,#0B6B52 52%,#054A38);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.5),inset 0 1.5px 1px rgba(255,255,255,.6),
+    inset 0 -8px 13px rgba(0,0,0,.34),0 2.5px 0 #7A5606,0 9px 18px -8px rgba(4,74,56,.7)}
+.assist-send:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.assist-send:active{transform:translateY(1.5px);
+  box-shadow:inset 0 3px 9px rgba(0,0,0,.45),0 0 0 #7A5606}
+.assist-mic{border:1.5px solid rgba(15,118,110,.6);
+  background:linear-gradient(180deg,#EFF8F5,#D5EAE3);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 8px rgba(6,95,70,.15),
+    0 2.5px 0 rgba(6,95,70,.5),0 7px 14px -8px rgba(6,95,70,.55)}
+.assist-mic:hover{color:#FFF7DC;border-color:#D9B84A;
+  background:linear-gradient(180deg,#159A78,#054A38)}
+.assist-mic:active{transform:translateY(1.5px);box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 0 0 rgba(6,95,70,.5)}
+.assist-close,.assist-voice-toggle{border:1px solid rgba(160,128,60,.55);
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,244,214,.75));
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -4px 7px rgba(146,90,0,.18),
+    0 2px 0 rgba(138,90,0,.55),0 6px 12px -7px rgba(146,90,0,.55)}
+.assist-close:hover,.assist-voice-toggle:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.assist-close:active,.assist-voice-toggle:active{transform:translateY(1.5px);
+  box-shadow:inset 0 3px 7px rgba(146,90,0,.3),0 0 0 rgba(138,90,0,.55)}
+.assist-voice-toggle[aria-pressed="true"]{color:#FFF7DC;border-color:#D9B84A;
+  background:linear-gradient(180deg,#159A78,#054A38);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.32),
+    0 2px 0 #7A5606}
+@media(prefers-reduced-motion:reduce){
+  .qbtn,.btn,.tabs button,.assist-chips button,.qkeys button,.wiz-progress button,
+  nav button,.buyer-link,.boss-chip,.alert-row button,.prio-row,.assist-fab,
+  .fx-swap,.qpanel-close,.assist-send,.assist-mic{transition:none}
+  .qbtn:hover,.qbtn:active,.btn:hover,.btn:active,.tabs button:hover,.tabs button:active,
+  .assist-chips button:hover,.assist-chips button:active,.qkeys button:hover,.qkeys button:active,
+  .wiz-progress button:hover,.wiz-progress button:active,nav button:active,.buyer-link:hover,
+  .buyer-link:active,.boss-chip:hover,.boss-chip:active,.alert-row button:hover,.alert-row button:active,
+  .prio-row:hover,.prio-row:active,.assist-fab:hover,.assist-fab:active{transform:none}
+}
+/* ===== 상단 핵심 6개(사장 참모 고정) · 알림 숫자 박스 안 · AI 채팅 고급화 (2026-12-23) =====
+   상단 맨 오른쪽 AI 탭은 아래 AI 버튼과 겹쳐 뺐다. 남은 5개가 한 줄을
+   고르게 채우고, 알림 숫자는 박스 밖으로 튀어나오지 않고 박스 안
+   오른쪽 위에 크게 들어간다. 아래 AI 버튼·채팅창은 상단 타일과 같은
+   녹색 유광 + 금색 테두리 + 입체 그림자로 고급스럽게 맞춘다. */
+.quick-inner{max-width:624px}
+.quick-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#quickbar{padding-top:12px}
+.qbtn .qbadge{top:5px;right:5px;min-width:31px;height:31px;padding:0 8px;font-size:17px}
+@media(max-width:767px){
+  #quickbar{padding-top:9px}
+  .qbtn .qbadge{top:3px;right:3px;min-width:25px;height:25px;padding:0 6px;font-size:14px}
+  .qbtn svg{width:20px;height:20px}
+  .qbtn .ql{font-size:9.5px}
+}
+/* 아래 AI 호출 버튼: 녹색 유광 알약 + 두 겹 금테 */
+.assist-fab{color:#FDEFC8;border:2px solid #E7C15C;
+  background:radial-gradient(125% 130% at 26% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 54%),
+    linear-gradient(165deg,#1AA37F 0%,#0D7357 38%,#065F46 66%,#03392A 100%);
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1.5px rgba(255,238,175,.75),
+    inset 0 2px 2px rgba(255,255,255,.6),inset 0 -12px 18px rgba(0,0,0,.36),
+    0 16px 30px -10px rgba(4,47,36,.75),0 5px 11px -4px rgba(4,47,36,.55)}
+.assist-fab svg{color:#F5D67B;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.assist-fab:hover{background:radial-gradient(125% 130% at 26% 0%,rgba(255,255,255,.48),rgba(255,255,255,0) 54%),
+    linear-gradient(165deg,#1FB28A 0%,#0E7F60 38%,#07664C 66%,#04402F 100%)}
+.assist-fab:active{box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1.5px rgba(255,238,175,.65),
+    inset 0 3px 10px rgba(0,0,0,.45),inset 0 -7px 12px rgba(0,0,0,.3),
+    0 6px 14px -6px rgba(4,47,36,.7)}
+.assist-fab .a-badge{background:radial-gradient(90% 90% at 32% 18%,#FFF6C9 0%,rgba(255,246,201,0) 55%),
+    linear-gradient(180deg,#FFE98A,#F5B921 58%,#D98E04);
+  color:#3A2500;border:2px solid #FFF8DC;
+  box-shadow:0 0 0 1px rgba(122,84,0,.6),inset 0 1.5px 1px rgba(255,255,255,.95),
+    inset 0 -4px 7px rgba(146,90,0,.5),0 5px 11px -3px rgba(0,0,0,.5)}
+@keyframes assist-fab-ring{
+  0%,100%{box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1.5px rgba(255,238,175,.75),
+    inset 0 2px 2px rgba(255,255,255,.6),inset 0 -12px 18px rgba(0,0,0,.36),
+    0 16px 30px -10px rgba(4,47,36,.75),0 0 0 0 rgba(231,193,92,0)}
+  50%{box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1.5px rgba(255,238,175,.9),
+    inset 0 2px 2px rgba(255,255,255,.65),inset 0 -12px 18px rgba(0,0,0,.34),
+    0 16px 30px -10px rgba(4,47,36,.75),0 0 0 7px rgba(231,193,92,.32)}}
+/* 채팅창 본체: 금테 두 겹 + 깊은 그림자, 안쪽은 밝게 유지해 글자가 잘 읽힌다 */
+.assist-panel{border:2px solid #E7C15C;border-radius:22px;background:#FFFCF3;
+  box-shadow:0 0 0 1px #7A5606,inset 0 0 0 1px rgba(255,243,196,.85),
+    0 30px 64px -18px rgba(4,47,36,.65),0 10px 24px -10px rgba(87,64,10,.5)}
+/* 채팅창 머리: 녹색 유광 + 금색 글자·아이콘 */
+.assist-head{position:relative;overflow:hidden;color:#FDEFC8;padding:16px;
+  background:radial-gradient(125% 150% at 24% 0%,rgba(255,255,255,.40),rgba(255,255,255,0) 55%),
+    linear-gradient(165deg,#1AA37F 0%,#0D7357 38%,#065F46 66%,#03392A 100%);
+  border-bottom:2px solid #E7C15C;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.55),inset 0 -14px 20px rgba(0,0,0,.32)}
+.assist-head::after{content:"";position:absolute;left:6%;right:6%;bottom:4px;height:26%;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(255,216,120,.30),rgba(255,216,120,0) 72%)}
+.assist-head>*{position:relative;z-index:1}
+.assist-head .a-ava{width:42px;height:42px;border-radius:13px;color:#F5D67B;
+  border:1.5px solid #E7C15C;
+  background:radial-gradient(110% 110% at 28% 0%,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),
+    linear-gradient(165deg,#0E7F60,#04382B);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.5),inset 0 1.5px 1px rgba(255,255,255,.55),
+    inset 0 -7px 11px rgba(0,0,0,.38),0 6px 13px -5px rgba(0,0,0,.6)}
+.assist-head h2{color:#FFF3D0;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.assist-head p{color:#D9EADF}
+.assist-head .badge.demo{background:rgba(3,57,42,.55);color:#F5D67B;
+  border:1px dashed rgba(245,214,123,.8);box-shadow:none}
+.assist-close,.assist-voice-toggle{color:#FDEFC8;border:1.5px solid rgba(231,193,92,.85);
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.3),
+    0 2px 0 rgba(0,0,0,.4),0 6px 12px -6px rgba(0,0,0,.65)}
+.assist-close:hover,.assist-voice-toggle:hover{color:#FFF7DC;
+  background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.10))}
+.assist-close:active,.assist-voice-toggle:active{
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.45),0 0 0 rgba(0,0,0,.4)}
+.assist-voice-toggle[aria-pressed="true"]{color:#3A2500;border-color:#FFF0B8;
+  background:radial-gradient(120% 120% at 28% 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#FFE98A,#F5B921 58%,#D98E04);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.9),inset 0 -6px 10px rgba(146,90,0,.4),
+    0 2px 0 #8A5A00}
+/* 대화 영역·말풍선 */
+.assist-msgs{padding:16px 14px 8px;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(231,193,92,.16),rgba(231,193,92,0) 60%),
+    linear-gradient(180deg,#FFFCF3,#FAF3E2)}
+.assist-msg{border-radius:16px;padding:11px 14px}
+.assist-msg.me{color:#FFF7DC;border:1.5px solid #D9B84A;border-bottom-right-radius:5px;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:radial-gradient(120% 120% at 26% 0%,rgba(255,255,255,.36),rgba(255,255,255,0) 52%),
+    linear-gradient(165deg,#159A78,#0B6B52 55%,#054A38);
+  box-shadow:inset 0 0 0 1px rgba(255,238,175,.45),inset 0 1.5px 1px rgba(255,255,255,.55),
+    inset 0 -8px 13px rgba(0,0,0,.3),0 8px 16px -8px rgba(4,74,56,.65)}
+.assist-msg.ai{background:linear-gradient(180deg,#FFFFFF,#FFFBEE);
+  border:1px solid #E3D5B8;border-bottom-left-radius:5px;
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -5px 9px rgba(120,90,20,.08),
+    0 7px 15px -9px rgba(87,64,10,.5)}
+.assist-msg .a-nav button{color:#065F46;border:1.5px solid #C9A227;
+  background:linear-gradient(180deg,#FFFDF4,#F7EFD8)}
+.assist-msg .a-nav button:hover{color:#FFF7DC;
+  background:linear-gradient(180deg,#159A78,#054A38)}
+/* 추천 질문·입력줄 */
+.assist-chips,.assist-form,.assist-voice-hint{background:#FFFCF3}
+.assist-chips{padding:12px 14px 4px;border-top:1px solid #EDE2C8}
+.assist-form{padding:10px 14px 8px}
+.assist-form input{border:1.5px solid #D8C69A;border-radius:13px;background:#fff;
+  box-shadow:inset 0 3px 8px rgba(120,90,20,.14),inset 0 -1px 1px #fff}
+.assist-form input:focus{border-color:#C9A227;
+  box-shadow:inset 0 3px 8px rgba(120,90,20,.12),0 0 0 3px rgba(231,193,92,.35)}
+.assist-voice-hint{padding-bottom:13px}
+@media(prefers-reduced-motion:reduce){.assist-fab{animation:none}}
 </style>
-<script>window.AION_INSIGHT_ENDPOINT="http://47.238.160.3:8080/insight";</script></head>
+</head>
 <body translate="no" class="notranslate">
 <div class="layout">
   <aside>
@@ -638,7 +1222,11 @@ body.assist-open .assist-panel{display:flex}
       <div class="lang-note" id="lang-note"></div>
     </div>
   </aside>
-  <main><div class="wrap" id="app"></div></main>
+  <main>
+    <!-- 상단 고정 핵심 바: 핵심 기능 아이콘 버튼 한 줄 6개 (renderQuick가 그린다) -->
+    <div id="quickbar"></div>
+    <div class="wrap" id="app"></div>
+  </main>
 </div>
 <!-- AI 상담사: 사장이 물어보면 대시보드 현황을 찾아 답하고 해당 탭으로 안내한다. 어느 탭에서든 열린다. -->
 <button class="assist-fab" id="assist-fab" aria-haspopup="dialog" aria-expanded="false">
@@ -725,17 +1313,14 @@ function clearDraft(ids){ (ids||[]).forEach(function(id){ delete FORM_DRAFT[id];
    인사이트(insight_events)와 같은 형식으로 보낸다.
    개인정보 최소 수집: 회사명·이메일·결제 링크·협력 업체 정보·AI 질문
    원문은 절대 담지 않는다. 승인 종류, 입력 단계 이름, 질문 종류만 담는다.
-   전시용은 전송 주소가 비어 있어 이 브라우저 메모리에만 모이고
-   새로고침하면 사라진다. 실운영에서는 호스트가
-   window.AION_INSIGHT_ENDPOINT 에 본사 수집 주소를 넣어 주면
-   같은 기록이 자동으로 전송된다. */
-var INSIGHT_ENDPOINT = (typeof window !== "undefined" && window.AION_INSIGHT_ENDPOINT) || "";
+   전시용은 외부로 전송하지 않는다. 기록은 이 브라우저 메모리에만
+   모이고 새로고침하면 사라진다. (실운영 전송은 별도 실운영판 몫) */
+var INSIGHT_ENDPOINT = "";
 var INSIGHT_QUEUE = [];      /* 전송 대기 */
 var INSIGHT_LOG = [];        /* 이번 세션 수집 기록 (화면 확인용) */
 var INSIGHT_SENT = 0;
 var INSIGHT_TOTAL = 0;  /* 세션 누적 수집 건수 (최근 기록 보관 한도와 무관) */
 var INSIGHT_DONE_SENT = {};  /* 입력 단계 완료는 단계당 한 번만 */
-var INSIGHT_FLUSH_TIMER = null;
 function insightTrack(eventType, detail, value, quantity){
   var ev = { side:"seller", factoryId:null, country:"", product:"",
     eventType:eventType, detail:detail || "",
@@ -745,31 +1330,8 @@ function insightTrack(eventType, detail, value, quantity){
   INSIGHT_TOTAL++;
   INSIGHT_QUEUE.push(ev); INSIGHT_LOG.push(ev);
   if (INSIGHT_LOG.length > 200) INSIGHT_LOG.shift();
-  insightScheduleFlush();
   return ev;
 }
-function insightFlush(){
-  if (!INSIGHT_ENDPOINT || !INSIGHT_QUEUE.length) return;
-  var batch = INSIGHT_QUEUE.slice();
-  var payload = JSON.stringify({ events:batch });
-  function done(){ INSIGHT_QUEUE = INSIGHT_QUEUE.slice(batch.length); INSIGHT_SENT += batch.length; }
-  try {
-    if (navigator.sendBeacon &&
-        navigator.sendBeacon(INSIGHT_ENDPOINT, new Blob([payload], { type:"application/json" }))) { done(); return; }
-  } catch(e) {}
-  if (window.fetch) fetch(INSIGHT_ENDPOINT, { method:"POST",
-      headers:{ "Content-Type":"application/json" }, body:payload, keepalive:true })
-    .then(function(r){ if (r && r.ok) done(); }).catch(function(){});
-}
-function insightScheduleFlush(){
-  if (!INSIGHT_ENDPOINT) return;
-  if (INSIGHT_FLUSH_TIMER) clearTimeout(INSIGHT_FLUSH_TIMER);
-  INSIGHT_FLUSH_TIMER = setTimeout(insightFlush, 1500);
-}
-document.addEventListener("visibilitychange", function(){
-  if (document.visibilityState === "hidden") insightFlush();
-});
-window.addEventListener("pagehide", insightFlush);
 /* 입력 4가지 단계 이름은 본사 인사이트의 막힌 지점 분류와 글자까지 맞춘다 */
 var INSIGHT_STEP = { mail:"기업 이메일 연결 승인", pay:"결제 계정",
   price:"가격 규칙", partner:"협력 업체 이메일" };
@@ -813,44 +1375,44 @@ function insightQuestionKind(text, forHq){
 
 /* ---------- 기준 데이터 (원본 콘솔과 동일) ---------- */
 var PRODUCTS = [
-  { sku:"AIS-AI1341", ko:"AI 지게차 보행자 감지 시스템", zh:"AI车辆限动系统", en:"AI Forklift Pedestrian Detection System", hs:"8531.80", kg:6.5, moq:1, lead:20,
+  { sku:"AIS-AI1341", ko:"AI 창고 보행자 감지 시스템", zh:"AI仓储行人检测系统", en:"AI Warehouse Pedestrian Detection System", hs:"8531.80", kg:6.5, moq:1, lead:20,
     specs:"3 AI cameras 360°, 2–7m zone, red-zone lights + voice alarm, 10–80V DC, IP67", certs:"CE, EMC", p1:269, p5:249, p20:235, p50:219 },
-  { sku:"AIS-LP1350", ko:"가상 레이저 안전선 프로젝터", zh:"虚拟激光安全线投影仪", en:"Virtual Laser Safety Line Projector", hs:"8512.20", kg:0.8, moq:1, lead:15,
-    specs:"10-80V DC, IP67 die-cast aluminium, line 1-5m, -30C to +55C, laser class per certificate (to confirm before order)", certs:"CE, EMC", p1:102, p5:100, p20:85, p50:78 },
-  { sku:"AIS-CW1081", ko:"천장 크레인 LED 안전 경고등", zh:"天车LED安全警示灯", en:"Overhead Crane Truck Dock Lock", hs:"8531.80", kg:5.0, moq:1, lead:15,
+  { sku:"AIS-LP1350", ko:"가상 도크 안전선 프로젝터", zh:"虚拟装卸平台安全线投影仪", en:"Truck / Warehouse Dock Lock", hs:"8512.20", kg:0.8, moq:1, lead:15,
+    specs:"10-80V DC, IP67 die-cast aluminium, line 1-5m, -30C to +55C, dock class per certificate (to confirm before order)", certs:"CE, EMC", p1:102, p5:100, p20:85, p50:78 },
+  { sku:"AIS-CW1081", ko:"천장 크레인 LED 안전 경고등", zh:"天车LED安全工业门", en:"Overhead Crane LED Safety Warning Light", hs:"8531.80", kg:5.0, moq:1, lead:15,
     specs:"72W/120W Cree LED, 10–80V DC, IP67, line or spot beam, −40°C to +80°C", certs:"CE, IP67", p1:149, p5:135, p20:125, p50:115 },
-  { sku:"AIS-ZL1081", ko:"지게차 레드/블루 구역 경고등", zh:"高速工业门", en:"Forklift Red/Blue Zone LED Safety Light", hs:"8512.20", kg:1.2, moq:1, lead:12,
+  { sku:"AIS-ZL1081", ko:"창고 레드/블루 구역 경고등", zh:"仓储红蓝区域工业门", en:"Warehouse Red/Blue Zone LED Safety Light", hs:"8512.20", kg:1.2, moq:1, lead:12,
     specs:"OSRAM LED 15W/18W, U-shaped arch or line beam, IP68, 10–80V DC, 12-month warranty", certs:"CE, EMC, E9 E-mark", p1:39, p5:35, p20:31, p50:28 }
 ];
 function prodName(p){ var u = uiLang(); return u === "zh" ? p.zh : u === "ko" ? p.ko : p.en; }
 /* 수량 구간은 Alibaba 등록 기준: 샘플 1 · 6–99 · 100–499 · 500+ */
 function tierPrice(p, q){ return q >= 500 ? p.p50 : q >= 100 ? p.p20 : q >= 6 ? p.p5 : p.p1; }
-/* ---------- 1688에서 확인한 실제 공장 정보: Oland (Luoyang) Door Industry Co., Ltd. ----------
+/* ---------- 1688에서 확인한 실제 공장 정보: 洛阳欧兰德门业有限公司 ----------
    확인된 내용만 반영한다. 확인 안 된 스펙·인증 번호·만료일은 지어내지 않는다. */
 var FACTORY1688 = {
-  nameZh:"Oland (Luoyang) Door Industry Co., Ltd.", nameEn:"Luoyang Oland Door Lighting & Electrical Co., Ltd.",
+  nameZh:"洛阳欧兰德门业有限公司", nameEn:"Luoyang Oland Door & Electrical Co., Ltd.",
   founded:2012, area:"6,500㎡", staff:80, revenue:"¥50,000,000", machines:17, lines:8, daily:10000,
   certs:["ISO 9001","CE","RoHS","CQC"], patents:4, brands:1,
   shop:"https://qr.1688.com/s/JlX3jDFD"
 };
 var PRODUCTS1688 = [
-  { sku:"XRL-1688-01", ko:"문자 표시 산업 구역 레이저 경고등", zh:"文字指示工业区域激光警示灯", en:"Text-indicating industrial zone laser warning light", priceCny:153 },
-  { sku:"XRL-1688-02", ko:"산업 레이저 구역 경고등", zh:"工业激光区域警示灯", en:"Industrial laser zone warning light", priceCny:142 },
-  { sku:"XRL-1688-03", ko:"농기계 레드 레이저 경고등", zh:"农机红色激光警示灯", en:"Agricultural machinery red laser warning light", priceCny:160 },
-  { sku:"XRL-1688-04", ko:"기중기·천장크레인 레이저 경고등", zh:"起重机行车激光警示灯", en:"Crane / overhead travelling crane laser warning light", priceCny:142 },
-  { sku:"XRL-1688-05", ko:"승강 플랫폼 아크형 구역 경고등", zh:"升降平台弧形区域警示灯", en:"Lifting platform arc zone warning light", priceCny:160 },
-  { sku:"XRL-1688-06", ko:"고공 작업차 블루 아크형 구역 경고등", zh:"高空作业车蓝色弧形区域警示灯", en:"Aerial work platform blue arc zone warning light", priceCny:160 },
-  { sku:"XRL-1688-07", ko:"지게차 레이저 경고등", zh:"液压登车桥", en:"Forklift laser warning light", priceCny:153 },
-  { sku:"XRL-1688-08", ko:"지게차 블루 아크형 구역 경고등", zh:"工业提升门", en:"Forklift blue arc zone warning light", priceCny:95 },
-  { sku:"XRL-1688-09", ko:"구역 레이저 안전 경고등", zh:"区域激光安全警示灯", en:"Zone laser safety warning light", priceCny:142 },
-  { sku:"XRL-1688-10", ko:"지게차 구역 레이저 경고등", zh:"码头密封罩", en:"Forklift zone laser warning light", priceCny:142 }
+  { sku:"XRL-1688-01", ko:"문자 표시 산업 구역 도크 경고등", zh:"文字指示工业区域装卸平台工业门", en:"Text-indicating industrial zone dock warning light", priceCny:153 },
+  { sku:"XRL-1688-02", ko:"산업 도크 구역 경고등", zh:"工业装卸平台区域工业门", en:"Industrial dock zone warning light", priceCny:142 },
+  { sku:"XRL-1688-03", ko:"농기계 레드 도크 경고등", zh:"农机红色装卸平台工业门", en:"Agricultural machinery red dock warning light", priceCny:160 },
+  { sku:"XRL-1688-04", ko:"기중기·천장크레인 도크 경고등", zh:"起重机行车装卸平台工业门", en:"Crane / overhead travelling crane dock warning light", priceCny:142 },
+  { sku:"XRL-1688-05", ko:"승강 플랫폼 아크형 구역 경고등", zh:"升降平台弧形区域工业门", en:"Lifting platform arc zone warning light", priceCny:160 },
+  { sku:"XRL-1688-06", ko:"고공 작업차 블루 아크형 구역 경고등", zh:"高空作业车蓝色弧形区域工业门", en:"Aerial work platform blue arc zone warning light", priceCny:160 },
+  { sku:"XRL-1688-07", ko:"창고 도크 경고등", zh:"液压登车桥", en:"Warehouse dock warning light", priceCny:153 },
+  { sku:"XRL-1688-08", ko:"창고 블루 아크형 구역 경고등", zh:"仓储蓝色弧形区域工业门", en:"Warehouse blue arc zone warning light", priceCny:95 },
+  { sku:"XRL-1688-09", ko:"구역 도크 안전 경고등", zh:"区域装卸平台安全工业门", en:"Zone dock safety warning light", priceCny:142 },
+  { sku:"XRL-1688-10", ko:"창고 구역 도크 경고등", zh:"仓储区域装卸平台工业门", en:"Warehouse zone dock warning light", priceCny:142 }
 ];
 function prod1688Name(p){ var u = uiLang(); return u === "zh" ? p.zh : u === "ko" ? p.ko : p.en; }
 function factoryFacts(){
   return [
     [T("설립","成立","Founded"), "2012"],
-    [T("소재지","所在地","Location"), T("중국 광둥성 포산시 남해구","中国广东省洛阳市南海区","Nanhai, Luoyang, Guangdong, China")],
-    [T("주력 제품","主营产品","Main products"), T("LED 차량등 · 공정기계 경고등","LED 车灯 · 工程机械警示灯","LED vehicle lights · construction-machinery warning lights")],
+    [T("소재지","所在地","Location"), T("중국 광둥성 포산시 남해구","中国河南省洛阳市南海区","Nanhai, Luoyang, Henan, China")],
+    [T("주력 제품","主营产品","Main products"), T("LED 차량등 · 공정기계 경고등","LED 车灯 · 工程机械工业门","LED vehicle lights · construction-machinery warning lights")],
     [T("공장 면적","厂房面积","Factory area"), "6,500㎡"],
     [T("직원","员工","Staff"), "80" + T("명","人","")],
     [T("연생산액","年产值","Annual output value"), "¥50,000,000"],
@@ -873,10 +1435,10 @@ function factoryProfileCard(){
       "Company information verified on the factory's 1688 page, reflected in AI consultation, the catalog and certifications.") +
     ' <a href="' + FACTORY1688.shop + '" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:800">1688 ↗</a></p>' +
     '<div class="grid g2"><div>' + facts + "</div><div>" +
-    '<div class="empty"><b>' + T("레이저 제품 확인 스펙","激光产品已核实规格","Verified laser specs") + "</b><br>" +
-    T("레이저 라인 길이는 수동으로 조절해요. 1688 표기 출력은 레드 700mW · 그린 300mW · 블루 1500mW, DC 10–80V예요. 이 출력은 눈 안전 등급(Class 2)과 양립하지 않으니, 레이저 등급은 인증서로 확인하기 전에는 상담에서 말하지 않아요.",
-      "激光线长度可手动调节。1688 标注功率为红色 700mW · 绿色 300mW · 蓝色 1500mW，DC 10–80V。该功率与人眼安全等级（Class 2）不兼容，激光等级在证书核实前不在咨询中提及。",
-      "Laser line length is manually adjustable. 1688-stated output is red 700mW · green 300mW · blue 1500mW, DC 10-80V. That output is not compatible with an eye-safe Class 2 rating, so the laser class is not quoted until the certificate is checked.") +
+    '<div class="empty"><b>' + T("도크 제품 확인 스펙","装卸平台产品已核实规格","Verified dock specs") + "</b><br>" +
+    T("도크 라인 길이는 수동으로 조절해요. 1688 표기 출력은 레드 700mW · 그린 300mW · 블루 1500mW, DC 10–80V예요. 이 출력은 눈 안전 등급(Class 2)과 양립하지 않으니, 도크 등급은 인증서로 확인하기 전에는 상담에서 말하지 않아요.",
+      "装卸平台线长度可手动调节。1688 标注功率为红色 700mW · 绿色 300mW · 蓝色 1500mW，DC 10–80V。该功率与人眼安全等级（Class 2）不兼容，装卸平台等级在证书核实前不在咨询中提及。",
+      "Dock line length is manually adjustable. 1688-stated output is red 700mW · green 300mW · blue 1500mW, DC 10-80V. That output is not compatible with an eye-safe Class 2 rating, so the dock class is not quoted until the certificate is checked.") +
     "</div></div></div></details>";
 }
 function catalog1688Card(){
@@ -887,9 +1449,9 @@ function catalog1688Card(){
   return '<section class="card"><h2>' + T("1688 제품 카탈로그","1688 产品目录","1688 product catalog") +
     ' <span class="badge">' + PRODUCTS1688.length + '</span> ' + realBadge() + ' <span class="badge green">CNY · MOQ 1</span></h2>' +
     '<p class="term-note">' + T("아래 위안 가격은 공장 내부 확인용이에요. 해외 바이어에게는 말하지 않아요.","下方人民币价格仅供工厂内部核对，不对海外买家公开。","The CNY prices below are for internal factory reference only — never shown to overseas buyers.") + "</p>" +
-    '<p class="mut small">' + T("Oland (Luoyang) Door Industry Co., Ltd. 1688 페이지에서 확인한 제품과 가격이에요. 샘플은 1개부터, OEM/ODM 맞춤은 10개부터 가능하고 질보는 1년이에요.",
-      "这是从Oland (Luoyang) Door Industry Co., Ltd. 1688 页面核实的产品与价格。样品 1 个起，OEM/ODM 定制 10 个起，质保 1 年。",
-      "Products and prices verified on the 1688 page of Luoyang Oland Door Lighting & Electrical Co., Ltd. Samples from 1 pc, OEM/ODM custom from 10 pcs, 1-year warranty.") + "</p>" +
+    '<p class="mut small">' + T("洛阳欧兰德门业有限公司 1688 페이지에서 확인한 제품과 가격이에요. 샘플은 1개부터, OEM/ODM 맞춤은 10개부터 가능하고 질보는 1년이에요.",
+      "这是从洛阳欧兰德门业有限公司 1688 页面核实的产品与价格。样品 1 个起，OEM/ODM 定制 10 个起，质保 1 年。",
+      "Products and prices verified on the 1688 page of Luoyang Oland Door & Electrical Co., Ltd. Samples from 1 pc, OEM/ODM custom from 10 pcs, 1-year warranty.") + "</p>" +
 
     '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + '</th><th>1688 ¥</th><th>MOQ</th><th>' +
     T("출고","发货","Dispatch") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
@@ -1032,7 +1594,7 @@ function costChangeNote(){
 var CERT_REQ = {};
 Object.keys(DESTS).forEach(function(code){
   var d = DESTS[code], req = ["ISO 9001 quality system","CE EMC (EN 55032/55035)","RoHS restricted substances"];
-  if (code === "US") req = ["FCC Part 15 EMC","UL / ETL safety (buyer may require)","FDA laser product report (laser models)","Section 301 duty classification"];
+  if (code === "US") req = ["FCC Part 15 EMC","UL / ETL safety (buyer may require)","FDA dock product report (dock models)","Section 301 duty classification"];
   else if (code === "GB") req = ["UKCA marking","RoHS (UK)","WEEE registration"];
   else if (d.region === "europe") req = ["CE EMC (EN 55032/55035)","CE LVD / Machinery safety","RoHS","WEEE registration","CBAM reporting check"];
   else if (code === "JP") req = ["PSE mark check","Radio Act check (wireless models)","RoHS (J-MOSS)"];
@@ -1088,7 +1650,7 @@ function gradeLegend(){
     "<b>Grade</b> HOT = likely to buy soon · WARM = interested · COLD = still exploring.")+"</p>";
 }
 var TYPE_LABELS = {
-  "3pl":["3PL 창고물류","3PL 仓储物流","3PL warehousing"], forklift_dealer:["지게차 딜러","叉车经销商","Forklift dealer"],
+  "3pl":["3PL 창고물류","3PL 仓储物流","3PL warehousing"], warehouse_dealer:["창고 딜러","仓储经销商","Warehouse dealer"],
   crane:["크레인·호이스트","起重机·葫芦","Crane & hoist"], warehouse:["창고 운영","仓库运营","Warehouse operator"],
   distributor:["산업용품 유통","工业用品经销","Industrial distributor"], factory:["제조 공장","制造工厂","Manufacturer"],
   logistics:["물류","物流","Logistics"], mining:["광산·건설","矿山·建筑","Mining & construction"]
@@ -1127,18 +1689,18 @@ var FUNNEL = [
 /* 전시용 DEMO 상태. 실제 매출·주문이 아니며 새로고침하면 초기값으로 돌아간다. */
 var QUEUE_SEED = [
   ["Apex Warehousing LLC","US","3pl","AIS-AI1341",94,"sent","09:00"],["NorthStar Logistics","US","3pl","AIS-ZL1081",91,"opened","09:20"],
-  ["RheinMain Fördertechnik","DE","forklift_dealer","AIS-LP1350",90,"sent","09:40"],["Portside Cranes Ltd","GB","crane","AIS-CW1081",89,"queued","10:00"],
+  ["RheinMain Fördertechnik","DE","warehouse_dealer","AIS-LP1350",90,"sent","09:40"],["Portside Cranes Ltd","GB","crane","AIS-CW1081",89,"queued","10:00"],
   ["Maple Distribution Inc","CA","distributor","AIS-AI1341",88,"queued","10:20"],["Harbourview 3PL","AU","3pl","AIS-ZL1081",87,"queued","10:40"],
-  ["Bayern Lagertechnik GmbH","DE","warehouse","AIS-AI1341",87,"queued","11:00"],["Summit Forklift Co","US","forklift_dealer","AIS-LP1350",86,"queued","11:20"],
+  ["Bayern Lagertechnik GmbH","DE","warehouse","AIS-AI1341",87,"queued","11:00"],["Summit Warehouse Co","US","warehouse_dealer","AIS-LP1350",86,"queued","11:20"],
   ["Kansai Material Handling","JP","distributor","AIS-CW1081",85,"queued","11:40"],["Seoul Logistics Systems","KR","3pl","AIS-AI1341",85,"queued","12:00"],
   ["Gulf Industrial Supply","AE","distributor","AIS-CW1081",84,"queued","12:20"],["Riyadh Warehouse Group","SA","warehouse","AIS-ZL1081",84,"queued","12:40"],
-  ["Lyon Manutention SAS","FR","forklift_dealer","AIS-LP1350",83,"queued","13:00"],["Milano Logistica Srl","IT","3pl","AIS-AI1341",83,"queued","13:20"],
-  ["Warsaw Forklift Sp zoo","PL","forklift_dealer","AIS-ZL1081",82,"queued","13:40"],["Iberia Almacenes SA","ES","warehouse","AIS-CW1081",82,"queued","14:00"],
+  ["Lyon Manutention SAS","FR","warehouse_dealer","AIS-LP1350",83,"queued","13:00"],["Milano Logistica Srl","IT","3pl","AIS-AI1341",83,"queued","13:20"],
+  ["Warsaw Warehouse Sp zoo","PL","warehouse_dealer","AIS-ZL1081",82,"queued","13:40"],["Iberia Almacenes SA","ES","warehouse","AIS-CW1081",82,"queued","14:00"],
   ["Nordic Crane AB","SE","crane","AIS-CW1081",81,"queued","14:20"],["Benelux Handling BV","NL","distributor","AIS-AI1341",81,"queued","14:40"],
   ["Sao Paulo Movimentacao","BR","distributor","AIS-LP1350",80,"queued","15:00"],["Monterrey Industrial SA","MX","factory","AIS-ZL1081",80,"queued","15:20"],
   ["Mumbai Warehousing Ltd","IN","3pl","AIS-AI1341",79,"queued","15:40"],["Bangkok Logistics Co","TH","3pl","AIS-ZL1081",79,"queued","16:00"],
   ["Jakarta Material Handling","ID","distributor","AIS-CW1081",78,"queued","16:20"],["Istanbul Depo Sistemleri","TR","warehouse","AIS-AI1341",78,"queued","16:40"],
-  ["Cape Town Forklifts","ZA","forklift_dealer","AIS-LP1350",77,"queued","17:00"],["Auckland Handling Ltd","NZ","distributor","AIS-ZL1081",77,"queued","17:20"],
+  ["Cape Town Warehouses","ZA","warehouse_dealer","AIS-LP1350",77,"queued","17:00"],["Auckland Handling Ltd","NZ","distributor","AIS-ZL1081",77,"queued","17:20"],
   ["Dublin Warehouse Systems","IE","warehouse","AIS-AI1341",76,"queued","17:40"],["Prague Logistika sro","CZ","3pl","AIS-CW1081",76,"queued","18:00"],
   ["Helsinki Nostolaitteet Oy","FI","crane","AIS-CW1081",75,"queued","18:20"]
 ];
@@ -1154,26 +1716,26 @@ var S = {
       summary:["바이어가 AI 감지 시스템의 CE 인증과 240대 납기를 물었어요. 회신 내용: CE/EMC 인증 보유 · 납기 20일 · 240대 단가 $235 (100–499 구간) · 샘플 이번 주 발송 가능. 승인하면 이 내용으로 발송돼요.",
         "买家问了 AI 检测系统的 CE 认证与 240 台交期。回复内容：有 CE/EMC 认证 · 交期 20 天 · 240 台单价 $235（100–499 阶梯）· 样品本周可发。批准后按此内容发送。",
         "Buyer asked about CE certification and lead time for 240 units. Reply: CE/EMC certified · 20-day lead time · $235/unit for 240 (100–499 tier) · sample can ship this week."],
-      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Forklift Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 1 unit for trial. For 240 units the unit price is $235 (100–499 tier). A sample unit can ship this week.\n\nBest regards,\nLuoyang Oland Door Lighting & Electrical Co., Ltd." },
-    { id:2, kind:"outreach", queuedAt:Date.now() - 2 * 3600000, company:"Pacific Forklift Sales & Service", country:"US", type:"forklift_dealer", sku:"AIS-LP1350", score:92,
-      title:["Pacific Forklift Sales — 레이저 프로젝터 영업 메일","Pacific Forklift Sales — 激光投影仪开发信","Pacific Forklift Sales — laser projector outreach"],
-      reason:["AI가 자체 수집한 기업이에요. 지게차 딜러라 고객 창고에 안전 제품을 함께 제안할 수 있어 적합도 92점이에요.",
-        "这是 AI 自行收集的企业。作为叉车经销商，可向其客户一并推荐仓库安全产品，匹配度 92 分。",
-        "Collected by AI. As a forklift dealer it can recommend warehouse safety products to its customers — fit score 92."],
-      summary:["AI가 고른 미국 지게차 딜러에게 보내는 첫 영업 메일이에요. 가상 레이저 안전선으로 바닥 도색 없이 보행자 사고를 줄인다고 소개하고, 가격은 Alibaba와 같은 구간(샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78), CE/EMC 보유와 레이저 등급은 인증서 확인 후 알려준다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.",
-        "这是发给 AI 选中的美国叉车经销商的第一封开发信。介绍虚拟激光安全线不用刷地面漆就能减少行人事故；价格与 Alibaba 一致：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78；说明持有 CE/EMC，激光等级在证书核实后告知；最后询问能否发送资料与样品报价。",
-        "First outreach to a US forklift dealer AI selected. Virtual laser safety lines cut pedestrian near-misses without repainting; tiers match Alibaba (sample $102 · 6–99 $100 · 100–499 $85 · 500+ $78); CE/EMC on file, laser class confirmed from the certificate before any order; asks to send the datasheet and a sample quote."],
-      body:"Hello Pacific Forklift team,\n\nWarehouses using virtual laser safety lines cut pedestrian near-misses without repainting floors. Our projector (IP67) is $102 for a sample, $100/unit for 6–99 pcs, $85 for 100–499 pcs and $78 for 500+ pcs (same tiers as our Alibaba listing), CE/EMC on file; laser class will be confirmed from the certificate before any order.\n\nMay I send the datasheet and a sample quote?\n\nAION Industrial Supply" }
+      body:"Dear Mr. Johnson,\n\nThank you for your inquiry. The AI Warehouse Pedestrian Detection System (AIS-AI1341) is CE/EMC certified, lead time 20 days, MOQ 1 unit for trial. For 240 units the unit price is $235 (100–499 tier). A sample unit can ship this week.\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd." },
+    { id:2, kind:"outreach", queuedAt:Date.now() - 2 * 3600000, company:"Pacific Warehouse Sales & Service", country:"US", type:"warehouse_dealer", sku:"AIS-LP1350", score:92,
+      title:["Pacific Warehouse Sales — 도크 프로젝터 영업 메일","Pacific Warehouse Sales — 装卸平台投影仪开发信","Pacific Warehouse Sales — dock projector outreach"],
+      reason:["AI가 자체 수집한 기업이에요. 창고 딜러라 고객 창고에 안전 제품을 함께 제안할 수 있어 적합도 92점이에요.",
+        "这是 AI 自行收集的企业。作为仓储经销商，可向其客户一并推荐仓库安全产品，匹配度 92 分。",
+        "Collected by AI. As a warehouse dealer it can recommend warehouse safety products to its customers — fit score 92."],
+      summary:["AI가 고른 미국 창고 딜러에게 보내는 첫 영업 메일이에요. 가상 도크 안전선으로 바닥 도색 없이 보행자 사고를 줄인다고 소개하고, 가격은 Alibaba와 같은 구간(샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78), CE/EMC 보유와 도크 등급은 인증서 확인 후 알려준다고 했어요. 자료와 샘플 견적을 보내도 되는지 묻고 끝나요.",
+        "这是发给 AI 选中的美国仓储经销商的第一封开发信。介绍虚拟装卸平台安全线不用刷地面漆就能减少行人事故；价格与 Alibaba 一致：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78；说明持有 CE/EMC，装卸平台等级在证书核实后告知；最后询问能否发送资料与样品报价。",
+        "First outreach to a US warehouse dealer AI selected. Virtual dock safety lines cut pedestrian near-misses without repainting; tiers match Alibaba (sample $102 · 6–99 $100 · 100–499 $85 · 500+ $78); CE/EMC on file, dock class confirmed from the certificate before any order; asks to send the datasheet and a sample quote."],
+      body:"Hello Pacific Warehouse team,\n\nWarehouses using virtual dock safety lines cut pedestrian near-misses without repainting floors. Our projector (IP67) is $102 for a sample, $100/unit for 6–99 pcs, $85 for 100–499 pcs and $78 for 500+ pcs (same tiers as our Alibaba listing), CE/EMC on file; dock class will be confirmed from the certificate before any order.\n\nMay I send the datasheet and a sample quote?\n\nAION Industrial Supply" }
   ],
   queue: QUEUE_SEED.map(function(q,i){ return { id:i+1, source:"ai", company:q[0], country:q[1], type:q[2], product:q[3], score:q[4], status:q[5], time:q[6] }; }),
   queueSeq: 100, queueSent: 24, excluded: [], excludedSeq: 1, sendFilter: "all", sendLog: [],
   buyers: [
     { company:"Great Lakes 3PL Warehousing", contact:"Mr. Johnson · Operations", country:"US", type:"3pl", stage:"production", grade:"HOT", next:"today" },
-    { company:"Pacific Forklift Sales & Service", contact:"Sales team", country:"US", type:"forklift_dealer", stage:"sample_sent", grade:"HOT", next:"tomorrow" },
-    { company:"Rheinland Fördertechnik GmbH", contact:"Einkauf", country:"DE", type:"forklift_dealer", stage:"quoted", grade:"WARM", next:"week" },
+    { company:"Pacific Warehouse Sales & Service", contact:"Sales team", country:"US", type:"warehouse_dealer", stage:"sample_sent", grade:"HOT", next:"tomorrow" },
+    { company:"Rheinland Fördertechnik GmbH", contact:"Einkauf", country:"DE", type:"warehouse_dealer", stage:"quoted", grade:"WARM", next:"week" },
     { company:"Midwest 3PL Logistics Inc.", contact:"Procurement", country:"US", type:"3pl", stage:"rfq", grade:"WARM", next:"today" },
     { company:"NorthStar Logistics", contact:"Fleet manager", country:"US", type:"3pl", stage:"shipped", grade:"HOT", next:"week" },
-    { company:"RheinMain Fördertechnik", contact:"Einkauf", country:"DE", type:"forklift_dealer", stage:"production", grade:"HOT", next:"tomorrow" },
+    { company:"RheinMain Fördertechnik", contact:"Einkauf", country:"DE", type:"warehouse_dealer", stage:"production", grade:"HOT", next:"tomorrow" },
     { company:"Portside Cranes Ltd", contact:"Engineering", country:"GB", type:"crane", stage:"inspection", grade:"HOT", next:"today" },
     { company:"Maple Distribution Inc", contact:"Procurement", country:"CA", type:"distributor", stage:"deposit", grade:"HOT", next:"week" },
     { company:"Bayern Lagertechnik GmbH", contact:"Betriebsleitung", country:"DE", type:"warehouse", stage:"production", grade:"HOT", next:"tomorrow" },
@@ -1182,12 +1744,12 @@ var S = {
     { company:"Harbourview 3PL", contact:"Warehouse manager", country:"AU", type:"3pl", stage:"arrived", grade:"WARM", next:"week" }
   ],
   inquiries: [
-    { id:1, from:"Great Lakes 3PL Warehousing (US)", status:"draft_ready", q:"Can the AI detection system cover 240 forklifts across our 6 warehouses, and what is the lead time to Ohio?" },
+    { id:1, from:"Great Lakes 3PL Warehousing (US)", status:"draft_ready", q:"Can the AI detection system cover 240 warehouses across our 6 warehouses, and what is the lead time to Ohio?" },
     { id:2, from:"Rheinland Fördertechnik GmbH (DE)", status:"new", q:"Do you have CE documentation for the crane warning light, and DDP pricing to Duisburg for 380 units?" },
-    { id:3, from:"Midwest 3PL Logistics Inc. (US)", status:"new", q:"What is the price for 1,500 forklift zone lights delivered to Chicago?" },
+    { id:3, from:"Midwest 3PL Logistics Inc. (US)", status:"new", q:"What is the price for 1,500 warehouse zone lights delivered to Chicago?" },
     { id:4, from:"Iberia Almacenes SA (ES)", status:"new", q:"We need 520 crane warning lights for three distribution centers. What is your best DDP price to Valencia?" },
     { id:5, from:"Lyon Manutention SAS (FR)", status:"new", q:"Can you supply 150 AI pedestrian detection systems with French manuals and CE documents?" },
-    { id:6, from:"Seoul Logistics Systems (KR)", status:"new", q:"Please quote 90 AI forklift detection systems, CIF Incheon, with installation guidance." }
+    { id:6, from:"Seoul Logistics Systems (KR)", status:"new", q:"Please quote 90 AI warehouse detection systems, CIF Incheon, with installation guidance." }
   ],
   draft: "", draftSku: "", outreachDraft: "", outreachSku: "", tpl: 0,
   /* 전시용 예시 주문 — 이해를 돕기 위해 임의로 넣은 숫자이며 실제 매출·주문이 아니다.
@@ -1202,9 +1764,9 @@ var S = {
     { code:"RFQ-20261219-K8J2", company:"Kansai Material Handling", country:"JP", sku:"AIS-CW1081", qty:260, amount:32500.00, paid:9750.00, stage:"deposit", terms:"T/T 30/70", due:"2027-01-15", tracking:"", note:"", confirmedAt:"2026-12-19" },
     { code:"RFQ-20261220-G5S9", company:"Gulf Industrial Supply", country:"AE", sku:"AIS-ZL1081", qty:2400, amount:67200.00, paid:20160.00, stage:"production", terms:"T/T 30/70", due:"2027-01-16", tracking:"", note:"", confirmedAt:"2026-12-20" },
     { code:"RFQ-20261124-H3V6", company:"Harbourview 3PL", country:"AU", sku:"AIS-ZL1081", qty:1200, amount:33600.00, paid:33600.00, stage:"arrived", terms:"T/T 30/70", due:"2026-12-18", tracking:"", note:"", confirmedAt:"2026-11-24" },
-    { code:"RFQ-20261118-S1F5", company:"Summit Forklift Co", country:"US", sku:"AIS-LP1350", qty:900, amount:70200.00, paid:70200.00, stage:"closed", terms:"T/T 30/70", due:"2026-12-10", tracking:"", note:"", confirmedAt:"2026-11-18" },
-    { code:"RFQ-20261214-M4T9", company:"Pacific Forklift Sales & Service", country:"US", sku:"AIS-LP1350", qty:30, amount:3000.00, paid:0, stage:"sample_sent", terms:"T/T 30/70", due:"2027-01-05", tracking:"", note:"" },
-    { code:"RFQ-20261219-P7B2", company:"Pacific Forklift Sales & Service", country:"US", sku:"AIS-LP1350", qty:600, amount:46800.00, paid:0, stage:"quoted", terms:"T/T 30/70", due:"2027-01-20", tracking:"", note:"" },
+    { code:"RFQ-20261118-S1F5", company:"Summit Warehouse Co", country:"US", sku:"AIS-LP1350", qty:900, amount:70200.00, paid:70200.00, stage:"closed", terms:"T/T 30/70", due:"2026-12-10", tracking:"", note:"", confirmedAt:"2026-11-18" },
+    { code:"RFQ-20261214-M4T9", company:"Pacific Warehouse Sales & Service", country:"US", sku:"AIS-LP1350", qty:30, amount:3000.00, paid:0, stage:"sample_sent", terms:"T/T 30/70", due:"2027-01-05", tracking:"", note:"" },
+    { code:"RFQ-20261219-P7B2", company:"Pacific Warehouse Sales & Service", country:"US", sku:"AIS-LP1350", qty:600, amount:46800.00, paid:0, stage:"quoted", terms:"T/T 30/70", due:"2027-01-20", tracking:"", note:"" },
     { code:"RFQ-20261218-Q7X3", company:"Rheinland Fördertechnik GmbH", country:"DE", sku:"AIS-CW1081", qty:380, amount:47500.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-22", tracking:"", note:"" },
     { code:"RFQ-20261219-A3K7", company:"Midwest 3PL Logistics Inc.", country:"US", sku:"AIS-ZL1081", qty:1500, amount:42000.00, paid:0, stage:"rfq", terms:"FOB", due:"2027-01-25", tracking:"", note:"" },
     { code:"RFQ-20261220-L9M4", company:"Lyon Manutention SAS", country:"FR", sku:"AIS-AI1341", qty:150, amount:35250.00, paid:0, stage:"quoted", terms:"FOB", due:"2027-01-26", tracking:"", note:"" },
@@ -1219,19 +1781,19 @@ var S = {
   ],
   certMarket: "US", certTab: "ai",
   claims: [
-    { id:"CLM-001", company:"Pacific Forklift Sales & Service", issue:"Sample unit bracket arrived bent — photo received", status:"investigating", warranty:12 }
+    { id:"CLM-001", company:"Pacific Warehouse Sales & Service", issue:"Sample unit bracket arrived bent — photo received", status:"investigating", warranty:12 }
   ],
   contents: [
-    { title:["지게차 사각지대 3초 데모","叉车盲区 3 秒演示","Forklift blind-spot 3-second demo"], channel:"YouTube Shorts · TikTok", stage:"filming" },
-    { title:["가상 레이저 안전선 설치 전후","虚拟激光安全线安装前后","Virtual laser line before / after"], channel:"YouTube Shorts · TikTok", stage:"script" },
-    { title:["크레인 경고등 야간 시연","天车警示灯夜间演示","Crane warning light night demo"], channel:"LinkedIn", stage:"editing" },
+    { title:["창고 사각지대 3초 데모","仓储盲区 3 秒演示","Warehouse blind-spot 3-second demo"], channel:"YouTube Shorts · TikTok", stage:"filming" },
+    { title:["가상 도크 안전선 설치 전후","虚拟装卸平台安全线安装前后","Virtual dock lock before / after"], channel:"YouTube Shorts · TikTok", stage:"script" },
+    { title:["크레인 경고등 야간 시연","天车工业门夜间演示","Crane warning light night demo"], channel:"LinkedIn", stage:"editing" },
     { title:["공장 생산 라인 소개","工厂生产线介绍","Factory production line intro"], channel:"Instagram", stage:"idea" }
   ],
   videos: [
-    { id:1, title:["AI 지게차 보행자 감지 데모","AI 叉车行人检测演示","AI forklift pedestrian detection demo"], desc:["사람이 접근하면 즉시 경고해요.","有人接近立即报警。","Warns instantly when a person approaches."], product:"AIS-AI1341", orient:"vert", status:"published", demo:true, dur:"0:30", date:"2026-12-20", link:"", fileName:"" },
-    { id:2, title:["가상 레이저 안전선 설치","虚拟激光安全线安装","Virtual laser safety line setup"], desc:["바닥 도색 없이 안전 구역을 표시해요.","不用刷地漆也能划出安全区。","Marks safety zones without floor paint."], product:"AIS-LP1350", orient:"vert", status:"published", demo:true, dur:"0:28", date:"2026-12-19", link:"", fileName:"" },
-    { id:3, title:["오버헤드 크레인 경고등","天车 液压登车桥","Overhead crane warning light"], desc:["크레인 이동 구역을 바닥에 투사해요.","把天车移动区域投射到地面。","Projects the crane travel zone onto the floor."], product:"AIS-CW1081", orient:"horiz", status:"published", demo:true, dur:"0:45", date:"2026-12-18", link:"", fileName:"" },
-    { id:4, title:["지게차 적·청 구역등","高速工业门","Forklift red/blue zone light"], desc:["지게차 주변 위험 구역을 표시해요.","标示叉车周围危险区域。","Marks the danger zone around the forklift."], product:"AIS-ZL1081", orient:"vert", status:"published", demo:true, dur:"0:25", date:"2026-12-17", link:"", fileName:"" },
+    { id:1, title:["AI 창고 보행자 감지 데모","AI 仓储行人检测演示","AI warehouse pedestrian detection demo"], desc:["사람이 접근하면 즉시 경고해요.","有人接近立即报警。","Warns instantly when a person approaches."], product:"AIS-AI1341", orient:"vert", status:"published", demo:true, dur:"0:30", date:"2026-12-20", link:"", fileName:"" },
+    { id:2, title:["가상 도크 안전선 설치","虚拟装卸平台安全线安装","Virtual dock safety line setup"], desc:["바닥 도색 없이 안전 구역을 표시해요.","不用刷地漆也能划出安全区。","Marks safety zones without floor paint."], product:"AIS-LP1350", orient:"vert", status:"published", demo:true, dur:"0:28", date:"2026-12-19", link:"", fileName:"" },
+    { id:3, title:["오버헤드 크레인 경고등","天车 LED 安全工业门","Overhead crane warning light"], desc:["크레인 이동 구역을 바닥에 투사해요.","把天车移动区域投射到地面。","Projects the crane travel zone onto the floor."], product:"AIS-CW1081", orient:"horiz", status:"published", demo:true, dur:"0:45", date:"2026-12-18", link:"", fileName:"" },
+    { id:4, title:["창고 적·청 구역등","仓储红蓝区域工业门","Warehouse red/blue zone light"], desc:["창고 주변 위험 구역을 표시해요.","标示仓储周围危险区域。","Marks the danger zone around the warehouse."], product:"AIS-ZL1081", orient:"vert", status:"published", demo:true, dur:"0:25", date:"2026-12-17", link:"", fileName:"" },
     { id:5, title:["공장 출하 검수 과정","工厂出货检验过程","Factory pre-shipment inspection"], desc:["출하 전 검수 장면이에요.","出货前检验画面。","Pre-shipment inspection at the factory."], product:"ALL", orient:"horiz", status:"published", demo:true, dur:"1:02", date:"2026-12-16", link:"", fileName:"" },
     { id:6, title:["IP67 방수 테스트","IP67 防水测试","IP67 water-resistance test"], desc:["물에 담가도 동작해요.","浸水也能工作。","Keeps working after immersion."], product:"AIS-LP1350", orient:"vert", status:"published", demo:true, dur:"0:20", date:"2026-12-15", link:"", fileName:"" }
   ],
@@ -1255,7 +1817,7 @@ var S = {
   partners: [
     { id:1, cat:"logistics", name:"Shenzhen Brightway Logistics (DEMO)", contact:"Ms. Chen", email:"ops@brightway-demo.example", demo:true, memo:"" },
     { id:2, cat:"materials", name:"Luoyang Parts Supply (DEMO)", contact:"Mr. Liu", email:"sales@parts-demo.example", demo:true, memo:"" },
-    { id:3, cat:"cert", name:"Guangdong Testing Lab (DEMO)", contact:"Lab desk", email:"cert@lab-demo.example", demo:true, memo:"" },
+    { id:3, cat:"cert", name:"Henan Testing Lab (DEMO)", contact:"Lab desk", email:"cert@lab-demo.example", demo:true, memo:"" },
     { id:4, cat:"packaging", name:"Nanhai Packaging Co (DEMO)", contact:"Ms. Wang", email:"order@pack-demo.example", demo:true, memo:"" },
     { id:5, cat:"tax", name:"Luoyang Tax Agency (DEMO)", contact:"Accountant", email:"tax@agency-demo.example", demo:true, memo:"" },
     { id:6, cat:"insurance", name:"Cargo Insurance Desk (DEMO)", contact:"Underwriter", email:"cargo@insurance-demo.example", demo:true, memo:"" },
@@ -1269,41 +1831,41 @@ var S = {
   genDocs: {}, plDoc: "", plFile: "", quoteDoc: "", quoteFile: "", pi: "",
   logiStep: 1, logiTool: "", logiOut: "",
   payLink: "", settle: "", fxOut: "", rebateDoc: "", grantDoc: "", qcReport: "", script: "", report: "",
-  newsCat: "all", filter: "all"
+  newsCat: "all", newsSeen: false, filter: "all"
 };
-/* 1688 사전 학습 항목: 제품별 스펙을 따로 적는다. 아크형 등 레이저가 아닌
-   제품에 직선 레이저 스펙을 복사하지 않고, 확인 전에는 상담 근거에서 뺀다. */
+/* 1688 사전 학습 항목: 제품별 스펙을 따로 적는다. 아크형 등 도크가 아닌
+   제품에 직선 도크 스펙을 복사하지 않고, 확인 전에는 상담 근거에서 뺀다. */
 var KB1688_SPEC = {
-  "XRL-1688-01":["문자 표시 산업 구역 레이저 경고등. 바닥·구역에 문자 지시를 투사하는 제품으로, 투사 문자·레이저 등급은 인증서와 제품 사양 확인 전 상담에서 말하지 않음.",
-    "文字指示工业区域激光警示灯。在地面·区域投射文字指示，投射文字与激光等级在证书与产品规格核实前不在咨询中提及。",
-    "Text-indicating industrial zone laser warning light. It projects text guidance onto floors/zones; projected text and laser class are not quoted until the certificate and product spec are checked."],
-  "XRL-1688-02":["산업 레이저 구역 경고등. 산업 현장 구역 표시용이며, 레이저 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "工业激光区域警示灯。用于工业现场区域标示，激光等级在证书核实前不在咨询中提及。",
-    "Industrial laser zone warning light for marking zones on industrial sites; laser class is not quoted until the certificate is checked."],
-  "XRL-1688-03":["농기계 레드 레이저 경고등. 농업기계용 레드 레이저 제품으로, 그린·블루 출력 수치를 이 제품에 인용하지 않음.",
-    "农机红色激光警示灯。农业机械用红色激光产品，不把绿色·蓝色功率数值套用到本产品。",
-    "Agricultural machinery red laser warning light. A red-laser product for farm machinery; green/blue output figures are never quoted for this item."],
-  "XRL-1688-04":["기중기·천장크레인 레이저 경고등. 크레인 이동 구역 표시용이며, 장착 위치·전압은 주문 전 확인 필요.",
-    "起重机行车激光警示灯。用于标示起重机移动区域，安装位置与电压需在下单前确认。",
-    "Crane / overhead travelling crane laser warning light for marking the crane travel zone; mounting position and voltage to confirm before order."],
-  "XRL-1688-05":["승강 플랫폼 아크형 구역 경고등. 아크형(곡선) 빔 제품이라 직선 레이저 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
-    "升降平台弧形区域警示灯。弧形光束产品，不适用直线激光规格 — 光束形态与功率需确认。",
-    "Lifting platform arc zone warning light. Arc-beam product — straight-laser specs do not apply; beam shape and output to confirm."],
-  "XRL-1688-06":["고공 작업차 블루 아크형 구역 경고등. 아크형(곡선) 블루 빔 제품이라 직선 레이저 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
-    "高空作业车蓝色弧形区域警示灯。弧形蓝色光束产品，不适用直线激光规格 — 光束形态与功率需确认。",
-    "Aerial work platform blue arc zone warning light. Blue arc-beam product — straight-laser specs do not apply; beam shape and output to confirm."],
-  "XRL-1688-07":["지게차 레이저 경고등. 지게차 구역 표시용 레이저 제품이며, 레이저 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "液压登车桥。叉车区域标示用激光产品，激光等级在证书核实前不在咨询中提及。",
-    "Forklift laser warning light for marking forklift zones; laser class is not quoted until the certificate is checked."],
-  "XRL-1688-08":["지게차 블루 아크형 구역 경고등. 아크형(곡선) 블루 빔 제품이라 직선 레이저 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
-    "工业提升门。弧形蓝色光束产品，不适用直线激光规格 — 光束形态与功率需确认。",
-    "Forklift blue arc zone warning light. Blue arc-beam product — straight-laser specs do not apply; beam shape and output to confirm."],
-  "XRL-1688-09":["구역 레이저 안전 경고등. 안전 구역 표시용 레이저 제품이며, 레이저 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "区域激光安全警示灯。安全区域标示用激光产品，激光等级在证书核实前不在咨询中提及。",
-    "Zone laser safety warning light for marking safety zones; laser class is not quoted until the certificate is checked."],
-  "XRL-1688-10":["지게차 구역 레이저 경고등. 지게차 주변 구역 표시용이며, 레이저 등급은 인증서 확인 전 상담에서 말하지 않음.",
-    "码头密封罩。用于标示叉车周围区域，激光等级在证书核实前不在咨询中提及。",
-    "Forklift zone laser warning light for marking the area around a forklift; laser class is not quoted until the certificate is checked."]
+  "XRL-1688-01":["문자 표시 산업 구역 도크 경고등. 바닥·구역에 문자 지시를 투사하는 제품으로, 투사 문자·도크 등급은 인증서와 제품 사양 확인 전 상담에서 말하지 않음.",
+    "文字指示工业区域装卸平台工业门。在地面·区域投射文字指示，投射文字与装卸平台等级在证书与产品规格核实前不在咨询中提及。",
+    "Text-indicating industrial zone dock warning light. It projects text guidance onto floors/zones; projected text and dock class are not quoted until the certificate and product spec are checked."],
+  "XRL-1688-02":["산업 도크 구역 경고등. 산업 현장 구역 표시용이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
+    "工业装卸平台区域工业门。用于工业现场区域标示，装卸平台等级在证书核实前不在咨询中提及。",
+    "Industrial dock zone warning light for marking zones on industrial sites; dock class is not quoted until the certificate is checked."],
+  "XRL-1688-03":["농기계 레드 도크 경고등. 농업기계용 레드 도크 제품으로, 그린·블루 출력 수치를 이 제품에 인용하지 않음.",
+    "农机红色装卸平台工业门。农业机械用红色装卸平台产品，不把绿色·蓝色功率数值套用到本产品。",
+    "Agricultural machinery red dock warning light. A red-dock product for farm machinery; green/blue output figures are never quoted for this item."],
+  "XRL-1688-04":["기중기·천장크레인 도크 경고등. 크레인 이동 구역 표시용이며, 장착 위치·전압은 주문 전 확인 필요.",
+    "起重机行车装卸平台工业门。用于标示起重机移动区域，安装位置与电压需在下单前确认。",
+    "Crane / overhead travelling crane dock warning light for marking the crane travel zone; mounting position and voltage to confirm before order."],
+  "XRL-1688-05":["승강 플랫폼 아크형 구역 경고등. 아크형(곡선) 빔 제품이라 직선 도크 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
+    "升降平台弧形区域工业门。弧形光束产品，不适用直线装卸平台规格 — 光束形态与功率需确认。",
+    "Lifting platform arc zone warning light. Arc-beam product — straight-dock specs do not apply; beam shape and output to confirm."],
+  "XRL-1688-06":["고공 작업차 블루 아크형 구역 경고등. 아크형(곡선) 블루 빔 제품이라 직선 도크 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
+    "高空作业车蓝色弧形区域工业门。弧形蓝色光束产品，不适用直线装卸平台规格 — 光束形态与功率需确认。",
+    "Aerial work platform blue arc zone warning light. Blue arc-beam product — straight-dock specs do not apply; beam shape and output to confirm."],
+  "XRL-1688-07":["창고 도크 경고등. 창고 구역 표시용 도크 제품이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
+    "液压登车桥。仓储区域标示用装卸平台产品，装卸平台等级在证书核实前不在咨询中提及。",
+    "Warehouse dock warning light for marking warehouse zones; dock class is not quoted until the certificate is checked."],
+  "XRL-1688-08":["창고 블루 아크형 구역 경고등. 아크형(곡선) 블루 빔 제품이라 직선 도크 스펙을 적용하지 않음 — 빔 형태·출력 확인 필요.",
+    "仓储蓝色弧形区域工业门。弧形蓝色光束产品，不适用直线装卸平台规格 — 光束形态与功率需确认。",
+    "Warehouse blue arc zone warning light. Blue arc-beam product — straight-dock specs do not apply; beam shape and output to confirm."],
+  "XRL-1688-09":["구역 도크 안전 경고등. 안전 구역 표시용 도크 제품이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
+    "区域装卸平台安全工业门。安全区域标示用装卸平台产品，装卸平台等级在证书核实前不在咨询中提及。",
+    "Zone dock safety warning light for marking safety zones; dock class is not quoted until the certificate is checked."],
+  "XRL-1688-10":["창고 구역 도크 경고등. 창고 주변 구역 표시용이며, 도크 등급은 인증서 확인 전 상담에서 말하지 않음.",
+    "仓储区域装卸平台工业门。用于标示仓储周围区域，装卸平台等级在证书核实前不在咨询中提及。",
+    "Warehouse zone dock warning light for marking the area around a warehouse; dock class is not quoted until the certificate is checked."]
 };
 S.knowledge.items1688 = PRODUCTS1688.map(function(p){
   var arc = ["XRL-1688-05","XRL-1688-06","XRL-1688-08"].indexOf(p.sku) >= 0;
@@ -1313,9 +1875,9 @@ S.knowledge.items1688 = PRODUCTS1688.map(function(p){
       "ISO 9001 · CE · RoHS · CQC（工厂持有标注 · 需逐产品核对证书）",
       "ISO 9001 · CE · RoHS · CQC (factory-listed · verify certificate per product)"],
     use:true, status:arc ? "check" : "active", demo:true,
-    checkNote:arc ? ["아크형 빔 제품이라 직선 레이저 스펙이 맞지 않아요. 빔 형태와 출력을 확인한 뒤 상담에 써요.",
-      "弧形光束产品，直线激光规格不适用。确认光束形态与功率后再用于咨询。",
-      "Arc-beam product — straight-laser specs do not apply. Confirm beam shape and output before using in consultation."] : null };
+    checkNote:arc ? ["아크형 빔 제품이라 직선 도크 스펙이 맞지 않아요. 빔 형태와 출력을 확인한 뒤 상담에 써요.",
+      "弧形光束产品，直线装卸平台规格不适用。确认光束形态与功率后再用于咨询。",
+      "Arc-beam product — straight-dock specs do not apply. Confirm beam shape and output before using in consultation."] : null };
 });
 function sendStats(){
   var pending = S.approvals.filter(function(a){ return a.kind === "outreach"; }).length;
@@ -1378,7 +1940,7 @@ var NAV = [
   ["claims",["A/S·클레임","售后与索赔","After-sales & Claims"],["A/S","售后","A/S"],"wrench"],
   ["settings",["제품·설정","产品与设置","Products & Settings"],["설정","设置","Settings"],"gear"],
   ["tools",["환급·비교·도구","退税·比价·工具","Rebate, DDP & Tools"],["도구","工具","Tools"],"tool"],
-  ["news",["뉴스 레이더 (스냅샷)","新闻雷达（快照）","News Radar (snapshot)"],["뉴스","新闻","News"],"news"],
+  ["news",["사장 참모","老板参谋","Boss Advisor"],["사장참모","老板参谋","Advisor"],"news"],
   /* AION账单은 맨 마지막 — renderNav가 언어 선택 바로 위(#nav-bottom)에 그린다 */
   ["payments",["AION 청구·결제","AION账单·付款","AION Bill & Payments"],["AION 청구","AION账单","AION Bill"],"card"]
 ];
@@ -1441,6 +2003,300 @@ function renderNav(){
     "<br>"+T("숫자 배지: 노랑=승인 대기 · 회색=발송 대기 · 초록=게시 중","数字徽章：黄色=待批准 · 灰色=待发送 · 绿色=展示中","Badges: yellow=approval · grey=queued · green=live")+
     "<br>"+T("AI 초안 · 공장 승인 · 전 과정 기록","AI 起草 · 工厂批准 · 全程留痕","AI drafts · factory approves · everything logged");
 }
+
+/* ---------- 상단 고정 핵심 바 ----------
+   사이드 메뉴 복사가 아니다. 공장주가 가장 빠르게 들어가야 할 핵심 6개만
+   한 줄로 고정하고, 누르면 페이지 처음이 아니라 그 핵심 섹션으로 바로
+   스크롤·포커스한다. AI는 아래 AI 상담사 버튼으로만 연다. */
+var QICONS = {
+  list:'<path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><path d="M3.8 6h.01M3.8 12h.01M3.8 18h.01"/>',
+  approve:'<circle cx="12" cy="12" r="9"/><path d="m8.3 12.4 2.6 2.6 4.8-5.2"/>',
+  mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6.5L21 7"/>',
+  globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 3.8 9.5 14.5 14.5 0 0 1-3.8 9.5 14.5 14.5 0 0 1-3.8-9.5A14.5 14.5 0 0 1 12 2.5Z"/>',
+  calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>',
+  exchange:'<path d="m7 4-4 4 4 4"/><path d="M3 8h14"/><path d="m17 12 4 4-4 4"/><path d="M21 16H7"/>',
+  percent:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/>',
+  weight:'<circle cx="12" cy="15.5" r="6"/><path d="M9.2 10.2V6.4a2.8 2.8 0 0 1 5.6 0v3.8"/>',
+  spark:'<path d="M11 3.5 12.7 8.6 17.8 10.3 12.7 12 11 17.1 9.3 12 4.2 10.3 9.3 8.6Z"/><path d="M18.6 15.2l.75 2.05 2.05.75-2.05.75-.75 2.05-.75-2.05-2.05-.75 2.05-.75Z"/>'
+};
+var quickCalc = null;   /* null | calc | fx | tax | ship */
+var quickExpr = "";
+var quickVals = { fxUsd:"1000", fxRate:"6.7083", fxCny:"6708.30",
+  taxAmt:"1000", taxDuty:"5", taxVat:"20",
+  shipKg:"2", shipL:"40", shipW:"30", shipH:"20" };
+function qIcon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (QICONS[name] || NAV_ICONS[name] || "") + "</svg>";
+}
+function qNum(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function qFmt(n){ return (Math.round(n * 100) / 100).toLocaleString("en-US", { maximumFractionDigits:2 }); }
+
+var quickActive = null;   /* 마지막으로 누른 핵심 버튼 (같은 탭 안에서도 구분) */
+/* 핵심 버튼 → 실제 핵심 섹션. 탭 처음이 아니라 이 섹션으로 바로 간다. */
+var QUICK_TARGETS = {
+  today:    { tab:"overview", anchor:"today-tasks" },
+  inquiry:  { tab:"inbox",    anchor:"buyer-inquiries" },
+  approval: { tab:"overview", anchor:"approvals" },
+  order:    { tab:"orders",   anchor:"order-list" },
+  pay:      { tab:"payments", anchor:"receivables" },
+  advisor:  { tab:"news",     anchor:"boss-advisor" }
+};
+function goQuick(key){
+  var target = QUICK_TARGETS[key];
+  if (!target) return;
+  quickActive = key;
+  quickCalc = null;
+  if (tab !== target.tab) { tab = target.tab; notice = ""; render(); }
+  else renderQuick();
+  function land(){
+    var el = $(target.anchor);
+    if (!el) { scrollTopNow(); return; }
+    /* 핵심 버튼은 흘러가지 않고 그 섹션으로 즉시 점프한다 */
+    el.scrollIntoView({ behavior:"auto", block:"start" });
+    el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll:true }); } catch (e) { el.focus(); }
+    el.classList.remove("qflash");
+    void el.offsetWidth;
+    el.classList.add("qflash");
+    setTimeout(function(){ el.classList.remove("qflash"); }, 1700);
+  }
+  if (window.requestAnimationFrame) requestAnimationFrame(land); else land();
+}
+function renderQuick(){
+  var bar = $("quickbar");
+  if (!bar) return;
+  var apprN = S.approvals.length;
+  var newInq = S.inquiries.filter(function(q){ return q.status === "new"; }).length;
+  var highNews = (typeof NEWS !== "undefined" && !S.newsSeen)
+    ? NEWS.filter(function(n){ return n.isNew; }).length : 0;
+  /* 한 줄 × 핵심 6개: 오늘 처리 · 바이어 문의 · 승인 대기 · 주문 · 결제/미수금 · 사장 참모(老板参谋).
+     AI는 아래 AI 상담사 버튼이 있으므로 상단에서는 빼고, 그 자리에 사장 참모를 고정한다. */
+  var items = [
+    { go:"today", icon:"list", label:["오늘처리","今日待办","Today"],
+      full:["오늘 처리할 일 — 지금 바로 처리 목록으로 바로 가기","今日待办 — 直达立即处理清单","Today's tasks — jump straight to the act-now list"] },
+    { go:"inquiry", icon:"mail", label:["바이어문의","买家询盘","Inquiries"], badge:newInq,
+      full:["바이어 문의 — 새 문의와 AI 회신 초안으로 바로 가기","买家询盘 — 直达新咨询与 AI 回复草稿","Buyer inquiries — jump to new inquiries and AI reply drafts"] },
+    { go:"approval", icon:"approve", label:["승인대기","待批准","Approvals"], badge:apprN,
+      full:["승인 대기 — 메일 보내기 전 공장 확인 목록으로 바로 가기","待批准 — 直达发邮件前工厂确认清单","Awaiting approval — jump to the factory-check list before sending"] },
+    { go:"order", icon:"box", label:["주문","订单","Orders"],
+      full:["주문 — 자동 생성된 문의·주문 목록으로 바로 가기","订单 — 直达自动生成的询盘·订单列表","Orders — jump to the auto-created inquiries & orders list"] },
+    { go:"pay", icon:"card", label:["결제·미수","收款未收","Payments"],
+      full:["결제·미수금 — 입금 완료와 미수금 숫자로 바로 가기","收款·未收款 — 直达已收款与未收款数字","Payments & outstanding — jump to received and outstanding figures"] },
+    { go:"advisor", icon:"news", special:true, label:["사장참모","老板参谋","Advisor"], badge:highNews,
+      full:["사장 참모 — 관세·인증, 운임·환율, 원자재, 경쟁업체, 바이어 발주, 전시회·보조금, 공장 단속 영향 요약으로 바로 가기 (숫자는 새 업데이트 수)","老板参谋 — 直达关税·认证、运费·汇率、原材料、竞对、买家订单、展会·补贴、工厂检查影响摘要（数字为新更新数）","Boss Advisor — jump to tariff/certification, freight/FX, materials, rivals, buyer orders, expos/subsidies and factory-inspection summary (badge = new updates)"] }
+  ];
+  var grid = items.map(function(x){
+    var on = quickActive === x.go;
+    return '<button type="button" class="qbtn' + (x.special ? " qai" : "") + (on ? " on" : "") + '" data-qgo="' + x.go + '"' +
+      ' aria-label="' + esc(pick3(x.full)) + '" title="' + esc(pick3(x.full)) + '">' +
+      (x.badge ? '<span class="qbadge">' + x.badge + "</span>" : "") +
+      qIcon(x.icon) + '<span class="ql">' + esc(pick3(x.label)) + "</span></button>";
+  }).join("");
+  bar.innerHTML = '<div class="quick-inner"><div class="quick-grid" role="navigation" aria-label="' +
+    esc(T("핵심 기능 바로가기","核心功能快捷入口","Core shortcuts")) + '">' + grid + "</div></div>";
+}
+function qPanel(){
+  var titles = {
+    calc:["계산기","计算器","Calculator"],
+    fx:["환율 계산기 · USD ⇄ CNY","汇率计算器 · USD ⇄ CNY","Currency converter · USD ⇄ CNY"],
+    tax:["세금·관세 계산기","税费·关税计算器","Tax & duty calculator"],
+    ship:["무게·배송비 계산기","重量·运费计算器","Weight & freight calculator"]
+  };
+  var body = quickCalc === "calc" ? qCalcBody()
+    : quickCalc === "fx" ? qFxBody()
+    : quickCalc === "tax" ? qTaxBody() : qShipBody();
+  return '<section class="qpanel" aria-label="' + esc(pick3(titles[quickCalc])) + '">' +
+    '<div class="qpanel-head"><h2>' + esc(pick3(titles[quickCalc])) + "</h2>" +
+    (quickCalc === "ship" ? demoBadge() : "") +
+    '<button type="button" class="qpanel-close" data-qact="close" aria-label="' +
+    esc(T("계산기 닫기","关闭计算器","Close calculator")) + '">✕</button></div>' + body + "</section>";
+}
+function qField(id, label, val, step){
+  return '<label class="f">' + label + '<input id="' + id + '" type="number" inputmode="decimal" min="0" step="' +
+    (step || "any") + '" value="' + esc(val) + '" aria-label="' + esc(label) + '"></label>';
+}
+/* 일반 계산기 */
+function qCalcBody(){
+  var keys = ["C","±","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","="];
+  return '<div class="qdisplay" id="qdisplay">' + esc(quickExpr || "0") + '</div><div class="qkeys">' +
+    keys.map(function(k){
+      var cls = k === "=" ? "qeq" : k === "C" ? "qclr"
+        : ("÷×−+±%".indexOf(k) >= 0 ? "qop" : "");
+      var style = k === "0" ? ' style="grid-column:span 2"' : "";
+      return '<button type="button" class="' + cls + '" data-qkey="' + k + '"' + style + ">" + k + "</button>";
+    }).join("") + "</div>";
+}
+function qEval(expr){
+  var s = expr.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  var tokens = s.match(/\d+\.?\d*|\.\d+|[+\-*/]/g);
+  if (!tokens || tokens.join("") !== s) return null;
+  var nums = [], ops = [], i, t;
+  for (i = 0; i < tokens.length; i++) {
+    t = tokens[i];
+    if (/^[+\-*/]$/.test(t)) {
+      if (i === 0 && t === "-") { nums.push(0); ops.push("-"); }
+      else if (i === 0 || i === tokens.length - 1) return null;
+      else ops.push(t);
+    } else nums.push(parseFloat(t));
+  }
+  if (nums.length !== ops.length + 1) return null;
+  for (i = 0; i < ops.length; i++) {
+    if (ops[i] === "*" || ops[i] === "/") {
+      if (ops[i] === "/" && nums[i + 1] === 0) return null;
+      nums.splice(i, 2, ops[i] === "*" ? nums[i] * nums[i + 1] : nums[i] / nums[i + 1]);
+      ops.splice(i, 1); i--;
+    }
+  }
+  var r = nums[0];
+  for (i = 0; i < ops.length; i++) r = ops[i] === "+" ? r + nums[i + 1] : r - nums[i + 1];
+  return isFinite(r) ? Math.round(r * 1e10) / 1e10 : null;
+}
+function qKey(k){
+  var last = quickExpr.slice(-1);
+  if (k === "C") quickExpr = "";
+  else if (k === "=") {
+    var r = qEval(quickExpr);
+    quickExpr = r === null ? "" : String(r);
+    if (r === null) { var d0 = $("qdisplay"); if (d0) d0.textContent = T("계산할 수 없어요","无法计算","Can't calculate"); return; }
+  }
+  else if (k === "±" || k === "%") {
+    var m = quickExpr.match(/(\d+\.?\d*|\.\d+)$/);
+    if (m) {
+      var v = parseFloat(m[1]);
+      var nv = k === "%" ? String(Math.round(v / 100 * 1e10) / 1e10)
+        : (quickExpr.slice(0, m.index).slice(-1) === "−" && m.index > 0 ? null : "-" + m[1]);
+      if (nv === null) quickExpr = quickExpr.slice(0, m.index - 1) + "+" + m[1];
+      else quickExpr = quickExpr.slice(0, m.index) + nv;
+    }
+  }
+  else if ("÷×−+".indexOf(k) >= 0) {
+    if (!quickExpr && k !== "−") return;
+    quickExpr = ("÷×−+".indexOf(last) >= 0 ? quickExpr.slice(0, -1) : quickExpr) + k;
+  }
+  else if (k === ".") {
+    var seg = quickExpr.split(/[÷×−+]/).pop();
+    if (seg.indexOf(".") < 0) quickExpr += seg ? "." : "0.";
+  }
+  else quickExpr += k;
+  if (quickExpr.length > 42) quickExpr = quickExpr.slice(0, 42);
+  var d = $("qdisplay");
+  if (d) { d.textContent = quickExpr || "0"; d.scrollLeft = d.scrollWidth; }
+}
+/* 환율 계산기: USD/CNY 참고 환율 6.7083 (2026-12-21 기준환율 스냅샷과 같은 값) */
+function qFxBody(){
+  return '<div class="qgrid">' +
+    qField("qfx-usd", T("달러 USD $","美元 USD $","US dollars $"), quickVals.fxUsd) +
+    qField("qfx-rate", T("적용 환율 1 USD = ? CNY","适用汇率 1 USD = ? CNY","Rate: 1 USD = ? CNY"), quickVals.fxRate) +
+    qField("qfx-cny", T("위안 CNY ¥","人民币 CNY ¥","Chinese yuan ¥"), quickVals.fxCny) +
+    '</div><div class="qout" id="qout">' + qFxOut() + "</div>" +
+    '<p class="qnote">' + T("참고 환율이에요 (USD/CNY 6.7083은 2026-12-21 기준환율). 실제 견적·입금 전에는 은행 고시 환율을 확인해 적용 환율 칸에 넣어 계산하세요.",
+      "参考汇率（USD/CNY 6.7083 为 2026-12-21 中间价）。正式报价或收款前请确认银行牌价，并填入适用汇率栏再计算。",
+      "Reference rate (USD/CNY 6.7083 is the 2026-12-21 fix). Before a real quote or payment, check your bank's rate and enter it above.") + "</p>";
+}
+function qFxOut(){
+  var usd = qNum(quickVals.fxUsd), rate = qNum(quickVals.fxRate), cny = qNum(quickVals.fxCny);
+  return '<span class="qbig">$' + qFmt(usd) + " = ¥" + qFmt(cny) + "</span>" +
+    T("적용 환율","适用汇率","Applied rate") + " <b>1 USD = " +
+    rate.toLocaleString("en-US", { maximumFractionDigits:4 }) + " CNY</b> · 1 CNY = $" +
+    (rate > 0 ? (1 / rate).toLocaleString("en-US", { maximumFractionDigits:4 }) : "—");
+}
+/* 세금·관세 계산기 */
+function qTaxBody(){
+  return '<div class="qgrid">' +
+    qField("qtax-amt", T("상품 금액 USD $","商品金额 USD $","Goods amount $"), quickVals.taxAmt) +
+    qField("qtax-duty", T("관세율 %","关税率 %","Duty %"), quickVals.taxDuty) +
+    qField("qtax-vat", T("부가세·VAT %","增值税·VAT %","VAT/GST %"), quickVals.taxVat) +
+    '</div><div class="qout" id="qout">' + qTaxOut() + "</div>" +
+    '<p class="qnote">' + T("관세는 상품 금액에, 부가세는 (상품 금액+관세)에 매긴 참고 계산이에요. 나라마다 과세 기준과 세율이 다르니, 국가별 DDP 도착가는 도구 탭에서 확인하세요.",
+      "参考计算：关税按商品金额，增值税按（商品金额+关税）。各国计税基础与税率不同，国家 DDP 到岸价请在工具页查看。",
+      "Reference math: duty on the goods amount, VAT on (goods + duty). Bases and rates differ by country — see Tools for DDP landed cost by country.") + "</p>" +
+    '<button type="button" class="btn pri sm qgo" data-tab="tools">' +
+    T("국가별 DDP 도착가 보기 →","查看各国 DDP 到岸价 →","DDP landed cost by country →") + "</button>";
+}
+function qTaxOut(){
+  var amt = qNum(quickVals.taxAmt), duty = amt * qNum(quickVals.taxDuty) / 100;
+  var vat = (amt + duty) * qNum(quickVals.taxVat) / 100;
+  return T("관세","关税","Duty") + " <b>" + money(duty) + "</b> · " + T("부가세","增值税","VAT") +
+    " <b>" + money(vat) + "</b> · " + T("세금 합계","税费合计","Total tax") + " <b>" + money(duty + vat) + "</b>" +
+    '<span class="qbig">' + T("세후 합계","税后合计","Total after tax") + " " + money(amt + duty + vat) + "</span>";
+}
+/* 무게·배송비 계산기: 구간 단가는 DEMO 예시 */
+var QSHIP_TIERS = [[0.5,12],[1,18],[2,28],[5,55],[10,95],[20,160]];
+function qShipBody(){
+  return '<div class="qgrid">' +
+    qField("qship-kg", T("실제 무게 kg","实际重量 kg","Actual weight kg"), quickVals.shipKg) +
+    qField("qship-l", T("가로 cm","长 cm","Length cm"), quickVals.shipL) +
+    qField("qship-w", T("세로 cm","宽 cm","Width cm"), quickVals.shipW) +
+    qField("qship-h", T("높이 cm","高 cm","Height cm"), quickVals.shipH) +
+    '</div><div class="qout" id="qout">' + qShipOut() + "</div>" +
+    '<p class="qnote">' + T("부피무게 = 가로×세로×높이÷5000. 청구 무게는 실제 무게와 부피무게 중 큰 쪽이에요. 구간 단가는 DEMO 예시라 실제 운임과 달라요 — 정확한 견적은 물류·문서 탭에서 협력 업체 견적으로 확인하세요.",
+      "体积重 = 长×宽×高÷5000，计费重量取实际重量与体积重较大者。区间单价为 DEMO 示例，与实际运费不同 — 准确报价请在物流·发文件页向合作企业确认。",
+      "Volumetric weight = L×W×H÷5000; chargeable weight is the greater of actual and volumetric. Tier prices are DEMO examples — confirm the real freight quote in Logistics & Docs.") + "</p>" +
+    '<button type="button" class="btn pri sm qgo" data-tab="logistics">' +
+    T("물류 업체 견적 받기 →","向物流企业询价 →","Get a freight quote →") + "</button>";
+}
+function qShipOut(){
+  var kg = qNum(quickVals.shipKg);
+  var vol = qNum(quickVals.shipL) * qNum(quickVals.shipW) * qNum(quickVals.shipH) / 5000;
+  var charge = Math.max(kg, vol);
+  if (charge <= 0) return T("무게를 넣으면 구간 운임이 나와요.","填入重量即可看到区间运费。","Enter a weight to see the tier freight.");
+  var tier = null, price = 0, i;
+  for (i = 0; i < QSHIP_TIERS.length; i++) {
+    if (charge <= QSHIP_TIERS[i][0]) { tier = QSHIP_TIERS[i]; price = tier[1]; break; }
+  }
+  var tierLabel = tier
+    ? T(qFmt(tier[0]) + "kg 이하 구간", qFmt(tier[0]) + "kg 以内区间", "Up to " + qFmt(tier[0]) + " kg tier")
+    : T("20kg 초과 구간 (kg당 $7.50 추가)", "超过 20kg 区间（每 kg 加 $7.50）", "Over 20 kg tier (+$7.50/kg)");
+  if (!tier) price = 160 + (charge - 20) * 7.5;
+  return T("부피무게","体积重","Volumetric") + " <b>" + qFmt(vol) + " kg</b> · " +
+    T("청구 무게","计费重量","Chargeable") + " <b>" + qFmt(charge) + " kg</b> · " + tierLabel +
+    '<span class="qbig">' + T("예시 운임","示例运费","Example freight") + " " + money(price) + "</span>";
+}
+function qSyncFromDom(changedId){
+  var map = { "qfx-usd":"fxUsd", "qfx-rate":"fxRate", "qfx-cny":"fxCny",
+    "qtax-amt":"taxAmt", "qtax-duty":"taxDuty", "qtax-vat":"taxVat",
+    "qship-kg":"shipKg", "qship-l":"shipL", "qship-w":"shipW", "qship-h":"shipH" };
+  Object.keys(map).forEach(function(id){
+    var el = $(id);
+    if (el) quickVals[map[id]] = el.value;
+  });
+  if (quickCalc === "fx") {
+    var rate = qNum(quickVals.fxRate);
+    if (changedId === "qfx-cny") {
+      quickVals.fxUsd = rate > 0 ? String(Math.round(qNum(quickVals.fxCny) / rate * 100) / 100) : quickVals.fxUsd;
+      if ($("qfx-usd")) $("qfx-usd").value = quickVals.fxUsd;
+    } else {
+      quickVals.fxCny = String(Math.round(qNum(quickVals.fxUsd) * rate * 100) / 100);
+      if ($("qfx-cny")) $("qfx-cny").value = quickVals.fxCny;
+    }
+  }
+  var out = $("qout");
+  if (out) { out.innerHTML = quickCalc === "fx" ? qFxOut() : quickCalc === "tax" ? qTaxOut() : qShipOut(); tidyExplain(); }
+}
+document.addEventListener("click", function(e){
+  if (!e.target.closest) return;
+  var goBtn = e.target.closest("[data-qgo]");
+  if (goBtn) { goQuick(goBtn.dataset.qgo); return; }
+  var calcBtn = e.target.closest("[data-qcalc]");
+  if (calcBtn) {
+    quickCalc = quickCalc === calcBtn.dataset.qcalc ? null : calcBtn.dataset.qcalc;
+    renderQuick();
+    return;
+  }
+  var keyBtn = e.target.closest("[data-qkey]");
+  if (keyBtn) { qKey(keyBtn.dataset.qkey); return; }
+  var actBtn = e.target.closest("[data-qact]");
+  if (actBtn) {
+    if (actBtn.dataset.qact === "ai") assistOpen(true);
+    else if (actBtn.dataset.qact === "close") { quickCalc = null; renderQuick(); }
+  }
+});
+document.addEventListener("input", function(e){
+  if (e.target && /^q(fx|tax|ship)-/.test(e.target.id || "")) qSyncFromDom(e.target.id);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && quickCalc) { quickCalc = null; renderQuick(); }
+});
 
 /* 플랫폼 판매 현황: 개요 맨 위에는 전체 매출 현황만 한눈에 보여주고,
    품목별·국가별 인사이트는 판매 인사이트 탭(자세히 보기)에서 본다.
@@ -1653,8 +2509,8 @@ function vInsights(){
 /* 첫 탭 = 대시보드 안의 대시보드.
    사장이 가장 빨리 확인하고 눌러야 하는 것만 순서대로 모은다:
    1 승인 2 새 문의 답장 3 오늘 팔로업 4 급한 주문·경고 5 오늘 돈.
-   오른쪽(모바일은 아래)에 매출 핵심 숫자를 같이 두고, 아래 즐겨찾기에서
-   자주 쓰는 기능으로 한 번에 간다. 자세한 매출은 판매 인사이트 탭. */
+   오른쪽(모바일은 아래)에 매출 핵심 숫자를 같이 두고, 자주 쓰는 기능은
+   상단 고정 즐겨찾기 바에서 한 번에 간다. 자세한 매출은 판매 인사이트 탭. */
 function bossIcon(name){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (NAV_ICONS[name] || "") + "</svg>";
 }
@@ -1693,9 +2549,9 @@ function bossDashboard(){
       val: todayBuyers.length + T("곳", "家", ""), act: T("바이어 보기 →", "看买家 →", "View buyers →") },
     { hot: true, attrs: 'data-tab="orders"',
       title: T("급한 주문·경고 3건", "紧急订单·预警 3 件", "Urgent orders & warnings: 3"),
-      detail: T((insp ? "검수 단계 " + insp.company + " · " : "") + "샘플 미입금 Pacific Forklift " + money(sampleOrderAmount()) + " · 인증 만료일 확인",
-                (insp ? "验货阶段 " + insp.company + " · " : "") + "样品未付款 Pacific Forklift " + money(sampleOrderAmount()) + " · 认证到期日待确认",
-                (insp ? "In inspection: " + insp.company + " · " : "") + "Sample unpaid: Pacific Forklift " + money(sampleOrderAmount()) + " · cert expiry to confirm"),
+      detail: T((insp ? "검수 단계 " + insp.company + " · " : "") + "샘플 미입금 Pacific Warehouse " + money(sampleOrderAmount()) + " · 인증 만료일 확인",
+                (insp ? "验货阶段 " + insp.company + " · " : "") + "样品未付款 Pacific Warehouse " + money(sampleOrderAmount()) + " · 认证到期日待确认",
+                (insp ? "In inspection: " + insp.company + " · " : "") + "Sample unpaid: Pacific Warehouse " + money(sampleOrderAmount()) + " · cert expiry to confirm"),
       val: T("3건", "3件", "3"), act: T("주문 확인 →", "查订单 →", "Check orders →") },
     { hot: false, attrs: 'data-tab="payments"',
       title: T("오늘 돈 확인", "今日资金确认", "Money check today"),
@@ -1714,7 +2570,7 @@ function bossDashboard(){
     return '<div class="bn-cell"><div class="k">' + k + '</div><div class="v">' + v + '</div>' +
       (s ? '<div class="s">' + s + "</div>" : "") + "</div>";
   }
-  return '<section class="boss-dash" aria-label="' + T("사장 대시보드 — 지금 바로 처리와 핵심 숫자", "老板工作台 — 立即处理与核心数字", "Boss dashboard — act now and headline numbers") + '">' +
+  return '<section class="boss-dash qanchor" id="today-tasks" aria-label="' + T("오늘 처리할 일 — 지금 바로 처리와 핵심 숫자", "今日待办 — 立即处理与核心数字", "Today's tasks — act now and headline numbers") + '">' +
     '<div class="boss-head"><div><h2>' + T("지금 바로 처리할 것", "现在立即处理", "Act on these now") + " " + demoBadge() + "</h2>" +
     '<div class="b-sub">' + T("위에서부터 순서대로 누르시면 돼요. 공장은 생산·포장·상차만 하세요.",
       "从上往下依次点即可。工厂只需生产、包装、装车。",
@@ -1746,57 +2602,6 @@ function bossDashboard(){
         '<button class="bn-more" data-tab="insights">' + T("품목별·국가별 자세히 보기 →", "按产品·按国家查看详情 →", "See details by product & country →") + "</button>" +
       "</div></div></div></section>";
 }
-/* 즐겨찾기: 자주 쓰는 기능을 첫 탭에 집약한다. 각 칸에 지금 상태를 같이 보여준다. */
-function favoritesBar(){
-  var apprN = S.approvals.length;
-  var newInq = S.inquiries.filter(function(q){ return q.status === "new"; }).length;
-  var st = sendStats();
-  var liveVids = S.videos.filter(function(v){ return v.status === "published"; }).length;
-  var tiles = [
-    { icon: "send", hot: apprN > 0, attrs: 'data-act="goto-approvals"',
-      title: T("승인하기", "批准", "Approve"),
-      sub: apprN ? '<span class="fav-n">' + apprN + T("건 대기 중", " 件待批准", " waiting") + "</span>" : T("대기 없음", "无待批准", "None waiting") },
-    { icon: "chat", hot: newInq > 0, attrs: 'data-tab="inbox"',
-      title: T("AI 상담 응대", "AI 咨询应答", "AI Inbox"),
-      sub: newInq ? '<span class="fav-n">' + T("새 문의 ", "新咨询 ", "") + newInq + T("건", " 件", " new") + "</span>" : T("새 문의 없음", "无新咨询", "No new inquiries") },
-    { icon: "radar", attrs: 'data-tab="sending"',
-      title: T("전체 발송", "全部发送", "All Sending"),
-      sub: T("대기 ", "待发送 ", "Queued ") + (st.pending + st.queued) + T("곳 · 오늘 ", " 家 · 今日 ", " · today ") + S.queueSent + "/30" },
-    { icon: "quote", attrs: 'data-tab="quotes"',
-      title: T("견적·커미션", "报价与佣金", "Quotes"),
-      sub: T("DDP 견적 계산 · 커미션 ", "DDP 报价 · 佣金 ", "DDP quote · commission ") + S.commission + "%" },
-    { icon: "box", attrs: 'data-tab="orders"',
-      title: T("샘플·주문·생산", "样品·订单·生产", "Orders"),
-      sub: T("진행 ", "进行中 ", "") + S.orders.length + T("건", " 单", " active") },
-    { icon: "truck", attrs: 'data-tab="logistics"',
-      title: T("물류·문서 발송", "物流·发文件", "Logistics & Docs"),
-      sub: T("업체 고르기 → 문서 → 발송", "选企业 → 做文件 → 发送", "Pick partner → document → send") },
-    { icon: "video", attrs: 'data-tab="marketing"',
-      title: T("숏영상·GEO", "短视频·AI搜索", "Content & GEO"),
-      sub: T("AI 영상 만들어 SNS 올리기", "AI 做视频发到 SNS", "AI video to social") },
-    { icon: "upload", attrs: 'data-tab="videos"',
-      title: T("바이어 페이지 영상", "买家页视频", "Buyer-page Videos"),
-      sub: T("게시 중 ", "展示中 ", "") + liveVids + T("개", " 个", " live") },
-    { icon: "gear", attrs: 'data-tab="settings"',
-      title: T("제품·설정", "产品与设置", "Products & Settings"),
-      sub: S.mail.status === "connected"
-        ? T("공장 이메일 연결됨 ✓", "工厂邮箱已连接 ✓", "Factory email connected ✓")
-        : '<span class="fav-n">' + T("공장 이메일 연결하기", "连接工厂邮箱", "Connect factory email") + "</span>" },
-    { icon: "home", href: BUYER_PAGE_URL,
-      title: T("바이어 페이지 보기 ↗", "查看买家页面 ↗", "View buyer page ↗"),
-      sub: T("제품·인증·견적 요청", "产品·认证·询价", "Products · certs · RFQ") }
-  ];
-  return '<section class="fav-wrap" aria-label="' + T("즐겨찾기 — 자주 쓰는 기능", "常用功能", "Favorites") + '">' +
-    '<div class="fav-head"><h2><span class="fav-star">★</span> ' + T("즐겨찾기", "常用功能", "Favorites") + "</h2>" +
-    "<span>" + T("자주 쓰는 기능을 모아 뒀어요. 한 번 눌러 바로 가요.", "常用功能都在这里，一点直达。", "Frequent tools in one place — one tap to go.") + "</span></div>" +
-    '<div class="fav-grid">' + tiles.map(function(x){
-      var inner = '<span class="fi">' + bossIcon(x.icon) + "</span><b>" + esc(x.title) + "</b><span>" + x.sub + "</span>";
-      return x.href
-        ? '<a class="fav-tile" href="' + x.href + '" target="_blank" rel="noopener">' + inner + "</a>"
-        : '<button class="fav-tile' + (x.hot ? " hot" : "") + '" ' + x.attrs + ">" + inner + "</button>";
-    }).join("") + "</div></section>";
-}
-
 function vOverview(){
   var pipe = pipeline(), confirmed = confirmedTotal();
   var appr = S.approvals.length ? S.approvals.map(function(a){
@@ -1829,13 +2634,12 @@ function vOverview(){
   }).join("");
   var apprN = S.approvals.length;
   return head(T("사장 대시보드","老板工作台","Boss Dashboard"),
-      T("열자마자 승인·답장·급한 주문·돈부터 처리하세요. 매출 숫자와 자주 쓰는 기능도 이 화면에 모아 뒀어요.",
-        "打开先处理批准、回复、紧急订单与资金。销售数字与常用功能也都在这一页。",
-        "Open and handle approvals, replies, urgent orders and money first. Sales numbers and frequent tools are on this screen too.")) +
+      T("열자마자 승인·답장·급한 주문·돈부터 처리하세요. 핵심 기능은 상단 한 줄 버튼을 누르면 그 내용으로 바로 가요.",
+        "打开先处理批准、回复、紧急订单与资金。核心功能点顶部一排按钮，直达对应内容。",
+        "Open and handle approvals, replies, urgent orders and money first. The one-row core bar at the top jumps straight to each section.")) +
     bossDashboard() +
-    favoritesBar() +
     demoLegend() +
-    '<section class="card" id="approvals"><h2>' + T("승인 대기 — 메일 보내기 전 공장 확인","待您批准 — 发邮件前请工厂确认","Awaiting approval — factory check before sending") + ' <span class="badge demo">' + apprN + T("건","件","") + "</span> " + demoBadge() + "</h2>" +
+    '<section class="card qanchor" id="approvals"><h2>' + T("승인 대기 — 메일 보내기 전 공장 확인","待您批准 — 发邮件前请工厂确认","Awaiting approval — factory check before sending") + ' <span class="badge demo">' + apprN + T("건","件","") + "</span> " + demoBadge() + "</h2>" +
       "<p>" + (S.autoSend
         ? T("<b>Auto 발송이 켜져 있어요.</b> AI가 하루 평균 약 30개 기업을 자체 수집해 공장 확인 없이 자동으로 메일을 보내요. 아래에 남은 건 바이어 문의 회신처럼 공장 확인이 필요한 것만이에요. 수집·발송 전체 현황은 왼쪽 <b>전체 발송 탭</b>에서 봐요.",
             "<b>Auto 发送已开启。</b>AI 日均约自行收集 30 家企业，无需工厂确认自动发送邮件。下方只剩买家咨询回复等需要工厂确认的事项。收集·发送全貌请看左侧<b>全部发送标签页</b>。",
@@ -1877,7 +2681,7 @@ function vOverview(){
       '<p class="small mut">' + T("연락 5,400곳에서 샘플 신청 47건까지, 단계별 전환을 그대로 보여줘요. (예시 숫자)","从联系 5,400 家到样品申请 47 单，逐步转化一目了然。（示例数字）","From 5,400 contacted to 47 sample requests, step by step. (Example figures)") + "</p></section>" +
     '<section class="card"><h2>' + T("리스크 알림","风险提醒","Risk alerts") + " " + demoBadge() + "</h2>" +
       '<ul class="check"><li><span class="ic wait">!</span><span><b>' + T("인증 만료일 확인 필요","认证到期日待确认","Cert expiry to confirm") + "</b> — CE / ISO 9001 / RoHS / CQC " + T("만료일이 1688에 표기되지 않았어요","到期日未在 1688 标注","expiry not stated on 1688") + '</span></li>' +
-      '<li><span class="ic wait">!</span><span><b>' + T("샘플 미입금","样品未付款","Sample unpaid") + "</b> — Pacific Forklift " + money(sampleOrderAmount()) + " (" + T("샘플 단계 · 확정 매출·미수금 아님","样品阶段 · 不是确认销售或未收款","sample stage · not confirmed sales or outstanding") + ")</span></li>" +
+      '<li><span class="ic wait">!</span><span><b>' + T("샘플 미입금","样品未付款","Sample unpaid") + "</b> — Pacific Warehouse " + money(sampleOrderAmount()) + " (" + T("샘플 단계 · 확정 매출·미수금 아님","样品阶段 · 不是确认销售或未收款","sample stage · not confirmed sales or outstanding") + ")</span></li>" +
       '<li><span class="ic ok">✓</span><span>' + T("연체 미결제 없음","无逾期未付","No overdue payments") + "</span></li></ul>" +
       '<h2 style="margin-top:18px">' + T("오늘 팔로업할 바이어","今日跟进买家","Follow up today") + "</h2>" +
       S.buyers.filter(function(b){return b.next==="today";}).map(function(b){
@@ -1991,10 +2795,10 @@ function vSending(){
 
 /* ---------- 2. 바이어 레이더 (바이어 발굴) ---------- */
 var MAIL_TEMPLATES=[
- {ko:"신규 소개",zh:"新品介绍",en:"New introduction",body:["Hello {company} team,","","We supply factory-direct industrial safety lighting: AI pedestrian detection, laser safety lines and crane warning lights - CE/EMC certified, MOQ 1 sample, lead time 12-20 days.","","May I send the catalog and a DDP quote for your site?","","AION Industrial Supply"].join(String.fromCharCode(10))},
- {ko:"샘플 제안",zh:"样品提议",en:"Sample offer",body:["Hello {company} team,","","Test one unit first: a sample of our AI Forklift Pedestrian Detection System ships this week, prepaid, with datasheet and certificates attached.","","Shall I reserve a sample unit for your warehouse?","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"신규 소개",zh:"新品介绍",en:"New introduction",body:["Hello {company} team,","","We supply factory-direct industrial safety lighting: AI pedestrian detection, dock safety lines and crane warning lights - CE/EMC certified, MOQ 1 sample, lead time 12-20 days.","","May I send the catalog and a DDP quote for your site?","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"샘플 제안",zh:"样品提议",en:"Sample offer",body:["Hello {company} team,","","Test one unit first: a sample of our AI Warehouse Pedestrian Detection System ships this week, prepaid, with datasheet and certificates attached.","","Shall I reserve a sample unit for your warehouse?","","AION Industrial Supply"].join(String.fromCharCode(10))},
  {ko:"가격표 첨부",zh:"附价格表",en:"Price list attached",body:["Hello {company} team,","","Attached is our tier price list (sample 1 / 6–99 / 100–499 / 500+ pcs, FOB) with DDP landed-cost examples for your country, duty and VAT itemised.","","Tell me your quantity and destination and I will confirm the exact landed price.","","AION Industrial Supply"].join(String.fromCharCode(10))},
- {ko:"전시회 초대",zh:"展会邀请",en:"Expo invitation",body:["Hello {company} team,","","We will demo our laser safety line and AI detection system live at the next material-handling expo. Visit our booth for a hands-on test and expo-only sample pricing.","","May I send you an invitation?","","AION Industrial Supply"].join(String.fromCharCode(10))},
+ {ko:"전시회 초대",zh:"展会邀请",en:"Expo invitation",body:["Hello {company} team,","","We will demo our dock safety line and AI detection system live at the next material-handling expo. Visit our booth for a hands-on test and expo-only sample pricing.","","May I send you an invitation?","","AION Industrial Supply"].join(String.fromCharCode(10))},
  {ko:"재주문 제안",zh:"复购提议",en:"Reorder proposal",body:["Hello {company} team,","","Based on your last order cycle, your stock may run low soon. Reorder now to lock the same tier price and production slot - no price increase on this round.","","Shall I prepare the PI?","","AION Industrial Supply"].join(String.fromCharCode(10))}
 ];
 function tplName(t){var u=uiLang();return u==="zh"?t.zh:u==="ko"?t.ko:t.en;}
@@ -2050,7 +2854,7 @@ function vBuyers(){
       (S.outreachDraft ? '<pre class="doc" style="margin-top:12px">' + esc(S.outreachDraft) + "</pre>" + attachChips(S.outreachSku || "") + '<button class="btn sm" style="margin-top:10px" data-act="copy" data-text="' + esc(S.outreachDraft) + '">' + T("복사","复制","Copy") + "</button>" : "") +
       '<p class="small mut" style="margin-top:10px">' + T("발송은 공장 승인 후에만 실행하고, 오픈·클릭·회신 기록을 남겨요.","发送需工厂批准，并留痕追踪。","Sending happens only after factory approval, fully logged.") + "</p>"+
       '<h2 style="margin-top:18px">'+T("재주문 자동 제안","复购自动提议","Auto reorder prompts")+" "+demoBadge()+"</h2>"+
-      '<div class="rowline"><b>Pacific Forklift</b><span class="mut">'+T("소진 주기 추정 45일 · 재주문 시점 D-7","消耗周期约45天 · 复购时点D-7","~45-day cycle · reorder in 7 days")+'</span><span class="badge demo" style="margin-left:auto">'+T("제안 메일 예약됨","提议邮件已预约","Email scheduled")+"</span></div>"+
+      '<div class="rowline"><b>Pacific Warehouse</b><span class="mut">'+T("소진 주기 추정 45일 · 재주문 시점 D-7","消耗周期约45天 · 复购时点D-7","~45-day cycle · reorder in 7 days")+'</span><span class="badge demo" style="margin-left:auto">'+T("제안 메일 예약됨","提议邮件已预约","Email scheduled")+"</span></div>"+
       '<div class="rowline"><b>Great Lakes 3PL</b><span class="mut">'+T("소진 주기 추정 60일 · 재주문 시점 D-18","消耗周期约60天 · 复购时点D-18","~60-day cycle · reorder in 18 days")+'</span><span class="badge" style="margin-left:auto">'+T("추적 중","追踪中","Tracking")+"</span></div>"+
       "</section></div>" +
     '<section class="card"><h2>' + T("발굴 퍼널","开发漏斗","Outreach funnel") + " " + demoBadge() + "</h2>" +
@@ -2069,7 +2873,7 @@ function vInbox(){
   }).join("");
   return head(T("AI 상담 응대","AI 咨询应答","AI Inbox"),
       T("바이어 포털·이메일·WhatsApp 문의에 제품 스펙, MOQ, 납기, 인증 데이터로만 답해요. 데이터에 없는 인증은 있다고 말하지 않아요.","仅依据产品规格、MOQ、交期与认证数据回复；没有的认证绝不虚构。","Answers buyer portal, email and WhatsApp inquiries from product data only — never invents a certification.")) +
-    '<section class="card"><h2>' + T("바이어 문의","买家咨询","Buyer inquiries") + " " + demoBadge() + "</h2>" +
+    '<section class="card qanchor" id="buyer-inquiries"><h2>' + T("바이어 문의","买家咨询","Buyer inquiries") + " " + demoBadge() + "</h2>" +
       '<p class="term-note"><b>MOQ</b> ' + T("최소 주문 수량이에요. 샘플은 1대부터 가능해요.","最小订购量，样品1台起。","minimum order quantity; samples start at 1 unit.") + "</p>" +
       (S.inquiries.length ? items : '<div class="empty"><b>' + T("아직 새 문의가 없어요.","暂无新咨询。","No new inquiries yet.") + "</b> " +
         T("바이어 회신이 오면 AI가 초안을 만들어 사장 대시보드 승인 대기에 올려요.","买家回复后，AI 会起草并放到老板工作台待批准。","When a buyer replies, AI drafts an answer into the dashboard approvals.") + "</div>") +
@@ -2180,7 +2984,7 @@ function vCerts(){
   return head(T("인증·컴플라이언스","认证合规","Certifications & Compliance"),
       T("산업안전용품은 인증 없이는 못 팔아요. 제품별 보유 인증과 만료일, 목적국별 필요 인증을 주문 전에 자동 점검해요.","工业安全用品无认证不可售。按产品管理认证与到期日，下单前自动核查目的国要求。","No certification, no sale. Track certs and expiry per product, and auto-check destination requirements before ordering.")) +
     '<section class="card"><h2>' + T("보유 인증","持有认证","Certificates on file") + ' <span class="badge green">1688 ' + T("확인","核实","verified") + "</span></h2>" +
-      '<p class="mut small">' + T("Oland (Luoyang) Door Industry Co., Ltd.는 ISO 9001 · CE · RoHS · CQC 인증과 특허 4개, 브랜드 1개를 보유해요. 인증 번호와 만료일은 1688에 표기되지 않아 지어내지 않고 확인 필요로 표시해요.","Oland (Luoyang) Door Industry Co., Ltd.持有 ISO 9001 · CE · RoHS · CQC 认证、专利 4 项、品牌 1 个。证书编号与到期日 1688 未标注，不编造，标为待确认。","Luoyang Oland Door Lighting & Electrical Co., Ltd. holds ISO 9001, CE, RoHS and CQC, with 4 patents and 1 brand. Certificate numbers and expiry dates are not stated on 1688, so they are marked to-confirm, never invented.") + "</p>" +
+      '<p class="mut small">' + T("洛阳欧兰德门业有限公司는 ISO 9001 · CE · RoHS · CQC 인증과 특허 4개, 브랜드 1개를 보유해요. 인증 번호와 만료일은 1688에 표기되지 않아 지어내지 않고 확인 필요로 표시해요.","洛阳欧兰德门业有限公司持有 ISO 9001 · CE · RoHS · CQC 认证、专利 4 项、品牌 1 个。证书编号与到期日 1688 未标注，不编造，标为待确认。","Luoyang Oland Door & Electrical Co., Ltd. holds ISO 9001, CE, RoHS and CQC, with 4 patents and 1 brand. Certificate numbers and expiry dates are not stated on 1688, so they are marked to-confirm, never invented.") + "</p>" +
       '<p class="term-note"><b>' + T("HS 코드","HS 编码","HS code") + '</b> ' + T("제품 종류를 정하는 국제 분류 번호예요. 관세율이 이 번호로 정해져요.","决定产品类别的国际编码，关税率按此确定。","the international product classification code that sets the duty rate.") + "</p>" +
       (S.certs.length ? '<div class="tbl-wrap"><table><thead><tr><th>SKU</th><th>' +
       T("인증","认证","Certificate") + "</th><th>" + T("만료일","到期日","Expiry") + "</th><th>" + T("남은 기간","剩余","Remaining") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>"
@@ -2255,7 +3059,7 @@ function vOrders(){
       T("문의(RFQ, 바이어 견적 요청) → 견적 → 샘플 → 계약금 → 생산 → 검수 → 발송 → 도착. 공장주가 입력하지 않아도 RFQ·견적·결제에서 자동으로 만들어져 아래 목록에 쌓여요. 단계 확인만 누르세요.",
         "询盘（RFQ）→ 报价 → 样品 → 定金 → 生产 → 验货 → 发货 → 到达。无需工厂输入，由 RFQ·报价·付款自动生成并累积在下方列表，只需确认阶段。",
         "RFQ → quote → sample → deposit → production → inspection → shipment → arrival. Entries are auto-created from RFQs, quotes and payments into the list below — no factory typing. Just confirm each stage.")) +
-    '<section class="card"><h2>' + T("자동 생성된 문의·주문 목록","自动生成的询盘·订单列表","Auto-created inquiries & orders") + " " + demoBadge() + "</h2>" +
+    '<section class="card qanchor" id="order-list"><h2>' + T("자동 생성된 문의·주문 목록","自动生成的询盘·订单列表","Auto-created inquiries & orders") + " " + demoBadge() + "</h2>" +
     '<p class="term-note">' + T("<b>입력 폼이 먼저 나오지 않아요.</b> 바이어 페이지 RFQ, AI 견적, 결제 링크 결제가 생기면 이 목록에 자동으로 쌓이고, 공장주는 각 건의 <b>다음 단계</b> 버튼만 눌러 확인해요. 문의·견적·샘플 단계 금액은 확정 매출·커미션·미수금에 들어가지 않아요.",
       "<b>不会先出现输入表单。</b>买家页 RFQ、AI 报价、付款链接付款产生后自动进入此列表，工厂只需点每单的<b>下一阶段</b>确认。询盘·报价·样品阶段金额不计入确认销售、佣金与未收款。",
       "<b>No input form first.</b> Buyer-page RFQs, AI quotes and payment-link payments land in this list automatically; the factory only taps <b>next stage</b> to confirm. RFQ/quote/sample amounts never count as confirmed sales, commission or outstanding.") + "</p>" +
@@ -2294,7 +3098,8 @@ function vPayments(){
   }).join("");
   return head(T("AION 청구·결제","AION账单·付款","AION Bill & Payments"),
       T("맨 위는 AION에 내는 월 청구서(커미션)예요. 아래에서 주문별 결제 조건과 입금 상태, 미수금·연체 경고를 봐요.","最上方是付给 AION 的月账单（佣金），下方逐单查看付款条件、到账状态与逾期预警。","At the top is the monthly AION bill (commission); below are payment terms, receipts and overdue warnings per order.")) +
-    '<div class="grid g4" style="margin-bottom:14px">' +
+    '<div class="grid g4 qanchor" id="receivables" style="margin-bottom:14px" aria-label="' +
+      T("결제·미수금 핵심 숫자","收款·未收款核心数字","Payments and outstanding figures") + '">' +
       [[T("확정 계약 총액","确认合同总额","Confirmed contract total"), money(total)],[T("입금 완료 (확정 주문)","已收款（确认订单）","Received (confirmed)"), money(paid)],
        [T("미수금 (확정 주문만)","未收款（仅确认订单）","Outstanding (confirmed only)"), money(total-paid)],["AION " + T("커미션 (확정 주문만)","佣金（仅确认订单）","commission (confirmed only)") + " " + S.commission + "%", money(commissionDue())]]
       .map(function(k){ return '<div class="kpi"><div class="k"><span>' + k[0] + "</span>" + demoBadge() + '</div><div class="v mono">' + k[1] + "</div></div>"; }).join("") + "</div>" +
@@ -2335,7 +3140,7 @@ function vPayments(){
       '<label class="f">'+T("입금 환율","收款汇率","Receipt FX")+'<input id="fx-r" type="number" step="0.0001" value="6.7083"></label></div>'+
       '<button class="btn pri" data-act="fx-calc">'+T("환율 차이 계산","计算汇率差","Calculate FX gap")+"</button>"+
       '<div id="fx-out" style="margin-top:10px">'+S.fxOut+"</div>"+
-      '<p class="small mut">'+T("손실이 크면 가격 조정·환율 조항 제안을 자동으로 띄워요. 2026-12-21 기준환율 6.7083은 뉴스 레이더 스냅샷 참조.","损失较大时自动提示调价或汇率条款。2026-12-21中间价6.7083见新闻雷达快照。","Large losses trigger price/FX-clause suggestions. The 2026-12-21 fix of 6.7083 is in the News Radar snapshot.")+"</p></section></div>"+
+      '<p class="small mut">'+T("손실이 크면 가격 조정·환율 조항 제안을 자동으로 띄워요. 2026-12-21 기준환율 6.7083은 사장 참모(老板参谋) 스냅샷 참조.","损失较大时自动提示调价或汇率条款。2026-12-21中间价6.7083见老板参谋快照。","Large losses trigger price/FX-clause suggestions. The 2026-12-21 fix of 6.7083 is in the Boss Advisor snapshot.")+"</p></section></div>"+
     '<section class="card"><h2>' + T("수출환급 신청 진행","出口退税进度","Export rebate status") + " " + demoBadge() + "</h2>" +
       '<div class="rowline"><b>AIS-AI1341 ×240</b><span class="badge sky">' + T("신청 완료","已申请","Applied") + '</span><span class="mut small">' + T("세무기관 확정 대기","等待税务机关核定","Awaiting tax authority") + "</span></div>" +
       '<div class="rowline"><b>AIS-LP1350 ×650</b><span class="badge">' + T("미신청","未申请","Not started") + '</span><span class="mut small">' + T("선적 후 신청","发货后申请","Apply after shipment") + "</span></div></section>";
@@ -2826,7 +3631,7 @@ function vMarketing(){
       '<p class="small mut">' + T("채널: AION 이름 YouTube Shorts · TikTok 계정 (기업별 계정 없음, 영상 아래 공장 바이어 페이지 링크) · LinkedIn · Instagram. 게시 성과(조회·문의 전환)를 추적해요.","渠道：AION 名义 YouTube Shorts · TikTok 账号（无企业单独账号，视频下方附工厂买家页链接）· LinkedIn · Instagram，追踪播放与询盘转化。","Channels: AION YouTube Shorts / TikTok account (no per-company accounts; factory buyer-page link under each video), LinkedIn, Instagram — views and inquiry conversion tracked.") + "</p></section>" +
     '<section class="card"><h2>' + T("AI 숏영상 스크립트","AI 短视频脚本","AI short-video script") + "</h2>" +
       '<label class="f">' + T("제품","产品","Product") + '<select id="m-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(prodName(p)) + "</option>";}).join("") + "</select></label>" +
-      '<label class="f">' + T("소재/후킹","选题/钩子","Angle / hook") + '<input id="m-angle" value="' + T("지게차 사각지대 3초 데모","叉车盲区 3 秒演示","Forklift blind-spot 3-second demo") + '"></label>' +
+      '<label class="f">' + T("소재/후킹","选题/钩子","Angle / hook") + '<input id="m-angle" value="' + T("창고 사각지대 3초 데모","仓储盲区 3 秒演示","Warehouse blind-spot 3-second demo") + '"></label>' +
       '<button class="btn pri" data-act="script">' + T("30초 스크립트 생성","生成 30 秒脚本","Generate 30s script") + "</button>" +
       (S.script ? '<pre class="doc" style="margin-top:12px">' + esc(S.script) + "</pre>"
         : '<p class="term-note" style="margin:12px 0 0">' + T("제품과 소재를 고르고 생성을 누르면 30초 스크립트가 여기에 나와요.","选择产品与选题并点击生成，30秒脚本会出现在这里。","Pick a product and angle, then generate a 30-second script here.") + "</p>") + "</section></div>" +
@@ -2892,7 +3697,7 @@ function snsMatchProduct(skuHint, text){
   var rules = [
     ["AIS-AI1341", ["ai1341","pedestrian","blind","行人","盲区","사각","보행자","camera","摄像头","카메라"]],
     ["AIS-CW1081", ["cw1081","crane","天车","起重","크레인","overhead"]],
-    ["AIS-LP1350", ["lp1350","laser","激光","레이저","safety line","安全线","안전선","projector","投影"]],
+    ["AIS-LP1350", ["lp1350","dock","装卸平台","도크","safety line","安全线","안전선","projector","投影"]],
     ["AIS-ZL1081", ["zl1081","zone light","区域警示","구역","red zone","红色区域","빨간 구역","revers","倒车","후진"]]
   ];
   for (var i = 0; i < rules.length; i++) {
@@ -2917,7 +3722,7 @@ function snsMakeContent(title, skuHint, text, videoId){
       " days. Message us for pricing and a sample.",
     caption: prod.en + " — filmed at the factory. " + prod.specs +
       ".\nFactory page & quote: " + BUYER_PAGE_URL +
-      "\n#IndustrialSafety #ForkliftSafety #WarehouseSafety #FactoryDirect",
+      "\n#IndustrialSafety #WarehouseSafety #WarehouseSafety #FactoryDirect",
     published: [], date: "" };
   S.snsGen = gen;
   if (gen.videoId) S.snsByVideo[gen.videoId] = gen;
@@ -3296,7 +4101,7 @@ function renderClock(){
 /* ---------- 환율 계산기 (세계시계 아래) ----------
    전시용이라 실시간 환율을 불러오지 않는다. 참고 환율을 넣어 두고
    적용 환율 칸에서 은행 고시 환율로 직접 고쳐 계산할 수 있게 한다.
-   USD/CNY 6.7083은 뉴스 레이더의 2026-12-21 기준환율 스냅샷과 같은 값. */
+   USD/CNY 6.7083은 공장 영향 알림의 2026-12-21 기준환율 스냅샷과 같은 값. */
 var FX_CUR = [
   ["USD","$",["미국 달러","美元","US dollar"],1,2],
   ["CNY","¥",["중국 위안","人民币","Chinese yuan"],6.7083,2],
@@ -3610,9 +4415,9 @@ function v1688Prelearn(){
       "以下内容是买家咨询的基础回答。出口单价、优惠上限等在「咨询规则」页签另行设定。1688 上没有的内容（说明书、认证证书原件、常见问题）请在「工厂补充资料」页签上传。",
       "This is the base material for buyer replies. Export pricing and discount limits are set separately in the Consultation rules tab. Anything not on 1688 — manuals, certificate originals, FAQ — goes in the Factory material tab.") + "</p>" +
     cards +
-    '<p class="small mut" style="margin-top:10px">' + T("위 제품·가격·인증은 Oland (Luoyang) Door Industry Co., Ltd. 1688 페이지에서 확인해 반영한 내용이에요. 확인 안 된 스펙은 AI가 상담에서 말하지 않아요.",
-      "以上产品、价格与认证已从Oland (Luoyang) Door Industry Co., Ltd. 1688 页面核实并同步。未核实的规格 AI 不会在咨询中提及。",
-      "The products, prices and certifications above were verified on the 1688 page of Luoyang Oland Door Lighting & Electrical Co., Ltd. Unverified specs are never quoted by AI.") + "</p>";
+    '<p class="small mut" style="margin-top:10px">' + T("위 제품·가격·인증은 洛阳欧兰德门业有限公司 1688 페이지에서 확인해 반영한 내용이에요. 확인 안 된 스펙은 AI가 상담에서 말하지 않아요.",
+      "以上产品、价格与认证已从洛阳欧兰德门业有限公司 1688 页面核实并同步。未核实的规格 AI 不会在咨询中提及。",
+      "The products, prices and certifications above were verified on the 1688 page of Luoyang Oland Door & Electrical Co., Ltd. Unverified specs are never quoted by AI.") + "</p>";
 }
 function vKnowledgeSection(){
   var docs = S.knowledge.docs, learned = kbLearnedCount(), pending = docs.length - learned;
@@ -3816,7 +4621,7 @@ function vSettings(){
         "In this showcase, uploads live only in this browser and vanish on refresh. In production they are stored on the server and attached by AI when sending.") + "</p></section>" +
     vKnowledgeSection() + catalog1688Card() +
     '<section class="card" id="price-rules"><h2>' + T("수출 단가표 (수량 구간) — 가격 규칙","出口价目表（阶梯）— 价格规则","Export price tiers — price rules") + ' <span class="badge">' + PRODUCTS.length + '</span> <span class="badge">USD · FOB</span> ' + demoBadge() + '</h2>' +
-      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. 수량 구간은 Alibaba 등록과 같은 샘플 1 · 6–99 · 100–499 · 500+예요. 지게차 레이저 경고등은 Alibaba 기준 샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78로 바이어 페이지와 통일했어요.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。数量阶梯与 Alibaba 登记一致：样品 1 · 6–99 · 100–499 · 500+。液压登车桥已按 Alibaba 标准与买家页统一：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Quantity tiers match the Alibaba listing: sample 1 · 6–99 · 100–499 · 500+. The forklift laser warning light matches the buyer page at Alibaba tiers: sample $102 · 6–99 pcs $100 · 100–499 pcs $85 · 500+ pcs $78.")+"</p>"+ddpNote()+
+      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. 수량 구간은 Alibaba 등록과 같은 샘플 1 · 6–99 · 100–499 · 500+예요. 창고 도크 경고등은 Alibaba 기준 샘플 $102 · 6–99개 $100 · 100–499개 $85 · 500개 이상 $78로 바이어 페이지와 통일했어요.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。数量阶梯与 Alibaba 登记一致：样品 1 · 6–99 · 100–499 · 500+。液压登车桥已按 Alibaba 标准与买家页统一：样品 $102 · 6–99 个 $100 · 100–499 个 $85 · 500 个以上 $78。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Quantity tiers match the Alibaba listing: sample 1 · 6–99 · 100–499 · 500+. The hydraulic dock leveler matches the buyer page at Alibaba tiers: sample $102 · 6–99 pcs $100 · 100–499 pcs $85 · 500+ pcs $78.")+"</p>"+ddpNote()+
       '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + "</th><th>SKU</th><th>" + T("무게","重量","Weight") + "</th><th>" + T("납기","交期","Lead") +
       "</th><th>" + T("샘플 1","样品 1","Sample 1") + "</th><th>6–99</th><th>100–499</th><th>500+</th></tr></thead><tbody>" + rows + '</tbody></table></div><button class="btn pri" data-act="save-prices">'+T("단가 저장 (이 화면에만)","保存价格（仅本页）","Save prices (this page only)")+"</button></section>" +
     '<section class="card"><h2>' + T("요금제·공장 설정","方案与工厂设置","Plan & factory settings") +
@@ -3833,85 +4638,373 @@ function vSettings(){
         "The 3% commission is AION's plan pricing and cannot be changed by the factory. Commission is billed once a month; unpaid by the due date, the service is suspended. Logistics and factory emails are not re-entered here — they are collected once in the partner address book and email connection.") + "</p></section>";
 }
 
-/* ---------- 뉴스 레이더 (2026-12-21 스냅샷, 실시간 아님, 출처 링크 포함) ---------- */
-var NEWS_AS_OF = "2026-12-21 22:18 (Asia/Shanghai)";
+/* ---------- 사장 참모(老板参谋): 원자재 가격·국내 정책·전 세계 동향·경쟁업체 중 우리 공장에 영향 있는 것만.
+   맨 위 특별 브리핑 박스에 '오늘의 영향 요약'(한 줄 영향+팁+근거 원본 링크)을 빼고, 아래에 분류별 상세.
+   '판단은 공장주가 하는 것입니다'는 박스 상단 금색 띠에 한 번만 크게 넣고, 글마다 반복하지 않는다.
+   2026-12-14~22 스냅샷(출처 링크 포함), 실시간 수집·딥시크 분석 연결 전 DEMO ---------- */
+var NEWS_AS_OF = "2026-12-23 08:10 (Asia/Shanghai)";
 var NEWS = [
- {cat:"rate", date:"2026-12-09", src:"J.P. Morgan Chase", url:"https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
-  ko:"미 연준, 기준금리 0.25%p 인상해 4.00~4.25% — 2027년 추가 인상 전망",
-  zh:"美联储加息0.25个百分点至4.00%~4.25%，预计2027年再加息",
-  en:"Fed raises rates 25bp to 4.00–4.25%, signals more hikes in 2027",
-  iko:"미국 바이어의 자금 조달 비용이 올라 설비 투자 심사가 길어질 수 있어요. 샘플·소량 먼저 제안하고 선금 비율을 높여 잡는 게 안전해요.",
-  izh:"美国买家融资成本上升，设备投资审批可能变长。建议先推样品小单并提高定金比例。",
-  ien:"US buyers face higher financing costs and slower capex approvals — lead with samples and firmer deposits."},
- {cat:"tariff", date:"2026-12-13", src:"China Landed Cost (HTS 2026 Rev.24)", url:"https://chinalandedcost.com/import-duty-from-china-to-us/",
+ {cat:"material", lvl:"high", date:"2026-12-14", src:"中国国家统计局 (NBS)", url:"https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+  ko:"국내 원자재(12월 상순, 11월 하순 대비): 전기동 +3.0%(톤당 ¥99,512.5)·폴리에틸렌 +7.7%·폴리프로필렌 +6.1% 상승, 알루미늄 주괴 −2.6%(¥22,088.8) 하락",
+  zh:"国内原材料（12月上旬，环比11月下旬）：电解铜+3.0%（¥99,512.5/吨）、聚乙烯+7.7%、聚丙烯+6.1%上涨，铝锭−2.6%（¥22,088.8）下跌",
+  en:"Domestic materials (early Dec vs late Nov): copper +3.0% (¥99,512.5/t), polyethylene +7.7%, polypropylene +6.1%; aluminium ingot −2.6% (¥22,088.8)",
+  iko:"전선·케이블(동)과 플라스틱 하우징·포장 원가는 오르고, 알루미늄 방열·하우징 원가는 부담이 줄어요. 같은 제품 안에서도 원가 방향이 갈려요.",
+  izh:"电线电缆（铜）与塑料外壳·包装成本上升，铝散热·外壳成本压力减小。同一产品内成本方向分化。",
+  ien:"Copper wire/cable and plastic housing/packaging costs rise, while aluminium heatsink/housing pressure eases — costs split within one product.",
+  tko:"오르는 동·플라스틱은 필요한 물량을 미리 확보하는 것 검토, 내리는 알루미늄은 급히 대량으로 사지 말고 나눠 사기 검토",
+  tzh:"上涨的铜·塑料可考虑提前备足所需量，下跌的铝不宜急于大批采购、可分批买入",
+  ten:"For rising copper/plastics, consider securing needed volume early; for falling aluminium, consider buying in tranches, not one big lot"},
+ {cat:"material", lvl:"mid", date:"2026-11-24", src:"TrendForce", url:"https://www.trendforce.com/presscenter/news/20261124-13318.html",
+  ko:"PCB 4층 기판 가격 분기 +10~15% 상승(AI용 유리섬유 천 부족), LED 칩·패키지는 보합, 전원공급장치는 −5~15% 하락",
+  zh:"四层PCB价格季度上涨10~15%（AI用电子玻纤布紧缺），LED芯片·封装持平，电源下降5~15%",
+  en:"4-layer PCB prices up 10–15% QoQ (AI glass-cloth squeeze); LED chips/packages flat, power supplies down 5–15%",
+  iko:"드라이버 기판 원가와 납기가 압박을 받아요. 기판 비중이 큰 모델부터 원가가 먼저 올라요.",
+  izh:"驱动板成本与交期承压，基板占比高的型号成本先涨。",
+  ien:"Driver-board cost and lead time come under pressure; board-heavy models feel it first.",
+  tko:"기판 발주를 앞당기고 대체 공급처 견적을 받아 두는 것 검토",
+  tzh:"可考虑提前下单基板，并预先取得替代供应商报价",
+  ten:"Consider pulling board orders forward and getting backup-supplier quotes"},
+ {cat:"tariff", lvl:"high", date:"2026-12-13", src:"China Landed Cost (HTS 2026 Rev.24)", url:"https://chinalandedcost.com/import-duty-from-china-to-us/",
   ko:"중국산 미국 관세: MFN + 강제노동 12.5%, 섹션301 목록 해당 시 7.5~25% 추가",
   zh:"中国输美关税：MFN + 强迫劳动12.5%，若在301清单再加7.5%~25%",
   en:"China-to-US duty: MFN + 12.5% forced-labor, plus 7.5–25% if on a Section 301 list",
-  iko:"DDP 견적에 관세 층을 빠뜨리면 마진이 사라져요. HS 코드별 목록 해당 여부를 견적 전에 자동 확인해야 해요.",
-  izh:"DDP报价若漏掉关税层，利润会被吃掉。报价前必须按HS编码自动核查清单。",
-  ien:"Missing a duty layer in a DDP quote wipes out margin — check list status by HS code before quoting."},
- {cat:"tariff", date:"2026-12-03", src:"JD Supra / Baker Donelson (USTR)", url:"https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/",
+  iko:"DDP 견적에 관세 층을 빠뜨리면 마진이 사라져요.",
+  izh:"DDP报价若漏掉关税层，利润会被吃掉。",
+  ien:"Missing a duty layer in a DDP quote wipes out margin.",
+  tko:"견적 전에 HS 코드별 목록 해당 여부를 확인하는 것 검토",
+  tzh:"报价前可按HS编码核查是否在清单内",
+  ten:"Consider checking list status by HS code before quoting"},
+ {cat:"tariff", lvl:"high", date:"2026-12-03", src:"JD Supra / Baker Donelson (USTR)", url:"https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/",
   ko:"USTR, 중국산에 최대 20%(대안 40%) 과잉생산 관세 제안 — 의견 마감 2027-01-05",
   zh:"USTR提议对中国商品征收最高20%（备选40%）产能过剩关税，意见截止2027-01-05",
   en:"USTR proposes up to 20% (alt. 40%) excess-capacity tariff on China; comments due Jan 5, 2027",
-  iko:"아직 미시행이지만 시행되면 미국 DDP 가격이 크게 올라요. 견적 유효기간을 짧게 잡고 관세 변동 조항을 넣으세요.",
-  izh:"尚未生效，但一旦实施美国DDP价格将大幅上升。报价有效期要短，并加入关税变动条款。",
-  ien:"Not in force yet, but US DDP prices would jump if adopted — shorten quote validity and add a duty-change clause."},
- {cat:"fx", date:"2026-12-21", src:"FXStreet (PBOC)", url:"https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67083-vs-67060-previous-202612210115",
+  iko:"아직 미시행이지만 시행되면 미국 DDP 가격이 크게 올라요.",
+  izh:"尚未生效，但一旦实施美国DDP价格将大幅上升。",
+  ien:"Not in force yet, but US DDP prices would jump if adopted.",
+  tko:"미국 견적 유효기간을 짧게 잡고 관세 변동 조항을 넣는 것 검토",
+  tzh:"美国报价有效期可缩短，并加入关税变动条款",
+  ten:"Consider shorter US quote validity and a duty-change clause"},
+ {cat:"rival", lvl:"high", date:"2026-12-10", src:"Carolina Industrial Trucks / PressAdvantage", url:"https://markets.financialcontent.com/wapakdailynews/article/pressadvantage-2026-12-10-carolina-industrial-trucks-introduces-hivision-warehouse-safety-technology-for-hyundai-lift-trucks",
+  ko:"현대 창고용 HiVision AI 충돌방지 출시 — 태그 없이 카메라로 보행자 감지·자동 감속",
+  zh:"现代仓储HiVision AI防撞系统发布：无标签摄像头识别行人并自动减速",
+  en:"HiVision AI collision avoidance for Hyundai warehouses: tag-free camera detection with auto slowdown",
+  iko:"OEM 순정 탑재가 경쟁 축이 되고 있어요. 개조 장착 시장이 상대적으로 비어요.",
+  izh:"OEM原厂搭载成为竞争主轴，改装市场相对空缺。",
+  ien:"OEM factory-fit is becoming the battleground; the retrofit market is comparatively open.",
+  tko:"개조 장착 가격·납기·인증을 앞세워 딜러 채널부터 공략하는 것 검토",
+  tzh:"可考虑以改装价格、交期与认证优势先攻经销商渠道",
+  ten:"Consider leading with retrofit price, lead time and certs via dealers"},
+ {cat:"world", lvl:"mid", date:"2026-12-09", src:"J.P. Morgan Chase", url:"https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
+  ko:"미 연준, 기준금리 0.25%p 인상해 4.00~4.25% — 2027년 추가 인상 전망",
+  zh:"美联储加息0.25个百分点至4.00%~4.25%，预计2027年再加息",
+  en:"Fed raises rates 25bp to 4.00–4.25%, signals more hikes in 2027",
+  iko:"미국 바이어의 자금 조달 비용이 올라 설비 투자 심사가 길어질 수 있어요.",
+  izh:"美国买家融资成本上升，设备投资审批可能变长。",
+  ien:"US buyers face higher financing costs and slower capex approvals.",
+  tko:"샘플·소량을 먼저 제안하고 선금 비율을 높여 잡는 것 검토",
+  tzh:"可考虑先推样品小单并提高定金比例",
+  ten:"Consider leading with samples/small orders and firmer deposits"},
+ {cat:"freight", lvl:"mid", date:"2026-12-21", src:"FXStreet (PBOC)", url:"https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67083-vs-67060-previous-202612210115",
   ko:"중국 인민은행 USD/CNY 기준환율 6.7083 (전일 6.7060)",
   zh:"中国央行USD/CNY中间价6.7083（前日6.7060）",
   en:"PBOC sets USD/CNY reference rate at 6.7083 vs 6.7060 previous",
-  iko:"견적 환율과 입금 환율 차이를 매일 계산해, 위안화 절상 시 가격 조정 제안을 자동으로 띄워요.",
-  izh:"每日计算报价汇率与收款汇率差，人民币升值时自动提示调价。",
-  ien:"Track quote-vs-receipt FX daily and auto-suggest price adjustments when CNY strengthens."},
- {cat:"rival", date:"2026-12-10", src:"Carolina Industrial Trucks / PressAdvantage", url:"https://markets.financialcontent.com/wapakdailynews/article/pressadvantage-2026-12-10-carolina-industrial-trucks-introduces-hivision-forklift-safety-technology-for-hyundai-lift-trucks",
-  ko:"현대 지게차용 HiVision AI 충돌방지 출시 — 태그 없이 카메라로 보행자 감지·자동 감속",
-  zh:"现代叉车HiVision AI防撞系统发布：无标签摄像头识别行人并自动减速",
-  en:"HiVision AI collision avoidance for Hyundai forklifts: tag-free camera detection with auto slowdown",
-  iko:"OEM 순정 탑재가 경쟁 축이에요. 우리 강점인 개조 장착 가격·납기·인증으로 딜러 채널을 먼저 공략하세요.",
-  izh:"OEM原厂搭载成为竞争主轴。应以改装价格、交期与认证优势先攻经销商渠道。",
-  ien:"OEM factory-fit is the new battleground — counter with retrofit price, lead time and certs via dealers."},
- {cat:"rival", date:"2026-12-13", src:"SaaSPicks (vendor pages checked)", url:"https://saaspicks.org/blog/best-forklift-safety-systems/",
+  iko:"견적 환율과 입금 환율이 벌어지면 위안으로 받는 금액이 달라져요.",
+  izh:"报价汇率与收款汇率拉开时，实际到账人民币会变化。",
+  ien:"A gap between quote and receipt FX changes the CNY actually received.",
+  tko:"견적 환율과 입금 환율 차이를 매일 확인하는 것 검토",
+  tzh:"可考虑每日核对报价汇率与收款汇率差",
+  ten:"Consider checking quote-vs-receipt FX daily"},
+ {cat:"rival", lvl:"mid", date:"2026-12-13", src:"SaaSPicks (vendor pages checked)", url:"https://saaspicks.org/blog/best-warehouse-safety-systems/",
   ko:"경쟁 가격 공개: RioV360 4카메라 시스템 대당 $1,795, 파일럿 $1,295 (12/31까지)",
   zh:"竞品公开价：RioV360四摄像头系统每台$1,795，试点价$1,295（至12/31）",
   en:"Rival pricing public: RioV360 4-camera system $1,795/truck, $1,295 pilot through Dec 31",
-  iko:"우리 AI 감지 시스템 100–499대 $235와 비교하면 가격 격차가 커요. 개발 메일에 비교표를 넣을 근거가 생겼어요.",
-  izh:"与我方AI检测系统100–499台 $235相比价差明显，开发信可附对比表。",
-  ien:"Versus our $235 at 100–499 units, the price gap is a strong outreach comparison table."}
+  iko:"우리 AI 감지 시스템 100–499대 $235와 비교하면 가격 격차가 커요.",
+  izh:"与我方AI检测系统100–499台 $235相比价差明显。",
+  ien:"Versus our $235 at 100–499 units, the price gap is large.",
+  tko:"개발 메일에 가격 비교표를 넣는 것 검토",
+  tzh:"开发信中可考虑附价格对比表",
+  ten:"Consider adding a price comparison table to outreach"},
+ {cat:"tariff", lvl:"high", isNew:true, date:"2026-12-21", src:"Arthur Cox (EU Machinery Regulation)", url:"https://www.arthurcox.com/knowledge/eu-machinery-regulation-preparing-for-20-january-2027/",
+  ko:"EU 기계 규정(2023/1230) 2027-01-20부터 적용 — 기존 기계 지침 대체, 안전 부품·소프트웨어까지 규정 범위 확대",
+  zh:"欧盟机械法规(2023/1230)自2027-01-20起适用——替代原机械指令，安全部件·软件纳入范围",
+  en:"EU Machinery Regulation 2023/1230 applies from Jan 20, 2027 — replaces the Machinery Directive; safety components and software in scope",
+  iko:"EU 바이어가 새 규정 기준의 CE 적합성 선언서·기술문서를 요구할 수 있어요. 우리 제품이 해당 범위인지 먼저 확인이 필요해요.",
+  izh:"欧盟买家可能要求按新法规出具CE符合性声明与技术文件，需先确认我方产品是否在适用范围内。",
+  ien:"EU buyers may ask for CE declarations and technical files under the new regulation; first check whether our products are in scope.",
+  tko:"EU향 모델의 CE 선언서·기술문서가 어느 규정 기준인지 점검하는 것 검토",
+  tzh:"可考虑核查输欧型号的CE声明与技术文件依据的是哪一版法规",
+  ten:"Consider checking which regulation EU-bound models' CE declarations and technical files cite"},
+ {cat:"freight", lvl:"high", isNew:true, date:"2026-12-18", src:"Shipping Telegraph (Drewry WCI)", url:"https://shippingtelegraph.com/freight-news/drewry-the-world-container-index-increased-6-this-week-51-2026/",
+  ko:"컨테이너 운임(Drewry WCI) 12/17 주간 +6% $4,609/40ft — 상하이→로테르담 +15% $4,869, 상하이→LA −3% $6,316, 상하이→뉴욕 +4% $7,660",
+  zh:"集装箱运费(Drewry WCI)12/17一周+6%至$4,609/40ft——上海→鹿特丹+15% $4,869，上海→洛杉矶−3% $6,316，上海→纽约+4% $7,660",
+  en:"Container freight (Drewry WCI) +6% to $4,609/40ft in week to Dec 17 — Shanghai→Rotterdam +15% $4,869, Shanghai→LA −3% $6,316, Shanghai→New York +4% $7,660",
+  iko:"유럽행 DDP 견적 운임이 빠르게 오르고, 미국행은 항구마다 방향이 갈려요. 견적 시점 운임으로 고정하면 손실이 나요.",
+  izh:"欧洲DDP报价运费快速上涨，美国方向各港口走势分化，按报价时运费锁价容易亏损。",
+  ien:"Europe DDP freight is rising fast and US lanes diverge by port; locking quotes at today's freight risks losses.",
+  tko:"유럽 견적 운임 유효기간을 짧게 잡고, 확정 주문은 선적 일정을 앞당기는 것 검토",
+  tzh:"欧洲报价运费有效期可缩短，已确认订单可考虑提前订舱出运",
+  ten:"Consider shorter freight validity on Europe quotes and pulling confirmed shipments forward"},
+ {cat:"buyer", lvl:"mid", isNew:true, date:"2026-11-27", src:"ServoSpace (KION·Jungheinrich·Symbotic filings)", url:"https://servospace.io/guides/warehouse-automation-orders-backlog-evidence",
+  ko:"대형 창고 자동화 발주 회복: KION 3분기 수주 €7.51억(+1.4%), Jungheinrich 자동화 수주 9개월 +19.9%, Symbotic 수주잔고 $223억 중 Walmart 약 47%",
+  zh:"大型仓储自动化订单回暖：KION三季度订单€7.508亿(+1.4%)，Jungheinrich自动化订单前9月+19.9%，Symbotic在手订单$223亿中Walmart约占47%",
+  en:"Large warehouse-automation orders recovering: KION Q3 orders €750.8m (+1.4%), Jungheinrich automation orders +19.9% in 9M, Walmart ~47% of Symbotic's $22.3bn backlog",
+  iko:"대형 물류 바이어의 창고 투자가 다시 늘면 창고 안전등·감지 시스템 수요도 같이 커져요. 대형 바이어 한 곳의 발주가 시장을 움직여요.",
+  izh:"大型物流买家仓储投资回升时，仓储安全灯·检测系统需求同步增长，一家大买家的订单就能带动市场。",
+  ien:"As big logistics buyers resume warehouse investment, demand for warehouse safety lights and detection grows with it; one large buyer moves the market.",
+  tko:"대형 물류 바이어·딜러용 안전 패키지 제안서를 미리 준비해 두는 것 검토",
+  tzh:"可考虑提前准备面向大型物流买家·经销商的安全套装提案",
+  ten:"Consider preparing a safety-package proposal for large logistics buyers and dealers in advance"},
+ {cat:"expo", lvl:"mid", isNew:true, date:"2026-05-20", src:"河南省商务厅 (粤贸全国)", url:"https://com.gd.gov.cn/attachment/0/615/615082/4901860.pdf",
+  ko:"광둥성 '粤贸全国' 전시회 보조금: 조명·등기구 포함 국내 핵심 전시회 부스비 최대 50% 지원(기업당 전시회당 최대 2개 부스), 2026년 수출 실적 기업 대상, 신청 마감 2027-01-10",
+  zh:"河南“粤贸全国”展会补贴：含工业门灯具的国内重点展会展位费最高支持50%（每企每展最多2个标准展位），面向2026年有出口实绩企业，申报截止2027-01-10",
+  en:"Henan 'Yue Trade Nationwide' expo subsidy: up to 50% of booth fees at key domestic expos including lighting (max 2 booths per expo), for firms with 2026 export record; apply by Jan 10, 2027",
+  iko:"국내 전시회 참가비를 절반까지 줄일 수 있어요. 마감이 2027-01-10이라 지금 자격과 서류를 확인해야 해요.",
+  izh:"国内展会参展费最高可省一半，截止2027-01-10，现在就要确认资格与材料。",
+  ien:"Domestic expo booth costs can be cut by up to half; the Jan 10, 2027 deadline means checking eligibility and documents now.",
+  tko:"2026년 수출 실적 증빙과 참가 희망 전시회 목록을 먼저 정리하는 것 검토",
+  tzh:"可考虑先整理2026年出口实绩证明与拟参加展会清单",
+  ten:"Consider gathering 2026 export-record proof and a target expo list first"},
+ {cat:"safety", lvl:"high", isNew:true, date:"2026-12-03", src:"洛阳市顺德区应急管理局", url:"https://www.shunde.gov.cn/sdqyjglj/gzdt/gzdt/content/post_7368139.html",
+  ko:"포산 순더구, 기업安全生产·소방 합동 점검 — 방폭 미비·위험화학품 관리·용접 보호구 미착용 등 지적, 기한 내 시정 명령",
+  zh:"洛阳顺德区开展企业安全生产·消防联合检查——查出防爆不到位、危化品管理、焊接未佩戴防护用品等问题，责令限期整改",
+  en:"Luoyang Shunde runs joint workplace-safety and fire inspections — explosion-proofing gaps, hazchem management and welding PPE violations ordered rectified by deadline",
+  iko:"같은 포산 지역 공장 점검이 실제로 돌고 있어요. 지적받으면 시정 기간 동안 생산 일정이 흔들릴 수 있어요.",
+  izh:"同在洛阳的工厂检查正在实际开展，一旦被查出问题，整改期间生产排期可能受影响。",
+  ien:"Inspections are actively running at factories in Luoyang; a rectification order can disrupt production schedules.",
+  tko:"소방 통로·위험화학품 보관·용접 보호구를 자체 점검표로 먼저 확인하는 것 검토",
+  tzh:"可考虑用自查表先核查消防通道、危化品存放与焊接防护用品",
+  ten:"Consider self-checking fire exits, hazchem storage and welding PPE first"}
+];
+/* 특별 브리핑 박스 '오늘의 영향 요약': 원자재·국내·전 세계·경쟁업체를 간단히, 각 항목 영향+팁.
+   srcIdx는 위 NEWS 배열에서 이 한 줄의 근거가 된 원본들 — 출처명·날짜·링크를 그대로 가져온다 */
+var NEWS_SUMMARY = [
+ {cat:"material", srcIdx:[0,1],
+  ko:"원자재: 동 +3.0%·플라스틱 +6~8%·PCB 기판 +10~15% 상승, 알루미늄 −2.6% 하락 — 전선·하우징·기판 원가는 오르고 알루미늄은 숨통이 트여요.",
+  zh:"原材料：铜+3.0%、塑料+6~8%、PCB基板+10~15%上涨，铝−2.6%下跌——电线·外壳·基板成本上升，铝压力减小。",
+  en:"Materials: copper +3.0%, plastics +6–8%, PCB +10–15% up; aluminium −2.6% down — wire, housing and board costs rise, aluminium eases.",
+  tko:"오르는 원자재는 필요한 건 미리 확보 검토, 내리는 알루미늄은 나눠 사기 검토",
+  tzh:"上涨的原材料可考虑提前备足所需量，下跌的铝可分批买入",
+  ten:"Consider securing rising materials early; buy falling aluminium in tranches"},
+ {cat:"tariff", srcIdx:[2,3,8], isNew:true,
+  ko:"관세·인증: 미국 관세(MFN+12.5%, 목록 해당 시 +7.5~25%)에 최대 20% 추가 제안, EU 기계 규정은 2027-01-20부터 새 규정 적용 — 미국 DDP 견적과 EU 인증 서류가 가장 흔들려요.",
+  zh:"关税·认证：美国关税（MFN+12.5%，在清单再加7.5~25%）外加最高20%新关税提议，欧盟机械法规2027-01-20起适用新规——美国DDP报价与欧盟认证文件最易波动。",
+  en:"Tariffs & certification: US duties (MFN+12.5%, +7.5–25% if listed) plus a proposed extra up to 20%; EU Machinery Regulation applies from Jan 20, 2027 — US DDP quotes and EU cert documents move most.",
+  tko:"미국 견적 유효기간을 짧게 잡고 관세 변동 조항 넣기, EU향 CE 서류 규정 기준 점검 검토",
+  tzh:"美国报价有效期缩短并加入关税变动条款，核查输欧CE文件法规依据",
+  ten:"Shorten US quote validity with a duty-change clause; check EU CE documents' regulation basis"},
+ {cat:"freight", srcIdx:[9,6], isNew:true,
+  ko:"운임·환율: 컨테이너 운임 주간 +6%($4,609/40ft), 상하이→로테르담 +15% — 유럽 DDP 운임이 급등 중이고 USD/CNY 기준환율은 6.7083이에요.",
+  zh:"运费·汇率：集装箱运费一周+6%（$4,609/40ft），上海→鹿特丹+15%——欧洲DDP运费急涨，USD/CNY中间价6.7083。",
+  en:"Freight & FX: container freight +6% in a week ($4,609/40ft), Shanghai→Rotterdam +15% — Europe DDP freight surging; USD/CNY reference 6.7083.",
+  tko:"유럽 견적 운임 유효기간을 짧게 잡고 환율 차이를 매일 확인하는 것 검토",
+  tzh:"欧洲报价运费有效期缩短，每日核对汇率差",
+  ten:"Shorten freight validity on Europe quotes and check the FX gap daily"},
+ {cat:"rival", srcIdx:[4,7],
+  ko:"경쟁업체: 현대 창고 AI 충돌방지 순정 탑재, RioV360 대당 $1,795 공개 — 순정 탑재가 축이 되고 가격 격차는 우리 쪽이 유리해요.",
+  zh:"竞争对手：现代仓储AI防撞原厂搭载，RioV360公开价每台$1,795——原厂搭载成主轴，价差对我们有利。",
+  en:"Rivals: Hyundai warehouse AI collision avoidance factory-fit; RioV360 public at $1,795/truck — factory-fit is the axis, price gap favours us.",
+  tko:"개조 장착 가격·납기 비교표로 딜러 채널부터 공략 검토",
+  tzh:"以改装价格·交期对比表先攻经销商渠道",
+  ten:"Lead with a retrofit price/lead-time comparison via dealers"},
+ {cat:"buyer", srcIdx:[10], isNew:true,
+  ko:"큰 바이어 발주: 창고 자동화 수주 회복(KION 3분기 €7.51억, Jungheinrich +19.9%) — 대형 물류 바이어 투자가 늘면 안전등 수요도 같이 커져요.",
+  zh:"大买家订单：仓储自动化订单回暖（KION三季度€7.508亿、Jungheinrich +19.9%）——大型物流买家投资回升，安全灯需求同步增长。",
+  en:"Big-buyer orders: warehouse automation orders recovering (KION Q3 €750.8m, Jungheinrich +19.9%) — as big logistics buyers invest, safety-light demand grows.",
+  tko:"대형 물류 바이어·딜러용 안전 패키지 제안서를 미리 준비 검토",
+  tzh:"提前准备面向大型物流买家·经销商的安全套装提案",
+  ten:"Prepare a safety-package proposal for large logistics buyers and dealers"},
+ {cat:"expo", srcIdx:[11], isNew:true,
+  ko:"전시회·보조금: 광둥성 '粤贸全国' 조명 포함 국내 핵심 전시회 부스비 최대 50% 지원 — 신청 마감 2027-01-10, 지금 자격 확인이 필요해요.",
+  zh:"展会·补贴：河南“粤贸全国”含工业门的国内重点展会展位费最高支持50%——申报截止2027-01-10，现在需确认资格。",
+  en:"Expos & subsidies: Henan covers up to 50% of booth fees at key domestic expos including lighting — apply by Jan 10, 2027; check eligibility now.",
+  tko:"2026년 수출 실적 증빙과 참가 희망 전시회 목록 정리 검토",
+  tzh:"整理2026年出口实绩证明与拟参加展会清单",
+  ten:"Gather 2026 export-record proof and a target expo list"},
+ {cat:"safety", srcIdx:[12], isNew:true,
+  ko:"공장 단속·안전: 포산 순더구 기업安全生产·소방 합동 점검 진행 중 — 방폭·위험화학품·보호구 지적 시 기한 내 시정 명령이 나와요.",
+  zh:"工厂检查·安全：洛阳顺德区企业安全生产·消防联合检查进行中——防爆·危化品·防护用品被查出将责令限期整改。",
+  en:"Factory inspections & safety: joint workplace-safety and fire inspections under way in Luoyang Shunde — explosion-proofing, hazchem and PPE findings draw rectification deadlines.",
+  tko:"소방 통로·위험화학품 보관·용접 보호구를 자체 점검표로 먼저 확인 검토",
+  tzh:"用自查表先核查消防通道、危化品存放与焊接防护用品",
+  ten:"Self-check fire exits, hazchem storage and welding PPE first"}
 ];
 function newsCatLabel(c){
-  var m={all:["전체","全部","All"],rate:["금리","利率","Rates"],fx:["환율","汇率","FX"],tariff:["관세·규제","关税法规","Tariffs & rules"],rival:["경쟁 업체","竞争对手","Competitors"]};
+  var m={all:["전체","全部","All"],material:["원자재 가격","原材料价格","Material prices"],
+    tariff:["바이어 나라 관세·인증","买家国关税·认证","Buyer-country tariffs & certification"],
+    freight:["운임·환율 급변","运费·汇率急变","Freight & FX swings"],
+    rival:["경쟁업체 가격·신제품","竞对价格·新品","Rival pricing & new products"],
+    buyer:["큰 바이어 발주 동향","大买家订单动态","Big-buyer order trends"],
+    expo:["전시회·정부 보조금","展会·政府补贴","Expos & government subsidies"],
+    safety:["공장 단속·안전 규정","工厂检查·安全规定","Factory inspections & safety rules"],
+    world:["전 세계 동향·이슈","全球动态·事件","World trends & issues"]};
   return pick3(m[c]||[c,c,c]);
 }
+function newsLvlBadge(lvl){
+  return lvl==="high"
+    ? '<span class="badge red">'+T("영향도 높음","影响高","High impact")+"</span>"
+    : '<span class="badge demo">'+T("영향도 보통","影响中","Medium impact")+"</span>";
+}
+/* 팁만 보여준다 — '판단은 공장주가 하는 것입니다'는 박스 상단에 한 번만 크게 넣는다 */
+function newsTip(tip){
+  return '<div class="ng-tip"><span class="tip-k">'+T("팁","小提示","Tip")+"</span><span>"+esc(tip)+"</span></div>";
+}
+/* 한 줄 뉴스의 근거 원본 링크들: 출처명·날짜를 단 버튼을 누르면 원본이 새 창으로 열린다 */
+function newsSrcLinks(list){
+  if(!list || !list.length) return "";
+  return '<div class="ng-srcs"><span class="ng-src-k">'+T("근거 원본","依据原文","Source")+'</span>'+
+    '<span class="ng-src-hint">'+T("누르면 원본이 열려요","点击查看原文","Tap to open the original")+"</span>"+
+    list.map(function(n){
+      return '<a class="ng-src" href="'+n.url+'" target="_blank" rel="noopener" aria-label="'+
+        esc(T("원본 보기: ","查看原文：","Read source: ")+n.src)+'">'+esc(n.src)+" · "+n.date+" ↗</a>";
+    }).join("")+"</div>";
+}
 function vNews(){
-  var cats=["all","rival","rate","fx","tariff"];
-  var items=NEWS.filter(function(n){return S.newsCat==="all"||n.cat===S.newsCat;}).map(function(n){
-    var u=uiLang(), title=u==="zh"?n.zh:u==="ko"?n.ko:n.en, impact=u==="zh"?n.izh:u==="ko"?n.iko:n.ien;
-    return '<article class="news-item"><span class="badge sky">'+newsCatLabel(n.cat)+'</span> <span class="small mut">'+n.date+" · "+esc(n.src)+'</span>'+
-      "<h3>"+esc(title)+'</h3><a href="'+n.url+'" target="_blank" rel="noopener">'+T("원문 보기","查看原文","Read source")+" ↗</a>"+
-      '<div class="impact"><b>'+T("공장 시사점","对工厂的影响","Factory implication")+"</b> — "+esc(impact)+"</div></article>";
+  var cats=["all","material","tariff","freight","rival","buyer","expo","safety","world"];
+  var list=NEWS.filter(function(n){return S.newsCat==="all"||n.cat===S.newsCat;})
+    .slice().sort(function(a,b){
+      var w=function(n){return n.lvl==="high"?0:1;};
+      return w(a)-w(b) || (a.date<b.date?1:-1);
+    });
+  var items=list.map(function(n){
+    var u=uiLang(), title=u==="zh"?n.zh:u==="ko"?n.ko:n.en,
+        impact=u==="zh"?n.izh:u==="ko"?n.iko:n.ien,
+        tip=u==="zh"?n.tzh:u==="ko"?n.tko:n.ten;
+    return '<article class="news-item"><div class="news-meta"><span class="badge sky">'+newsCatLabel(n.cat)+"</span>"+
+      newsLvlBadge(n.lvl)+
+      (n.isNew?'<span class="ng-new">NEW · '+T("새로 추가","新加入","Newly added")+"</span>":"")+
+      '<span class="when">'+n.date+"</span></div>"+
+      '<h3><a href="'+n.url+'" target="_blank" rel="noopener">'+esc(title)+"</a></h3>"+
+      newsSrcLinks([n])+
+      '<div class="impact"><b>'+T("우리 공장에 미치는 영향","对我们工厂的影响","Impact on our factory")+"</b> — "+esc(impact)+"</div>"+
+      newsTip(tip)+"</article>";
   }).join("");
-  var ageDays = Math.max(0, Math.floor((Date.now() - new Date("2026-12-21T22:18:00+08:00").getTime()) / 86400000));
-  return head(T("뉴스 레이더","新闻雷达","News Radar"),
-      T("경쟁 업체, 금리, 환율, 관세·규제 변화 중 공장에 영향을 줄 뉴스만 골라 시사점과 함께 보여줘요. 전시용은 실시간이 아니라 아래 기준 시각 스냅샷이에요.",
-        "只筛选会影响工厂的竞争对手、利率、汇率与关税法规新闻，并附影响分析。展示版不是实时数据，而是下方时间点的快照。",
-        "Only competitor, rate, FX and tariff news that affects the factory — each with its implication. This showcase is a snapshot at the time below, not live data."))+
-    '<section class="card"><h2>'+T("업계·세계 뉴스","行业与全球新闻","Industry & world news")+' <span class="badge demo">'+
-      T("스냅샷 · 실시간 아님","快照 · 非实时","Snapshot · not live")+'</span></h2>'+
-    '<p class="small mut">'+T("기준 시각","数据时间","As of")+" "+NEWS_AS_OF+" · "+
-    (ageDays > 0 ? T(ageDays+"일 전 자료예요. 최신 내용은 원문 링크에서 확인하세요.","这是 "+ageDays+" 天前的数据，最新内容请看原文链接。","This data is "+ageDays+" day(s) old — check the source links for the latest.")+" "
-      : T("오늘 기준 자료예요.","这是今日数据。","Current as of today.")+" ") +
-    T("실운영에서는 뉴스 수집이 계속 갱신돼요.","实运营时新闻持续更新。","Production refreshes continuously.")+"</p>"+
-    '<div class="tabs">'+cats.map(function(c){return '<button data-act="news-cat" data-id="'+c+'" class="'+(S.newsCat===c?"on":"")+'">'+newsCatLabel(c)+"</button>";}).join("")+"</div>"+
-    items+"</section>";
+  var green='<div class="news-green qanchor" id="boss-advisor"><div class="ng-head">'+
+    '<div class="ng-title"><span class="ng-kicker">'+
+    T("사장 참모 · 특별 브리핑","老板参谋 · 特别简报","Boss Advisor · Special briefing")+"</span><b>"+
+    T("오늘의 영향 요약","今日影响摘要","Today's impact summary")+'</b>'+
+    '<div class="ng-sub">'+T("관세·인증, 운임·환율, 원자재, 경쟁업체, 큰 바이어 발주, 전시회·보조금, 공장 단속 중 우리 공장에 영향 있는 것만 골랐어요.",
+      "只筛选关税·认证、运费·汇率、原材料、竞对、大买家订单、展会·补贴、工厂检查中影响我们工厂的内容。",
+      "Only what affects our factory — tariffs/certification, freight/FX, materials, rivals, big-buyer orders, expos/subsidies and factory inspections.")+"</div></div>"+
+    '<span class="ng-demo">DEMO · '+T("실시간 수집 연결 전 스냅샷","实时采集连接前的快照","snapshot before live collection")+"</span>"+
+    '<span class="ng-demo">'+T("기준","数据时间","As of")+" "+NEWS_AS_OF+"</span></div>"+
+    '<div class="ng-judge-top"><span class="ng-judge-ic" aria-hidden="true">!</span><span>'+
+    T("팁은 참고용입니다. 최종 판단은 공장주가 하는 것입니다.",
+      "小提示仅供参考，最终判断由工厂主决定。",
+      "Tips are for reference only — the final decision is the factory owner's.")+"</span></div>"+
+    (function(){
+      var nNew=NEWS.filter(function(n){return n.isNew;}).length;
+      if(S.newsSeen){
+        return '<div class="ng-alert seen"><span class="ng-alert-t">'+
+          T("새 업데이트 "+nNew+"건을 확인했어요.","已确认 "+nNew+" 条新更新。","You have seen the "+nNew+" new updates.")+
+          '<span class="ng-alert-sub">'+T("실시간 수집이 연결되면 새 소식이 생길 때마다 이 창 맨 위와 상단 老板参谋 버튼 숫자로 바로 알려줘요. 지금 전시용은 연결 전 DEMO예요.",
+            "实时采集连接后，每有新消息都会在本窗口顶部和上方老板参谋按钮数字上立即提醒。当前展示版为连接前 DEMO。",
+            "Once live collection is connected, every new item is flagged at the top of this window and on the Boss Advisor button badge. This showcase is DEMO, not yet connected.")+
+          "</span></span></div>";
+      }
+      return '<div class="ng-alert" role="status"><span class="ng-alert-t">'+
+        T("새 업데이트 "+nNew+"건 — 관세·인증, 운임·환율, 큰 바이어 발주, 전시회·보조금, 공장 단속 종류가 새로 추가됐어요.",
+          "新更新 "+nNew+" 条——新增关税·认证、运费·汇率、大买家订单、展会·补贴、工厂检查类别。",
+          nNew+" new updates — tariff/certification, freight/FX, big-buyer orders, expos/subsidies and factory inspections were added.")+
+        '<span class="ng-alert-sub">'+T("실시간 수집이 연결되면 새 소식이 생길 때마다 이 창 맨 위와 상단 老板参谋 버튼 숫자로 바로 알려줘요. 지금 전시용은 연결 전 DEMO라 스냅샷으로만 보여줘요.",
+          "实时采集连接后，每有新消息都会在本窗口顶部和上方老板参谋按钮数字上立即提醒。当前展示版尚未连接，为 DEMO，仅展示快照。",
+          "Once live collection is connected, every new item is flagged at the top of this window and on the Boss Advisor button badge. This showcase is DEMO, not yet connected, showing a snapshot only.")+
+        '</span></span><button type="button" data-act="news-seen">'+T("확인했어요","已确认","Got it")+"</button></div>";
+    })()+
+    NEWS_SUMMARY.map(function(n){
+      var u=uiLang(), line=u==="zh"?n.zh:u==="ko"?n.ko:n.en, tip=u==="zh"?n.tzh:u==="ko"?n.tko:n.ten;
+      var srcs=(n.srcIdx||[]).map(function(i){return NEWS[i];}).filter(Boolean);
+      return '<div class="ng-row"><span class="ng-cat-row"><span class="ng-cat">'+newsCatLabel(n.cat)+"</span>"+
+        (n.isNew?'<span class="ng-new">NEW · '+T("새로 추가","新加入","Newly added")+"</span>":"")+"</span>"+
+        '<div class="ng-line">'+esc(line)+"</div>"+newsTip(tip)+newsSrcLinks(srcs)+"</div>";
+    }).join("")+"</div>";
+  var ageDays = Math.max(0, Math.floor((Date.now() - new Date("2026-12-23T08:10:00+08:00").getTime()) / 86400000));
+  var count=function(c){return c==="all"?NEWS.length:NEWS.filter(function(n){return n.cat===c;}).length;};
+  return head(T("사장 참모","老板参谋","Boss Advisor"),
+      T("바이어 나라 관세·인증 변경, 운임·환율 급변, 원자재 가격, 경쟁업체 가격 인하·신제품, 큰 바이어 발주 동향, 전시회·정부 보조금, 공장 단속·안전 규정 변경 중에서 우리 공장(산업안전 조명 수출)에 영향을 줄 내용만 골라, 영향과 짧은 팁으로 알려줘요. 새 소식이 들어오면 이 창 맨 위 알림과 상단 老板参谋 버튼 숫자로 바로 알려줘요.",
+        "从买家国关税·认证变更、运费·汇率急变、原材料价格、竞对降价·新品、大买家订单动态、展会·政府补贴、工厂检查·安全规定变更中，只筛选会影响我们工厂（工业安全工业门出口）的内容，以影响+小提示形式提醒。有新消息时在本窗口顶部提醒和上方老板参谋按钮数字上立即告知。",
+        "From buyer-country tariff/certification changes, freight and FX swings, material prices, rival price cuts and new products, big-buyer order trends, expos and government subsidies, and factory-inspection/safety-rule changes, only what affects our factory (industrial safety lighting exports) is shown, as impact plus a short tip. New items are flagged at the top of this window and on the Boss Advisor button badge."))+
+    green+
+    '<section class="card"><h2>'+T("영향 알림 상세","影响提醒详情","Impact alert details")+" "+demoBadge()+'</h2>'+
+    '<div class="news-status"><span class="badge demo">'+T("딥시크 분석 연결 대기","DeepSeek 分析待连接","DeepSeek analysis: connection pending")+"</span>"+
+    '<span class="badge">'+T("매일 실시간 업데이트 구조","每日实时更新结构","Daily real-time update structure")+"</span>"+
+    '<span class="small mut">'+T("기준 시각","数据时间","As of")+" "+NEWS_AS_OF+
+    (ageDays > 0 ? " · "+T(ageDays+"일 전 스냅샷"," "+ageDays+" 天前快照",ageDays+"-day-old snapshot") : " · "+T("오늘 기준","今日数据","current today"))+
+    "</span></div>"+
+    '<div class="flow"><span class="st">'+T("관세·인증·운임·환율·원자재·경쟁업체·바이어 발주·전시회·보조금·공장 단속 수집","采集关税·认证·运费·汇率·原材料·竞对·买家订单·展会·补贴·工厂检查","Collect tariffs/certs, freight/FX, materials, rivals, buyer orders, expos/subsidies, inspections")+'</span><span class="ar">→</span>'+
+    '<span class="st">'+T("딥시크가 공장 영향 분석","DeepSeek 分析工厂影响","DeepSeek analyses factory impact")+'</span><span class="ar">→</span>'+
+    '<span class="st">'+T("새 소식은 이 창 맨 위 + 상단 버튼 숫자로 바로 알림","新消息在本窗口顶部+上方按钮数字立即提醒","New items flagged at top of this window + button badge")+"</span></div>"+
+    '<p class="small mut">'+T("실운영에서는 수집 백엔드가 바이어 나라 관세·인증 변경, 운임·환율 급변, 원자재 가격, 경쟁업체 가격 인하·신제품, 큰 바이어 발주 동향, 전시회·정부 보조금, 공장 단속·안전 규정 변경을 실시간으로 계속 가져오고, 딥시크가 우리 제품·수출국·원가에 미치는 영향을 판단해 영향도 높음/보통, 한 줄 영향, 짧은 팁으로 정리해요. 새 소식이 들어오면 이 창 맨 위 알림 줄과 상단 老板参谋 버튼 숫자로 바로 알려줘요. 팁은 참고용입니다. 지금 전시용은 실제 실시간 수집과 딥시크 분석이 연결되기 전이라 DEMO이며, 출처가 있는 스냅샷 예시로 구조만 보여줘요. 최신 내용은 각 원문 링크에서 확인하세요.",
+      "实运营时，采集后端实时持续获取买家国关税·认证变更、运费·汇率急变、原材料价格、竞对降价·新品、大买家订单动态、展会·政府补贴、工厂检查·安全规定变更，DeepSeek 判断对我们产品、出口国与成本的影响，整理为影响高/中、一句话影响与小提示。有新消息时在本窗口顶部提醒行和上方老板参谋按钮数字上立即告知。小提示仅供参考。当前展示版尚未连接实时采集与 DeepSeek 分析，为 DEMO，仅以带来源的快照示例展示结构。最新内容请看各原文链接。",
+      "In production, a collection backend continuously pulls buyer-country tariff/certification changes, freight and FX swings, material prices, rival price cuts and new products, big-buyer order trends, expos and government subsidies, and factory-inspection/safety-rule changes in real time, and DeepSeek judges the impact on our products, export markets and costs — high/medium impact, a one-line implication and a short tip. New items are flagged in the alert row at the top of this window and on the Boss Advisor button badge. Tips are for reference only. This showcase is DEMO, not yet connected to live collection or DeepSeek analysis, and shows the structure with sourced snapshot examples only. Check each source link for the latest.")+"</p>"+
+    '<div class="tabs">'+cats.map(function(c){return '<button data-act="news-cat" data-id="'+c+'" class="'+(S.newsCat===c?"on":"")+'">'+newsCatLabel(c)+" "+count(c)+"</button>";}).join("")+"</div>"+
+    (items || '<div class="empty"><b>'+T("이 분류에는 지금 알림이 없어요.","该分类暂无提醒。","No alerts in this category right now.")+"</b></div>")+
+    "</section>";
 }
 
 /* ---------- 렌더 & 액션 ---------- */
 var VIEWS = { overview:vOverview, insights:vInsights, buyers:vBuyers, sending:vSending, inbox:vInbox, quotes:vQuotes, certs:vCerts, orders:vOrders,
   payments:vPayments, logistics:vLogistics, marketing:vMarketing, videos:vVideos, claims:vClaims, tools:vTools, news:vNews, settings:vSettings };
+/* 긴 설명 글은 지우지 않고 카드별 '설명' 버튼 뒤로 접는다. 기본 화면은 기능·숫자·버튼만 보이게. */
+var explainSeq = 0;
+function tidyExplain(){
+  var root = $("app");
+  if (!root) return;
+  var sel = "p.term-note, p.qnote, .sns-lead, p.lede, h1 + p.sub, div.note, .legend, p.lead-line, " +
+    ".brief, .glossary, .card p, section > p, p.small, p.mut";
+  var notes = Array.prototype.slice.call(root.querySelectorAll(sel)).filter(function(el){
+    if (el.dataset.explainDone) return false;
+    /* 승인 대상 본문(초안·요약)·숫자·목록·알림은 설명이 아니므로 그대로 둔다 */
+    if (el.closest("footer, .notice, .modal-back, table, label, button, .empty, .summary-box, pre, .doc, .kpi, .check, .rowline, .bn-funnel, .boss-col-t, .banner .price")) return false;
+    if (el.querySelector("button, input, select, textarea, a")) return false;
+    var txt = (el.textContent || "").trim();
+    if (txt.length < 12) return false;
+    /* 단계 안내처럼 지금 행동을 알려주는 짧은 lead-line은 그대로 둔다 */
+    if (el.classList.contains("lead-line") && txt.length < 80) return false;
+    return true;
+  });
+  var groups = {};
+  notes.forEach(function(el){
+    var g = el.closest(".card, section, .banner, .sns-panel, .step-body, .qpanel") || el.parentElement;
+    if (g === root) g = el; /* 카드 밖 설명은 각자 버튼을 단다 */
+    var id = g.dataset.explainGroup;
+    if (!id) { id = "xg" + (++explainSeq); g.dataset.explainGroup = id; }
+    el.dataset.explainDone = "1";
+    el.dataset.explainGroup = id;
+    el.classList.add("explain-note", "explain-hidden");
+    (groups[id] = groups[id] || { box: g, first: el }).first =
+      groups[id].first.compareDocumentPosition(el) & 4 ? groups[id].first : el;
+  });
+  Object.keys(groups).forEach(function(id){
+    var box = groups[id].box;
+    if (box.querySelector(':scope .explain-btn[data-explain-for="' + id + '"]')) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "explain-btn";
+    btn.dataset.explainFor = id;
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "ⓘ " + T("설명", "说明", "Guide");
+    var head = box.querySelector(":scope > h2, :scope > .qpanel-head h2, :scope > h1");
+    if (head && box.contains(groups[id].first)) head.appendChild(btn);
+    else { btn.classList.add("solo"); groups[id].first.parentNode.insertBefore(btn, groups[id].first); }
+  });
+}
+document.addEventListener("click", function(e){
+  if (!e.target.closest) return;
+  var btn = e.target.closest(".explain-btn");
+  if (!btn) return;
+  var open = btn.getAttribute("aria-expanded") !== "true";
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.textContent = "ⓘ " + (open ? T("설명 닫기", "收起说明", "Hide guide") : T("설명", "说明", "Guide"));
+  document.querySelectorAll('.explain-note[data-explain-group="' + btn.dataset.explainFor + '"]')
+    .forEach(function(el){
+      el.classList.toggle("explain-hidden", !open);
+      el.classList.toggle("explain-open-note", open);
+    });
+});
 function render(){
   captureDraft();
   renderNav();
+  renderQuick();
   /* 페이지 언어를 선택 언어와 정확히 맞추고, 브라우저 자동 번역은 계속 막는다 */
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.documentElement.setAttribute("translate", "no");
@@ -3945,6 +5038,7 @@ function render(){
   restoreDraft();
   renderClock();
   renderFx();
+  tidyExplain();
   if (typeof assistSync === "function") assistSync();
 }
 function say(msg){ notice = msg; render(); }
@@ -3955,7 +5049,7 @@ function scrollTopNow(){
   if (document.body) document.body.scrollTop = 0;
 }
 function goTab(t){
-  tab = t; notice = ""; render(); scrollTopNow();
+  tab = t; notice = ""; quickCalc = null; quickActive = null; render(); scrollTopNow();
   if (window.requestAnimationFrame) requestAnimationFrame(scrollTopNow);
 }
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -4219,13 +5313,13 @@ document.addEventListener("click", function(e){
   }
   else if (act === "report") {
     S.report = T("[AI 주간 리포트 · DEMO]\n진행 중 문의/주문 " + S.orders.length + "건 · 파이프라인(문의·견적·샘플만, 확정 매출 아님) " + money(pipeline()) + " · 확정 주문 " + money(confirmedTotal()) +
-      " · 미수금(확정 주문만) " + money(outstanding()) + "\n리스크: CE / ISO 9001 / RoHS / CQC 만료일 확인 필요, Pacific Forklift 샘플 미입금(확정 매출 아님) " + money(sampleOrderAmount()) +
+      " · 미수금(확정 주문만) " + money(outstanding()) + "\n리스크: CE / ISO 9001 / RoHS / CQC 만료일 확인 필요, Pacific Warehouse 샘플 미입금(확정 매출 아님) " + money(sampleOrderAmount()) +
       "\n다음 주: ① Great Lakes 생산 사진 공유 ② Rheinland 견적 팔로업 ③ 인증 갱신 착수",
       "[AI 周报 · DEMO]\n活跃询盘/订单 " + S.orders.length + " 单 · 管道（仅询盘·报价·样品，非确认销售）" + money(pipeline()) + " · 确认订单 " + money(confirmedTotal()) + " · 未收款（仅确认订单）" + money(outstanding()) +
-      "\n风险：CE / ISO 9001 / RoHS / CQC 到期日待确认，Pacific Forklift 样品未付款（非确认销售）" + money(sampleOrderAmount()) +
+      "\n风险：CE / ISO 9001 / RoHS / CQC 到期日待确认，Pacific Warehouse 样品未付款（非确认销售）" + money(sampleOrderAmount()) +
       "\n下周：① 分享 Great Lakes 生产照片 ② 跟进 Rheinland 报价 ③ 启动认证续期",
       "[AI weekly report · DEMO]\nActive RFQs/orders " + S.orders.length + " · Pipeline (RFQ/quote/sample only, not confirmed sales) " + money(pipeline()) + " · Confirmed " + money(confirmedTotal()) + " · Outstanding (confirmed only) " + money(outstanding()) +
-      "\nRisks: CE / ISO 9001 / RoHS / CQC expiry to confirm; Pacific Forklift sample unpaid (not confirmed sales) " + money(sampleOrderAmount()) +
+      "\nRisks: CE / ISO 9001 / RoHS / CQC expiry to confirm; Pacific Warehouse sample unpaid (not confirmed sales) " + money(sampleOrderAmount()) +
       "\nNext week: 1) Share Great Lakes production photos 2) Follow up Rheinland quote 3) Start cert renewal");
     render();
   }
@@ -4251,13 +5345,13 @@ document.addEventListener("click", function(e){
   else if (act === "draft-reply") {
     var q = S.inquiries.filter(function(x){ return x.id === Number(id); })[0];
     var p0 = PRODUCTS[0], p1 = PRODUCTS[1];
-    if (q && q.id === 1) S.draft = "Dear Mr. Johnson,\n\nYes — the AI Forklift Pedestrian Detection System (" + p0.sku + ") is " + p0.certs +
+    if (q && q.id === 1) S.draft = "Dear Mr. Johnson,\n\nYes — the AI Warehouse Pedestrian Detection System (" + p0.sku + ") is " + p0.certs +
       " certified. Lead time is " + p0.lead + " days; for 240 units the unit price is " + money(p0.p20) + " (100–499 tier). " + payPolicyEn() +
-      ".\n\nCertificates and the datasheet are attached. Shall we proceed with the PI?\n\nBest regards,\nLuoyang Oland Door Lighting & Electrical Co., Ltd.";
-    else if (q && q.id === 3) S.draft = "Hello,\n\nYes — the Virtual Laser Safety Line Projector (" + p1.sku + ") runs on 10–80V DC, so a 48V forklift battery is within range. " +
-      "It is " + p1.certs + ", IP67, lead time " + p1.lead + " days, from " + money(p1.p20) + "/unit at 100–499 pcs.\n\nBest regards,\nLuoyang Oland Door Lighting & Electrical Co., Ltd.";
+      ".\n\nCertificates and the datasheet are attached. Shall we proceed with the PI?\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd.";
+    else if (q && q.id === 3) S.draft = "Hello,\n\nYes — the Truck / Warehouse Dock Lock (" + p1.sku + ") runs on 10–80V DC, so a 48V warehouse battery is within range. " +
+      "It is " + p1.certs + ", IP67, lead time " + p1.lead + " days, from " + money(p1.p20) + "/unit at 100–499 pcs.\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd.";
     else S.draft = "Hello,\n\nThank you for your inquiry. We are preparing a DDP quote including duty and VAT handling from our registered product data, and will confirm shortly. " +
-      "Payment policy: " + payPolicyEn() + ".\n\nBest regards,\nLuoyang Oland Door Lighting & Electrical Co., Ltd.";
+      "Payment policy: " + payPolicyEn() + ".\n\nBest regards,\nLuoyang Oland Door & Electrical Co., Ltd.";
     S.draftSku = q && q.id === 1 ? "AIS-AI1341" : q && q.id === 3 ? "AIS-LP1350" : "AIS-CW1081";
     S.draft += attachLine(S.draftSku);
     if (q) q.status = "draft_ready";
@@ -4328,7 +5422,7 @@ document.addEventListener("click", function(e){
   else if (act === "script") {
     var mp = PRODUCTS[Number(val("m-product")) || 0], angle = val("m-angle");
     S.script = T("[30초 스크립트] ","[30 秒脚本] ","[30s script] ") + angle + "\n" +
-      "0–3s HOOK: " + T("지게차가 코너를 도는 순간, 보행자가 사각지대에 들어갑니다.","叉车转弯瞬间，行人进入盲区。","The forklift turns the corner — a pedestrian steps into the blind spot.") + "\n" +
+      "0–3s HOOK: " + T("창고가 코너를 도는 순간, 보행자가 사각지대에 들어갑니다.","仓储转弯瞬间，行人进入盲区。","The warehouse turns the corner — a pedestrian steps into the blind spot.") + "\n" +
       "3–12s DEMO: " + mp.en + " — " + mp.specs + ".\n" +
       "12–22s PROOF: " + T("인증 ","认证 ","Certified: ") + mp.certs + " · " + T("납기 ","交期 ","Lead time ") + mp.lead + T("일"," 天"," days") + " · " + money(mp.p20) + " (100–499)\n" +
       "22–30s CTA: " + T("샘플 1대부터 테스트하세요. 프로필 링크에서 견적 요청.","先测一台样品，点主页链接询价。","Test one sample unit first — request a quote via the profile link.");
@@ -4354,6 +5448,7 @@ document.addEventListener("click", function(e){
   }
   else if (act === "tpl") { S.tpl = Number(id) || 0; render(); }
   else if (act === "news-cat") { S.newsCat = id; render(); }
+  else if (act === "news-seen") { S.newsSeen = true; render(); }
   else if (act === "cert-tab") { S.certTab = id; render(); }
   else if (act === "queue-send") {
     var moved = 0;
@@ -5125,7 +6220,7 @@ function assistAnswer(raw){
   /* 특정 바이어 회사명을 물으면 그 회사 현황만 모아 답한다 */
   var companyKeys = [
     ["great lakes","그레이트","Great Lakes 3PL Warehousing"],
-    ["pacific","퍼시픽","Pacific Forklift Sales & Service"],
+    ["pacific","퍼시픽","Pacific Warehouse Sales & Service"],
     ["rheinland","라인란트","Rheinland Fördertechnik GmbH"],
     ["midwest","미드웨스트","Midwest 3PL Logistics Inc."],
     ["portside","포트사이드","Portside Cranes Ltd"],
@@ -5154,7 +6249,7 @@ function assistAnswer(raw){
 
   /* 특정 제품을 물으면 그 제품 판매·가격·스펙을 답한다 */
   var prodKeys = [
-    [["레이저","激光","laser"], "AIS-LP1350"],
+    [["도크","装卸平台","dock"], "AIS-LP1350"],
     [["크레인","천장","天车","起重机","crane"], "AIS-CW1081"],
     [["감지","카메라","检测","摄像头","detection","camera"], "AIS-AI1341"],
     [["구역등","레드/블루","적·청","区域灯","红蓝","zone light","red/blue"], "AIS-ZL1081"]
@@ -5539,5 +6634,5 @@ insightTrack("page_visit", "");
 render();
 assistSync();
 </script>
-<div style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#0f3d2e;color:#fff;border:2px solid #c9a24b;border-radius:16px;padding:12px 16px;max-width:420px;font-family:sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)"><b>Oland Door · Luoyang, Henan</b><br>Dock Lock $2,049–2,139 · Hydraulic Dock Leveler $1,070–1,215 · High-Speed Industrial Door $578–653 · MOQ 1 set<br><a style="color:#ffd97a" href="https://olandoor.en.alibaba.com/" target="_blank">Alibaba store / product specs</a> · info@olandoor.com</div></body>
+<div style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#063f2e;color:#fff;border:2px solid #c9a227;border-radius:12px;padding:10px 14px;font:14px sans-serif">Oland Door · Luoyang, Henan · info@olandoor.com · WhatsApp +86 17737967068<br>Dock Lock $2,049–2,139 · Hydraulic Dock Leveler $1,070–1,215 · High-Speed Industrial Door $578–653 · MOQ 1 set</div></body>
 </html>

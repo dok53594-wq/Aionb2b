@@ -88,6 +88,8 @@
   function applyChrome() {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang;
     document.title = state.lang === "zh" ? "AION 选品雷达 — 跨境电商选品看板" : (state.lang === "en" ? "AION Product Radar — unified v1" : "AION Product Radar — 통합 v1 (24/7 · 50:50 · 초고속)");
+    var kk = $("kicker");
+    if (kk) kk.textContent = state.lang === "zh" ? "AION 选品雷达 · 统一 v1" : "AION PRODUCT RADAR · UNIFIED v1";
     var fb = $("footBrand");
     if (fb) fb.textContent = state.lang === "zh" ? "AION 选品雷达 统一 v1 · 静态轻量界面 + JSON API" : (state.lang === "en" ? "AION Product Radar unified v1 · lightweight static UI + JSON API" : "AION Product Radar unified v1 · 정적 경량 UI + JSON API");
     var fs = $("footSrc");

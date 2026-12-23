@@ -1375,19 +1375,25 @@ function insightQuestionKind(text, forHq){
 
 /* ---------- 기준 데이터 (원본 콘솔과 동일) ---------- */
 var PRODUCTS = [
-  { sku:"OLAND-DL15", ko:"전동 차량 고정장치 (도크 락)", zh:"电动车辆约束装置（月台锁车器）", en:"Electric Vehicle Restraint — Truck / Warehouse Dock Lock", hs:"8479.89", kg:95, moq:1, lead:15,
-    specs:"15,000 kg holding force, 30 mm Q345 steel hook, 730×420×650 mm, 260–680 mm stroke (420 mm), 95 kg, PLC DC24V / 2.5A, Pmax 0.5 kW, IP56 external traffic signal", certs:"Certificate PDF on request",
-    tiers:[213900,204900], tierMins:[1,10], p1:213900, p5:213900, p20:204900, p50:204900 },
-  { sku:"OLAND-HDL", ko:"유압 도크 레벨러", zh:"液压登车桥", en:"Hydraulic Dock Leveler", hs:"8428.90", kg:600, moq:1, lead:20,
-    specs:"6 / 8 / 10 / 12 t, 2000×2000×600 mm (customizable), ±300 mm adjust, 400 mm lip (flip or telescopic), 0.75–2.2 kW, 1Ph 220V / 3Ph 380V, velocity fuses", certs:"Certificate PDF on request",
-    tiers:[121500,107000], tierMins:[1,6], p1:121500, p5:121500, p20:107000, p50:107000 },
-  { sku:"OLAND-HSD", ko:"고속 산업용 도어", zh:"高速工业门", en:"High-Speed Industrial Door", hs:"7308.30", kg:150, moq:1, lead:20,
-    specs:"0.8–2.0 m/s adjustable, PVC tarpaulin or aluminium alloy curtain, sealing strips and brush seals, radar/remote/geometric sensor controls, safety radar / photoelectric / airbag / warning light options", certs:"Certificate PDF on request",
-    tiers:[65300,57800], tierMins:[1,10], p1:65300, p5:65300, p20:57800, p50:57800 }
+  {"sku":"OLAND-DL15","ko":"전동 차량 고정장치 (도크 락)","zh":"电动车辆约束装置（月台锁车器）","en":"Electric Vehicle Restraint — Truck / Warehouse Dock Lock","hs":"8479.89","kg":95,"moq":1,"lead":15,"unit":"set","specs":"15,000 kg holding force, 30 mm Q345 steel hook, 730×420×650 mm, 260–680 mm stroke (420 mm), 95 kg, PLC DC24V / 2.5A, Pmax 0.5 kW, IP56 external traffic signal","certs":"Certificate PDF on request","tiers":[2139,2049],"tierMins":[1,10],"p1":2139,"p5":2139,"p20":2049,"p50":2049},
+  {"sku":"OLAND-HDL","ko":"유압 도크 레벨러","zh":"液压登车桥","en":"Hydraulic Dock Leveler","hs":"8428.90","kg":600,"moq":1,"lead":20,"unit":"set","specs":"6 / 8 / 10 / 12 t, 2000×2000×600 mm (customizable), ±300 mm adjust, 400 mm lip (flip or telescopic), 0.75–2.2 kW, 1Ph 220V / 3Ph 380V, velocity fuses","certs":"Certificate PDF on request","tiers":[1215,1070],"tierMins":[1,6],"p1":1215,"p5":1215,"p20":1070,"p50":1070},
+  {"sku":"OLAND-HSD","ko":"고속 산업용 도어","zh":"高速工业门","en":"High-Speed Industrial Door","hs":"7308.30","kg":150,"moq":1,"lead":20,"unit":"set","specs":"0.8–2.0 m/s adjustable, PVC tarpaulin or aluminium alloy curtain, sealing strips and brush seals, radar/remote/geometric sensor controls, safety radar / photoelectric / airbag / warning light options","certs":"Certificate PDF on request","tiers":[653,578],"tierMins":[1,10],"p1":653,"p5":653,"p20":578,"p50":578},
+  {"sku":"OLAND-WSR","ko":"고부하 방풍 스틸 롤러 셔터 도어","zh":"重型防风钢制卷帘门","en":"Heavy-Duty Windproof Steel Roller Shutter Door","hs":"7308.30","kg":250,"moq":1,"lead":15,"unit":"set","specs":"Galvanized steel 0.8/1.0/1.2 mm slats, reinforced interlocking panels, windproof guide rails/hooks/ribs, Beaufort 10–12 (28–35 m/s), electric or manual, max 12000×12000 mm, 15–25 cm/s, 220V/380V. EU standards note per listing, 1-yr warranty note (confirm on proforma).","certs":"Certificate PDF on request","tiers":[490,485,445],"tierMins":[1,20,35],"p1":490,"p5":490,"p20":485,"p50":445},
+  {"sku":"OLAND-FSD","ko":"1.5시간 내화 스틸 스윙 도어","zh":"1.5 小时防火钢制平开门","en":"1.5-Hour Fire-Rated Steel Swing Door","hs":"7308.30","kg":65,"moq":1,"lead":15,"unit":"set","specs":"1.5h (90 min) fire-rated steel swing door per listing. Max single 1400×2700 mm, double 4000×4000 mm; 0.8–1.0 mm galvanized steel panel, 1.2–1.5 mm frame, fireproof lock/hinge/seal, manual, fire-alarm compatible. Certificate PDF on request.","certs":"Certificate PDF on request","tiers":[315,249,211,194],"tierMins":[1,6,10,20],"p1":315,"p5":315,"p20":194,"p50":194},
+  {"sku":"OLAND-HGD","ko":"자동 항공기 슬라이딩 격납고 도어","zh":"自动飞机侧滑机库门","en":"Automatic Aircraft Sliding Hangar Door","hs":"7308.30","kg":15,"moq":50,"lead":45,"unit":"m2","specs":"Steel/PC panel (galvanized steel + PU foam or PC), electric side opening, windproof 0.55–0.85 kN/m², motor 0.75–1.5 kW/leaf 380V, 6–20 m/min, PLC, −40~50°C, 15–23 dB. Lead time 45 days for 1–200 m² per listing. Priced per m².","certs":"Certificate PDF on request","tiers":[179,159],"tierMins":[50,100],"p1":179,"p5":179,"p20":179,"p50":179},
+  {"sku":"OLAND-PCS","ko":"투명 폴리카보네이트(PC) 롤링 셔터 도어","zh":"透明聚碳酸酯（PC）卷帘门","en":"Transparent Polycarbonate (PC) Rolling Shutter Door","hs":"7308.30","kg":8,"moq":2,"lead":15,"unit":"m2","specs":"PC/acrylic clear curtain + stainless steel side rails, anti-theft lock, electric remote/button/sensor, max 12000×12000 mm, 8–10 cm/s, Beaufort 10–12, galvanized steel frame, 5 colours. Mall/shop front. Priced per m².","certs":"Certificate PDF on request","tiers":[109,45,39],"tierMins":[2,15,25],"p1":109,"p5":109,"p20":45,"p50":39},
+  {"sku":"OLAND-ISD","ko":"산업용 섹셔널 오버헤드 도어 (PU 폼)","zh":"工业分节式提升门（PU 发泡）","en":"Industrial Sectional Overhead Door (PU Foam)","hs":"7308.30","kg":12,"moq":2,"lead":20,"unit":"m2","specs":"Galvanized steel + PU foam 40 mm (40/50/75/100 mm), 48±2 kg/m³, 20–40 cm/s, max 12000×8000 mm, K 1.5 W/m²·K, wind 28–35 m/s, 6 colours, anti-drop + photoelectric sensor, window/pedestrian/back-rib options. Priced per m².","certs":"Certificate PDF on request","tiers":[60,57,55],"tierMins":[2,9,16],"p1":60,"p5":60,"p20":55,"p50":55},
+  {"sku":"OLAND-ARS","ko":"알루미늄 전동 롤러 셔터 도어","zh":"铝合金电动卷帘门","en":"Aluminum Electric Roller Shutter Door","hs":"7308.30","kg":7,"moq":9,"lead":15,"unit":"m2","specs":"Aluminum alloy slats 0.8/1.0 mm (0.6–1.2 mm), remote + wall switch, 8 colours, max 6000×6000 mm, 8–10 cm/s, 220V/380V, Beaufort 10–12, PU-filled optional, galvanized steel frame. Priced per m².","certs":"Certificate PDF on request","tiers":[89,77,69],"tierMins":[9,16,25],"p1":89,"p5":89,"p20":77,"p50":69},
+  {"sku":"OLAND-CSD","ko":"냉동창고 스테인리스 단열 도어","zh":"冷库不锈钢保温门","en":"Cold Storage Stainless Steel Insulated Door","hs":"7308.30","kg":20,"moq":2,"lead":20,"unit":"m2","specs":"PU foam core, stainless steel or powder-coated galvanized facing, waterproof, electric or manual, swing or sliding, anti-frost/anti-ice option, air curtain/crash barrier option. Cold storage & hospital. Priced per m².","certs":"Certificate PDF on request","tiers":[210,159,129],"tierMins":[2,4,9],"p1":210,"p5":159,"p20":129,"p50":129},
+  {"sku":"OLAND-TUG","ko":"전동 틸트업 스틸 차고 도어","zh":"电动上翻钢制车库门","en":"Electric Tilt-Up Steel Garage Door","hs":"7308.30","kg":15,"moq":2,"lead":20,"unit":"m2","specs":"Galvanized steel + PU foam / glass / PC one-piece panel, vertical folding/upward tilt, 220V/380V or manual with counterbalance spring, wind 28–35 m/s, 24 dB, custom colours. Priced per m².","certs":"Certificate PDF on request","tiers":[185,90],"tierMins":[2,100],"p1":185,"p5":185,"p20":185,"p50":90}
 ];
 function prodName(p){ var u = uiLang(); return u === "zh" ? p.zh : u === "ko" ? p.ko : p.en; }
 /* 수량 구간: Oland Alibaba 표시 기준 — 도크 락 1–9 / 10+ / 레벨러 1–5 / 6+ / 고속 도어 1–9 / 10+ */
 function tierPrice(p, q){ if (p.tierMins) { var idx = 0; for (var i = 0; i < p.tierMins.length; i++) if (q >= p.tierMins[i]) idx = i; return p.tiers[idx]; } return q >= 500 ? p.p50 : q >= 100 ? p.p20 : q >= 6 ? p.p5 : p.p1; }
+function unitShortS(p){ return p.unit === "m2" ? "m²" : T("세트","套","set"); }
+function tierRangeLabel(p, i){ var u = p.unit === "m2" ? "m²" : T("세트","套","set"); var lo = p.tierMins[i]; var hi = (i < p.tierMins.length - 1) ? p.tierMins[i + 1] - 1 : null; return hi != null ? (lo + "–" + hi + " " + u) : (lo + "+ " + u); }
+function tierSummaryS(p){ return p.tiers.map(function(t, i){ return tierRangeLabel(p, i) + " " + money(t); }).join(" · "); }
+function prodOptLabel(p){ return prodName(p) + " (" + p.sku + ") · " + unitShortS(p) + " · MOQ " + p.moq + " " + unitShortS(p); }
 /* ---------- Oland (Luoyang) Door Industry — Alibaba.com 공개 정보 기준 ----------
    확인된 내용만 반영한다. 확인 안 된 스펙·인증 번호·만료일은 지어내지 않는다. */
 var FACTORY1688 = {
@@ -1398,18 +1404,14 @@ var FACTORY1688 = {
   site:"https://olandoor.com/",
   email:"info@olandoor.com", whatsapp:"+86 17737967068"
 };
-var PRODUCTS1688 = [
-  { sku:"OLAND-DL15", ko:"전동 차량 고정장치 (도크 락)", zh:"电动车辆约束装置（月台锁车器）", en:"Electric Vehicle Restraint — Truck / Warehouse Dock Lock", priceCny:2139 },
-  { sku:"OLAND-HDL", ko:"유압 도크 레벨러", zh:"液压登车桥", en:"Hydraulic Dock Leveler", priceCny:1215 },
-  { sku:"OLAND-HSD", ko:"고속 산업용 도어", zh:"高速工业门", en:"High-Speed Industrial Door", priceCny:653 }
-];
+var PRODUCTS1688 = PRODUCTS.map(function(p){ return { sku:p.sku, ko:p.ko, zh:p.zh, en:p.en, priceCny:p.tiers[0], unit:p.unit, moq:p.moq, tiers:p.tiers, tierMins:p.tierMins }; });
 function prod1688Name(p){ var u = uiLang(); return u === "zh" ? p.zh : u === "ko" ? p.ko : p.en; }
 function factoryFacts(){
   return [
     [T("회사명","公司名称","Company"), "Oland (Luoyang) Door Industry Co., Ltd."],
     [T("소재지","所在地","Location"), T("중국 허난성 뤄양시","中国河南省洛阳市","Luoyang, Henan, China")],
     [T("Alibaba.com 스토어","Alibaba.com 店铺","Alibaba.com store"), "olandoor.en.alibaba.com · 2 yrs Custom Manufacturer (" + T("인증 수출 0.5년","认证出口 0.5 年","verified export 0.5 yr") + ")"],
-    [T("주력 제품","主营产品","Main products"), T("차량 고정장치(도크 락) · 유압 도크 레벨러 · 고속 산업용 도어","车辆约束装置（月台锁车器）· 液压登车桥 · 高速工业门","Vehicle restraint (dock lock) · hydraulic dock leveler · high-speed industrial door")],
+    [T("주력 제품","主营产品","Main products"), T("차량 고정장치(도크 락) · 유압 도크 레벨러 · 고속 산업용 도어 · 스틸/알루미늄 롤러 셔터 · 내화 스틸 도어 · 격납고 도어 · PC 롤러 셔터 · 섹셔널 도어 · 냉동창고 도어 · 틸트업 차고 도어","车辆约束装置 · 液压登车桥 · 高速工业门 · 钢/铝卷帘门 · 防火钢门 · 机库门 · PC 卷帘门 · 分节提升门 · 冷库门 · 上翻车库门","Vehicle restraint · hydraulic dock leveler · high-speed industrial door · steel/aluminum roller shutters · fire-rated steel door · hangar door · PC roller shutter · sectional door · cold-storage door · tilt-up garage door")],
     [T("공장 면적","厂房面积","Factory area"), "15,000+ m²"],
     [T("직원","员工","Staff"), "60+" + T("명","人","")],
     [T("평점","评分","Rating"), "4.9 / 5 (" + T("리뷰 7건","7 条评价","7 reviews") + ")"],
@@ -1432,24 +1434,25 @@ function factoryProfileCard(){
     ' <a href="' + FACTORY1688.shop + '" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:800">Alibaba.com ↗</a> · <a href="' + FACTORY1688.site + '" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:800">olandoor.com ↗</a></p>' +
     '<div class="grid g2"><div>' + facts + "</div><div>" +
     '<div class="empty"><b>' + T("확인된 제품 스펙","已核实产品规格","Verified product specs") + "</b><br>" +
-    T("차량 고정장치(도크 락): 15,000kg 고정력 · 30mm Q345 후크 · 730×420×650mm · 260–680mm 스트로크 · 95kg · PLC DC24V · IP56 외부 신호등. 유압 도크 레벨러: 6–12t · ±300mm · 2000×2000×600mm · 400mm 립 · 0.75–2.2kW · 1상 220V / 3상 380V. 고속 도어: 0.8–2.0 m/s · PVC 또는 알루미늄 합금 · 크기·색상·제어 맞춤. 인증서는 확인 전까지 상담에서 주장하지 않아요.",
-      "车辆约束装置（月台锁车器）：15,000kg 保持力 · 30mm Q345 钢钩 · 730×420×650mm · 260–680mm 行程 · 95kg · PLC DC24V · IP56 外部信号灯。液压登车桥：6–12t · ±300mm · 2000×2000×600mm · 400mm 唇板 · 0.75–2.2kW · 单相 220V / 三相 380V。高速门：0.8–2.0 m/s · PVC 或铝合金 · 尺寸、颜色、控制方式可定制。证书在核实前不在咨询中主张。",
-      "Vehicle restraint (dock lock): 15,000 kg holding force · 30 mm Q345 hook · 730×420×650 mm · 260–680 mm stroke · 95 kg · PLC DC24V · IP56 external signal. Hydraulic dock leveler: 6–12 t · ±300 mm · 2000×2000×600 mm · 400 mm lip · 0.75–2.2 kW · 1Ph 220V / 3Ph 380V. High-speed door: 0.8–2.0 m/s · PVC or aluminium alloy · size, colour and control customizable. Certificates are not claimed in consultation until checked.") +
+    T("차량 고정장치(도크 락): 15,000kg 고정력 · 30mm Q345 후크 · 730×420×650mm · 95kg. 유압 도크 레벨러: 6–12t · ±300mm · 400mm 립. 고속 도어: 0.8–2.0 m/s · PVC/알루미늄. 스틸 방풍 롤러 셔터: 0.8–1.2mm 아연도금 강판 · Beaufort 10–12 · 전동/수동. 1.5시간 내화 스틸 스윙 도어: 단문 1400×2700mm·양문 4000×4000mm. 항공기 슬라이딩 격납고 도어: 스틸/PC · 전동 측면 개방 · 납기 45일(1–200m²). 투명 PC 롤러 셔터: PC+스테인리스 사이드 레일 · 방범. 섹셔널 도어: 스틸+PU 폼 40mm · 20–40cm/s · 6색. 알루미늄 롤러 셔터: 0.8/1.0mm 슬랫 · 리모컨/버튼 · 8색. 냉동창고 도어: 스테인리스 단열 · 방수. 틸트업 차고 도어: 아연도금 강판+PU 폼/유리/PC. 세트 기준 5종·m² 기준 6종이며 인증서는 확인 전까지 상담에서 주장하지 않아요.",
+      "车辆约束装置：15,000kg 保持力 · 30mm Q345 钢钩 · 95kg。液压登车桥：6–12t · ±300mm · 400mm 唇板。高速门：0.8–2.0 m/s · PVC/铝合金。防风钢制卷帘门：0.8–1.2mm 镀锌钢板 · 蒲福 10–12 · 电动/手动。1.5 小时防火钢制平开门：单扇 1400×2700mm、双扇 4000×4000mm。自动飞机侧滑机库门：钢/PC · 电动侧开 · 交期 45 天(1–200m²)。透明 PC 卷帘门：PC+不锈钢侧轨 · 防盗。分节式提升门：钢+PU 发泡 40mm · 20–40cm/s · 6 色。铝合金卷帘门：0.8/1.0mm 门片 · 遥控/按钮 · 8 色。冷库门：不锈钢保温 · 防水。上翻车库门：镀锌钢+PU 发泡/玻璃/PC。按套计价 5 款、按 m² 计价 6 款；证书在核实前不在咨询中主张。",
+      "Vehicle restraint: 15,000 kg holding force · 30 mm Q345 hook · 95 kg. Hydraulic dock leveler: 6–12 t · ±300 mm · 400 mm lip. High-speed door: 0.8–2.0 m/s · PVC/aluminium. Windproof steel roller shutter: 0.8–1.2 mm galvanized steel · Beaufort 10–12 · electric/manual. 1.5h fire-rated steel swing door: single 1400×2700 mm, double 4000×4000 mm. Aircraft sliding hangar door: steel/PC · electric side opening · 45-day lead for 1–200 m². Transparent PC roller shutter: PC + stainless steel side rails · anti-theft. Sectional door: steel + PU foam 40 mm · 20–40 cm/s · 6 colours. Aluminum roller shutter: 0.8/1.0 mm slats · remote/button · 8 colours. Cold-storage door: stainless steel insulated · waterproof. Tilt-up garage door: galvanized steel + PU foam/glass/PC. 5 set-priced and 6 m²-priced models; certificates are not claimed in consultation until checked.") +
     "</div></div></div></details>";
 }
 function catalog1688Card(){
   var rows = PRODUCTS1688.map(function(p){
-    return "<tr><td><b>" + esc(prod1688Name(p)) + '</b><div class="small mut">' + esc(p.sku) + '</div></td>' +
-      '<td class="mono bold">$' + num(p.priceCny) + '</td><td>1 ' + T("세트","套","set") + '</td><td>' + T("프로포마에서 확정","以形式发票为准","Confirmed on proforma") + "</td></tr>";
+    var unit = p.unit === "m2" ? "m²" : T("세트","套","set");
+    return "<tr><td><b>" + esc(prod1688Name(p)) + '</b><div class="small mut">' + esc(p.sku) + '</div><div class="small mut">' + esc(tierSummaryS(p)) + '</div></td>' +
+      '<td class="mono bold">$' + num(p.priceCny) + ' <span class="small mut">/ ' + unit + '</span></td><td>' + p.moq + ' ' + unit + '</td><td>' + T("프로포마에서 확정","以形式发票为准","Confirmed on proforma") + "</td></tr>";
   }).join("");
   return '<section class="card"><h2>' + T("Alibaba.com 제품 카탈로그","Alibaba.com 产品目录","Alibaba.com product catalog") +
-    ' <span class="badge">' + PRODUCTS1688.length + '</span> ' + realBadge() + ' <span class="badge green">USD · MOQ 1 ' + T("세트","套","set") + '</span></h2>' +
-    '<p class="term-note">' + T("아래 달러 가격은 Alibaba.com 표시 샘플 구간 가격이에요. 구간 단가는 수량에 따라 달라지고 최종 가격은 정식 프로포마에서 확정돼요.",
-      "下方美元价格为 Alibaba.com 显示的样品档价格，阶梯价随数量变化，最终价格在正式形式发票中确认。",
-      "The USD prices below are the Alibaba.com sample-tier prices. Volume tiers vary with quantity and the final price is confirmed on the formal proforma.") + "</p>" +
-    '<p class="mut small">' + T("Oland (Luoyang) Door Industry Co., Ltd.의 Alibaba.com 스토어 공개 가격이에요. MOQ 1세트, 포장 중량과 출고 일정은 프로포마에서 확정돼요.",
-      "这是 Oland (Luoyang) Door Industry Co., Ltd. 的 Alibaba.com 店铺公开价格。MOQ 1 套，包装重量与发货时间在形式发票中确认。",
-      "Public prices from the Alibaba.com store of Oland (Luoyang) Door Industry Co., Ltd. MOQ 1 set; packed weight and dispatch are confirmed on the proforma.") + "</p>" +
+    ' <span class="badge">' + PRODUCTS1688.length + '</span> ' + realBadge() + ' <span class="badge green">USD · ' + T("단위: set / m²","单位：set / m²","Units: set / m²") + '</span></h2>' +
+    '<p class="term-note">' + T("아래 달러 가격은 Alibaba.com 표시 가격이에요. 세트 기준 제품과 m²(제곱미터) 기준 제품이 섞여 있으니 단위를 확인하세요 — 각 행에 구간별 단가와 단위를 함께 적었어요. 구간 단가는 수량에 따라 달라지고 최종 가격은 정식 프로포마에서 확정돼요.",
+      "下方美元价格为 Alibaba.com 显示价格。产品混用套（set）与 m²（平方米）计价，请确认单位——每行都标注了各档单价与单位。阶梯价随数量变化，最终价格在正式形式发票中确认。",
+      "The USD prices below are the Alibaba.com listed prices. Set-priced and m²-priced products are mixed — check the unit: each row shows the tier prices with their unit. Volume tiers vary with quantity and the final price is confirmed on the formal proforma.") + "</p>" +
+    '<p class="mut small">' + T("Oland (Luoyang) Door Industry Co., Ltd.의 Alibaba.com 스토어 공개 가격이에요. MOQ는 제품별로 다르며(1세트 또는 2m²부터), 포장 중량과 출고 일정은 프로포마에서 확정돼요.",
+      "这是 Oland (Luoyang) Door Industry Co., Ltd. 的 Alibaba.com 店铺公开价格。MOQ 因产品而异（1 套或 2m² 起），包装重量与发货时间在形式发票中确认。",
+      "Public prices from the Alibaba.com store of Oland (Luoyang) Door Industry Co., Ltd. MOQ varies per product (from 1 set or 2 m²); packed weight and dispatch are confirmed on the proforma.") + "</p>" +
     '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + '</th><th>USD</th><th>MOQ</th><th>' +
     T("가격","价格","Price") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
     '<p class="small mut">' + T("수출 가격과 달러 단가는 Alibaba.com 스토어 기준으로 관리해요.",
@@ -1836,10 +1839,19 @@ var KB1688_SPEC = {
     "Hydraulic dock leveler. 6/8/10/12 t, 2000×2000×600 mm (customizable), ±300 mm, 400 mm lip (flip/telescopic), 0.75–2.2 kW, 1Ph 220V / 3Ph 380V. Packed weight is a planning estimate confirmed on the proforma."],
   "OLAND-HSD":["고속 산업용 도어. 0.8–2.0 m/s 조절, PVC 타폴린 또는 알루미늄 합금 커튼, 실링 스트립·브러시, 레이더·리모컨 등 제어, 안전 레이더·광전·에어백·경고등 옵션. 크기·색상·제어 맞춤은 사양서 요청.",
     "高速工业门。0.8–2.0 m/s 可调，PVC 涂层布或铝合金门帘，密封条与毛刷，雷达/遥控等控制方式，安全雷达、光电、气囊、警示灯选项。尺寸、颜色、控制方式定制请索取规格书。",
-    "High-speed industrial door. 0.8–2.0 m/s adjustable, PVC tarpaulin or aluminium alloy curtain, sealing strips and brush seals, radar/remote controls, safety radar / photoelectric / airbag / warning light options. Size, colour and control customization — request spec sheet."]
+    "High-speed industrial door. 0.8–2.0 m/s adjustable, PVC tarpaulin or aluminium alloy curtain, sealing strips and brush seals, radar/remote controls, safety radar / photoelectric / airbag / warning light options. Size, colour and control customization — request spec sheet."],
+  "OLAND-WSR":["방풍 스틸 롤러 셔터 도어. 아연도금 강판 0.8/1.0/1.2mm 슬랫, 보강 인터록 패널, 방풍 가이드 레일·후크·리브, Beaufort 10–12(28–35 m/s), 전동/수동, 최대 12000×12000mm, 15–25cm/s, 220V/380V. 리스팅 기준 EU 규격·1년 보증 표기(프로포마 확인).", "防风钢制卷帘门。镀锌钢板 0.8/1.0/1.2mm 门片、加强互锁门板、防风导轨/挂钩/加强筋，蒲福 10–12（28–35 m/s），电动/手动，最大 12000×12000mm，15–25cm/s，220V/380V。整页标示 EU 标准与 1 年保修说明（以形式发票确认）。", "Windproof steel roller shutter door. Galvanized steel 0.8/1.0/1.2 mm slats, reinforced interlocking panels, windproof guide rails/hooks/ribs, Beaufort 10–12 (28–35 m/s), electric or manual, max 12000×12000 mm, 15–25 cm/s, 220V/380V. EU standards and 1-year warranty notes per listing (confirm on proforma)."],
+  "OLAND-FSD":["1.5시간(90분) 내화 스틸 스윙 도어. 최대 단문 1400×2700mm·양문 4000×4000mm, 0.8–1.0mm 아연도금 강판 패널, 1.2–1.5mm 프레임, 방화 잠금장치·힌지·실, 수동, 화재경보 연동. 인증서 PDF 요청 시.", "1.5 小时（90 分钟）防火钢制平开门。单扇最大 1400×2700mm、双扇 4000×4000mm，0.8–1.0mm 镀锌钢板面板，1.2–1.5mm 门框，防火锁/铰链/密封条，手动，可联动火灾报警。证书 PDF 按需提供。", "1.5-hour (90 min) fire-rated steel swing door. Max single 1400×2700 mm, double 4000×4000 mm; 0.8–1.0 mm galvanized steel panel, 1.2–1.5 mm frame, fireproof lock/hinge/seal, manual, fire-alarm compatible. Certificate PDF on request."],
+  "OLAND-HGD":["자동 항공기 슬라이딩 격납고 도어. 스틸/PC 패널(아연도금 강판+PU 폼 또는 PC), 전동 측면 개방, 방풍 0.55–0.85kN/m², 모터 0.75–1.5kW/잎 380V, 6–20m/min, PLC, −40~50°C, 15–23dB. 리스팅 기준 1–200m² 납기 45일. m²당 가격.", "自动飞机侧滑机库门。钢/PC 板（镀锌钢板+PU 发泡或 PC），电动侧向开启，防风 0.55–0.85kN/m²，电机 0.75–1.5kW/扇 380V，6–20m/min，PLC，−40~50°C，15–23dB。整页标示 1–200m² 交期 45 天。按 m² 计价。", "Automatic aircraft sliding hangar door. Steel/PC panel (galvanized steel + PU foam or PC), electric side opening, windproof 0.55–0.85 kN/m², motor 0.75–1.5 kW/leaf 380V, 6–20 m/min, PLC, −40 to 50°C, 15–23 dB. Lead time 45 days for 1–200 m² per listing. Priced per m²."],
+  "OLAND-PCS":["투명 PC 롤링 셔터 도어. PC/아크릴 투명 커튼 + 스테인리스 사이드 레일, 방범 잠금장치, 전동 리모컨/버튼/센서, 최대 12000×12000mm, 8–10cm/s, Beaufort 10–12, 아연도금 강판 프레임, 5색. 쇼핑몰·숍 전면. m²당 가격.", "透明 PC 卷帘门。PC/亚克力透明门帘 + 不锈钢侧轨，防盗锁，电动遥控/按钮/传感器，最大 12000×12000mm，8–10cm/s，蒲福 10–12，镀锌钢框架，5 色。商场/店铺门面。按 m² 计价。", "Transparent PC rolling shutter door. PC/acrylic clear curtain + stainless steel side rails, anti-theft lock, electric remote/button/sensor, max 12000×12000 mm, 8–10 cm/s, Beaufort 10–12, galvanized steel frame, 5 colours. Mall/shop front. Priced per m²."],
+  "OLAND-ISD":["산업용 섹셔널 오버헤드 도어. 아연도금 강판 + PU 폼 40mm(40/50/75/100mm), 48±2kg/m³, 20–40cm/s, 최대 12000×8000mm, K 1.5W/m²·K, 방풍 28–35m/s, 6색, 추락방지·광전 센서, 창·보행문·백리브 옵션. m²당 가격.", "工业分节式提升门。镀锌钢板 + PU 发泡 40mm（40/50/75/100mm），48±2kg/m³，20–40cm/s，最大 12000×8000mm，K 1.5W/m²·K，抗风 28–35m/s，6 色，防坠+光电传感器，窗/人行门/加强筋选项。按 m² 计价。", "Industrial sectional overhead door. Galvanized steel + PU foam 40 mm (40/50/75/100 mm), 48±2 kg/m³, 20–40 cm/s, max 12000×8000 mm, K 1.5 W/m²·K, wind 28–35 m/s, 6 colours, anti-drop + photoelectric sensor, window/pedestrian/back-rib options. Priced per m²."],
+  "OLAND-ARS":["알루미늄 전동 롤러 셔터 도어. 알루미늄 합금 슬랫 0.8/1.0mm(0.6–1.2mm), 리모컨+벽 스위치, 8색, 최대 6000×6000mm, 8–10cm/s, 220V/380V, Beaufort 10–12, PU 폼 충전 옵션, 아연도금 강판 프레임. m²당 가격.", "铝合金电动卷帘门。铝合金门片 0.8/1.0mm（0.6–1.2mm），遥控+墙壁开关，8 色，最大 6000×6000mm，8–10cm/s，220V/380V，蒲福 10–12，可选 PU 发泡填充，镀锌钢框架。按 m² 计价。", "Aluminum electric roller shutter door. Aluminum alloy slats 0.8/1.0 mm (0.6–1.2 mm), remote + wall switch, 8 colours, max 6000×6000 mm, 8–10 cm/s, 220V/380V, Beaufort 10–12, PU-filled optional, galvanized steel frame. Priced per m²."],
+  "OLAND-CSD":["냉동창고 스테인리스 단열 도어. PU 폼 코어, 스테인리스 또는 분체도장 아연도금 강판 표면, 방수, 전동/수동, 스윙/슬라이딩, 방결로·제상 옵션, 에어커튼·방호바 옵션. 냉동창고·병원. m²당 가격.", "冷库不锈钢保温门。PU 发泡芯，不锈钢或粉末喷涂镀锌钢板面板，防水，电动/手动，平开/推拉，防霜/防冰选项，风幕/防撞栏选项。冷库/医院。按 m² 计价。", "Cold storage stainless steel insulated door. PU foam core, stainless steel or powder-coated galvanized facing, waterproof, electric or manual, swing or sliding, anti-frost/anti-ice option, air curtain/crash barrier option. Cold storage & hospital. Priced per m²."],
+  "OLAND-TUG":["전동 틸트업 스틸 차고 도어. 아연도금 강판 + PU 폼/유리/PC 원피스 패널, 수직 상향 개폐, 220V/380V 또는 수동(카운터밸런스 스프링), 방풍 28–35m/s, 24dB, 색상 맞춤. m²당 가격.", "电动上翻钢制车库门。镀锌钢板 + PU 发泡/玻璃/PC 一体式面板，垂直向上开启，220V/380V 或手动（平衡弹簧），抗风 28–35m/s，24dB，颜色定制。按 m² 计价。", "Electric tilt-up steel garage door. Galvanized steel + PU foam / glass / PC one-piece panel, vertical folding/upward tilt, 220V/380V or manual with counterbalance spring, wind 28–35 m/s, 24 dB, custom colours. Priced per m²."]
 };
 S.knowledge.items1688 = PRODUCTS1688.map(function(p){
-  return { sku:p.sku, name:[p.ko,p.zh,p.en], priceCny:p.priceCny, moq:1, lead:15,
+  var pp = PRODUCTS.filter(function(x){ return x.sku === p.sku; })[0] || {};
+  return { sku:p.sku, name:[p.ko,p.zh,p.en], priceCny:p.priceCny, moq:p.moq || 1, unit:p.unit || "set", lead:pp.lead || 15,
     spec:KB1688_SPEC[p.sku] || p.en,
     certs:["Alibaba·웹사이트 인증 표기 없음 — 모델별 인증서 PDF 요청",
       "Alibaba/网站未标注认证——按需索取型号证书 PDF",
@@ -2817,7 +2829,7 @@ function vBuyers(){
       '<button class="btn pri" data-act="add-buyer">' + T("큐에 추가","加入队列","Add to queue") + "</button></section>" +
     '<section class="card"><h2>' + T("AI 개발 메일 초안","AI 开发信草稿","AI outreach draft") + "</h2>" +
       '<label class="f">' + T("대상 바이어","目标买家","Buyer") + '<select id="o-buyer">' + S.buyers.map(function(b,i){return '<option value="' + i + '">' + esc(b.company) + "</option>";}).join("") + "</select></label>" +
-      '<label class="f">' + T("제품","产品","Product") + '<select id="o-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(prodName(p)) + " · " + money(p.p5) + " (6–99)</option>";}).join("") + "</select></label>" +
+      '<label class="f">' + T("제품","产品","Product") + '<select id="o-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(prodOptLabel(p)) + " · " + T("최저","最低","from") + " " + money(p.tiers[p.tiers.length-1]) + " " + unitShortS(p) + "</option>";}).join("") + "</select></label>" +
       '<button class="btn pri" data-act="outreach">' + T("초안 생성","生成草稿","Generate draft") + "</button>" +
       (S.outreachDraft ? '<pre class="doc" style="margin-top:12px">' + esc(S.outreachDraft) + "</pre>" + attachChips(S.outreachSku || "") + '<button class="btn sm" style="margin-top:10px" data-act="copy" data-text="' + esc(S.outreachDraft) + '">' + T("복사","复制","Copy") + "</button>" : "") +
       '<p class="small mut" style="margin-top:10px">' + T("발송은 공장 승인 후에만 실행하고, 오픈·클릭·회신 기록을 남겨요.","发送需工厂批准，并留痕追踪。","Sending happens only after factory approval, fully logged.") + "</p>"+
@@ -2867,15 +2879,16 @@ function vInbox(){
 function quoteResult(){
   var q = S.quote;
   if (!q) return '<p class="term-note" style="margin:12px 0 0">' + T("제품·수량·목적국을 고르고 계산을 누르면, 운임·관세·부가세까지 나눠서 도착가가 나와요.","选择产品、数量与目的国并点击计算，即可看到运费、关税、增值税拆分的到岸价。","Pick product, quantity and destination, then calculate to see freight, duty and VAT broken out.") + "</p>";
+  var qu = q.unit === "m2" ? "m²" : T("세트","套","set");
   var rows = [
-    [T("수량 구간 단가","阶梯单价","Tier unit price") + " × " + q.qty, money(q.unit) + " × " + q.qty],
+    [T("수량 구간 단가","阶梯单价","Tier unit price") + " × " + q.qty + " " + qu, money(q.unit) + " / " + qu + " × " + q.qty],
     [T("상품가 (FOB)","货值 (FOB)","Goods (FOB)"), money(q.goods)],
     [T("운임 (항공 기준 추정)","运费（空运估算）","Freight (air estimate)"), money(q.freight)],
     [T("통관·브로커리지","清关费","Clearance & brokerage"), money(q.clear)],
     [T("관세","关税","Duty") + " " + (q.dutyRate*100).toFixed(1) + "%", money(q.duty)],
     ["VAT/GST " + (q.vatRate*100).toFixed(0) + "%", money(q.vatAmt)],
     [T("DDP 도착가 합계","DDP 到岸总价","DDP landed total"), money(q.total)],
-    [T("대당 도착가","单台到岸价","Landed per unit"), money(q.total / q.qty)],
+    [T("단위당 도착가 ("+qu+"당)","单位到岸价（每 "+qu+"）","Landed per "+qu), money(q.total / q.qty)],
     ["AION " + T("커미션 (성사 시 · 바이어 견적서에는 표시 안 함)","佣金（成交时 · 买家报价单不显示）","commission if closed (not on buyer quote)") + " " + S.commission + "% (FOB)", money(q.goods * S.commission / 100)]
   ];
   return '<div style="margin-top:14px">' +
@@ -2899,8 +2912,8 @@ function vQuotes(){
         "Tier price → freight → duty → VAT → DDP landed cost. " + S.commission + "% commission posts to the ledger automatically.")) +
     '<section class="card"><h2>' + T("즉석 견적 계산기","即时报价计算器","Instant quote calculator") + ' <span class="badge">' + T("전 세계 " + destCount() + "개국","全球 " + destCount() + " 国",destCount() + " countries") + "</span></h2>" + ddpNote() +
       '<div class="grid g3"><label class="f">' + T("제품","产品","Product") + '<select id="q-product">' +
-        PRODUCTS.map(function(p,i){return '<option value="' + i + '"' + (i===(S.qProduct||0)?" selected":"") + ">" + esc(prodName(p)) + " (" + p.sku + ")</option>";}).join("") + "</select></label>" +
-      '<label class="f">' + T("수량","数量","Quantity") + '<input id="q-qty" type="number" min="1" value="' + (S.qQty||20) + '"></label>' +
+        PRODUCTS.map(function(p,i){return '<option value="' + i + '"' + (i===(S.qProduct||0)?" selected":"") + ">" + esc(prodOptLabel(p)) + "</option>";}).join("") + "</select></label>" +
+      '<label class="f">' + T("수량 (세트 또는 m² — 제품 단위 기준, MOQ 미만은 자동 조정)","数量（按产品的套或 m² 单位，低于 MOQ 自动调整）","Quantity (in the product's set or m² unit — below MOQ is raised)") + '<input id="q-qty" type="number" min="1" value="' + (S.qQty||20) + '"></label>' +
       '<label class="f">' + T("목적국 선택 (드롭다운)","选择目的国（下拉）","Destination (dropdown)") + '<select id="q-dest" data-change="quote-dest">' +
         destOptions(S.qDest || "US") + "</select></label></div>" +
       countryInfo(S.qDest || "US") +
@@ -3010,7 +3023,7 @@ function vOrders(){
     '<label class="f">' + T("바이어 회사 *","买家公司 *","Buyer company *") + '<input id="mo-company" placeholder="' + T("예: ABC Warehousing","如：ABC Warehousing","e.g. ABC Warehousing") + '"></label>' +
     '<label class="f">' + T("국가","国家","Country") + '<input id="mo-country" placeholder="US"></label>' +
     '<label class="f">' + T("제품","产品","Product") + '<select id="mo-product">' +
-      PRODUCTS.map(function(pr,i){ return '<option value="' + i + '">' + esc(prodName(pr)) + " (" + pr.sku + ")</option>"; }).join("") + "</select></label>" +
+      PRODUCTS.map(function(pr,i){ return '<option value="' + i + '">' + esc(prodOptLabel(pr)) + "</option>"; }).join("") + "</select></label>" +
     '<label class="f">' + T("단계","阶段","Stage") + '<select id="mo-stage">' +
       STAGES.map(function(st){ return '<option value="' + st + '">' + stageLabel(st) + "</option>"; }).join("") + "</select></label>" +
     '<label class="f">' + T("수량","数量","Quantity") + '<input id="mo-qty" type="number" min="1" value="1"></label>' +
@@ -3393,7 +3406,7 @@ function sendPreviewPanel(){
 function docFormHtml(){
   return '<div class="grid g3"><label class="f">' + T("바이어(사는 회사) 이름","买家（采购公司）名称","Buyer company name") + '<input id="doc-buyer" value="' + esc(S.docBuyer) + '"></label>' +
     '<label class="f">' + T("제품","产品","Product") + '<select id="doc-product">' +
-      PRODUCTS.map(function(p,i){ return '<option value="' + i + '"' + (i === S.docProduct ? " selected" : "") + ">" + esc(prodName(p)) + " (" + p.sku + ")</option>"; }).join("") + "</select></label>" +
+      PRODUCTS.map(function(p,i){ return '<option value="' + i + '"' + (i === S.docProduct ? " selected" : "") + ">" + esc(prodOptLabel(p)) + "</option>"; }).join("") + "</select></label>" +
     '<label class="f">' + T("몇 개 보낼까요? (수량)","发多少个？（数量）","How many? (quantity)") + '<input id="doc-qty" type="number" min="1" value="' + S.docQty + '"></label>' +
     '<label class="f">' + T("어느 나라로 보내나요?","发到哪个国家？","Which country?") + '<select id="doc-dest">' + destOptions(S.docDest) + "</select></label>" +
     '<label class="f">' + T("박스 몇 개에 담나요?","装几箱？","How many cartons?") + '<input id="doc-boxes" type="number" min="1" value="' + S.docBoxes + '"></label>' +
@@ -3539,7 +3552,7 @@ function logiToolsHtml(){
       "发货前确认价格、数量与付款条件的形式发票，买家凭此付定金。AION 佣金只记在工厂内部台账，不出现在买家文件（PI·报价单）中。",
       "the pre-shipment invoice that locks price, quantity and payment terms; the buyer pays the deposit against it. AION commission lives only in the factory ledger and never appears on buyer documents (PI / quotation).") + "</p>" +
     '<div class="grid g3"><label class="f">' + T("바이어 회사명","买家公司","Buyer company") + '<input id="pi-buyer" value="Great Lakes 3PL Warehousing"></label>' +
-    '<label class="f">' + T("제품","产品","Product") + '<select id="pi-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(p.en) + "</option>";}).join("") + "</select></label>" +
+    '<label class="f">' + T("제품","产品","Product") + '<select id="pi-product">' + PRODUCTS.map(function(p,i){return '<option value="' + i + '">' + esc(p.en) + " · " + unitShortS(p) + " · MOQ " + p.moq + "</option>";}).join("") + "</select></label>" +
     '<label class="f">' + T("수량","数量","Quantity") + '<input id="pi-qty" type="number" min="1" value="12"></label></div>' +
     '<button class="btn pri" data-act="pi">' + T("PI 만들기","生成 PI","Generate PI") + "</button>" +
     (S.pi ? '<pre class="doc" style="margin-top:12px">' + esc(S.pi) + '</pre><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="copy" data-text="' + esc(S.pi) + '">' +
@@ -4287,8 +4300,8 @@ function kbKindLabel(k){
 function kbDefault(key){
   if (key === "discount") return T("표시 단가에서 최대 5%까지만 할인 가능해요. 그 이상은 공장주 승인이 필요해요.",
     "最多在标价基础上优惠5%，超过需工厂批准。","Up to 5% off list price; anything more needs factory approval.");
-  if (key === "sample") return T("샘플은 1세트부터 가능해요(MOQ 1세트). 크기·색상·제어 방식은 맞춤 가능하며 사양서를 요청하면 안내해요. 출고 일정과 보증 조건은 정식 프로포마에서 확정돼요.",
-    "样品 1 套起（MOQ 1 套）。尺寸、颜色、控制方式可定制，索取规格书后提供。发货时间与保修条件在正式形式发票中确认。","Samples from 1 set (MOQ 1 set). Size, colour and control are customizable — request the spec sheet. Dispatch timing and warranty terms are confirmed on the formal proforma.");
+  if (key === "sample") return T("MOQ는 제품별로 달라요 — 도크 락·도크 레벨러·고속 도어·스틸 롤러 셔터·내화 스틸 도어는 1세트, PC 롤러 셔터·섹셔널 도어·냉동창고 도어·틸트업 차고 도어는 2m², 알루미늄 롤러 셔터는 9m², 격납고 도어는 50m²부터예요. 크기·색상·제어 방식은 맞춤 가능하며 사양서를 요청하면 안내해요. 출고 일정과 보증 조건은 정식 프로포마에서 확정돼요.",
+    "MOQ 因产品而异——月台锁车器、登车桥、高速门、钢制卷帘门、防火钢门为 1 套；PC 卷帘门、分节提升门、冷库门、上翻车库门为 2m²；铝卷帘门为 9m²；机库门为 50m² 起。尺寸、颜色、控制方式可定制，索取规格书后提供。发货时间与保修条件在正式形式发票中确认。","MOQ varies per product — 1 set for dock lock, dock leveler, high-speed door, steel roller shutter and fire-rated steel door; 2 m² for PC roller shutter, sectional door, cold-storage door and tilt-up garage door; 9 m² for aluminum roller shutter; 50 m² for hangar door. Size, colour and control are customizable — request the spec sheet. Dispatch timing and warranty terms are confirmed on the formal proforma.");
   if (key === "never") return T("원가·마진, 다른 바이어의 거래 가격, 공장 내부 사정, 아직 받지 않은 인증",
     "成本与利润、其他买家的成交价、工厂内部情况、尚未取得的认证",
     "Cost and margin, other buyers' deal prices, internal factory matters, certifications not yet held");
@@ -4338,7 +4351,7 @@ function v1688Prelearn(){
     var editing = k.editSku === i.sku;
     var editForm = editing
       ? '<div style="margin-top:12px"><div class="grid g3">' +
-        '<label class="f">' + T("1688 판매가 ¥ (대당)","1688 售价 ¥（每台）","1688 price ¥ / unit") +
+        '<label class="f">' + T("1688 판매가 ¥ (단위당)","1688 售价 ¥（每单位）","1688 price ¥ / unit") +
           '<input id="kb1688-price" type="number" min="0" step="1" value="' + i.priceCny + '"></label>' +
         '<label class="f">MOQ<input id="kb1688-moq" type="number" min="1" step="1" value="' + i.moq + '"></label>' +
         '<label class="f">' + T("납기 (일)","交期（天）","Lead time (days)") +
@@ -4357,8 +4370,8 @@ function v1688Prelearn(){
       '<span style="margin-left:auto">' + kb1688StatusBadge(i) + "</span></div>" +
       '<div class="kb-meta">' +
         "<div><span class=\"mut\">" + T("스펙","规格","Specs") + "</span> · " + esc(Array.isArray(i.spec) ? pick3(i.spec) : i.spec) + "</div>" +
-        "<div><span class=\"mut\">" + T("1688 판매가","1688 售价","1688 price") + "</span> · <b class=\"mono\">¥" + num(i.priceCny) + "</b> / " + T("대","台","unit") +
-          " · MOQ " + i.moq + " · " + T("납기","交期","lead") + " " + i.lead + T("일","天","d") + "</div>" +
+        "<div><span class=\"mut\">" + T("1688 판매가","1688 售价","1688 price") + "</span> · <b class=\"mono\">¥" + num(i.priceCny) + "</b> / " + (i.unit === "m2" ? "m²" : T("세트","套","set")) +
+          " · MOQ " + i.moq + " " + (i.unit === "m2" ? "m²" : T("세트","套","set")) + " · " + T("납기","交期","lead") + " " + i.lead + T("일","天","d") + "</div>" +
         "<div><span class=\"mut\">" + T("인증","认证","Certs") + "</span> · " + esc(Array.isArray(i.certs) ? pick3(i.certs) : i.certs) + "</div>" +
         "<div><span class=\"mut\">" + T("출처","来源","Source") + "</span> · " + T("1688 상점 상품 페이지","1688 店铺商品页","1688 shop product page") + "</div></div>" +
       (i.status === "check" && i.checkNote
@@ -4544,9 +4557,14 @@ function vSetupSection(){
 }
 function vSettings(){
   var rows = PRODUCTS.map(function(p){
+    var unit = unitShortS(p);
+    var tiersHtml = p.tiers.map(function(t, i){
+      return '<span style="display:inline-block;margin:0 10px 8px 0"><span class="small mut" style="display:block">' + esc(tierRangeLabel(p, i)) + '</span>' +
+        '<input class="price-input" id="pr-' + p.sku + '-t' + i + '" type="number" step="0.01" min="0" value="' + t + '" aria-label="' + esc(tierRangeLabel(p, i)) + ' price"></span>';
+    }).join("");
     return "<tr><td><b>" + esc(prodName(p)) + '</b><div class="small mut">' + esc(p.specs) + '</div><div class="small mut">' + T("인증","认证","Certs") + ": " + esc(p.certs) + "</div></td>" +
-      '<td class="mono">' + p.sku + '<div class="small mut">HS ' + p.hs + "</div></td><td class=\"mono\">" + p.kg + " kg</td><td>" + p.lead + T("일","天","d") +
-      '</td><td><input class="price-input" id="pr-'+p.sku+'-p1" type="number" step="0.01" value="'+p.p1+'" aria-label="sample 1 price"></td><td><input class="price-input" id="pr-'+p.sku+'-p5" type="number" step="0.01" value="'+p.p5+'" aria-label="6-99 price"></td><td><input class="price-input" id="pr-'+p.sku+'-p20" type="number" step="0.01" value="'+p.p20+'" aria-label="100-499 price"></td><td><input class="price-input" id="pr-'+p.sku+'-p50" type="number" step="0.01" value="'+p.p50+'" aria-label="500+ price"></td></tr>';
+      '<td class="mono">' + p.sku + '<div class="small mut">HS ' + p.hs + '</div><div class="small mut">' + T("단위","单位","Unit") + " " + unit + ' · MOQ ' + p.moq + " " + unit + '</div><div class="small mut">' + p.kg + " kg / " + unit + '</div><div class="small mut">' + p.lead + T("일","天","d") + "</div></td>" +
+      '<td><div style="display:flex;flex-wrap:wrap;gap:4px">' + tiersHtml + "</div></td></tr>";
   }).join("");
   var autoN = S.catalogs.filter(function(c){ return c.auto; }).length;
   var catRows = S.catalogs.length ? S.catalogs.map(function(c){
@@ -4588,9 +4606,8 @@ function vSettings(){
         "In this showcase, uploads live only in this browser and vanish on refresh. In production they are stored on the server and attached by AI when sending.") + "</p></section>" +
     vKnowledgeSection() + catalog1688Card() +
     '<section class="card" id="price-rules"><h2>' + T("수출 단가표 (수량 구간) — 가격 규칙","出口价目表（阶梯）— 价格规则","Export price tiers — price rules") + ' <span class="badge">' + PRODUCTS.length + '</span> <span class="badge">USD · FOB</span> ' + demoBadge() + '</h2>' +
-      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. Oland Alibaba.com 구간: 도크 락 1–9세트 $2,139 · 10세트+ $2,049 / 유압 도크 레벨러 1–5세트 $1,215 · 6세트+ $1,070 / 고속 도어 1–9세트 $653 · 10세트+ $578.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。Oland Alibaba.com 阶梯：月台锁车器 1–9 套 $2,139 · 10+ 套 $2,049 / 液压登车桥 1–5 套 $1,215 · 6+ 套 $1,070 / 高速门 1–9 套 $653 · 10+ 套 $578。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Oland Alibaba.com tiers: dock lock 1–9 sets $2,139 · 10+ sets $2,049 / hydraulic dock leveler 1–5 sets $1,215 · 6+ sets $1,070 / high-speed door 1–9 sets $653 · 10+ sets $578.")+"</p>"+ddpNote()+
-      '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + "</th><th>SKU</th><th>" + T("무게","重量","Weight") + "</th><th>" + T("납기","交期","Lead") +
-      "</th><th>" + T("샘플 1","样品 1","Sample 1") + "</th><th>6–99</th><th>100–499</th><th>500+</th></tr></thead><tbody>" + rows + '</tbody></table></div><button class="btn pri" data-act="save-prices">'+T("단가 저장 (이 화면에만)","保存价格（仅本页）","Save prices (this page only)")+"</button></section>" +
+      '<p class="mut small">'+T("공장이 가격을 직접 수정할 수 있어요. 저장하면 견적·AI 응대·개발 메일에 바로 반영돼요. 단가는 제품별 set 또는 m²(제곱미터) 단위이며, 각 구간 라벨에 단위를 표시했어요. Oland Alibaba.com 11종 전체의 구간 단가가 아래 표에 들어 있어요.","工厂可直接修改价格，保存后立即反映到报价、AI应答与开发信。单价按产品以套或 m²（平方米）为单位，各档位标签已标明单位。下方表格已包含 Oland Alibaba.com 全部 11 款产品的阶梯价。","The factory edits prices directly; saving updates quotes, AI replies and outreach instantly. Unit prices are per set or per m² (square metre) by product — each tier label shows its unit. All 11 Oland Alibaba.com models and their tiers are in the table below.")+"</p>"+ddpNote()+
+      '<div class="tbl-wrap"><table><thead><tr><th>' + T("제품","产品","Product") + "</th><th>SKU · " + T("단위","单位","Unit") + " · MOQ · " + T("무게","重量","Weight") + " · " + T("납기","交期","Lead") + "</th><th>" + T("수량 구간별 단가 (USD / 세트 또는 / m²)","按数量档位单价（USD / 套或 / m²）","Tier prices (USD / set or / m²)") + "</th></tr></thead><tbody>" + rows + '</tbody></table></div><button class="btn pri" data-act="save-prices">'+T("단가 저장 (이 화면에만)","保存价格（仅本页）","Save prices (this page only)")+"</button></section>" +
     '<section class="card"><h2>' + T("요금제·공장 설정","方案与工厂设置","Plan & factory settings") +
       ' <span class="badge">' + T("커미션은 AION 요금제 · 수정 불가","佣金为 AION 方案价 · 不可修改","Commission is AION plan pricing · locked") + "</span></h2>" +
       '<div class="grid g2">' +
@@ -5123,8 +5140,7 @@ document.addEventListener("click", function(e){
   else if (act === "outreach") {
     var b = S.buyers[Number(val("o-buyer")) || 0], p = PRODUCTS[Number(val("o-product")) || 0];
     S.outreachDraft = "Hello " + b.company + " team,\n\nWe supply the " + p.en + " (" + p.sku + ") to " + b.type.toLowerCase() +
-      " operations: " + p.specs + ". Certifications on file: " + p.certs + ". Pricing from " + money(p.p20) +
-      "/unit at 100–499 pcs, lead time " + p.lead + " days, MOQ " + p.moq + ".\n\nThe catalog is attached. May I also send a DDP quote for your site?\n\nBest regards,\nAION Industrial Supply" + attachLine(p.sku);
+      " operations: " + p.specs + ". Certifications on file: " + p.certs + ". Price tiers (per " + (p.unit === "m2" ? "m²" : "set") + "): " + tierSummaryS(p) + ". Lead time " + p.lead + " days, MOQ " + p.moq + " " + (p.unit === "m2" ? "m²" : "sets") + ".\n\nThe catalog is attached. May I also send a DDP quote for your site?\n\nBest regards,\nAION Industrial Supply" + attachLine(p.sku);
     S.outreachSku = p.sku;
     render();
   }
@@ -5144,8 +5160,9 @@ document.addEventListener("click", function(e){
   }
   else if (act === "quote") {
     var qp = PRODUCTS[Number(val("q-product")) || 0], qty = Math.max(1, Math.round(fnum("q-qty", 1)));
+    if (qp.moq && qty < qp.moq) qty = qp.moq;
     S.qProduct = Number(val("q-product")) || 0; S.qQty = qty; S.qDest = val("q-dest") || "US";
-    S.quote = ddpCalc(qp, qty, S.qDest); S.quote.qty = qty; S.quote.code = S.qDest;
+    S.quote = ddpCalc(qp, qty, S.qDest); S.quote.qty = qty; S.quote.code = S.qDest; S.quote.sku = qp.sku; S.quote.unit = qp.unit; S.quote.moq = qp.moq;
     render();
   }
   else if (act === "add-manual-order") {
@@ -5209,7 +5226,7 @@ document.addEventListener("click", function(e){
     S.script = T("[30초 스크립트] ","[30 秒脚本] ","[30s script] ") + angle + "\n" +
       "0–3s HOOK: " + T("트레일러가 도크에 붙는 순간, 안전은 고정장치에서 시작됩니다.","挂车靠上月台的瞬间，安全从锁车器开始。","The trailer backs to the dock — safety starts with the restraint.") + "\n" +
       "3–12s DEMO: " + mp.en + " — " + mp.specs + ".\n" +
-      "12–22s PROOF: " + T("인증 ","认证 ","Certified: ") + mp.certs + " · " + T("납기 ","交期 ","Lead time ") + mp.lead + T("일"," 天"," days") + " · " + money(mp.p20) + " (100–499)\n" +
+      "12–22s PROOF: " + T("인증 ","认证 ","Certified: ") + mp.certs + " · " + T("납기 ","交期 ","Lead time ") + mp.lead + T("일"," 天"," days") + " · " + tierSummaryS(mp) + " (" + unitShortS(mp) + ")\n" +
       "22–30s CTA: " + T("샘플 1대부터 테스트하세요. 프로필 링크에서 견적 요청.","先测一台样品，点主页链接询价。","Test one sample unit first — request a quote via the profile link.");
     render();
   }
@@ -5249,11 +5266,13 @@ document.addEventListener("click", function(e){
     say(T("인증이 추가됐어요 (이 화면에만 표시)","认证已添加（仅本页）","Cert added (this page only)"));
   }
   else if (act === "save-prices") {
-    var badPrice = PRODUCTS.some(function(pr){ return ["p1","p5","p20","p50"].some(function(k){
-      var v = parseFloat(val("pr-"+pr.sku+"-"+k)); return isNaN(v) || v <= 0; }); });
+    var badPrice = false;
+    PRODUCTS.forEach(function(pr){ pr.tiers.forEach(function(t, i){
+      var v = parseFloat(val("pr-"+pr.sku+"-t"+i)); if (isNaN(v) || v <= 0) badPrice = true; }); });
     if (badPrice) { insightInputBlocked("price"); say(T("단가는 모두 0보다 큰 금액이어야 해요. 빈칸이나 0달러 단가는 저장되지 않아요","所有单价必须大于 0，空缺或 0 美元单价不会保存","Every tier price must be above $0 — blank or $0 prices are not saved")); return; }
-    PRODUCTS.forEach(function(pr){ ["p1","p5","p20","p50"].forEach(function(k){
-      var v = parseFloat(val("pr-"+pr.sku+"-"+k)); if (!isNaN(v) && v>0) pr[k]=v; }); });
+    PRODUCTS.forEach(function(pr){ pr.tiers = pr.tiers.map(function(t, i){
+      var v = parseFloat(val("pr-"+pr.sku+"-t"+i)); return (!isNaN(v) && v > 0) ? v : t; });
+      pr.p1 = tierPrice(pr, 1); pr.p5 = tierPrice(pr, 5); pr.p20 = tierPrice(pr, 20); pr.p50 = tierPrice(pr, 50); });
     S.priceRulesConfirmed = true;
     insightInputDone("price");
     say(T("단가가 저장됐어요. 견적·AI 응대에 바로 반영돼요 (이 화면에만)","价格已保存，立即反映到报价与AI应答（仅本页）","Prices saved; quotes and AI replies updated (this page only)"));
@@ -6034,6 +6053,14 @@ function assistAnswer(raw){
 
   /* 특정 제품을 물으면 그 제품 판매·가격·스펙을 답한다 */
   var prodKeys = [
+    [["내화","방화","防火","耐火","fire-rated","fire rated","fire door"], "OLAND-FSD"],
+    [["격납고","机库","格納庫","hangar"], "OLAND-HGD"],
+    [["폴리카보네이트","투명","透明","polycarbonate","transparent","pc shutter"], "OLAND-PCS"],
+    [["섹셔널","분절","分节","セクショナル","sectional","overhead"], "OLAND-ISD"],
+    [["알루미늄","铝合金","アルミ","aluminum","aluminium"], "OLAND-ARS"],
+    [["냉동","냉장","冷库","冷蔵","cold storage","cold room","freezer"], "OLAND-CSD"],
+    [["틸트업","차고","车库","ガレージ","tilt-up","tilt up","garage"], "OLAND-TUG"],
+    [["롤러 셔터","롤셔터","卷帘门","シャッター","roller shutter","steel shutter"], "OLAND-WSR"],
     [["도크","装卸平台","dock"], "OLAND-DL15"],
     [["고속","high-speed","high speed","高速门","도어","door"], "OLAND-HSD"],
     [["감지","카메라","检测","摄像头","detection","camera"], "OLAND-HDL"],
@@ -6047,8 +6074,7 @@ function assistAnswer(raw){
         T("확정 판매","确认销售","Confirmed sales") + ": <b>" + pa.confQty + "</b>" + T("개","个"," pcs") + " · <b>" + money(pa.confSales) + "</b>" +
           " · " + T("입금","到账","received") + " " + money(pa.paid) + " / " + T("미수","未收","outstanding") + " " + money(pa.out),
         T("파이프라인(문의·견적·샘플)","管道（询盘·报价·样品）","Pipeline (RFQ/quote/sample)") + ": " + pa.pipeQty + T("개","个"," pcs") + " · " + money(pa.pipeAmt),
-        T("단가","单价","Unit price") + ": " + T("샘플","样品","sample") + " " + money(pr.p1) + " · 6–99 " + money(pr.p5) +
-          " · 100–499 " + money(pr.p20) + " · 500+ " + money(pr.p50),
+        T("단가","单价","Unit price") + ": " + tierSummaryS(pr) + " (" + T("단위","单位","unit") + " " + unitShortS(pr) + ", MOQ " + pr.moq + " " + unitShortS(pr) + ")",
         T("납기·인증","交期·认证","Lead time · certs") + ": " + pr.lead + T("일","天"," days") + " · " + esc(pr.certs),
         '<span class="mut">' + esc(pr.specs) + "</span>"
       ]) + aNav([aTabBtn("insights"), aTabBtn("quotes")]) };
@@ -6190,7 +6216,7 @@ function assistAnswer(raw){
         "报价·询盘管道为 <b>" + money(pipeline()) + "</b>（" + quoteOrders.length + " 单），尚未计入确认销售。",
         "The quote/RFQ pipeline is <b>" + money(pipeline()) + "</b> (" + quoteOrders.length + " items), not yet in confirmed sales.") + "</p>" +
       aList(quoteOrders.map(aOrderLine).concat(PRODUCTS.map(function(pr){
-        return esc(prodName(pr)) + " · " + T("샘플","样品","sample") + " " + money(pr.p1) + " · 6–99 " + money(pr.p5) + " · 100–499 " + money(pr.p20) + " · 500+ " + money(pr.p50);
+        return esc(prodName(pr)) + " · " + tierSummaryS(pr) + " (" + unitShortS(pr) + ", MOQ " + pr.moq + " " + unitShortS(pr) + ")";
       }))) + aNav([aTabBtn("quotes")]) };
   }
 

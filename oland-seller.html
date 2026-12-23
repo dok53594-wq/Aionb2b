@@ -2879,7 +2879,7 @@ function vInbox(){
 function quoteResult(){
   var q = S.quote;
   if (!q) return '<p class="term-note" style="margin:12px 0 0">' + T("제품·수량·목적국을 고르고 계산을 누르면, 운임·관세·부가세까지 나눠서 도착가가 나와요.","选择产品、数量与目的国并点击计算，即可看到运费、关税、增值税拆分的到岸价。","Pick product, quantity and destination, then calculate to see freight, duty and VAT broken out.") + "</p>";
-  var qu = q.unit === "m2" ? "m²" : T("세트","套","set");
+  var qu = q.unitKind === "m2" ? "m²" : T("세트","套","set");
   var rows = [
     [T("수량 구간 단가","阶梯单价","Tier unit price") + " × " + q.qty + " " + qu, money(q.unit) + " / " + qu + " × " + q.qty],
     [T("상품가 (FOB)","货值 (FOB)","Goods (FOB)"), money(q.goods)],
@@ -5162,7 +5162,7 @@ document.addEventListener("click", function(e){
     var qp = PRODUCTS[Number(val("q-product")) || 0], qty = Math.max(1, Math.round(fnum("q-qty", 1)));
     if (qp.moq && qty < qp.moq) qty = qp.moq;
     S.qProduct = Number(val("q-product")) || 0; S.qQty = qty; S.qDest = val("q-dest") || "US";
-    S.quote = ddpCalc(qp, qty, S.qDest); S.quote.qty = qty; S.quote.code = S.qDest; S.quote.sku = qp.sku; S.quote.unit = qp.unit; S.quote.moq = qp.moq;
+    S.quote = ddpCalc(qp, qty, S.qDest); S.quote.qty = qty; S.quote.code = S.qDest; S.quote.sku = qp.sku; S.quote.unitKind = qp.unit; S.quote.moq = qp.moq;
     render();
   }
   else if (act === "add-manual-order") {

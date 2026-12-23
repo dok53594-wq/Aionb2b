@@ -10,47 +10,48 @@
 :root{
   --bg:#f8f4ea; --surface:#fffdf7; --ink:#1a1712; --muted:#6b6355; --faint:#8f8777;
   --line:#e6dcc6; --line-2:#d9cdb2; --gold:#8a6d2f; --emerald:#0f766e; --emerald-soft:#e7f3f0;
-  --radius:18px; --maxw:1080px;
+  --radius:18px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(248,244,234,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:28px;height:64px}
-.brand{font-weight:800;letter-spacing:.02em;font-size:18px;white-space:nowrap}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:228px;flex:0 0 228px;position:sticky;top:0;height:100vh;padding:26px 16px;border-right:1px solid var(--line);
+  background:#fbf8f0;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:19px;padding:0 10px 18px}
 .brand span{color:var(--gold)}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{padding:8px 12px;border-radius:999px;font-size:14px;color:var(--muted);white-space:nowrap}
-nav a:hover{background:#f1e9d8;color:var(--ink)}
-nav a.on{background:var(--ink);color:#fff}
-.pill{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line-2);background:var(--surface);padding:6px 12px;border-radius:999px;white-space:nowrap}
-@media (max-width:900px){.pill{display:none}.hd{gap:16px}}
-/* hero */
-.hero{padding:72px 0 56px}
-.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--gold);font-weight:700;text-transform:uppercase}
-h1{font-size:clamp(32px,4.6vw,50px);line-height:1.16;letter-spacing:-.02em;margin:14px 0 18px;font-weight:800;max-width:920px}
-.lead{font-size:18px;color:var(--muted);max-width:660px;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer}
-.btn.primary{background:var(--ink);color:#fff}
-.btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
-.btn:hover{opacity:.9}
+.side button.nav{display:flex;align-items:center;width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);
+  background:transparent;border:0;border-radius:12px;padding:11px 12px;cursor:pointer}
+.side button.nav:hover{background:#f0e8d6;color:var(--ink)}
+.side button.nav.on{background:var(--ink);color:#fff}
+.side .sep{height:1px;background:var(--line);margin:14px 6px 10px;border:0}
+.side .grp{font-size:11px;letter-spacing:.08em;color:var(--faint);padding:0 12px 6px}
+.side .status{margin-top:auto;font-size:11.5px;line-height:1.5;color:var(--faint);padding:12px 10px 0;border-top:1px solid var(--line)}
+/* content */
+.content{flex:1;min-width:0;padding:38px 46px 72px;max-width:1080px}
+.panel{display:none}
+.panel.on{display:block}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.16;letter-spacing:-.02em;margin:12px 0 16px;font-weight:800;max-width:760px}
+h2{font-size:26px;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+h3{font-size:17px;margin:0 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin:0 0 26px}
+.sub{color:var(--muted);max-width:660px;margin:0 0 22px}
 .note{font-size:13px;color:var(--faint);margin-top:16px}
-/* sections */
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
-.sub{color:var(--muted);max-width:720px;margin:0 0 24px}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);background:#f3ead4;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;background:none}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{border-color:var(--line-2);color:var(--ink)}
+.btn:hover{opacity:.88}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);background:#f3ead4;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .grid.g3{grid-template-columns:repeat(3,1fr)}
-@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:1fr}}
 .kpi .label{font-size:13px;color:var(--muted)}
 .kpi .v{font-size:36px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
 .kpi .v.em{color:var(--emerald)}
@@ -58,7 +59,7 @@ details.demo{margin-top:18px;border:1px dashed var(--line-2);border-radius:var(-
 details.demo summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
 details.demo .grid{margin-top:14px}
 details.demo .card{background:#fbf7ec}
-details.demo .v{font-size:26px}
+details.demo .v{font-size:24px}
 .fine{font-size:13px;color:var(--faint);margin-top:12px}
 /* store mock */
 .mock{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
@@ -72,8 +73,8 @@ details.demo .v{font-size:26px}
 .price-chip{display:inline-block;background:var(--emerald-soft);color:var(--emerald);font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
 /* radar */
 .frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
-.frame iframe{display:block;width:100%;height:820px;border:0}
-@media (max-width:640px){.frame iframe{height:600px}}
+.frame iframe{display:block;width:100%;height:760px;border:0}
+@media (max-width:640px){.frame iframe{height:560px}}
 .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 .link{color:var(--emerald);font-weight:700;font-size:14px}
 /* forms */
@@ -84,200 +85,212 @@ textarea{min-height:84px;resize:vertical}
 .field{margin-bottom:14px}
 .form2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 @media (max-width:640px){.form2{grid-template-columns:1fr}}
-/* products/sns */
 .out{background:#f4efe2;border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:14px}
 .qlist{margin:14px 0 0;padding-left:18px;color:var(--muted)}
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .plans.three{grid-template-columns:repeat(3,1fr)}
-@media (max-width:860px){.plans,.plans.three{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.plans,.plans.three{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.plans,.plans.three{grid-template-columns:1fr}}
 .plan .name{font-weight:800;font-size:16px}
-.plan .price{font-size:26px;font-weight:800;margin:8px 0 4px;letter-spacing:-.02em}
+.plan .price{font-size:25px;font-weight:800;margin:8px 0 4px;letter-spacing:-.02em}
 .plan .desc{font-size:13px;color:var(--muted)}
 .qr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 @media (max-width:640px){.qr{grid-template-columns:1fr 1fr}}
 .qr div{border:1px dashed var(--line-2);border-radius:14px;padding:22px 12px;text-align:center;font-size:13px;color:var(--faint);background:var(--surface)}
-/* misc */
-.tools .tool h3{font-size:16px;margin:0 0 6px}
-.tools .tool p{font-size:14px;color:var(--muted);margin:0 0 12px}
 .inline{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .result{font-weight:800;font-size:18px;color:var(--emerald);margin-top:8px}
-footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--faint);font-size:13px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 .toast.on{opacity:1}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+/* mobile: sidebar -> top scroll bar */
+@media (max-width:820px){
+  .app{flex-direction:column}
+  .side{width:100%;flex:none;height:auto;position:sticky;z-index:10;flex-direction:row;align-items:center;gap:4px;
+    padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .brand{padding:0 10px 0 2px;font-size:16px;white-space:nowrap}
+  .side button.nav{width:auto;white-space:nowrap;padding:8px 12px;font-size:13.5px}
+  .side .sep,.side .grp,.side .status{display:none}
+  .content{padding:22px 18px 56px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap hd">
-  <a class="brand" href="#top">AION <span>C2C</span></a>
-  <nav><a href="#dashboard">现状看板</a><a href="#store">我的独立站</a><a href="#radar">Product Radar</a><a href="#sns">SNS 内容</a></nav>
-  <div class="pill">付费卖家 0 · 实际付款 0 · PocketHaul 实际订单 0</div>
-</div></header>
+<div class="app">
+  <aside class="side">
+    <div class="brand">AION <span>C2C</span></div>
+    <button class="nav" type="button" data-panel="dashboard">现状看板</button><button class="nav" type="button" data-panel="store">我的独立站</button><button class="nav" type="button" data-panel="radar">Product Radar</button><button class="nav" type="button" data-panel="sns">SNS 内容</button>
+    <hr class="sep">
+    <div class="grp">支持</div>
+    <button class="nav" type="button" data-panel="pricing">套餐与预约</button><button class="nav" type="button" data-panel="tools">免费工具 · 规则</button>
+    <div class="status">付费卖家 0 · 实际付款 0 · PocketHaul 实际订单 0</div>
+  </aside>
 
-<main id="top">
-<div class="wrap hero">
-  <div class="eyebrow">AION C2C · 中国卖家出海</div>
-  <h1>选好一款商品，出海的事交给 AION。</h1>
-  <p class="lead">Product Radar 选品 → 英文独立站 → 短视频 → 收款与 DDP 一路打通。现在付费卖家、实际付款、PocketHaul 实际订单都是 0 件 —— 下面的数字就从 0 开始。</p>
-  <div class="cta">
-    <a class="btn primary" href="#pricing">看套餐与预约</a>
-    <a class="btn ghost" href="#radar">去选品</a>
-  </div>
-  <p class="note">页面中的示例数字只用于展示样式（DEMO），不是实际业绩。</p>
-</div>
+  <main class="content">
+    <section class="panel" id="p-dashboard">
+      <div class="eyebrow">AION C2C · 中国卖家出海</div>
+      <h1>选好一款商品，出海的事交给 AION。</h1>
+      <p class="lead">Product Radar 选品 → 英文独立站 → 短视频 → 收款与 DDP 一路打通。现在付费卖家、实际付款、PocketHaul 实际订单都是 0 件 —— 下面的数字就从 0 开始。</p>
+      <div class="cta">
+        <button class="btn primary" type="button" data-open="pricing">看套餐与预约</button>
+        <button class="btn ghost" type="button" data-open="radar">去选品</button>
+      </div>
+      <p class="note">页面中的示例数字只用于展示样式（DEMO），不是实际业绩。</p>
 
-<section id="dashboard"><div class="wrap">
-  <h2>现状看板</h2>
-  <p class="sub">这是本账号的真实数字。</p>
-  <div class="grid"><div class="card kpi"><div class="label">付费卖家</div><div class="v em">0</div></div><div class="card kpi"><div class="label">实际付款</div><div class="v em">0</div></div><div class="card kpi"><div class="label">PocketHaul 实际订单</div><div class="v em">0</div></div><div class="card kpi"><div class="label">已发短视频</div><div class="v em">0</div></div></div>
-  <p class="fine">PocketHaul 已开放 6 个 PayPal Business 付款链接，实际订单 0 件；YouTube 累计约 5,929 次观看（2026-12-22）。</p>
-  <details class="demo"><summary>DEMO 预览（示例数字）</summary><div class="grid"><div class="card kpi"><div class="label">累计销售额（示例）</div><div class="v">$12,480</div></div><div class="card kpi"><div class="label">订单（示例）</div><div class="v">186</div></div><div class="card kpi"><div class="label">独立站浏览（示例）</div><div class="v">8,420</div></div><div class="card kpi"><div class="label">已发短视频（示例）</div><div class="v">42</div></div></div></details>
-  <p class="fine">全球成果自动同步看板：海外渠道指标与订单自动同步。</p>
-</div></section>
+      <h2 style="margin-top:40px">现状看板</h2>
+      <p class="sub">这是本账号的真实数字。</p>
+      <div class="grid"><div class="card kpi"><div class="label">付费卖家</div><div class="v em">0</div></div><div class="card kpi"><div class="label">实际付款</div><div class="v em">0</div></div><div class="card kpi"><div class="label">PocketHaul 实际订单</div><div class="v em">0</div></div><div class="card kpi"><div class="label">已发短视频</div><div class="v em">0</div></div></div>
+      <p class="fine">PocketHaul 已开放 6 个 PayPal Business 付款链接，实际订单 0 件；YouTube 累计约 5,929 次观看（2026-12-22）。</p>
+      <details class="demo"><summary>DEMO 预览（示例数字）</summary><div class="grid"><div class="card kpi"><div class="label">累计销售额（示例）</div><div class="v">$12,480</div></div><div class="card kpi"><div class="label">订单（示例）</div><div class="v">186</div></div><div class="card kpi"><div class="label">独立站浏览（示例）</div><div class="v">8,420</div></div><div class="card kpi"><div class="label">已发短视频（示例）</div><div class="v">42</div></div></div></details>
+      <p class="fine">全球成果自动同步看板：海外渠道指标与订单自动同步。</p>
+    </section>
 
-<section id="store"><div class="wrap">
-  <span class="tag">DEMO</span>
-  <h2>我的独立站</h2>
-  <p class="sub">用选中的商品生成的英文独立站。示例为 PocketHaul，默认带 JSON-LD · llms.txt · sitemap。</p>
-  <div class="mock">
-    <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">pockethaul.vercel.app</span></div>
-    <div class="mock-body">
-      <div class="store">PocketHaul<span>English Store · GEO ready</span></div>
-      <p>Multi-Function Vegetable Chopper — 示例商品</p>
-      <span class="price-chip">$69.99 · DDP shipping · Link in bio</span>
-    </div>
-  </div>
-  <div class="row"><a class="link" href="https://pockethaul.vercel.app/" target="_blank" rel="noopener">打开示例独立站 PocketHaul →</a></div>
-</div></section>
+    <section class="panel" id="p-store">
+      <span class="tag">DEMO</span>
+      <h2>我的独立站</h2>
+      <p class="sub">用选中的商品生成的英文独立站。示例为 PocketHaul，默认带 JSON-LD · llms.txt · sitemap。</p>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-url">pockethaul.vercel.app</span></div>
+        <div class="mock-body">
+          <div class="store">PocketHaul<span>English Store · GEO ready</span></div>
+          <p>Multi-Function Vegetable Chopper — 示例商品</p>
+          <span class="price-chip">$69.99 · DDP shipping · Link in bio</span>
+        </div>
+      </div>
+      <div class="row"><a class="link" href="https://pockethaul.vercel.app/" target="_blank" rel="noopener">打开示例独立站 PocketHaul →</a></div>
+    </section>
 
-<section id="radar"><div class="wrap">
-  <span class="tag">样本数据 16 条 · 非实测 · 付费 API 接入前</span>
-  <h2>Product Radar</h2>
-  <p class="sub">汇集淘宝、1688 商品，按适合海外销售的程度判定 GO / HOLD / PASS。判定规则：净毛利 $30 以上且有海外价依据才 GO，没有依据为 HOLD，各价格带 GO 上限 30%。</p>
-  <div class="frame"><iframe src="radar/dashboard.html?lang=zh" title="Product Radar" loading="lazy"></iframe></div>
-  <div class="row"><a class="link" href="radar/dashboard.html?lang=zh" target="_blank" rel="noopener">在新窗口打开 →</a></div>
-</div></section>
+    <section class="panel" id="p-radar">
+      <span class="tag">样本数据 16 条 · 非实测 · 付费 API 接入前</span>
+      <h2>Product Radar</h2>
+      <p class="sub">汇集淘宝、1688 商品，按适合海外销售的程度判定 GO / HOLD / PASS。判定规则：净毛利 $30 以上且有海外价依据才 GO，没有依据为 HOLD，各价格带 GO 上限 30%。</p>
+      <div class="frame"><iframe src="radar/dashboard.html?lang=zh" title="Product Radar" loading="lazy"></iframe></div>
+      <div class="row"><a class="link" href="radar/dashboard.html?lang=zh" target="_blank" rel="noopener">在新窗口打开 →</a></div>
+    </section>
 
-<section id="sns"><div class="wrap">
-  <h2>SNS 内容</h2>
-  <p class="sub">把选中的商品变成 3 秒钩子 · 英文文案 · 字幕遮罩脚本，并加入 YouTube Shorts / TikTok 发送队列。账号连接前只到队列为止。</p>
-  <div class="card">
-    <div class="field"><label for="snsName">商品英文名</label>
-      <input id="snsName" type="text" placeholder="Multi-Function Vegetable Chopper"></div>
-    <div class="row" style="margin-top:0">
-      <button class="btn primary" id="genSns" type="button">生成内容</button>
-      <button class="btn ghost" id="queueSns" type="button" data-msg="已加入发送队列。（账号未连接，暂不会实际发布。）">加入发送队列</button>
-    </div>
-    <div style="margin-top:20px">
-      <label>3 秒钩子</label>
-      <div class="out" id="snsHookOut">输入商品英文名后点 [生成内容]。</div>
-    </div>
-    <div style="margin-top:14px">
-      <label>英文文案</label>
-      <div class="out" id="snsCopyOut"></div>
-    </div>
-    <div style="margin-top:14px">
-      <label>字幕遮罩 → 英文字幕·配音脚本</label>
-      <div class="out" id="snsScriptOut"></div>
-    </div>
-    <ul class="qlist" id="snsQueueList"></ul>
-  </div>
-</div></section>
+    <section class="panel" id="p-sns">
+      <h2>SNS 内容</h2>
+      <p class="sub">把选中的商品变成 3 秒钩子 · 英文文案 · 字幕遮罩脚本，并加入 YouTube Shorts / TikTok 发送队列。账号连接前只到队列为止。</p>
+      <div class="card">
+        <div class="field"><label for="snsName">商品英文名</label>
+          <input id="snsName" type="text" placeholder="Multi-Function Vegetable Chopper"></div>
+        <div class="row" style="margin-top:0">
+          <button class="btn primary" id="genSns" type="button">生成内容</button>
+          <button class="btn ghost" id="queueSns" type="button" data-msg="已加入发送队列。（账号未连接，暂不会实际发布。）">加入发送队列</button>
+        </div>
+        <div style="margin-top:20px">
+          <label>3 秒钩子</label>
+          <div class="out" id="snsHookOut">输入商品英文名后点 [生成内容]。</div>
+        </div>
+        <div style="margin-top:14px">
+          <label>英文文案</label>
+          <div class="out" id="snsCopyOut"></div>
+        </div>
+        <div style="margin-top:14px">
+          <label>字幕遮罩 → 英文字幕·配音脚本</label>
+          <div class="out" id="snsScriptOut"></div>
+        </div>
+        <ul class="qlist" id="snsQueueList"></ul>
+      </div>
+    </section>
 
-<section id="pricing"><div class="wrap">
-  <h2>套餐与预约</h2>
-  <p class="sub">价格为参考，签约前再次确认范围与条款。价格和收益为参考模拟。</p>
-  <div class="plans three"><div class="card plan"><div class="name">Starter</div><div class="price">¥1,499</div><div class="desc">一次性 · 5 个商品</div></div><div class="card plan"><div class="name">Pro</div><div class="price">¥2,699 / 月</div><div class="desc">每月 20 个商品</div></div><div class="card plan"><div class="name">Max</div><div class="price">¥4,999 / 月</div><div class="desc">不限数量 · 顺序排队</div></div></div>
-  <div class="card" style="margin-top:22px">
-    <label style="font-size:15px;color:var(--ink);margin-bottom:14px">预约咨询（复制发送）</label>
-    <div class="field"><label for="rPlan">想咨询的套餐</label><select id="rPlan"><option>Starter ¥1,499</option><option>Pro ¥2,699/月</option><option>Max ¥4,999/月</option><option>还没想好，先咨询</option></select></div>
-    <div class="form2">
-      <div class="field"><label for="rName">称呼</label><input id="rName" type="text"></div>
-      <div class="field"><label for="rContact">联系方式（微信 / 电话 / 邮箱）</label><input id="rContact" type="text"></div>
-      <div class="field"><label for="rLink">商品链接（可选）</label><input id="rLink" type="text"></div>
-      <div class="field"><label for="rQ">想问的问题（可选）</label><input id="rQ" type="text"></div>
-    </div>
-    <button class="btn primary" id="copyReserve" type="button" data-tpl="AION C2C 预约咨询
+    <section class="panel" id="p-pricing">
+      <h2>套餐与预约</h2>
+      <p class="sub">价格为参考，签约前再次确认范围与条款。价格和收益为参考模拟。</p>
+      <div class="plans three"><div class="card plan"><div class="name">Starter</div><div class="price">¥1,499</div><div class="desc">一次性 · 5 个商品</div></div><div class="card plan"><div class="name">Pro</div><div class="price">¥2,699 / 月</div><div class="desc">每月 20 个商品</div></div><div class="card plan"><div class="name">Max</div><div class="price">¥4,999 / 月</div><div class="desc">不限数量 · 顺序排队</div></div></div>
+      <div class="card" style="margin-top:22px">
+        <label style="font-size:15px;color:var(--ink);margin-bottom:14px">预约咨询（复制发送）</label>
+        <div class="field"><label for="rPlan">想咨询的套餐</label><select id="rPlan"><option>Starter ¥1,499</option><option>Pro ¥2,699/月</option><option>Max ¥4,999/月</option><option>还没想好，先咨询</option></select></div>
+        <div class="form2">
+          <div class="field"><label for="rName">称呼</label><input id="rName" type="text"></div>
+          <div class="field"><label for="rContact">联系方式（微信 / 电话 / 邮箱）</label><input id="rContact" type="text"></div>
+          <div class="field"><label for="rLink">商品链接（可选）</label><input id="rLink" type="text"></div>
+          <div class="field"><label for="rQ">想问的问题（可选）</label><input id="rQ" type="text"></div>
+        </div>
+        <button class="btn primary" id="copyReserve" type="button" data-tpl="AION C2C 预约咨询
 套餐: {plan}
 称呼: {name}
 联系方式: {contact}
 商品链接: {link}
 问题: {q}" data-msg="已复制预约内容，请粘贴发送给 AION 客服。">复制预约内容</button>
-    <p class="fine">本页不会上传你的填写内容。复制后粘贴发送给 AION 客服即可。</p>
-    <div class="qr"><div>微信咨询二维码（准备中）</div><div>支付宝咨询二维码（准备中）</div><div>KakaoTalk 咨询二维码（准备中）</div></div>
-  </div>
-</div></section>
-
-<section id="tools"><div class="wrap">
-  <h2>免费工具</h2>
-  <div class="grid g3 tools">
-    <div class="card tool">
-      <h3>利润计算器</h3>
-      <p>先算清扣掉成本、运费、手续费后还剩多少。</p>
-      <div class="inline">
-        <div class="field"><label for="mCost">进货成本 $</label><input id="mCost" type="number" min="0" step="0.01" value="8"></div>
-        <div class="field"><label for="mShip">国际运费 $</label><input id="mShip" type="number" min="0" step="0.01" value="12"></div>
-        <div class="field"><label for="mFee">手续费等 $</label><input id="mFee" type="number" min="0" step="0.01" value="6"></div>
-        <div class="field"><label for="mPrice">海外售价 $</label><input id="mPrice" type="number" min="0" step="0.01" value="69.99"></div>
+        <p class="fine">本页不会上传你的填写内容。复制后粘贴发送给 AION 客服即可。</p>
+        <div class="qr"><div>微信咨询二维码（准备中）</div><div>支付宝咨询二维码（准备中）</div><div>KakaoTalk 咨询二维码（准备中）</div></div>
       </div>
-      <button class="btn primary" id="calcBtn" type="button">计算</button>
-      <div class="result"><span id="mNet">—</span> · <span id="mRate">—</span></div>
-      <div class="fine"><span class="muted">净毛利 / 利润率</span> · 估算值，非收益承诺。</div>
-    </div>
-    <div class="card tool">
-      <h3>英文文案 / 短视频脚本</h3>
-      <p>只要输入商品英文名，就能生成 3 秒钩子和英文文案。</p>
-      <a class="btn ghost" href="#sns">去生成</a>
-    </div>
-    <div class="card tool">
-      <h3>独立站预览</h3>
-      <p>查看英文独立站示例 PocketHaul。</p>
-      <a class="btn ghost" href="#store">看预览</a>
-    </div>
-  </div>
-</div></section>
+    </section>
 
-<section id="terms"><div class="wrap">
-  <h2>退款规则 · 推荐奖励</h2>
-  <div class="grid g3">
-    <div class="card"><h3 style="margin:0 0 8px;font-size:16px">退款规则</h3><p class="fine" style="margin:0">服务开始前取消：全额退款。服务进行中取消：按已交付部分结算，退还未交付部分。全部交付后因主观喜好不退款；交付内容与约定不符的，免费补做或退还对应部分。</p></div>
-    <div class="card"><h3 style="margin:0 0 8px;font-size:16px">推荐奖励</h3><p class="fine" style="margin:0">老客户推荐新客户购买套餐并完成交付后，推荐人可获得 ¥88 奖励（仅一级直推）。推荐金额在正式上线时最终确定，确定前申请的也适用确定金额。</p></div>
-  </div>
-</div></section>
-</main>
+    <section class="panel" id="p-tools">
+      <h2>免费工具</h2>
+      <div class="grid g3">
+        <div class="card">
+          <h3>利润计算器</h3>
+          <p class="fine" style="margin-top:0">先算清扣掉成本、运费、手续费后还剩多少。</p>
+          <div class="inline">
+            <div class="field"><label for="mCost">进货成本 $</label><input id="mCost" type="number" min="0" step="0.01" value="8"></div>
+            <div class="field"><label for="mShip">国际运费 $</label><input id="mShip" type="number" min="0" step="0.01" value="12"></div>
+            <div class="field"><label for="mFee">手续费等 $</label><input id="mFee" type="number" min="0" step="0.01" value="6"></div>
+            <div class="field"><label for="mPrice">海外售价 $</label><input id="mPrice" type="number" min="0" step="0.01" value="69.99"></div>
+          </div>
+          <button class="btn primary" id="calcBtn" type="button">计算</button>
+          <div class="result"><span id="mNet">—</span> · <span id="mRate">—</span></div>
+          <p class="fine" style="margin:4px 0 0">净毛利 / 利润率 · 估算值，非收益承诺。</p>
+        </div>
+        <div class="card">
+          <h3>英文文案 / 短视频脚本</h3>
+          <p class="fine" style="margin-top:0">只要输入商品英文名，就能生成 3 秒钩子和英文文案。</p>
+          <button class="btn ghost" type="button" data-open="sns">去生成</button>
+        </div>
+        <div class="card">
+          <h3>独立站预览</h3>
+          <p class="fine" style="margin-top:0">查看英文独立站示例 PocketHaul。</p>
+          <button class="btn ghost" type="button" data-open="store">看预览</button>
+        </div>
+      </div>
 
-<footer><div class="wrap">AION C2C · 价格与收益为参考模拟，订单确认前请再次核对。</div></footer>
+      <h2 style="margin-top:36px">退款规则 · 推荐奖励</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card"><h3>退款规则</h3><p class="fine" style="margin:0">服务开始前取消：全额退款。服务进行中取消：按已交付部分结算，退还未交付部分。全部交付后因主观喜好不退款；交付内容与约定不符的，免费补做或退还对应部分。</p></div>
+        <div class="card"><h3>推荐奖励</h3><p class="fine" style="margin:0">老客户推荐新客户购买套餐并完成交付后，推荐人可获得 ¥88 奖励（仅一级直推）。推荐金额在正式上线时最终确定，确定前申请的也适用确定金额。</p></div>
+      </div>
+    </section>
+
+    <footer>AION C2C · 价格与收益为参考模拟，订单确认前请再次核对。</footer>
+  </main>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
-  var LANG = document.documentElement.getAttribute('lang') === 'zh-CN' ? 'zh' : 'ko';
-  // nav active state
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
-  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-  function setActive(){
-    var i = 0;
-    secs.forEach(function(s, idx){ if (s && s.getBoundingClientRect().top <= 140) i = idx; });
-    links.forEach(function(a, idx){ a.className = idx === i ? 'on' : ''; });
+  var btns = Array.prototype.slice.call(document.querySelectorAll('button.nav'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function show(id, push){
+    if(!document.getElementById('p-'+id)) id = btns[0].getAttribute('data-panel');
+    panels.forEach(function(p){ p.className = 'panel' + (p.id === 'p-'+id ? ' on' : ''); });
+    btns.forEach(function(b){ b.className = 'nav' + (b.getAttribute('data-panel') === id ? ' on' : ''); });
+    if(push !== false && history.replaceState) history.replaceState(null,'','#p-'+id);
+    window.scrollTo(0,0);
   }
-  window.addEventListener('scroll', setActive, {passive:true}); setActive();
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-panel')); }); });
+  document.querySelectorAll('[data-open]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(a.getAttribute('data-open')); });
+  });
+  var h = location.hash.replace('#p-','').replace('#','');
+  show(h || (btns[0] && btns[0].getAttribute('data-panel')), false);
 
   // SNS generator
   var genBtn = document.getElementById('genSns');
   var qBtn = document.getElementById('queueSns');
   var nameInput = document.getElementById('snsName');
-  var hook = document.getElementById('snsHookOut');
-  var copy = document.getElementById('snsCopyOut');
-  var script = document.getElementById('snsScriptOut');
   function currentName(){
     var n = (nameInput.value || '').trim();
     return n || nameInput.getAttribute('placeholder');
   }
   genBtn.addEventListener('click', function(){
     var n = currentName();
-    hook.textContent = 'Stop scrolling — this ' + n + ' solves it in 3 seconds.';
-    copy.textContent = n + ' — ships DDP to your door. Link in bio to order.';
-    script.textContent = '[0–3s] ' + hook.textContent + '\n[3–10s] Close-up demo of ' + n + ', no talking.\n[10–15s] "Link in bio to order — DDP shipping worldwide."';
+    var hook = 'Stop scrolling — this ' + n + ' solves it in 3 seconds.';
+    var copy = n + ' — ships DDP to your door. Link in bio to order.';
+    document.getElementById('snsHookOut').textContent = hook;
+    document.getElementById('snsCopyOut').textContent = copy;
+    document.getElementById('snsScriptOut').textContent = '[0–3s] ' + hook + '\n[3–10s] Close-up demo of ' + n + ', no talking.\n[10–15s] "Link in bio to order — DDP shipping worldwide."';
   });
   qBtn.addEventListener('click', function(){
     var li = document.createElement('li');
@@ -287,8 +300,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--faint);f
   });
 
   // margin calculator
-  var calc = document.getElementById('calcBtn');
-  calc.addEventListener('click', function(){
+  document.getElementById('calcBtn').addEventListener('click', function(){
     var cost = parseFloat(document.getElementById('mCost').value) || 0;
     var ship = parseFloat(document.getElementById('mShip').value) || 0;
     var fee  = parseFloat(document.getElementById('mFee').value) || 0;
@@ -320,8 +332,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--faint);f
     }
   });
 
-  var toastEl = document.getElementById('toast');
-  var tTimer;
+  var toastEl = document.getElementById('toast'); var tTimer;
   function toast(msg){
     if(!msg) return;
     toastEl.textContent = msg; toastEl.className = 'toast on';

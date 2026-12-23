@@ -1617,7 +1617,7 @@ function costChangeNote(){
 var CERT_REQ = {};
 Object.keys(DESTS).forEach(function(code){
   var d = DESTS[code], req = ["ISO 9001 quality system","CE EMC (EN 55032/55035)","RoHS restricted substances"];
-  if (code === "US") req = ["FCC Part 15 EMC","UL / ETL safety (buyer may require)","FDA dock product report (dock models)","Section 301 duty classification"];
+  if (code === "US") req = ["FCC Part 15 EMC","UL / ETL safety (buyer may require)","Dock & industrial door safety standards check (ANSI/DASMA, OSHA — confirm applicability)","Section 301 duty classification"];
   else if (code === "GB") req = ["UKCA marking","RoHS (UK)","WEEE registration"];
   else if (d.region === "europe") req = ["CE EMC (EN 55032/55035)","CE LVD / Machinery safety","RoHS","WEEE registration","CBAM reporting check"];
   else if (code === "JP") req = ["PSE mark check","Radio Act check (wireless models)","RoHS (J-MOSS)"];

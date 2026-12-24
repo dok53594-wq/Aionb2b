@@ -265,15 +265,117 @@ def start_market_warmer(interval=None):
  t.start()
  return t
 
+# ---------- Seller auth: factory accounts, 3 roles, security-first ----------
+# Roles: owner(全部) / export(订单·询盘) / finance(付款·应收 只读)
+# Passwords are stored only as PBKDF2-HMAC-SHA256 hashes with per-user salt;
+# nobody (including AION) can read the original password.
+# Sessions: random token returned once; only its SHA-256 hash is stored.
+# Lockout: 5 failed logins -> locked 15 minutes. Every attempt is logged.
+# Factory isolation: a session is bound to one factory; /auth/me reports it and
+# the seller page refuses to open another factory's console with that token.
+import hashlib, hmac, secrets
+AUTH_ITERATIONS=600000
+AUTH_MAX_FAIL=5
+AUTH_LOCK_SECONDS=900
+AUTH_SESSION_SECONDS=12*3600
+AUTH_ROLES={
+ 'owner':['overview','buyers','inbox','quotes','orders','payments','logistics','insights','tools'],
+ 'export':['overview','buyers','inbox','quotes','orders','logistics','tools'],
+ 'finance':['overview','payments','insights'],
+}
+_auth_ready=False
+def _auth_init():
+ global _auth_ready
+ if _auth_ready or DB is None: return _auth_ready
+ try:
+  DB.execute('PRAGMA journal_mode=WAL')
+  DB.execute('create table if not exists users(username text primary key,factory text not null,role text not null,pw_hash text not null,salt text not null,iterations integer not null,failed integer not null default 0,locked_until real not null default 0,created_at text default current_timestamp)')
+  DB.execute('create table if not exists sessions(token_hash text primary key,username text not null,factory text not null,role text not null,expires_at real not null,created_at text default current_timestamp)')
+  DB.execute('create table if not exists login_log(id integer primary key,username text,factory text,ip text,ok integer,reason text,created_at text default current_timestamp)')
+  DB.commit();_auth_ready=True
+ except Exception:
+  _auth_ready=False
+ return _auth_ready
+def _pw_hash(password,salt_hex,iterations):
+ return hashlib.pbkdf2_hmac('sha256',password.encode('utf-8'),bytes.fromhex(salt_hex),iterations).hex()
+def _auth_log(username,factory,ip,ok,reason):
+ try:
+  DB.execute('insert into login_log(username,factory,ip,ok,reason) values(?,?,?,?,?)',(username,factory,ip,1 if ok else 0,reason));DB.commit()
+ except Exception: pass
+def auth_login(username,password,ip):
+ """Returns (http_status, payload). Generic errors; never reveals which part failed."""
+ if DB is None or not _auth_init(): return 503,{'ok':False,'error':'auth unavailable'}
+ username=str(username or '').strip()[:64];password=str(password or '')[:256]
+ now=time.time()
+ row=DB.execute('select factory,role,pw_hash,salt,iterations,failed,locked_until from users where username=?',(username,)).fetchone()
+ if row is None:
+  _pw_hash(password,'00'*16,AUTH_ITERATIONS)  # equalize timing
+  _auth_log(username,None,ip,False,'unknown_user')
+  return 401,{'ok':False,'error':'账号或密码不正确'}
+ factory,role,pw_hash,salt,iterations,failed,locked_until=row
+ if locked_until and locked_until>now:
+  _auth_log(username,factory,ip,False,'locked')
+  return 423,{'ok':False,'error':'登录失败次数过多，账号已临时锁定，请15分钟后再试','retry_after_seconds':int(locked_until-now)}
+ if not hmac.compare_digest(_pw_hash(password,salt,iterations),pw_hash):
+  failed=int(failed or 0)+1
+  lock=now+AUTH_LOCK_SECONDS if failed>=AUTH_MAX_FAIL else 0
+  DB.execute('update users set failed=?,locked_until=? where username=?',(0 if lock else failed,lock,username));DB.commit()
+  _auth_log(username,factory,ip,False,'bad_password')
+  if lock: return 423,{'ok':False,'error':'登录失败次数过多，账号已临时锁定，请15分钟后再试','retry_after_seconds':AUTH_LOCK_SECONDS}
+  return 401,{'ok':False,'error':'账号或密码不正确'}
+ DB.execute('update users set failed=0,locked_until=0 where username=?',(username,))
+ token=secrets.token_urlsafe(32)
+ token_hash=hashlib.sha256(token.encode()).hexdigest()
+ DB.execute('delete from sessions where expires_at<?',(now,))
+ DB.execute('insert into sessions(token_hash,username,factory,role,expires_at) values(?,?,?,?,?)',(token_hash,username,factory,role,now+AUTH_SESSION_SECONDS))
+ DB.commit()
+ _auth_log(username,factory,ip,True,'ok')
+ return 200,{'ok':True,'token':token,'username':username,'factory':factory,'role':role,'tabs':AUTH_ROLES.get(role,[]),'expires_in_seconds':AUTH_SESSION_SECONDS}
+def auth_session(token):
+ """Returns session dict or None. Token itself is never stored."""
+ if DB is None or not _auth_init() or not token: return None
+ token_hash=hashlib.sha256(str(token).encode()).hexdigest()
+ row=DB.execute('select username,factory,role,expires_at from sessions where token_hash=?',(token_hash,)).fetchone()
+ if row is None: return None
+ if row[3]<time.time():
+  DB.execute('delete from sessions where token_hash=?',(token_hash,));DB.commit();return None
+ return {'username':row[0],'factory':row[1],'role':row[2],'tabs':AUTH_ROLES.get(row[2],[])}
+def auth_logout(token):
+ if DB is None or not _auth_init() or not token: return False
+ token_hash=hashlib.sha256(str(token).encode()).hexdigest()
+ DB.execute('delete from sessions where token_hash=?',(token_hash,));DB.commit();return True
+def auth_change_password(token,old_password,new_password,ip):
+ sess=auth_session(token)
+ if sess is None: return 401,{'ok':False,'error':'登录已过期，请重新登录'}
+ new_password=str(new_password or '')
+ if len(new_password)<10: return 400,{'ok':False,'error':'新密码至少10位'}
+ row=DB.execute('select pw_hash,salt,iterations from users where username=?',(sess['username'],)).fetchone()
+ if row is None or not hmac.compare_digest(_pw_hash(str(old_password or ''),row[1],row[2]),row[0]):
+  _auth_log(sess['username'],sess['factory'],ip,False,'change_password_bad_old')
+  return 401,{'ok':False,'error':'原密码不正确'}
+ salt=secrets.token_hex(16)
+ DB.execute('update users set pw_hash=?,salt=?,iterations=?,failed=0,locked_until=0 where username=?',(_pw_hash(new_password,salt,AUTH_ITERATIONS),salt,AUTH_ITERATIONS,sess['username']))
+ DB.execute('delete from sessions where username=?',(sess['username'],))  # force re-login everywhere
+ DB.commit()
+ _auth_log(sess['username'],sess['factory'],ip,True,'change_password')
+ return 200,{'ok':True,'message':'密码已修改，请重新登录'}
+
 class H(BaseHTTPRequestHandler):
  def _j(self,o,s=200,extra=None):
-  b=json.dumps(o).encode();self.send_response(s);self.send_header('Content-Type','application/json');self.send_header('Access-Control-Allow-Origin','*');self.send_header('Access-Control-Allow-Methods','GET,POST,OPTIONS');self.send_header('Access-Control-Allow-Headers','Content-Type')
+  b=json.dumps(o).encode();self.send_response(s);self.send_header('Content-Type','application/json');self.send_header('Access-Control-Allow-Origin','*');self.send_header('Access-Control-Allow-Methods','GET,POST,OPTIONS');self.send_header('Access-Control-Allow-Headers','Content-Type,Authorization')
   for k,v in (extra or {}).items(): self.send_header(k,v)
   self.end_headers();self.wfile.write(b)
+ def _bearer(self):
+  a=self.headers.get('Authorization','')
+  return a[7:].strip() if a.startswith('Bearer ') else ''
  def do_OPTIONS(self): self._j({})
  def do_GET(self):
   path=self.path.split('?')[0]
   if path=='/health': self._j({'ok':True,'service':'aion'})
+  elif path=='/auth/me':
+   sess=auth_session(self._bearer())
+   if sess is None: self._j({'ok':False,'error':'登录已过期，请重新登录'},401)
+   else: self._j({'ok':True,'username':sess['username'],'factory':sess['factory'],'role':sess['role'],'tabs':sess['tabs']})
   elif path=='/summary':
    if DB is None: self._j({'ok':False,'error':'db unavailable'},503);return
    r=DB.execute('select kind,count(*) from events group by kind').fetchall();self._j({'ok':True,'rows':r})
@@ -288,6 +390,17 @@ class H(BaseHTTPRequestHandler):
   path=self.path.split('?')[0]
   n=int(self.headers.get('Content-Length',0));body=self.rfile.read(min(n,8000)).decode('utf-8','ignore')
 
+  if path in ('/auth/login','/auth/logout','/auth/change-password'):
+   try: d=json.loads(body or '{}')
+   except Exception: d={}
+   ip=self.headers.get('X-Real-IP') or self.client_address[0]
+   if path=='/auth/login':
+    code,payload=auth_login(d.get('username'),d.get('password'),ip);self._j(payload,code,{'Cache-Control':'no-store'})
+   elif path=='/auth/logout':
+    auth_logout(self._bearer());self._j({'ok':True})
+   else:
+    code,payload=auth_change_password(self._bearer(),d.get('old_password'),d.get('new_password'),ip);self._j(payload,code,{'Cache-Control':'no-store'})
+   return
   if path=='/chat':
    try:
     d=json.loads(body or '{}');q=str(d.get('question',''))[:1000];ctx=str(d.get('context',''))[:4000]

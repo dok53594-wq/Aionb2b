@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AION DDP 测算引擎</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:#f3efe4;color:#17301f;padding:18px}
+.wrap{max-width:1050px;margin:0 auto}
+.hero{background:linear-gradient(145deg,#0b6b3a,#063d22);color:#fff;border:2px solid #d4af37;border-radius:18px;padding:22px;box-shadow:0 8px 24px #0003}
+.hero h1{margin:0 0 8px;font-size:26px}.gold{color:#f2d06b}
+.card{background:#fffdf6;border:1px solid #d8c98a;border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 4px 14px #0001}
+.row{display:flex;gap:12px;flex-wrap:wrap}.col{flex:1;min-width:170px}
+label{display:block;margin:8px 0 6px;font-weight:600;font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #b9c9bc;border-radius:10px;font-size:15px;background:#fff}
+button{margin-top:16px;padding:13px 26px;border:2px solid #d4af37;border-radius:12px;background:linear-gradient(145deg,#128a4c,#075c31);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #043d20}
+.alert{padding:12px;border-radius:10px;margin:10px 0}.danger{background:#fee2e2;color:#991b1b}.warning{background:#fff7db;color:#7a5200}.success{background:#e6f6ec;color:#065f46}.info{background:#eef4ff;color:#274b73}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd6bd;padding:10px;text-align:left}th{background:#f5efdb}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:#5b6b5e;line-height:1.6}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>📦 AION 物流 <span class="gold">DDP 测算引擎</span></h1>
+<div id="liveStatus">正在连接 AION 实时汇率与关税数据…</div>
+<div class="small" style="color:#d9ecd9">汇率与关税来自 AION 服务器实时数据；物流单价、清关杂费由使用方填写。结果为测算参考，最终以报关行确认为准。</div></div>
+
+<div class="card"><h3>输入信息</h3>
+<div class="row">
+<div class="col"><label>产品名称</label><input id="prodName" placeholder="例如：工业安全警示灯" value="工业安全警示灯"></div>
+<div class="col"><label>目标国家</label><select id="country"><option value="US">美国</option><option value="KR">韩国</option></select></div>
+<div class="col"><label>HS 编码（实时关税表）</label><select id="hs"><option value="8531.80">8531.80 警示/信号装置</option><option value="8512.20">8512.20 车用照明/信号</option></select></div>
+</div>
+<div class="row">
+<div class="col"><label>FOB 单价 (USD)</label><input id="fobPrice" type="number" step="0.01" value="100"></div>
+<div class="col"><label>数量</label><input id="qty" type="number" value="100"></div>
+<div class="col"><label>毛重 KG</label><input id="weight" type="number" value="500"></div>
+<div class="col"><label>运输方式</label><select id="shipType"><option value="sea">海运</option><option value="air">空运</option></select></div>
+</div>
+<div class="row">
+<div class="col"><label>物流单价 USD/KG（物流商报价）</label><input id="freightRate" type="number" step="0.01" value="1.2"></div>
+<div class="col"><label>清关及其他杂费 USD（填写）</label><input id="otherFee" type="number" step="1" value="180"></div>
+<div class="col"><label>保险费率 %（填写）</label><input id="insRate" type="number" step="0.01" value="0.2"></div>
+</div>
+<button onclick="calc()">开始测算</button>
+<div class="small">说明：当前实时关税表覆盖美国、韩国的 8512.20 与 8531.80 两条税线；其他国家/编码暂不测算，避免使用虚假税率。</div>
+</div>
+
+<div class="card" id="resultBox" style="display:none"><h3>测算结果 & 风险提示</h3>
+<div id="riskBox"></div><div id="hsBox"></div>
+<table><tr><th>项目</th><th>金额 (USD)</th></tr>
+<tr><td>FOB 总价</td><td id="rowFob"></td></tr>
+<tr><td>运费</td><td id="rowFreight"></td></tr>
+<tr><td>保险</td><td id="rowIns"></td></tr>
+<tr><td>CIF</td><td id="rowCif"></td></tr>
+<tr><td id="dutyLabel">关税</td><td id="rowDuty"></td></tr>
+<tr><td id="vatLabel">进口增值税</td><td id="rowVat"></td></tr>
+<tr><td id="mpfRowLabel">美国 MPF</td><td id="rowMpf"></td></tr>
+<tr><td>清关及其他杂费</td><td id="rowOther"></td></tr>
+<tr><td><strong>DDP 总价 (USD)</strong></td><td id="rowDdp"><strong></strong></td></tr>
+<tr><td><strong>DDP 总价 (CNY，实时汇率)</strong></td><td id="rowDdpCny"></td></tr>
+<tr><td>单件 DDP (USD)</td><td id="rowUnit"></td></tr>
+</table><div class="small" id="sourceBox"></div></div>
+</div>
+<script>
+let LIVE=null;
+async function loadLive(){
+  try{
+    const r=await fetch('https://api.aionindustry.com/market/live',{cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    LIVE=await r.json();
+    document.getElementById('liveStatus').innerHTML='✅ 实时数据已连接 · USD/CNY <b>'+LIVE.fx.rates.CNY+'</b> · 关税版本 '+LIVE.tariffs.version+' · 更新 '+LIVE.as_of;
+  }catch(e){
+    LIVE=null;
+    document.getElementById('liveStatus').innerHTML='⚠️ DEMO 模式：实时数据连接失败，暂不测算关税与汇率，请稍后重试。';
+  }
+}
+function guessHS(name){
+  const s=name.toLowerCase();
+  if(s.includes('灯')||s.includes('照明')||s.includes('警示')||s.includes('信号')) return '8531.80 / 8512.20';
+  return '请人工确认 HS 编码';
+}
+function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function calc(){
+  const box=document.getElementById('resultBox');box.style.display='block';
+  if(!LIVE){document.getElementById('riskBox').innerHTML='<div class="alert danger">DEMO：实时数据未连接，不能给出关税测算。</div>';return;}
+  const country=document.getElementById('country').value, hs=document.getElementById('hs').value;
+  const row=LIVE.tariffs.rows.find(x=>x.dest===country&&x.hs===hs);
+  if(!row){document.getElementById('riskBox').innerHTML='<div class="alert danger">该国家/HS 暂无实时关税数据，不测算。</div>';return;}
+  const fob=+document.getElementById('fobPrice').value, qty=+document.getElementById('qty').value,
+    weight=+document.getElementById('weight').value, fr=+document.getElementById('freightRate').value,
+    other=+document.getElementById('otherFee').value, insR=+document.getElementById('insRate').value/100;
+  const fobTotal=fob*qty, freight=weight*fr, ins=fobTotal*insR, cif=fobTotal+freight+ins;
+  const duty=cif*row.duty_rate, vat=(cif+duty)*row.vat_rate, mpf=row.mpf_rate?cif*row.mpf_rate:0;
+  const ddp=cif+duty+vat+mpf+other, cny=LIVE.fx.rates.CNY;
+  let risk='';
+  if(document.getElementById('shipType').value==='air'&&freight>fobTotal*0.4) risk+='<div class="alert warning">⚠️ 运费占比偏高，请复核空运报价。</div>';
+  if(country==='US') risk+='<div class="alert danger">⚠️ 美国附加关税变动频繁：'+row.duty_stack+'</div>';
+  if(country==='KR') risk+='<div class="alert warning">⚠️ 韩国：'+row.duty_stack+'</div>';
+  risk+='<div class="alert info">本结果为测算参考，不构成报关法律依据，最终以报关行确认为准。</div>';
+  document.getElementById('riskBox').innerHTML=risk;
+  document.getElementById('hsBox').innerHTML='<div class="alert success">HS 候选：'+guessHS(document.getElementById('prodName').value)+'（当前按 '+hs+' 测算，请人工复核）</div>';
+  document.getElementById('rowFob').textContent=fmt(fobTotal);
+  document.getElementById('rowFreight').textContent=fmt(freight);
+  document.getElementById('rowIns').textContent=fmt(ins);
+  document.getElementById('rowCif').textContent=fmt(cif);
+  document.getElementById('dutyLabel').textContent='关税 ('+(row.duty_rate*100).toFixed(2)+'%)';
+  document.getElementById('rowDuty').textContent=fmt(duty);
+  document.getElementById('vatLabel').textContent='进口增值税 ('+(row.vat_rate*100).toFixed(2)+'%) '+(row.vat_label||'');
+  document.getElementById('rowVat').textContent=fmt(vat);
+  document.getElementById('rowMpf').textContent=fmt(mpf);
+  document.getElementById('rowOther').textContent=fmt(other);
+  document.getElementById('rowDdp').innerHTML='<strong>'+fmt(ddp)+'</strong>';
+  document.getElementById('rowDdpCny').innerHTML='<strong>¥'+fmt(ddp*cny)+'</strong>（USD/CNY '+cny+'）';
+  document.getElementById('rowUnit').textContent=fmt(ddp/qty);
+  document.getElementById('sourceBox').textContent='数据来源：AION /market/live · 关税版本 '+LIVE.tariffs.version+' · '+row.schedule+' · 汇率 '+LIVE.fx.source.name;
+}
+loadLive();
+</script></body></html>

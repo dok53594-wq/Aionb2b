@@ -846,6 +846,12 @@ details.faq summary::after,details.specsbox summary::after,.cardqa summary::afte
 .mbar-ai .dot{background:#075e3f;box-shadow:0 0 0 3px rgba(7,94,63,.28)}
 @media (max-width:820px){.lang-wrap select{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){.nav a,.nav button.share-nav,.btn,.guide a{transition:none;transform:none}}
+
+/* ---- #buyer-nav: buyer-nav.html iframe (바이어 수입 내비게이션 · 체험형 견적 계산기) ---- */
+/* buyer.html의 CSS/JS와 완전히 격리(iframe). buyer_nav.v1 라이브 반영. */
+#buyer-nav{padding-top:44px}
+.bnav-frame{display:block;width:100%;height:1200px;min-height:560px;border:0;border-radius:22px;background:#fffff0;box-shadow:0 10px 30px rgba(107,84,32,.10);overflow:hidden}
+@media (max-width:640px){#buyer-nav{padding-top:34px}.bnav-frame{border-radius:16px;min-height:600px}}
 </style>
 </head>
 <body>
@@ -862,6 +868,7 @@ details.faq summary::after,details.specsbox summary::after,.cardqa summary::afte
 <a href="#top" class="on" data-short="Home"><span class="ic" aria-hidden="true">⌂</span> <span class="lbl" data-i="n_overview">Overview</span></a>
 <a href="#products" data-short="Products"><span class="ic" aria-hidden="true">◉</span> <span class="lbl" data-i="n_products">4 Core Products</span></a>
 <a href="#videos" data-short="Videos"><span class="ic" aria-hidden="true">▶</span> <span class="lbl" data-i="n_videos">Factory Video Board</span></a>
+<a href="#buyer-nav" data-short="Nav"><span class="ic" aria-hidden="true">◎</span> <span class="lbl" data-i="n_nav">Today's Import Navigation</span></a>
 <a href="#quote" data-short="Quote"><span class="ic" aria-hidden="true">▦</span> <span class="lbl" data-i="n_quote">DDP Quote Engine</span></a>
 <a href="#orders" data-short="Orders"><span class="ic" aria-hidden="true">▣</span> <span class="lbl" data-i="n_orders">Sample · Track · Reorder</span></a>
 <a href="#certs" data-short="Certs"><span class="ic" aria-hidden="true">✓</span> <span class="lbl" data-i="n_certs">Certificates</span></a>
@@ -985,6 +992,10 @@ details.faq summary::after,details.specsbox summary::after,.cardqa summary::afte
 <div id="boardGrid"></div>
 </div>
 </section>
+<section id="buyer-nav" aria-label="Today's import navigation &amp; quote calculator">
+<iframe id="buyer-nav-frame" class="bnav-frame" src="buyer-nav.html?embed=1&amp;lang=en&amp;dest=US" title="Today's import navigation &amp; quote calculator — Xinruilai (Foshan)"></iframe>
+</section>
+
 <section id="quote">
 <div class="eyebrow" data-i="q_eye">AION Precision Landed-Cost &amp; Compliance Engine · v2026.12</div>
 <h2 data-i="q_h">HS-mapped DDP &amp; FOB proforma quote engine</h2>
@@ -1384,7 +1395,7 @@ return{term:term,dest:destCode,destName:dest.name,currency:dest.currency,schedul
 /* ================= I18N ================= */
 var LANG="en";
 var I18N={
-en:{portal:"BUYER PORTAL",lang:"LANGUAGE",n_overview:"Overview",n_products:"4 Core Products",n_quote:"DDP Quote Engine",n_certs:"Certificates",n_duty:"Duty & Tax Guide",n_trust:"Factory & Terms",n_faq:"B2B FAQ",n_rfq:"Send RFQ",get_quote:"Get DDP Quote",side_foot:"Factory-direct · landed cost by HS code · Proforma within 24 hours after your email arrives",
+en:{portal:"BUYER PORTAL",lang:"LANGUAGE",n_overview:"Overview",n_products:"4 Core Products",n_nav:"Today's Import Navigation",n_quote:"DDP Quote Engine",n_certs:"Certificates",n_duty:"Duty & Tax Guide",n_trust:"Factory & Terms",n_faq:"B2B FAQ",n_rfq:"Send RFQ",get_quote:"Get DDP Quote",side_foot:"Factory-direct · landed cost by HS code · Proforma within 24 hours after your email arrives",
 topbar:"Factory-direct B2B pricing · <b>DDP landed-cost quotes</b> (shipping + duty + tax to your door) · Formal proforma within 24 hours after your RFQ email arrives",
 hero_pill:"B2B factory partner showcase · Powered by AION Trade Engine",hero_h:"Industrial safety lighting that makes <span class='hl'>every hazard visible</span>.",
 hero_p:"Factory-direct laser line projectors, overhead crane warning lights, AI 3-camera forklift pedestrian detection and U-shaped zone lights — quoted by the <b>AION Precision Landed-Cost & Compliance Engine</b>, which maps every line to its HS code and itemises freight tier, duty, clearance and VAT for your exact destination.",
@@ -1424,7 +1435,7 @@ goods:"Goods subtotal",customization:"Customization",freight:"Freight",duty:"Dut
 empty_quote:"Add at least one core product above, or add a catalog model from its detail page, to build your quote. Core products price instantly with freight, duty, clearance and VAT; catalog models are priced by the factory on the formal proforma.",
 standby:"STANDBY — awaiting product lines",weight_line:"Total shipping weight",sample_tier:"sample tier 1–4",free:"FREE",recoverable:"recoverable for VAT-registered businesses",
 dest_names:{US:"United States",GB:"United Kingdom",DE:"EU · Germany",NL:"EU · Netherlands",CA:"Canada",AU:"Australia",KR:"South Korea",JP:"Japan"}},
-ko:{portal:"바이어 포털",lang:"언어",n_overview:"개요",n_products:"핵심 제품 4종",n_quote:"DDP 견적 엔진",n_certs:"인증서",n_duty:"관세·세금 가이드",n_trust:"공장·거래 조건",n_faq:"B2B FAQ",n_rfq:"RFQ 보내기",get_quote:"DDP 견적 받기",side_foot:"공장 직거래 · HS 코드별 도착원가 · 이메일 도착 후 24시간 내 프로포마",
+ko:{portal:"바이어 포털",lang:"언어",n_overview:"개요",n_products:"핵심 제품 4종",n_nav:"오늘의 수입 내비게이션",n_quote:"DDP 견적 엔진",n_certs:"인증서",n_duty:"관세·세금 가이드",n_trust:"공장·거래 조건",n_faq:"B2B FAQ",n_rfq:"RFQ 보내기",get_quote:"DDP 견적 받기",side_foot:"공장 직거래 · HS 코드별 도착원가 · 이메일 도착 후 24시간 내 프로포마",
 topbar:"공장 직거래 B2B 가격 · <b>DDP 도착원가 견적</b>(운송+관세+세금 포함 문 앞 배송) · RFQ 이메일 도착 후 24시간 내 정식 프로포마",
 hero_pill:"B2B 공장 파트너 쇼케이스 · AION 트레이드 엔진",hero_h:"모든 위험을 <span class='hl'>눈에 보이게</span> 만드는 산업 안전 조명.",
 hero_p:"공장 직거래 레이저 라인 프로젝터, 천장 크레인 경고등, AI 3카메라 지게차 보행자 감지, U자형 존 라이트 — <b>AION 정밀 도착원가·컴플라이언스 엔진</b>이 각 라인을 HS 코드에 매핑해 목적지별 운임 구간·관세·통관·부가세를 항목별로 계산합니다.",
@@ -1464,7 +1475,7 @@ goods:"상품 소계",customization:"커스터마이징",freight:"운임",duty:"
 empty_quote:"위에서 핵심 제품을 추가하거나, 상세 페이지에서 카탈로그 모델을 담아 견적을 만드세요. 핵심 제품은 운임·관세·통관·부가세까지 즉시 계산되고, 카탈로그 모델은 정식 프로포마에서 공장이 가격을 확정합니다.",
 standby:"대기 중 — 제품 라인을 기다리는 중",weight_line:"총 배송 무게",sample_tier:"샘플 구간 1–4",free:"무료",recoverable:"부가세 등록 사업자는 환급 가능",
 dest_names:{US:"미국",GB:"영국",DE:"EU · 독일",NL:"EU · 네덜란드",CA:"캐나다",AU:"호주",KR:"대한민국",JP:"일본"}},
-zh:{portal:"买家门户",lang:"语言",n_overview:"概览",n_products:"4 款核心产品",n_quote:"DDP 报价引擎",n_certs:"证书",n_duty:"关税与税费指南",n_trust:"工厂与条款",n_faq:"B2B 常见问题",n_rfq:"发送 RFQ",get_quote:"获取 DDP 报价",side_foot:"工厂直供 · 按 HS 编码算到岸成本 · 邮件到达后 24 小时内形式发票",
+zh:{portal:"买家门户",lang:"语言",n_overview:"概览",n_products:"4 款核心产品",n_nav:"今日进口导航",n_quote:"DDP 报价引擎",n_certs:"证书",n_duty:"关税与税费指南",n_trust:"工厂与条款",n_faq:"B2B 常见问题",n_rfq:"发送 RFQ",get_quote:"获取 DDP 报价",side_foot:"工厂直供 · 按 HS 编码算到岸成本 · 邮件到达后 24 小时内形式发票",
 topbar:"工厂直供 B2B 价格 · <b>DDP 到岸成本报价</b>（运费+关税+税费送货上门）· RFQ 邮件到达后 24 小时内正式形式发票",
 hero_pill:"B2B 工厂合作伙伴展示 · AION 贸易引擎驱动",hero_h:"让<span class='hl'>每一处隐患都看得见</span>的工业安全照明。",
 hero_p:"工厂直供激光线投影灯、桥式起重机警示灯、AI 三摄像头叉车行人检测与 U 形区域灯——由 <b>AION 精密到岸成本与合规引擎</b>报价，每行映射 HS 编码，按目的地逐项计算运费档位、关税、清关与增值税。",
@@ -1504,7 +1515,7 @@ goods:"货物小计",customization:"定制",freight:"运费",duty:"关税",clear
 empty_quote:"在上方添加至少一款核心产品，或从详情页加入目录型号来生成报价。核心产品即时计算运费、关税、清关与增值税；目录型号由工厂在正式形式发票中定价。",
 standby:"待机 — 等待产品行",weight_line:"总运输重量",sample_tier:"样品档 1–4",free:"免费",recoverable:"增值税注册企业可抵扣",
 dest_names:{US:"美国",GB:"英国",DE:"欧盟 · 德国",NL:"欧盟 · 荷兰",CA:"加拿大",AU:"澳大利亚",KR:"韩国",JP:"日本"}},
-ja:{portal:"バイヤーポータル",lang:"言語",n_overview:"概要",n_products:"主要製品4種",n_quote:"DDP見積エンジン",n_certs:"証明書",n_duty:"関税・税金ガイド",n_trust:"工場・取引条件",n_faq:"B2B FAQ",n_rfq:"RFQ送信",get_quote:"DDP見積を取得",side_foot:"工場直販 · HSコード別landed cost · メール到着後24時間以内にプロフォーマ",
+ja:{portal:"バイヤーポータル",lang:"言語",n_overview:"概要",n_products:"主要製品4種",n_nav:"輸入ナビ",n_quote:"DDP見積エンジン",n_certs:"証明書",n_duty:"関税・税金ガイド",n_trust:"工場・取引条件",n_faq:"B2B FAQ",n_rfq:"RFQ送信",get_quote:"DDP見積を取得",side_foot:"工場直販 · HSコード別landed cost · メール到着後24時間以内にプロフォーマ",
 topbar:"工場直販B2B価格 · <b>DDP landed-cost見積</b>（輸送+関税+税込みでドアまで）· RFQメール到着後24時間以内に正式プロフォーマ",
 hero_pill:"B2B工場パートナーショーケース · AION Trade Engine",hero_h:"<span class='hl'>すべての危険を見える化</span>する産業安全照明。",
 hero_p:"工場直販のレーザーラインプロジェクター、天井クレーン警告灯、AI 3カメラ歩行者検知、U字ゾーンライト——<b>AION Precision Landed-Cost & Compliance Engine</b>が各行をHSコードに対応付け、仕向地ごとに運賃帯・関税・通関・VATを明細化します。",
@@ -1544,7 +1555,7 @@ goods:"商品小計",customization:"カスタマイズ",freight:"運賃",duty:"�
 empty_quote:"上のコア製品を追加するか、詳細ページからカタログモデルを追加して見積を作成してください。コア製品は運賃・関税・通関・VATまで即時計算され、カタログモデルは正式プロフォーマで工場が価格を確定します。",
 standby:"待機中 — 製品行を待っています",weight_line:"総輸送重量",sample_tier:"サンプル帯 1–4",free:"無料",recoverable:"VAT登録事業者は還付可能",
 dest_names:{US:"米国",GB:"英国",DE:"EU · ドイツ",NL:"EU · オランダ",CA:"カナダ",AU:"オーストラリア",KR:"韓国",JP:"日本"}},
-de:{portal:"KÄUFERPORTAL",lang:"SPRACHE",n_overview:"Übersicht",n_products:"4 Kernprodukte",n_quote:"DDP-Angebotsengine",n_certs:"Zertifikate",n_duty:"Zoll- & Steuerleitfaden",n_trust:"Fabrik & Konditionen",n_faq:"B2B FAQ",n_rfq:"RFQ senden",get_quote:"DDP-Angebot holen",side_foot:"Fabrikdirekt · Landed Costs je HS-Code · Proforma in 24 Stunden nach Eingang Ihrer E-Mail",
+de:{portal:"KÄUFERPORTAL",lang:"SPRACHE",n_overview:"Übersicht",n_products:"4 Kernprodukte",n_nav:"Import-Navigation",n_quote:"DDP-Angebotsengine",n_certs:"Zertifikate",n_duty:"Zoll- & Steuerleitfaden",n_trust:"Fabrik & Konditionen",n_faq:"B2B FAQ",n_rfq:"RFQ senden",get_quote:"DDP-Angebot holen",side_foot:"Fabrikdirekt · Landed Costs je HS-Code · Proforma in 24 Stunden nach Eingang Ihrer E-Mail",
 topbar:"Fabrikdirekte B2B-Preise · <b>DDP-Landed-Cost-Angebote</b> (Versand + Zoll + Steuer bis vor Ihre Tür) · Formelle Proforma in 24 Stunden nach Eingang Ihrer RFQ-E-Mail",
 hero_pill:"B2B-Fabrikpartner-Showcase · Powered by AION Trade Engine",hero_h:"Industrielle Sicherheitsbeleuchtung, die <span class='hl'>jede Gefahr sichtbar</span> macht.",
 hero_p:"Fabrikdirekte Laserlinienprojektoren, Brückenkran-Warnleuchten, KI-3-Kamera-Fußgängererkennung und U-förmige Zonenleuchten — kalkuliert von der <b>AION Precision Landed-Cost & Compliance Engine</b>, die jede Position einem HS-Code zuordnet und Frachtstufe, Zoll, Abfertigung und MwSt. für Ihr Ziel aufschlüsselt.",
@@ -2079,7 +2090,7 @@ document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=t(el.get
 var ls=$("langSel");if(ls&&ls.value!==LANG)ls.value=LANG;
 var ln=$("langNote");if(ln)ln.textContent=t(FULL_LANGS[LANG]?"lang_scope_full":(PARTIAL_LANGS[LANG]?"lang_scope_partial":"lang_scope_none"));
 var ln2=$("langNoteMain");if(ln2)ln2.textContent=t(FULL_LANGS[LANG]?"lang_scope_full":(PARTIAL_LANGS[LANG]?"lang_scope_partial":"lang_scope_none"));
-var SHORTS={en:{"#top":"Home","#products":"Products","#videos":"Videos","#quote":"Quote","#orders":"Orders","#certs":"Certs","#compliance":"Duty","#trust":"Factory","#faq":"FAQ","#rfq":"RFQ","#factory":"Factories"},ko:{"#top":"홈","#products":"제품","#videos":"영상","#quote":"견적","#orders":"주문","#certs":"인증","#compliance":"관세","#trust":"공장","#faq":"FAQ","#rfq":"RFQ","#factory":"공장용"},zh:{"#top":"首页","#products":"产品","#videos":"视频","#quote":"报价","#orders":"订单","#certs":"证书","#compliance":"关税","#trust":"工厂","#faq":"FAQ","#rfq":"RFQ","#factory":"工厂"},ja:{"#top":"ホーム","#products":"製品","#videos":"動画","#quote":"見積","#orders":"注文","#certs":"証明","#compliance":"関税","#trust":"工場","#faq":"FAQ","#rfq":"RFQ","#factory":"工場向け"},de:{"#top":"Start","#products":"Produkte","#videos":"Videos","#quote":"Angebot","#orders":"Bestellung","#certs":"Zertif.","#compliance":"Zoll","#trust":"Fabrik","#faq":"FAQ","#rfq":"RFQ","#factory":"Fabriken"}};
+var SHORTS={en:{"#top":"Home","#products":"Products","#videos":"Videos","#buyer-nav":"Nav","#quote":"Quote","#orders":"Orders","#certs":"Certs","#compliance":"Duty","#trust":"Factory","#faq":"FAQ","#rfq":"RFQ","#factory":"Factories"},ko:{"#top":"홈","#products":"제품","#videos":"영상","#buyer-nav":"내비","#quote":"견적","#orders":"주문","#certs":"인증","#compliance":"관세","#trust":"공장","#faq":"FAQ","#rfq":"RFQ","#factory":"공장용"},zh:{"#top":"首页","#products":"产品","#videos":"视频","#buyer-nav":"导航","#quote":"报价","#orders":"订单","#certs":"证书","#compliance":"关税","#trust":"工厂","#faq":"FAQ","#rfq":"RFQ","#factory":"工厂"},ja:{"#top":"ホーム","#products":"製品","#videos":"動画","#buyer-nav":"ナビ","#quote":"見積","#orders":"注文","#certs":"証明","#compliance":"関税","#trust":"工場","#faq":"FAQ","#rfq":"RFQ","#factory":"工場向け"},de:{"#top":"Start","#products":"Produkte","#videos":"Videos","#buyer-nav":"Nav","#quote":"Angebot","#orders":"Bestellung","#certs":"Zertif.","#compliance":"Zoll","#trust":"Fabrik","#faq":"FAQ","#rfq":"RFQ","#factory":"Fabriken"}};
 var shorts=SHORTS[LANG]||SHORTS.en;document.querySelectorAll("#sideNav a").forEach(function(a){var v=shorts[a.getAttribute("href")];if(v)a.setAttribute("data-short",v)});
 renderAll();
 }
@@ -3023,7 +3034,7 @@ renderChatChrome();
 (function(){var links=[].slice.call(document.querySelectorAll("#sideNav a"));var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
 if(!("IntersectionObserver" in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(a){a.classList.toggle("on",a===map[e.target.id])})}})},{rootMargin:"-30% 0px -60% 0px"});
-["top","products","videos","quote","orders","certs","compliance","trust","faq","rfq","factory"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});})();
+["top","products","videos","buyer-nav","quote","orders","certs","compliance","trust","faq","rfq","factory"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});})();
 </script>
 <script>
 "use strict";
@@ -3561,6 +3572,54 @@ window.AIONInsights={
   setEndpoint:function(url){window.AION_INSIGHT_ENDPOINT=url||"";this.flush()}
 };
 track("page_visit","","buyer_page");
+})();
+</script>
+<script>
+"use strict";
+/* #buyer-nav → buyer-nav.html (iframe): 바이어 수입 내비게이션 · 체험형 견적 계산기.
+   CSS/JS 완전 격리(iframe). 포털의 언어(#langSel)·목적지(#destSel)를 postMessage로 넘기고,
+   iframe이 알려 주는 높이(aion-buyer-nav-height)에 맞춰 iframe 높이를 조정한다. */
+(function () {
+  var frame = document.getElementById("buyer-nav-frame");
+  if (!frame) return;
+  function navLang(l) { return l === "ko" ? "ko" : ((l === "zh" || l === "zh-TW") ? "zh" : "en"); }
+  function curLang() { return navLang(typeof LANG !== "undefined" ? LANG : "en"); }
+  function curDest() {
+    var d = document.getElementById("destSel");
+    return d && (d.value === "US" || d.value === "KR") ? d.value : null;
+  }
+  function post(msg) { try { if (frame.contentWindow) frame.contentWindow.postMessage(msg, "*"); } catch (e) {} }
+  function setSrc() {
+    try {
+      var d = curDest();
+      var u = "buyer-nav.html?embed=1&lang=" + curLang() + (d ? "&dest=" + d : "");
+      if (frame.getAttribute("src") !== u) frame.setAttribute("src", u);
+    } catch (e) {}
+  }
+  setSrc();
+  window.addEventListener("message", function (e) {
+    if (!e.source || e.source !== frame.contentWindow) return;
+    var d = e.data || {};
+    if (d.type === "aion-buyer-nav-height" && typeof d.height === "number" && isFinite(d.height)) {
+      frame.style.height = Math.max(520, Math.min(Math.round(d.height), 16000)) + "px";
+    }
+    if (d.type === "aion-buyer-nav-state" && (d.dest === "US" || d.dest === "KR")) {
+      var sel = document.getElementById("destSel");
+      if (sel && sel.value !== d.dest) {
+        var has = false;
+        for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === d.dest) { has = true; break; }
+        if (has) { sel.value = d.dest; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+    }
+  });
+  var ls = document.getElementById("langSel");
+  if (ls) ls.addEventListener("change", function () { post({ type: "aion-buyer-nav-set", lang: curLang() }); });
+  var ds = document.getElementById("destSel");
+  if (ds) ds.addEventListener("change", function () { var d = curDest(); if (d) post({ type: "aion-buyer-nav-set", dest: d }); });
+  frame.addEventListener("load", function () {
+    post({ type: "aion-buyer-nav-set", lang: curLang() });
+    var d = curDest(); if (d) post({ type: "aion-buyer-nav-set", dest: d });
+  });
 })();
 </script>
 </body>

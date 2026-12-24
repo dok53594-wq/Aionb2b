@@ -112,6 +112,9 @@ label.f input[readonly]{background:var(--chip);color:var(--mut);cursor:not-allow
 /* ---------- main ---------- */
 main{flex:1;min-width:0;padding:14px 12px 56px;background:var(--bg);color:var(--ink)}
 .wrap{max-width:1080px;margin:0 auto}
+/* 每日导航 tab: xinruilai-nav.html (navigation.v1 대시보드) iframe — 기존 CSS와 격리 */
+.wrap.wrap-wide{max-width:none}
+.nav-frame{display:block;width:100%;min-height:70vh;border:0;border-radius:18px;background:#F5F7FA}
 @media(min-width:640px){main{padding:24px 28px 72px}}
 /* ---------- 상단 고정 핵심 바: 정사각형 아이콘 버튼 한 줄, 핵심 6개만 ----------
    오늘 처리 · 바이어 문의 · 승인 대기 · 주문 · 결제/미수금 · AI 호출.
@@ -1951,6 +1954,7 @@ function autoConfirmModal(){
 /* 왼쪽 사이드 메뉴 */
 var NAV = [
   ["overview",["사장 대시보드","老板工作台","Boss Dashboard"],["대시보드","工作台","Dashboard"],"home"],
+  ["nav",["일일 내비게이션","每日导航","Daily Navigation"],["내비","导航","Nav"],"compass"],
   ["insights",["판매 인사이트","销售洞察","Sales Insights"],["인사이트","洞察","Insights"],"chart"],
   ["buyers",["바이어 레이더","买家雷达","Buyer Radar"],["바이어","买家","Buyers"],"radar"],
   ["sending",["전체 발송","全部发送","All Sending"],["발송","发送","Sending"],"send"],
@@ -1970,6 +1974,7 @@ var NAV = [
 ];
 var NAV_ICONS = {
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 19 5"/>',
   send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/>',
@@ -4966,7 +4971,15 @@ function vNews(){
 }
 
 /* ---------- 렌더 & 액션 ---------- */
-var VIEWS = { overview:vOverview, insights:vInsights, buyers:vBuyers, sending:vSending, inbox:vInbox, quotes:vQuotes, certs:vCerts, orders:vOrders,
+/* 每日导航 — 셀러 내비게이션 엔진(navigation.v1) 화면 xinruilai-nav.html을 독립 iframe으로 임베드한다.
+   seller.html의 CSS/JS와 완전히 격리(충돌 0). 포털 언어(zh/ko)를 lang 파라미터로 넘기고,
+   iframe이 postMessage로 알려 주는 자기 높이에 맞춘다. */
+function vNav(){
+  var nl = (lang === "ko") ? "ko" : "zh";
+  return '<iframe id="nav-frame" class="nav-frame" src="xinruilai-nav.html?embed=1&amp;lang=' + nl + '"' +
+    ' title="' + esc(T("일일 내비게이션","每日导航","Daily Navigation")) + '" loading="eager"></iframe>';
+}
+var VIEWS = { overview:vOverview, nav:vNav, insights:vInsights, buyers:vBuyers, sending:vSending, inbox:vInbox, quotes:vQuotes, certs:vCerts, orders:vOrders,
   payments:vPayments, logistics:vLogistics, marketing:vMarketing, videos:vVideos, claims:vClaims, tools:vTools, news:vNews, settings:vSettings };
 /* 긴 설명 글은 지우지 않고 카드별 '설명' 버튼 뒤로 접는다. 기본 화면은 기능·숫자·버튼만 보이게. */
 var explainSeq = 0;
@@ -5029,6 +5042,9 @@ function render(){
   captureDraft();
   renderNav();
   renderQuick();
+  /* 每日导航 탭에서는 상단 핵심 바·1080px 폭 제한을 풀어 iframe 대시보드가 화면 전체를 쓴다 */
+  var qb = $("quickbar"); if (qb) qb.style.display = (tab === "nav") ? "none" : "";
+  var appEl = $("app"); if (appEl) appEl.classList.toggle("wrap-wide", tab === "nav");
   /* 페이지 언어를 선택 언어와 정확히 맞추고, 브라우저 자동 번역은 계속 막는다 */
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.documentElement.setAttribute("translate", "no");
@@ -5047,6 +5063,7 @@ function render(){
     '</div>' +
     '<div class="foot-links">' +
     '<button data-tab="overview">' + T("사장 대시보드", "老板工作台", "Boss Dashboard") + '</button><span class="sep" aria-hidden="true">·</span>' +
+    '<button data-tab="nav">' + T("일일 내비게이션", "每日导航", "Daily Navigation") + '</button><span class="sep" aria-hidden="true">·</span>' +
     '<button data-tab="buyers">' + T("바이어 레이더", "买家雷达", "Buyer Radar") + '</button><span class="sep" aria-hidden="true">·</span>' +
     '<button data-tab="quotes">' + T("견적·커미션", "报价与佣金", "Quotes & Commission") + '</button><span class="sep" aria-hidden="true">·</span>' +
     '<button data-tab="orders">' + T("샘플·주문·생산", "样品·订单·生产", "Samples & Orders") + '</button><span class="sep" aria-hidden="true">·</span>' +
@@ -5076,6 +5093,16 @@ function goTab(t){
   tab = t; notice = ""; quickCalc = null; quickActive = null; render(); scrollTopNow();
   if (window.requestAnimationFrame) requestAnimationFrame(scrollTopNow);
 }
+/* 每日导航 iframe(xinruilai-nav.html)이 알려 주는 문서 높이에 맞춰 iframe 높이를 조정 */
+window.addEventListener("message", function(e){
+  var f = $("nav-frame");
+  if (!f || !e.source || e.source !== f.contentWindow) return;
+  var d = e.data || {};
+  if (d.type === "aion-nav-height" && typeof d.height === "number" && isFinite(d.height)) {
+    f.style.minHeight = "0";
+    f.style.height = Math.max(420, Math.min(Math.round(d.height), 12000)) + "px";
+  }
+});
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 function copyText(text){
   function done(){ say(T("복사됐어요. 이메일/WhatsApp에 붙여넣어 보내세요","已复制，可粘贴到邮箱/WhatsApp 发送","Copied — paste into email/WhatsApp to send")); }

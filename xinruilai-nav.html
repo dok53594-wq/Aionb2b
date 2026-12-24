@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AION Industrial Supply · 每日导航 — 鑫瑞莱工厂仪表盘</title>
+<link rel="icon" type="image/png" href="assets/brand/aion-avatar-official-final.png">
+<style>
+  :root{
+    --ink:#0C1F24;
+    --ink-2:#44565C;
+    --muted:#5B6B73;
+    --line:#E3E9EF;
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --aqua:#00B89C;
+    --aqua-deep:#048B78;
+    --aqua-soft:#E3F8F3;
+    --coral:#E8544E;
+    --coral-deep:#C23B36;
+    --coral-soft:#FDECEA;
+    --gold:#D29312;
+    --gold-deep:#9B6A05;
+    --gold-soft:#FCF1D8;
+    --font:"PingFang SC","Noto Sans CJK SC","Noto Sans CJK KR","Microsoft YaHei","Noto Sans SC","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --num:"Inter","SF Pro Display","Pretendard","Helvetica Neue","Noto Sans CJK KR","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+    background-image:radial-gradient(rgba(12,31,36,.045) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  button{font:inherit;color:inherit;}
+  a{color:var(--aqua-deep);}
+  p{margin:0;}
+  h1,h2,h3{margin:0;line-height:1.3;}
+  .num{font-variant-numeric:tabular-nums;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  /* ---------- Stage ---------- */
+  .stage{min-height:100vh;width:100%;max-width:1720px;margin:0 auto;padding:18px 28px 22px;display:flex;flex-direction:column;gap:12px;}
+
+  /* ---------- Header ---------- */
+  .top{flex:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;min-width:0;}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;}
+  .logo-wrap{height:46px;width:auto;border-radius:7px;overflow:hidden;flex:none;background:#FBF3E7;border:1px solid #E8D9BC;box-shadow:0 1px 2px rgba(18,32,40,.06);}
+  .logo-wrap img{height:100%;width:auto;display:block;object-fit:contain;}
+  .brand-name{font-family:var(--num);font-weight:600;font-size:11px;letter-spacing:.12em;display:flex;align-items:center;line-height:1;white-space:nowrap;color:var(--ink-2);text-transform:uppercase;}
+  .crumb{font-size:12px;color:var(--muted);padding-left:12px;margin-left:2px;border-left:1px solid var(--line);letter-spacing:.03em;white-space:nowrap;}
+  .top-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;}
+  .meta-pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;}
+  .meta-pill.date{font-family:var(--num);color:var(--muted);font-weight:600;}
+  .live{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 3px rgba(0,184,156,.16);flex:none;}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;padding:2px;gap:2px;}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:var(--font);line-height:1.4;}
+  .seg button[aria-pressed="true"]{background:var(--aqua-deep);color:#fff;}
+  .seg.seg-view button[aria-pressed="true"]{background:var(--gold-deep);color:#fff;}
+
+  /* ---------- Status strip (v1 sec-status) ---------- */
+  .status-strip{flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .status-top{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0;}
+  .state-chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;letter-spacing:.02em;}
+  .state-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
+  .state-crisis{background:var(--coral-soft);color:var(--coral-deep);}
+  .state-watch{background:var(--gold-soft);color:var(--gold-deep);}
+  .state-calm,.state-calm_monitor{background:var(--aqua-soft);color:var(--aqua-deep);}
+  .status-text{font-size:12.5px;font-weight:700;color:var(--ink);min-width:0;}
+  .status-text .dim{font-weight:600;color:var(--muted);}
+  .delta-chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center;min-width:0;}
+  .delta-headline{font-size:11px;color:var(--muted);}
+  .status-right{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;}
+  .summary-strip{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;border-top:1px dashed var(--line);padding-top:6px;min-width:0;}
+  .summary-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);white-space:nowrap;}
+  .sline{display:inline-flex;align-items:flex-start;gap:5px;font-size:12px;color:var(--ink-2);min-width:0;max-width:100%;}
+  .sline .dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:5px;background:var(--muted);}
+  .sline>div{min-width:0;}
+  .sline[data-grade="red"] .dot{background:var(--coral);}
+  .sline[data-grade="yellow"] .dot{background:var(--gold);}
+  .sline[data-grade="green"] .dot{background:var(--aqua);}
+  .sline[data-grade="null"] .dot{background:var(--aqua);}
+  .sline .txt{font-weight:700;}
+  .sline .tip{color:var(--muted);}
+
+  /* ---------- Bento grid ---------- */
+  .bento{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:stretch;}
+  .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;min-width:0;overflow:visible;display:flex;flex-direction:column;}
+  .t-index{grid-column:span 4;}
+  .t-matrix{grid-column:span 4;}
+  .t-crisis{grid-column:span 4;background:linear-gradient(160deg,#FFFFFF 55%,#FFF7F5 100%);}
+  .t-opp{grid-column:span 6;}
+  .t-prep{grid-column:span 6;}
+  .t-ask{grid-column:span 12;flex-direction:row;align-items:center;gap:14px;padding:14px 20px;background:linear-gradient(100deg,#FFFFFF 0%,#F4FCFA 100%);}
+  .t-ledger{grid-column:span 12;padding:0;overflow:hidden;}
+  .tile-in{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;}
+  .tile-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;min-width:0;}
+  .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;}
+  .k em{font-family:var(--num);font-style:normal;font-weight:700;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;}
+  .k .idx{font-family:var(--num);font-size:10px;font-weight:800;color:#fff;background:var(--ink);width:20px;height:20px;border-radius:7px;display:inline-grid;place-items:center;letter-spacing:0;flex:none;}
+  .k.c .idx{background:var(--coral);}
+  .k.o .idx{background:var(--aqua);}
+  .k.p .idx{background:var(--gold);}
+  .pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.06em;white-space:nowrap;flex:none;}
+  .pill i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
+  .pill.amber{background:var(--gold-soft);color:var(--gold-deep);}
+  .pill.coral{background:var(--coral-soft);color:var(--coral-deep);}
+  .pill.aqua{background:var(--aqua-soft);color:var(--aqua-deep);}
+
+  /* ---------- Index tile ---------- */
+  .index-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 0;}
+  .pulse-wrap{position:relative;width:212px;height:212px;flex:none;}
+  .pulse-svg{width:100%;height:100%;display:block;overflow:visible;}
+  .pulse-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;white-space:nowrap;}
+  .pulse-num{font-family:var(--num);font-weight:800;font-size:50px;line-height:1.02;letter-spacing:-.045em;color:var(--ink);}
+  .pulse-cap{font-family:var(--num);font-size:7.5px;font-weight:700;letter-spacing:.18em;color:var(--muted);margin-top:1px;}
+  .index-side{flex:none;display:flex;flex-direction:column;gap:4px;min-width:0;padding-left:14px;border-left:1px solid var(--line);}
+  .index-sub{font-size:12px;color:var(--muted);letter-spacing:.04em;white-space:nowrap;}
+  .index-sub b{color:var(--ink-2);font-weight:700;}
+  .counts{flex:none;display:flex;gap:8px;margin-top:8px;min-width:0;}
+  .cnt{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:11px;font-size:12px;font-weight:600;color:var(--ink-2);background:#FAFBFC;white-space:nowrap;}
+  .cnt b{font-family:var(--num);font-size:16px;font-weight:800;color:var(--ink);margin-left:auto;}
+  .cnt i{width:7px;height:7px;border-radius:50%;flex:none;}
+  .cnt.c i{background:var(--coral);} .cnt.o i{background:var(--aqua);} .cnt.p i{background:var(--gold);}
+
+  /* ---------- Matrix tile ---------- */
+  .matrix-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding-top:8px;min-width:0;}
+  .ax-top{display:flex;align-items:center;gap:8px;min-width:0;}
+  .ax-y{font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-weight:700;white-space:nowrap;}
+  .plot{position:relative;flex:1;min-height:196px;border:1px solid var(--line);border-radius:12px;
+    background:
+      linear-gradient(to right, transparent calc(50% - .5px), #EDF1F5 calc(50% - .5px), #EDF1F5 calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(to bottom, transparent calc(50% - .5px), #EDF1F5 calc(50% - .5px), #EDF1F5 calc(50% + .5px), transparent calc(50% + .5px)),
+      #FAFCFD;}
+  .bubble{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-family:var(--num);font-weight:800;color:#fff;border:2.5px solid #fff;z-index:2;padding:0;cursor:pointer;}
+  .bubble.b-red{width:42px;height:42px;font-size:17px;background:linear-gradient(145deg,#F4766F,#DB4640);box-shadow:0 10px 18px -8px rgba(200,60,55,.65),0 0 0 5px rgba(232,84,78,.13);}
+  .bubble.b-green{width:38px;height:38px;font-size:15px;background:linear-gradient(145deg,#1BCBB1,#049482);box-shadow:0 10px 18px -8px rgba(0,140,120,.6),0 0 0 5px rgba(0,184,156,.12);}
+  .bubble.b-gold{width:34px;height:34px;font-size:13.5px;background:linear-gradient(145deg,#E9B445,#C88E14);box-shadow:0 10px 18px -8px rgba(170,120,10,.55),0 0 0 4px rgba(210,147,18,.12);}
+  .bubble.observe{background:#fff;color:var(--muted);border:2px dashed var(--muted);box-shadow:none;}
+  .bubble:hover{filter:brightness(1.07);}
+  .ax-x{flex:none;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:.12em;font-weight:700;}
+  .matrix-foot{flex:none;display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .matrix-legend{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .lg-item{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;color:#3A464F;line-height:1.4;}
+  .lg-item .lg-idx{flex:none;width:16px;height:16px;border-radius:50%;color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center;}
+  .lg-idx.l1{background:var(--coral);} .lg-idx.l2{background:var(--aqua);} .lg-idx.l3{background:var(--gold);}
+  .lg-item .lg-txt{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .lg-item b{margin-left:auto;flex:none;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .matrix-note{font-size:10px;color:var(--muted);letter-spacing:.02em;line-height:1.45;}
+  .matrix-empty{display:grid;place-items:center;height:100%;min-height:150px;color:var(--muted);font-size:12.5px;text-align:center;padding:14px;}
+
+  /* ---------- Shared tile text ---------- */
+  .t-title{min-width:0;overflow-wrap:break-word;}
+  .nw{white-space:nowrap;}
+  .t-crisis .t-title{font-size:21px;font-weight:700;line-height:1.3;letter-spacing:.01em;margin:2px 0 8px;}
+  .d-block{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 4px;min-width:0;}
+  .d-big{font-family:var(--num);font-weight:800;font-size:70px;line-height:.9;letter-spacing:-.05em;color:var(--coral-deep);font-variant-numeric:tabular-nums;}
+  .d-side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding-bottom:6px;margin-left:auto;min-width:0;}
+  .d-date{font-family:var(--num);font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;}
+  .score-chip{display:inline-flex;align-items:baseline;gap:4px;font-family:var(--num);font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;flex:none;}
+  .score-chip b{font-size:22px;font-weight:800;color:var(--coral-deep);letter-spacing:-.03em;}
+  .impact-line{display:flex;align-items:baseline;gap:7px;font-size:12px;color:var(--ink-2);font-weight:500;min-width:0;}
+  .impact-line em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);flex:none;}
+  .impact-line b{font-weight:700;color:var(--ink);font-size:12.5px;min-width:0;overflow-wrap:break-word;}
+  .tip-line{display:flex;align-items:baseline;gap:7px;font-size:11.5px;color:var(--ink-2);margin-top:4px;min-width:0;}
+  .tip-line em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);flex:none;}
+  .tip-line span{min-width:0;overflow-wrap:break-word;}
+  .chips-mini{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;min-width:0;}
+  .ev{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:#F8FAFB;color:var(--muted);white-space:nowrap;flex:none;}
+  .ev::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
+  .ev-confirmed{color:#046B5C;background:#E3F8F3;border-color:#BCE6DC;}
+  .ev-reported{color:#1D5C8A;background:#E7F0F8;border-color:#BFD5E8;}
+  .ev-estimate{color:#8A5D0B;background:#FCF1D8;border-color:#EBD6A8;}
+  .ev-unknown{color:var(--muted);}
+  .chip-out{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink-2);white-space:nowrap;flex:none;}
+  .tile-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px;min-width:0;}
+  .btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:11px;border:0;font-family:var(--font);font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#fff;cursor:pointer;white-space:normal;text-align:left;line-height:1.25;max-width:100%;}
+  .btn svg{width:14px;height:14px;flex:none;}
+  .btn .bl{min-width:0;overflow-wrap:break-word;}
+  .btn .type-tag{font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.22);color:inherit;flex:none;}
+  .btn.coral{background:linear-gradient(135deg,#F06862,#D9453F);box-shadow:0 10px 20px -10px rgba(200,60,55,.65);}
+  .btn.aqua{background:linear-gradient(135deg,#12C7AE,#04917D);box-shadow:0 10px 20px -10px rgba(0,140,120,.6);}
+  .btn.gold{background:linear-gradient(135deg,#E3AC36,#C0880E);box-shadow:0 10px 20px -10px rgba(170,120,10,.55);}
+  .btn.ghost{background:#fff;color:var(--ink-2);border:1px solid var(--line);box-shadow:none;}
+  .btn.ghost .type-tag{background:#EEF2F5;color:var(--muted);}
+  .btn.lg{min-height:44px;padding:8px 20px;border-radius:12px;font-size:13.5px;}
+  .btn.done{box-shadow:none;filter:saturate(.85) brightness(.96);}
+  .btn.ghost.done{border-color:var(--aqua);color:var(--aqua-deep);background:var(--aqua-soft);}
+  .btn .tiny{font-weight:600;font-size:10.5px;opacity:.95;}
+  .btn.chosen{outline:2px solid var(--aqua);outline-offset:1px;}
+  .locknote{font-size:10.5px;color:var(--muted);margin-top:5px;}
+  .action-preview{margin-top:8px;display:none;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;background:#FAFCFD;min-width:0;}
+  .action-preview.open{display:block;}
+  .action-preview .pv-head{font-weight:800;font-size:10px;color:var(--aqua-deep);letter-spacing:.04em;margin-bottom:3px;}
+  .action-preview pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-size:11px;color:#2B342F;max-height:200px;overflow:auto;}
+  .src-line{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:10.5px;color:var(--muted);margin-top:6px;min-width:0;}
+  .src-line .src-name{min-width:0;overflow-wrap:anywhere;}
+  .src-line a{color:var(--aqua-deep);white-space:nowrap;}
+  details.more{margin-top:6px;font-size:11px;color:var(--muted);}
+  details.more summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:5px;list-style:none;}
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more summary .caret{display:inline-block;transition:transform .15s ease;font-size:9px;}
+  details.more[open] summary .caret{transform:rotate(90deg);}
+  .more-body{padding-top:6px;display:flex;flex-direction:column;gap:5px;}
+  .mr{display:flex;gap:6px;font-size:11px;color:var(--ink-2);line-height:1.5;min-width:0;}
+  .mr-l{flex:none;font-weight:800;color:var(--muted);min-width:52px;font-size:10.5px;}
+  .mr p{min-width:0;overflow-wrap:break-word;flex:1;}
+  .sub-item{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;min-width:0;display:flex;flex-direction:column;}
+  .sub-head{display:flex;align-items:baseline;gap:8px;justify-content:space-between;min-width:0;}
+  .sub-title{font-size:13px;font-weight:700;min-width:0;overflow-wrap:break-word;}
+  .tile.flash{box-shadow:0 0 0 2px var(--aqua), 0 0 0 6px rgba(0,184,156,.15);transition:box-shadow .2s;}
+  .axis-empty{flex:1;display:grid;place-items:center;font-size:12px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center;background:#FAFCFD;margin-top:8px;min-height:70px;}
+
+  /* ---------- Opportunity tile ---------- */
+  .opp-grid{display:grid;grid-template-columns:minmax(0,1fr) 236px;column-gap:14px;row-gap:6px;flex:1;min-height:0;min-width:0;}
+  .opp-left{display:flex;flex-direction:column;min-width:0;padding-top:6px;}
+  .opp-num-row{display:flex;align-items:baseline;gap:8px;min-width:0;}
+  .big-score{font-size:50px;letter-spacing:-.04em;font-weight:800;font-family:var(--num);line-height:1;}
+  .t-opp .big-score{color:var(--aqua-deep);}
+  .t-prep .big-score{color:var(--gold-deep);}
+  .score-cap{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;white-space:nowrap;}
+  .t-opp .t-title{font-size:22px;font-weight:700;line-height:1.3;margin:4px 0 6px;letter-spacing:.01em;}
+  .opp-meta{font-size:12px;color:var(--ink-2);font-weight:500;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-width:0;}
+  .date-tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;font-family:var(--num);font-size:12px;font-weight:700;background:var(--aqua-soft);color:var(--aqua-deep);white-space:nowrap;}
+  .date-cap{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.06em;white-space:nowrap;}
+  .opp-chart{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding-top:4px;}
+  .chart{width:100%;height:112px;display:block;overflow:visible;}
+  .chart-cap{font-size:10px;color:var(--muted);letter-spacing:.04em;text-align:right;margin-top:2px;font-weight:600;overflow-wrap:break-word;}
+
+  /* ---------- Trend / prepare tile ---------- */
+  .prep-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-top:6px;min-width:0;}
+  .t-prep .t-title{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:.01em;margin:0;flex:1;min-width:0;}
+  .t-prep .opp-num-row{flex:none;}
+  .mat-row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;min-width:0;}
+  .mat{border:1px solid var(--line);border-radius:13px;padding:9px 10px 7px;display:flex;flex-direction:column;background:#FBFCFD;min-width:0;}
+  .mat-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;}
+  .mat-name{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.04em;white-space:nowrap;}
+  .mat-val{font-family:var(--num);font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .mat-val.up{color:var(--coral-deep);} .mat-val.down{color:var(--aqua-deep);} .mat-val.flat{color:var(--gold-deep);}
+  .mat-spark{width:100%;height:30px;display:block;margin-top:auto;overflow:visible;}
+  .t-prep .tile-foot{justify-content:space-between;}
+  .prep-note{font-size:11.5px;color:var(--ink-2);font-weight:500;display:inline-flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap;}
+  .prep-note b{font-weight:700;color:var(--ink);}
+
+  /* ---------- Ask bar (AI confirm) ---------- */
+  .ask-ico{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#10CBB0,#058F7B);color:#fff;box-shadow:0 12px 22px -12px rgba(0,150,130,.7);}
+  .ask-ico svg{width:22px;height:22px;}
+  .ask-copy{flex:1;min-width:0;}
+  .ask-k{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--aqua-deep);text-transform:uppercase;}
+  .ask-q{font-size:21px;font-weight:700;letter-spacing:.01em;margin-top:2px;min-width:0;overflow-wrap:break-word;}
+  .ask-q.none{font-size:16px;color:var(--muted);font-weight:600;}
+  .ask-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45;overflow-wrap:break-word;}
+  .ask-answer{font-size:11.5px;font-weight:700;color:var(--aqua-deep);margin-top:3px;}
+  .gap-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px;min-width:0;}
+  .gap-k{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--gold-deep);white-space:nowrap;}
+  .gap-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#4A4F45;background:#FAF7EE;border:1px solid var(--line);border-radius:8px;padding:2px 7px;min-width:0;max-width:100%;}
+  .gap-chip b{font-weight:800;color:var(--gold-deep);flex:none;}
+  .gap-chip i{font-style:normal;color:var(--muted);flex:none;}
+  .gap-chip span{min-width:0;overflow-wrap:break-word;}
+  .ask-actions{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;}
+  .ask-actions .btn{justify-content:center;}
+
+  /* ---------- Ledger ---------- */
+  .ledger-details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 18px;flex-wrap:wrap;min-width:0;}
+  .ledger-details summary::-webkit-details-marker{display:none;}
+  .ledger-details summary .caret{display:inline-block;transition:transform .15s ease;color:var(--aqua-deep);font-size:10px;}
+  .ledger-details[open] summary .caret{transform:rotate(90deg);}
+  .cnt-badge{font-size:11px;font-weight:700;color:var(--muted);background:#F1F5F8;border:1px solid var(--line);border-radius:999px;padding:1px 8px;flex:none;}
+  .ledger-monthly{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600;}
+  .ledger-monthly b{color:var(--ink);font-weight:800;}
+  .ledger-body{padding:0 18px 14px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .ledger-body h3{font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:10px 0 4px;}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;max-width:100%;}
+  table.ledger{width:100%;border-collapse:collapse;font-size:11.5px;min-width:640px;background:#fff;}
+  table.ledger th{background:#F1F5F8;text-align:left;font-size:10.5px;letter-spacing:.04em;color:#4B545E;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  table.ledger td{padding:7px 8px;border-bottom:1px solid #EEF2F6;vertical-align:top;}
+  table.ledger tr:last-child td{border-bottom:0;}
+  table.ledger td.val{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  table.ledger td.unit{white-space:nowrap;color:var(--muted);}
+  table.ledger td.quote{min-width:220px;}
+  table.ledger td.when{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;}
+  table.ledger .dna-tag{display:inline-block;font-size:9.5px;font-weight:700;color:var(--gold-deep);background:var(--gold-soft);border:1px solid #E4D2A4;border-radius:5px;padding:0 4px;margin-left:4px;white-space:nowrap;}
+  .src-list{display:grid;gap:5px;}
+  .src-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:#FAFCFD;min-width:0;}
+  .src-row .tier{font-size:9.5px;font-weight:800;background:#E8EEF3;border-radius:5px;padding:0 5px;color:#4B545E;}
+  .src-row .u{color:var(--muted);word-break:break-all;min-width:0;}
+  .watchlist{display:grid;gap:5px;}
+  .watch-row{font-size:11px;color:#4A4F45;background:#FAF7EE;border:1px dashed var(--line);border-radius:9px;padding:5px 8px;}
+  .watch-row .reason{color:var(--muted);font-size:10px;margin-left:4px;}
+  .empty-note{font-size:12px;color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:10px;text-align:center;background:#FAFCFD;}
+  .monthly-note{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5;}
+
+  /* ---------- Footer / toast ---------- */
+  .foot{flex:none;display:flex;flex-wrap:wrap;gap:3px 14px;font-size:10.5px;color:var(--muted);padding:2px 2px 0;line-height:1.5;}
+  .foot span{min-width:0;}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:60;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ---------- Korean line breaking ---------- */
+  html[lang="ko"] .stage{word-break:keep-all;overflow-wrap:break-word;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1240px){
+    .pulse-wrap{width:180px;height:180px;}
+    .pulse-num{font-size:44px;}
+    .index-side{padding-left:10px;}
+    .index-sub{font-size:11px;}
+  }
+  @media (max-width:1120px){
+    .bento{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .t-index,.t-matrix{grid-column:span 1;}
+    .t-crisis,.t-opp,.t-prep,.t-ask,.t-ledger{grid-column:span 2;}
+    .opp-grid{grid-template-columns:minmax(0,1fr) 220px;}
+  }
+  @media (max-width:900px){
+    .stage{padding:12px 12px 22px;gap:10px;min-height:0;}
+    .top{min-height:0;}
+    .crumb{display:none;}
+    .logo-wrap{height:38px;border-radius:6px;}
+    .brand-name{font-size:10px;}
+    .meta-pill{height:28px;font-size:11px;padding:0 10px;}
+    .bento{display:flex;flex-direction:column;gap:10px;}
+    .tile{padding:14px;border-radius:16px;}
+    .t-ledger{padding:0;}
+    .t-ask{padding:12px 14px;flex-wrap:wrap;gap:8px 10px;}
+    .index-main{flex-direction:column;gap:8px;padding:4px 0 2px;}
+    .pulse-wrap{width:196px;height:196px;}
+    .pulse-num{font-size:46px;}
+    .index-side{flex-direction:row;align-items:baseline;justify-content:center;gap:4px 12px;padding-left:0;border-left:0;flex-wrap:wrap;}
+    .plot{min-height:190px;}
+    .d-big{font-size:62px;}
+    .t-crisis .t-title{font-size:19px;}
+    .opp-grid{display:flex;flex-direction:column;gap:8px;}
+    .opp-left{padding-top:4px;}
+    .t-opp .t-title{font-size:20px;}
+    .chart{height:86px;}
+    .big-score{font-size:44px;}
+    .t-prep .t-title{font-size:18px;}
+    .prep-top{flex-wrap:wrap;gap:6px;}
+    .mat-row{gap:6px;margin-top:6px;}
+    .mat{padding:8px 8px 6px;}
+    .mat-top{flex-direction:column;align-items:flex-start;gap:1px;}
+    .mat-name{font-size:11px;}
+    .mat-val{font-size:16px;}
+    .mat-spark{height:22px;margin-top:4px;}
+    .prep-note{font-size:11px;}
+    .ask-ico{width:36px;height:36px;border-radius:11px;}
+    .ask-ico svg{width:18px;height:18px;}
+    .ask-q{font-size:17px;}
+    .ask-actions{width:100%;}
+    .ask-actions .btn{flex:1;}
+    .ledger-details summary{padding:12px 14px;}
+    .ledger-body{padding:0 14px 12px;}
+    .ledger-monthly{margin-left:0;width:100%;}
+  }
+  /* navigation.v1 가능성 블록 (nav가 있는 item에만 렌더링 — nav 없는 기존 샘플은 그대로) */
+  .nav-block{margin-top:8px;padding:9px 11px;border-radius:10px;border:1px dashed var(--line,#E3E9EF);background:rgba(14,124,107,.045);}
+  .nav-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:5px;}
+  .nav-k{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--aqua-deep);}
+  .nav-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;}
+  .nav-chip.horizon{background:#EEF2F6;color:#334155;}
+  .nav-chip.uncal{background:var(--gold-soft);color:var(--gold-deep);}
+  .nav-chip.cal{background:var(--aqua-soft);color:var(--aqua-deep);}
+  .nav-chip.abstain{background:#F1F5F9;color:#475569;}
+  .nav-text{font-size:12.5px;line-height:1.5;font-weight:600;color:var(--ink,#1F2937);}
+  .nav-disclaimer{margin-top:4px;font-size:10.5px;line-height:1.45;color:var(--muted,#6B7280);}
+  /* ---- embed mode (seller.html 每日导航 tab): outer portal supplies language + chrome ---- */
+  html.embed .stage{min-height:0;max-width:none;padding:0 0 6px;gap:10px;}
+  html.embed .seg-lang{display:none;}
+  @media (max-width:380px){
+    .stage{padding:10px 10px 18px;}
+    html.embed .stage{padding:0 0 6px;}
+    .brand-name span{display:none;}
+    .tile{padding:12px;}
+    .pulse-wrap{width:176px;height:176px;}
+    .pulse-num{font-size:42px;}
+    .big-score{font-size:40px;}
+    .d-big{font-size:54px;}
+    .mat-val{font-size:14px;}
+    .mat{padding:7px 6px 5px;}
+    .btn{font-size:12px;padding-left:11px;padding-right:11px;}
+    .seg button{padding:3px 8px;font-size:11px;}
+    .meta-pill{font-size:10.5px;padding:0 8px;}
+    .counts{gap:5px;}
+    .cnt{padding:0 6px;font-size:11px;gap:4px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<div class="stage">
+  <header class="top">
+    <div class="brand">
+      <div class="logo-wrap"><img src="assets/brand/aion-avatar-official-final.png" alt="AION Industrial Supply" alt="AION official logo"></div>
+      <div class="brand-name"><span>Industrial Supply</span></div>
+      <div class="crumb" data-i18n="crumb">工厂简报 / 今日总览</div>
+    </div>
+    <div class="top-right">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <div class="seg seg-view" role="group" aria-label="View">
+        <button type="button" data-set-view="standard" aria-pressed="true" data-i18n="view_standard">标准样本</button>
+        <button type="button" data-set-view="no_change" aria-pressed="false" data-i18n="view_nochange">0 件状态</button>
+      </div>
+      <span class="meta-pill"><i class="live"></i><span id="top-factory"></span></span>
+      <span class="meta-pill date num" id="top-date"></span>
+    </div>
+  </header>
+
+  <section id="sec-status" class="status-strip" aria-live="polite"></section>
+
+  <main id="main" class="bento">
+    <section class="tile t-index" id="sec-index" aria-live="polite"></section>
+    <section class="tile t-matrix" id="sec-matrix"></section>
+    <section class="tile t-crisis" id="sec-crisis" aria-live="polite"></section>
+    <section class="tile t-opp" id="sec-opportunity"></section>
+    <section class="tile t-prep" id="sec-trend"></section>
+    <section class="tile t-ask" id="sec-confirm"></section>
+    <section class="tile t-ledger" id="sec-ledger"></section>
+  </main>
+  <footer class="foot" id="page-foot"></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Embedded sample briefings (briefing.v1 JSON). No network is used. -->
+<script id="briefing-standard" type="application/json">{
+  "schema_version": "briefing.v1",
+  "briefing_date": "2026-12-24",
+  "generated_at": "2026-12-24T07:40:00+08:00",
+  "as_of": "2026-12-24T07:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "factory_id": "xinruilai",
+  "factory_name": {
+    "zh": "鑫瑞莱",
+    "ko": "신루이라이",
+    "en": "Xinruilai"
+  },
+  "dna_version": "v1",
+  "status": "published",
+  "demo_label": true,
+  "summary3": {
+    "mode": "standard",
+    "headline": {
+      "ko": "오늘의 신호등",
+      "zh": "今日信号灯",
+      "en": "Today's signal lights"
+    },
+    "light_counts": {
+      "red": 1,
+      "yellow": 1,
+      "green": 1
+    },
+    "lines": [
+      {
+        "line_id": "s1",
+        "grade": "red",
+        "cat": "tariff",
+        "text": {
+          "ko": "미국향 8512.20 관세 40.0% · USTR 최대 20% 추가 제안(2027-01-05 마감)",
+          "zh": "输美8512.20关税40.0%·USTR拟再加最高20%（2027-01-05截止）",
+          "en": "US-bound 8512.20 duty 40.0% · USTR proposes up to 20% more (due 2027-01-05)"
+        },
+        "tip": {
+          "ko": "DDP 견적 재확인",
+          "zh": "复核DDP报价",
+          "en": "Re-check DDP quotes"
+        },
+        "item_refs": [
+          "xinruilai-b3f6352e2312"
+        ],
+        "claim_ids": [
+          "clm-duty-40",
+          "clm-ustr-20"
+        ],
+        "is_new": true,
+        "diff_status": "new"
+      },
+      {
+        "line_id": "s2",
+        "grade": "yellow",
+        "cat": "material",
+        "text": {
+          "ko": "동 +3.0%·PE +7.7%·PP +6.1% vs 알루미늄 −2.6%, 다층 PCB +10~15%",
+          "zh": "铜+3.0%·PE+7.7%·PP+6.1% vs 铝−2.6%，多层PCB+10~15%",
+          "en": "Copper +3.0%, PE +7.7%, PP +6.1% vs aluminium −2.6%; multilayer PCB +10–15%"
+        },
+        "tip": {
+          "ko": "원가 갈림 — 사양별 재계산",
+          "zh": "成本分化——按型号重算",
+          "en": "Costs split — recalc by model"
+        },
+        "item_refs": [
+          "xinruilai-7023cec6bfbf"
+        ],
+        "claim_ids": [
+          "clm-copper-3",
+          "clm-pe-77",
+          "clm-pp-61",
+          "clm-al-26",
+          "clm-pcb-10",
+          "clm-pcb-15"
+        ],
+        "is_new": true,
+        "diff_status": "new"
+      },
+      {
+        "line_id": "s3",
+        "grade": "green",
+        "cat": "tariff",
+        "text": {
+          "ko": "미중 무역 휴전 여섯 달 연장 — 2027-07-10까지",
+          "zh": "美中贸易休战延长六个月至2027-07-10",
+          "en": "US–China trade truce extended six months to 2027-07-10"
+        },
+        "tip": {
+          "ko": "대미 견적 유효기간 재설정 검토",
+          "zh": "对美报价有效期可据此重定",
+          "en": "Reset US quote validity accordingly"
+        },
+        "item_refs": [
+          "xinruilai-ad44c0839196"
+        ],
+        "claim_ids": [],
+        "is_new": true,
+        "diff_status": "new"
+      }
+    ]
+  },
+  "delta": {
+    "vs_date": "2026-12-23",
+    "new": [
+      "xinruilai-b3f6352e2312",
+      "xinruilai-7023cec6bfbf",
+      "xinruilai-ad44c0839196"
+    ],
+    "updated": [],
+    "unchanged": [],
+    "resolved": [],
+    "expired": [],
+    "headline": {
+      "ko": "어제 대비 새 신호 3건",
+      "zh": "较昨日新增3条",
+      "en": "3 new signals vs yesterday"
+    }
+  },
+  "items": [
+    {
+      "id": "xinruilai-b3f6352e2312",
+      "event_key": "ustr-excess-capacity-proposal-2026-12-03",
+      "signal": "trade",
+      "legacy_cat": "tariff",
+      "grade": "red",
+      "event_fingerprint": "sha256:b3f6352e231290aabb055becd4ee2661c4dcbe8d4519e1fbb0fa23ee739c29b5",
+      "published_at": "2026-12-03",
+      "retrieved_at": "2026-12-24T07:20:00+08:00",
+      "source": {
+        "name": "JD Supra / Baker Donelson (USTR)",
+        "url": "https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/",
+        "tier": 2,
+        "quote": "at rates ranging from 10 to 35 percent, with a possible 40 percent rate for China",
+        "lang": "en",
+        "http_status": 200,
+        "fetched_at": "2026-12-24T07:20:00+08:00",
+        "content_sha256": "7d5e36fea5559dfaf856346df2352997b67ee756886745d414e4d54884ee108e",
+        "archive_url": null
+      },
+      "sources_extra": [
+        {
+          "name": "Federal Register — 91 FR 78284 (USTR Notice, 2026-24549)",
+          "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24549/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+          "tier": 1,
+          "lang": "en",
+          "quote": "January 5, 2027: Submit written comments by this date.",
+          "http_status": 200,
+          "fetched_at": "2026-12-24T07:20:00+08:00",
+          "content_sha256": "406f0e46a549888aaa664f78fbe55f87246ab2b3e93733ea57cf76ab28dad771"
+        }
+      ],
+      "title": {
+        "ko": "USTR, 중국산 최대 20%(대안 40%) 과잉생산 관세 제안 — 의견 마감 2027-01-05",
+        "zh": "USTR拟对中国商品加征最高20%（备选40%）产能过剩关税，意见截止2027-01-05",
+        "en": "USTR proposes up to 20% (alt. 40%) excess-capacity tariff on China; comments due 2027-01-05"
+      },
+      "fact": {
+        "ko": "2026-12-03 보도 기준, USTR이 중국산 제품에 최대 20%(대안 40%) 과잉생산 관세를 제안했고 의견 마감은 2027-01-05이다.",
+        "zh": "据2026-12-03报道，美国贸易代表办公室（USTR）提议对中国商品加征最高20%（备选40%）的产能过剩关税，意见截止2027-01-05。",
+        "en": "As reported on 2026-12-03, USTR proposes up to 20% (alternative 40%) excess-capacity tariffs on Chinese goods; comments close 2027-01-05."
+      },
+      "impact": {
+        "reason3": {
+          "fact": {
+            "ko": "USTR이 최대 20%(대안 40%) 과잉생산 관세를 제안했고 의견 마감은 2027-01-05이다.",
+            "zh": "USTR提议加征最高20%（备选40%）产能过剩关税，意见截止2027-01-05。",
+            "en": "USTR proposes up to 20% (alt. 40%) excess-capacity tariffs; comments close 2027-01-05."
+          },
+          "mechanism": {
+            "ko": "우리의 주력 미국향 HS 8512.20 관세율은 40.0%(MFN·기존 추가관세 포함)이며, 제안이 시행되면 미국 DDP 견적의 관세 층이 더 커진다.",
+            "zh": "我们的主力输美 HS 8512.20 关税表为40.0%（含MFN及现有附加关税）；该提案若实施，美国DDP报价的关税层会进一步加大。",
+            "en": "Our main US-bound HS 8512.20 carries a 40.0% duty (MFN plus existing surcharges); if adopted, the tariff layer in US DDP quotes grows further."
+          },
+          "effect": {
+            "ko": "가격·마진 — DDP에 관세를 반영하지 않으면 마진이 줄고, 견적 변동 조항이 없으면 바이어와 마찰이 생긴다.",
+            "zh": "价格·利润——DDP报价若不反映关税，利润会缩水；若没有报价变动条款，容易与买家产生纠纷。",
+            "en": "Price & margin — if duty is not reflected in DDP, margin shrinks; without a variation clause, friction with buyers is likely."
+          }
+        },
+        "evidence_level": "reported",
+        "confidence": "medium",
+        "levers": [
+          {
+            "lever": "price",
+            "direction": "up",
+            "magnitude": "qualitative",
+            "basis": "reported",
+            "text": {
+              "ko": "미국향 DDP 단가 재검토",
+              "zh": "复核输美DDP单价",
+              "en": "Re-check US-bound DDP pricing"
+            }
+          },
+          {
+            "lever": "margin",
+            "direction": "down",
+            "magnitude": "qualitative",
+            "basis": "estimate",
+            "text": {
+              "ko": "관세 미반영 시 마진 압박(추정)",
+              "zh": "未计入关税时利润承压（估计）",
+              "en": "Margin pressure if duty not passed through (estimate)"
+            }
+          }
+        ],
+        "changes": [],
+        "dna_refs": [
+          "hs:8512.20",
+          "market:US"
+        ],
+        "text": {
+          "ko": "미국향 HS 8512.20 관세(40.0%)에 USTR 제안(최대 20%)이 더해질 수 있어 DDP 견적서의 관세 층·유효기간을 다시 확인해야 한다.",
+          "zh": "输美 HS 8512.20 关税（40.0%）叠加USTR提案（最高20%）后，需重新确认DDP报价的关税层与有效期。",
+          "en": "With the 40.0% duty on US-bound HS 8512.20 potentially stacked with USTR's proposed 20%, re-check the duty layer and validity of DDP quotes."
+        }
+      },
+      "tip": {
+        "ko": "미국 견적 유효기간을 짧게 잡고 관세 변동 조항을 넣는 것 검토",
+        "zh": "建议缩短美国报价有效期，并加入关税变动条款",
+        "en": "Consider shorter quote validity and a tariff-variation clause for US quotes"
+      },
+      "confirm_question": {
+        "ko": "미국향 DDP 견적서에 관세 변동 재견적 조항과 짧은 유효기간을 지금 반영할까요?",
+        "zh": "现在就在输美DDP报价中加入关税变动重报条款并缩短有效期吗？",
+        "en": "Shall we add a tariff-variation re-quote clause and shorter validity to US DDP quotes now?"
+      },
+      "tags": [
+        "us",
+        "8512.20",
+        "ustr",
+        "proposed-tariff"
+      ],
+      "claim_ids": [
+        "clm-ustr-20",
+        "clm-ustr-40",
+        "clm-duty-40"
+      ],
+      "diff_status": "new",
+      "isNew": true,
+      "grade_score": 12,
+      "grade_basis": "HS 8512.20·미국 직접 해당, 의견 마감 임박",
+      "deadline": "2027-01-05",
+      "action_ids": [
+        "act-xinruilai-01",
+        "act-xinruilai-04"
+      ],
+      "scoring_inputs": {
+        "impact_pct": 10,
+        "urgency_days": 12,
+        "relevance": "hs_match",
+        "age_days": 21
+      },
+      "nav": {
+        "schema": "navigation.v1",
+        "nav_id": "nav-xinruilai-ustr-8512-30d",
+        "root_event_id": "root:USTR-2026-OVERCAP-8512",
+        "signal_type": "trade",
+        "levers": [
+          "마진",
+          "가격"
+        ],
+        "direction": {
+          "7": {
+            "p": {
+              "up": 2000,
+              "flat": 5500,
+              "down": 2500
+            },
+            "state": "UNCALIBRATED_INSUFFICIENT",
+            "n": 0,
+            "robust": "SIGN_UNRESOLVED"
+          },
+          "30": {
+            "p": {
+              "up": 2500,
+              "flat": 3000,
+              "down": 4500
+            },
+            "state": "UNCALIBRATED_INSUFFICIENT",
+            "n": 2,
+            "robust": "SIGN_UNRESOLVED"
+          },
+          "90": {
+            "p": {
+              "up": 3000,
+              "flat": 2500,
+              "down": 4500
+            },
+            "state": "UNCALIBRATED_INSUFFICIENT",
+            "n": 0,
+            "robust": "SIGN_UNRESOLVED"
+          }
+        },
+        "headline_horizon": 30,
+        "abstain": false,
+        "abstain_reason": null,
+        "calibration_ref": null,
+        "calibration_state": "UNCALIBRATED_INSUFFICIENT",
+        "calibration_n": 2,
+        "robust": "SIGN_UNRESOLVED",
+        "cascade": [
+          {
+            "path_id": "p1",
+            "from": "root:USTR-2026-OVERCAP-8512",
+            "via": "HS8512.20/US",
+            "to": "lever:마진",
+            "direction": "down",
+            "evidence_level": "reported",
+            "as_of": "2026-12-24",
+            "valid_until": "2027-01-05",
+            "size_pct": null,
+            "source_ids": [
+              "clm-ustr-20",
+              "clm-duty-40"
+            ]
+          }
+        ],
+        "rivals": [
+          {
+            "rival": "연말 미국향 물량 둔화(계절성)",
+            "test": "전년 같은 주간 미국향 출하량 비교",
+            "status": "UNRESOLVED"
+          }
+        ],
+        "lineage": {
+          "independent_source_count": 1,
+          "same_root_source_count": 2,
+          "similar_text_source_count": 0,
+          "transmission_direction": "UNKNOWN",
+          "independence_verified": false
+        },
+        "observe": {
+          "metric": {
+            "ko": "USTR 최종 관세율(중국산 HS 8512.20 관련) 또는 신루이라이 미국향 견적 마진(%)",
+            "zh": "USTR最终关税税率（涉中国输美 HS 8512.20）或鑫瑞莱输美报价利润率（%）",
+            "en": "Final USTR duty rate (China-origin, HS 8512.20) or Xinruilai US-bound quote margin (%)"
+          },
+          "basis_hint": "Federal Register / buyer_portal",
+          "due_date": "2027-01-05",
+          "settle_at": "2027-01-23"
+        },
+        "wording": {
+          "mode": "POSSIBILITY_ONLY",
+          "confidence_label": "未校准·观察中",
+          "possibility_text": {
+            "ko": "미국향 8512.20 마진이 30일 안에 하락 쪽으로 갈 가능성이 45% · 변동 없음 30% · 유리 25%(보정 전·표본 2건) — 확정 아님",
+            "zh": "输美 HS 8512.20 利润率30天内偏向下行的可能性45% · 持平30% · 偏向上行25%（未校准·样本2件）——并非确定",
+            "en": "Over 30 days, the US-bound HS 8512.20 margin leans down with 45% possibility · flat 30% · up 25% (uncalibrated, n=2) — not certain"
+          },
+          "disclaimer": {
+            "ko": "이 내용은 공개 자료를 바탕으로 한 가능성 판단이며 결과를 보장하지 않습니다. 최종 판단과 결정은 사장님 몫입니다.",
+            "zh": "本内容是基于公开资料的可能性判断，不保证结果。最终判断与决定由厂长自行作出。",
+            "en": "This is a possibility assessment based on public sources and does not guarantee results. The final judgment and decision are the owner's."
+          }
+        }
+      }
+    },
+    {
+      "id": "xinruilai-7023cec6bfbf",
+      "event_key": "nbs-early-dec-2026-raw-materials",
+      "signal": "material",
+      "legacy_cat": "material",
+      "grade": "yellow",
+      "event_fingerprint": "sha256:7023cec6bfbf420cf13f7aaae64ed7461eb1112b8919792b3fe3f59ebf1f61d5",
+      "published_at": "2026-12-14",
+      "retrieved_at": "2026-12-24T07:20:00+08:00",
+      "source": {
+        "name": "中国国家统计局 (NBS)",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+        "tier": 1,
+        "quote": "电解铜（1#）吨 99512.5 2869.2 3.0 铝锭（A00）吨 22088.8 -586.2 -2.6",
+        "lang": "zh",
+        "http_status": 200,
+        "fetched_at": "2026-12-24T07:20:00+08:00",
+        "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a"
+      },
+      "sources_extra": [
+        {
+          "name": "TrendForce (2026-11-24)",
+          "url": "https://www.trendforce.com/presscenter/news/20261124-13318.html",
+          "tier": 2,
+          "lang": "en",
+          "quote": "four-layer PCB costs rising particularly sharply by 10–15% QoQ",
+          "http_status": 200,
+          "fetched_at": "2026-12-24T07:20:00+08:00",
+          "content_sha256": "f93de1472f9c388946ac1d638c52f9aa17b7e1dee5855eb076f99a9c82949bbc"
+        }
+      ],
+      "title": {
+        "ko": "국내 원자재(12월 상순): 동 +3.0%·PE +7.7%·PP +6.1%, 알루미늄 −2.6% / 다층 PCB +10~15%",
+        "zh": "国内原材料（12月上旬）：铜+3.0%·PE+7.7%·PP+6.1%，铝−2.6% / 多层PCB+10~15%",
+        "en": "China raw materials (early Dec): copper +3.0%, PE +7.7%, PP +6.1%, aluminium −2.6% / multilayer PCB +10–15%"
+      },
+      "fact": {
+        "ko": "12월 상순 전기동 +3.0%(¥99,512.5/t)·PE +7.7%·PP +6.1% 상승, 알루미늄 주괴 −2.6%(¥22,088.8) 하락; 다층 PCB 분기 +10~15%.",
+        "zh": "12月上旬电解铜+3.0%（¥99,512.5/吨）、PE+7.7%、PP+6.1%上涨，铝锭−2.6%（¥22,088.8）下跌；多层PCB季度+10~15%。",
+        "en": "In early December, electrolytic copper rose 3.0% (CNY 99,512.5/t), PE +7.7%, PP +6.1%, aluminium ingot was −2.6% (CNY 22,088.8); multilayer PCB +10–15% for the quarter."
+      },
+      "impact": {
+        "reason3": {
+          "fact": {
+            "ko": "동·플라스틱·다층 PCB 상승, 알루미늄 하락(2026-12-14 NBS · 2026-11-24 TrendForce).",
+            "zh": "铜、塑料、多层PCB上涨，铝下跌（2026-12-14 国家统计局 · 2026-11-24 TrendForce）。",
+            "en": "Copper, plastics and multilayer PCB up; aluminium down (NBS 2026-12-14 · TrendForce 2026-11-24)."
+          },
+          "mechanism": {
+            "ko": "우리 제품은 동 전선·플라스틱 하우징·다층 PCB·LED 칩·알루미늄 하우징으로 구성돼 원가 방향이 갈린다.",
+            "zh": "我们的产品由铜线、塑料外壳、多层PCB、LED芯片和铝外壳构成，成本方向出现分化。",
+            "en": "Our products use copper wiring, plastic housings, multilayer PCB, LED chips and aluminium housings, so cost drivers split."
+          },
+          "effect": {
+            "ko": "마진 — 배선·하우징·보드 원가는 오르고 알루미늄 하우징은 부담이 줄어든다.",
+            "zh": "利润——线材、外壳、电路板成本上升，铝外壳负担减轻。",
+            "en": "Margin — wiring, housing and board costs rise; aluminium housings ease."
+          }
+        },
+        "evidence_level": "confirmed",
+        "confidence": "high",
+        "levers": [
+          {
+            "lever": "margin",
+            "direction": "down",
+            "magnitude": "qualitative",
+            "basis": "reported",
+            "text": {
+              "ko": "원가 혼재 — 사양별 재계산",
+              "zh": "成本分化——按型号重算",
+              "en": "Mixed costs — recalc by model"
+            }
+          },
+          {
+            "lever": "margin",
+            "direction": "up",
+            "magnitude": "qualitative",
+            "basis": "confirmed",
+            "text": {
+              "ko": "알루미늄 하우징 원가 완화",
+              "zh": "铝外壳成本缓解",
+              "en": "Aluminium-housing cost relief"
+            }
+          }
+        ],
+        "changes": [],
+        "dna_refs": [
+          "material:copper",
+          "material:aluminium",
+          "material:pcb",
+          "material:plastic"
+        ],
+        "text": {
+          "ko": "동·플라스틱·다층 PCB 원가 상승 압력, 알루미늄 하우징은 완화 — 오르는 원자재는 필요한 물량 미리 확보, 알루미늄은 나눠 사기 검토.",
+          "zh": "铜、塑料、多层PCB成本有上涨压力，铝外壳成本缓解——上涨的原材料可提前备货，铝材建议分批采购。",
+          "en": "Upward cost pressure on copper, plastics and multilayer PCB; aluminium housings ease — consider pre-buying rising materials and buying aluminium in stages."
+        }
+      },
+      "tip": {
+        "ko": "오르는 원자재는 필요 물량 미리 확보, 내리는 알루미늄은 나눠 사기 검토",
+        "zh": "上涨原材料提前锁定所需用量，下跌的铝材分批采购",
+        "en": "Pre-buy rising materials; buy falling aluminium in stages"
+      },
+      "confirm_question": {
+        "ko": "알루미늄 하우징 모델 물량을 지금 나눠서 잡아둘까요?",
+        "zh": "要现在分批锁定铝外壳型号的备料吗？",
+        "en": "Shall we lock in aluminium-housing material in stages now?"
+      },
+      "tags": [
+        "nbs",
+        "copper",
+        "aluminium",
+        "pcb",
+        "plastic"
+      ],
+      "claim_ids": [
+        "clm-copper-3",
+        "clm-copper-price",
+        "clm-pe-77",
+        "clm-pp-61",
+        "clm-al-26",
+        "clm-al-price",
+        "clm-pcb-10",
+        "clm-pcb-15"
+      ],
+      "diff_status": "new",
+      "isNew": true,
+      "grade_score": 8,
+      "grade_basis": "원자재 경로(동·알루미늄·PCB·플라스틱) 부분 해당",
+      "deadline": null,
+      "action_ids": [
+        "act-xinruilai-02"
+      ],
+      "scoring_inputs": {
+        "impact_pct": null,
+        "urgency_days": null,
+        "relevance": "industry_only",
+        "age_days": 10
+      },
+      "nav": {
+        "schema": "navigation.v1",
+        "nav_id": "nav-xinruilai-nbs-materials-30d",
+        "root_event_id": "root:NBS-2026-12-RAW-MATERIALS",
+        "signal_type": "material",
+        "levers": [
+          "마진"
+        ],
+        "direction": {
+          "30": {
+            "p": {
+              "up": 3300,
+              "flat": 3400,
+              "down": 3300
+            },
+            "state": "UNCALIBRATED_INSUFFICIENT",
+            "n": 0,
+            "robust": "SIGN_UNRESOLVED"
+          }
+        },
+        "headline_horizon": 30,
+        "abstain": true,
+        "abstain_reason": "NO_BASELINE",
+        "calibration_ref": null,
+        "calibration_state": "UNCALIBRATED_INSUFFICIENT",
+        "calibration_n": 0,
+        "robust": "SIGN_UNRESOLVED",
+        "cascade": [
+          {
+            "path_id": "p1",
+            "from": "root:NBS-2026-12-RAW-MATERIALS",
+            "via": "material:copper/plastic/pcb/aluminium",
+            "to": "lever:마진",
+            "direction": "unknown",
+            "evidence_level": "confirmed",
+            "as_of": "2026-12-24",
+            "valid_until": null,
+            "size_pct": null,
+            "source_ids": [
+              "clm-copper-3",
+              "clm-pe-77",
+              "clm-pp-61",
+              "clm-al-26",
+              "clm-pcb-10"
+            ]
+          }
+        ],
+        "rivals": [
+          {
+            "rival": "사양별 소재 비중 차이로 공장별 마진 방향이 갈릴 수 있음",
+            "test": "AIS-LP1350·AIS-ZL1081 BOM 원가 재계산(구리·알루미늄·PCB 비중)",
+            "status": "UNRESOLVED"
+          }
+        ],
+        "lineage": {
+          "independent_source_count": 2,
+          "same_root_source_count": 2,
+          "similar_text_source_count": 0,
+          "transmission_direction": "UNKNOWN",
+          "independence_verified": false
+        },
+        "observe": {
+          "metric": {
+            "ko": "다음 NBS 원자재 가격 발표(전기동·알루미늄·PE·PP) 또는 신루이라이 사양별 BOM 원가 재계산(%)",
+            "zh": "下一次NBS原材料价格发布（电解铜·铝·PE·PP）或鑫瑞莱各型号BOM成本重算（%）",
+            "en": "Next NBS raw-material release (copper, aluminium, PE, PP) or Xinruilai per-model BOM cost recalculation (%)"
+          },
+          "basis_hint": "stats.gov.cn (NBS 旬度价格) · 다음 발표일은 2026-12-14 발표 리듬을 가정한 계획일",
+          "due_date": "2027-01-14",
+          "settle_at": "2027-02-13"
+        },
+        "wording": {
+          "mode": "POSSIBILITY_ONLY",
+          "confidence_label": "未校准·观察中",
+          "possibility_text": {
+            "ko": "원자재 비중이 사양마다 달라 30일 안에 마진 방향을 한쪽으로 판단하기 어려움 — 근거 부족으로 관찰 중(보정 전·표본 0건)",
+            "zh": "各型号材料占比不同，30天内利润率方向暂难判断——依据不足，观察中（未校准·样本0件）",
+            "en": "Material mix differs by model, so the 30-day margin direction is hard to call — insufficient basis, observing (uncalibrated, n=0)"
+          },
+          "disclaimer": {
+            "ko": "이 내용은 공개 자료를 바탕으로 한 가능성 판단이며 결과를 보장하지 않습니다. 최종 판단과 결정은 사장님 몫입니다.",
+            "zh": "本内容是基于公开资料的可能性判断，不保证结果。最终判断与决定由厂长自行作出。",
+            "en": "This is a possibility assessment based on public sources and does not guarantee results. The final judgment and decision are the owner's."
+          }
+        }
+      }
+    },
+    {
+      "id": "xinruilai-ad44c0839196",
+      "event_key": "us-china-truce-extension-2026-12-23",
+      "signal": "trade",
+      "legacy_cat": "tariff",
+      "grade": "green",
+      "event_fingerprint": "sha256:ad44c083919684405ffbf89e7fe891b9e23a764e1e803c87413c28f2c670eea4",
+      "published_at": "2026-12-23",
+      "retrieved_at": "2026-12-24T07:20:00+08:00",
+      "source": {
+        "name": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+        "tier": 2,
+        "quote": "The U.S. and China agreed Wednesday to extend their trade truce by six months",
+        "lang": "en",
+        "http_status": 200,
+        "fetched_at": "2026-12-24T07:20:00+08:00",
+        "content_sha256": "31e0d84aa8c496b94622d0524c5a4d43bbf4ac70d9cf72909fa21711b0084131",
+        "archive_url": null
+      },
+      "title": {
+        "ko": "미중, 무역 휴전 여섯 달 연장 합의 — 2027-07-10까지",
+        "zh": "美中同意将贸易休战延长六个月至2027-07-10",
+        "en": "US and China extend trade truce by six months to July 10, 2027"
+      },
+      "fact": {
+        "ko": "2026-12-23 미 재무부와 USTR이 부산 합의에 따른 미중 무역 휴전을 여섯 달 연장해 2027-07-10까지 이어 간다고 발표했다.",
+        "zh": "2026-12-23，美国财政部与USTR宣布，将釜山协议下的美中贸易休战延长六个月至2027-07-10。",
+        "en": "On 2026-12-23 the US Treasury and USTR announced a six-month extension of the Busan Agreement trade truce through 2027-07-10."
+      },
+      "impact": {
+        "reason3": {
+          "fact": {
+            "ko": "미중 무역 휴전이 여섯 달 연장돼 2027-07-10까지 이어지고, 원래 만료일은 2027-01-10이었다.",
+            "zh": "美中贸易休战延长六个月至2027-07-10（原定2027-01-10到期）。",
+            "en": "The US–China trade truce is extended six months to 2027-07-10 (it was due to expire 2027-01-10)."
+          },
+          "mechanism": {
+            "ko": "우리 주력 시장은 미국이다. 휴전 연장으로 새로운 관세 인상과 수출 제한 복귀가 미뤄져, 미국향 DDP 견적의 관세 층이 휴전 만료 때문에 곧바로 뛰지는 않는다.",
+            "zh": "我们的主力市场是美国；休战延长避免新的关税升级与出口限制回归，输美DDP报价的关税层短期内不会因休战到期而再跳升。",
+            "en": "Our main market is the US; extending the truce defers new tariff escalation and export-restriction rollbacks, so the duty layer in US DDP quotes does not jump again at the old expiry date."
+          },
+          "effect": {
+            "ko": "가격·수요 — 미국 견적 유효기간을 휴전 만료 시점에 맞춰 잡을 수 있고, '휴전 종료'를 이유로 한 추가 인상 부담이 줄어 하반기 주문 협의 여지가 생긴다.",
+            "zh": "价格·需求——对美报价有效期可以按休战期末安排，不必为'休战到期'额外加价，也有空间与买家确认下半年订单。",
+            "en": "Price & demand — US quote validity can be aligned to the truce end, with less need to price in an expiry premium, leaving room to discuss H2 orders with buyers."
+          }
+        },
+        "evidence_level": "reported",
+        "confidence": "medium",
+        "levers": [
+          {
+            "lever": "price",
+            "direction": "neutral",
+            "magnitude": "qualitative",
+            "basis": "reported",
+            "text": {
+              "ko": "미국 견적 유효기간을 휴전 기간 말까지 연장 가능",
+              "zh": "输美报价有效期可延伸至休战期末",
+              "en": "US quote validity can extend to the truce end"
+            }
+          },
+          {
+            "lever": "demand",
+            "direction": "up",
+            "magnitude": "qualitative",
+            "basis": "reported",
+            "text": {
+              "ko": "미국 바이어 발주 리듬이 더 예측 가능",
+              "zh": "对美买家下单节奏更可预期",
+              "en": "More predictable ordering rhythm from US buyers"
+            }
+          }
+        ],
+        "changes": [],
+        "dna_refs": [
+          "market:US",
+          "hs:8512.20"
+        ],
+        "text": {
+          "ko": "미중 무역 휴전이 여섯 달 연장돼 2027-07-10까지 이어진다 — 미국향 DDP 견적의 관세 층이 단기간 안정되므로 대미 견적 유효기간과 수주 리듬을 다시 확인할 수 있다.",
+          "zh": "美中贸易休战延长六个月至2027-07-10——输美DDP报价的关税层短期稳定，可据此重新确认对美报价的有效期与接单节奏。",
+          "en": "The US–China trade truce is extended six months to 2027-07-10 — the duty layer in US DDP quotes is stable for now; re-check US quote validity and order timing."
+        }
+      },
+      "tip": {
+        "ko": "미국 견적 유효기간을 휴전 만료(2027-07-10)에 맞춰 정하는 것 검토",
+        "zh": "建议把美国报价有效期与休战期末（2027-07-10）对齐后再定",
+        "en": "Consider aligning US quote validity with the truce end (2027-07-10)"
+      },
+      "confirm_question": {
+        "ko": "미국향 견적 유효기간을 휴전 만료(2027-07-10)까지 일괄 연장할까요?",
+        "zh": "要把输美报价有效期统一延到休战期末（2027-07-10）吗？",
+        "en": "Shall we extend US quote validity uniformly to the truce end (2027-07-10)?"
+      },
+      "tags": [
+        "us-china",
+        "truce",
+        "busan-agreement",
+        "tariff"
+      ],
+      "claim_ids": [],
+      "diff_status": "new",
+      "isNew": true,
+      "grade_score": 6,
+      "grade_basis": "美中休战延长，输美关税短期稳定（机会）",
+      "deadline": null,
+      "action_ids": [
+        "act-xinruilai-03"
+      ],
+      "scoring_inputs": {
+        "impact_pct": 10,
+        "urgency_days": null,
+        "relevance": "market_or_cert",
+        "age_days": 1
+      },
+      "nav": {
+        "schema": "navigation.v1",
+        "nav_id": "nav-xinruilai-truce-extension-30d",
+        "root_event_id": "root:USCN-TRUCE-2026-12-23",
+        "signal_type": "trade",
+        "levers": [
+          "가격",
+          "수요"
+        ],
+        "direction": {
+          "7": {
+            "p": {
+              "up": 3000,
+              "flat": 5000,
+              "down": 2000
+            },
+            "state": "UNCALIBRATED_INSUFFICIENT",
+            "n": 0,
+            "robust": "SIGN_UNRESOLVED"
+          },
+          "30": {
+            "p": {
+              "up": 3500,
+              "flat": 4500,
+              "down": 2000
+            },
+            "state": "UNCALIBRATED_INSUFFICIENT",
+            "n": 1,
+            "robust": "SIGN_UNRESOLVED"
+          },
+          "90": {
+            "p": {
+              "up": 2500,
+              "flat": 3500,
+              "down": 4000
+            },
+            "state": "UNCALIBRATED_INSUFFICIENT",
+            "n": 0,
+            "robust": "SIGN_UNRESOLVED"
+          }
+        },
+        "headline_horizon": 30,
+        "abstain": false,
+        "abstain_reason": null,
+        "calibration_ref": null,
+        "calibration_state": "UNCALIBRATED_INSUFFICIENT",
+        "calibration_n": 1,
+        "robust": "SIGN_UNRESOLVED",
+        "cascade": [
+          {
+            "path_id": "p1",
+            "from": "root:USCN-TRUCE-2026-12-23",
+            "via": "HS8512.20/US",
+            "to": "lever:가격",
+            "direction": "up",
+            "evidence_level": "reported",
+            "as_of": "2026-12-24",
+            "valid_until": "2027-07-10",
+            "size_pct": null,
+            "source_ids": []
+          }
+        ],
+        "rivals": [
+          {
+            "rival": "휴전 연장이어도 기존 미국향 8512.20 관세율 40.0%는 그대로",
+            "test": "미국향 견적 관세 층(40.0%) 변동 여부 — buyer_portal DUTY_MATRIX 재확인",
+            "status": "UNRESOLVED"
+          }
+        ],
+        "lineage": {
+          "independent_source_count": 1,
+          "same_root_source_count": 1,
+          "similar_text_source_count": 0,
+          "transmission_direction": "UNKNOWN",
+          "independence_verified": false
+        },
+        "observe": {
+          "metric": {
+            "ko": "미국향 견적 유효기간·주문 회신 또는 2027-01-10(구 만료일) 시점의 휴전 유지 여부",
+            "zh": "输美报价有效期·订单回复，或2027-01-10（原到期日）休战是否维持",
+            "en": "US quote validity / order replies, or whether the truce holds at the old expiry 2027-01-10"
+          },
+          "basis_hint": "CNBC · USTR/Treasury 발표 원문",
+          "due_date": "2027-01-10",
+          "settle_at": "2027-01-24"
+        },
+        "wording": {
+          "mode": "POSSIBILITY_ONLY",
+          "confidence_label": "未校准·观察中",
+          "possibility_text": {
+            "ko": "미중 휴전 연장으로 미국향 가격·수요가 30일 안에 유리하게 움직일 가능성이 35% · 변동 없음 45% · 불리 20%(보정 전·표본 1건) — 확정 아님",
+            "zh": "美中休战延长后，30天内输美价格·需求偏向上行的可能性35% · 持平45% · 偏向下行20%（未校准·样本1件）——并非确定",
+            "en": "With the truce extended, US-bound price/demand could lean favorable within 30 days: 35% possibility · flat 45% · down 20% (uncalibrated, n=1) — not certain"
+          },
+          "disclaimer": {
+            "ko": "이 내용은 공개 자료를 바탕으로 한 가능성 판단이며 결과를 보장하지 않습니다. 최종 판단과 결정은 사장님 몫입니다.",
+            "zh": "本内容是基于公开资料的可能性判断，不保证结果。最终判断与决定由厂长自行作出。",
+            "en": "This is a possibility assessment based on public sources and does not guarantee results. The final judgment and decision are the owner's."
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "act-xinruilai-01",
+      "item_id": "xinruilai-b3f6352e2312",
+      "type": "quote_wording",
+      "label": {
+        "ko": "견적 문구에 반영",
+        "zh": "加入报价说明",
+        "en": "Add to quotes"
+      },
+      "prefill": {
+        "field": "duty_clause",
+        "text_ko": "관세·통상 조치 변동 시 재견적합니다. 견적 유효기간 14일.",
+        "text_en": "Re-quoted if tariff or trade measures change. Quote valid 14 days.",
+        "text_zh": "如关税或贸易措施变化将重新报价。报价有效期14天。",
+        "effective_from": "2026-12-24",
+        "source_url": "https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/"
+      },
+      "target": {
+        "module": "quotes",
+        "screen": "#quotes",
+        "deeplink": "seller.html#boss-advisor?date=2026-12-24&item=xinruilai-b3f6352e2312&action=act-xinruilai-01",
+        "record_id": null
+      },
+      "requires_confirmation": true,
+      "risk_note": {
+        "ko": "관세율은 통관 시점에 달라질 수 있어요. 참고용 안내입니다.",
+        "zh": "关税税率可能随清关时点变化，仅供参考。",
+        "en": "Duty rates may change at the time of customs clearance — for reference only."
+      },
+      "status": "suggested"
+    },
+    {
+      "action_id": "act-xinruilai-02",
+      "item_id": "xinruilai-7023cec6bfbf",
+      "type": "buyer_email_hook",
+      "label": {
+        "ko": "오늘 메일 훅에 반영",
+        "zh": "加入今日邮件钩子",
+        "en": "Add to today's email hook"
+      },
+      "prefill": {
+        "subject_ko": "알루미늄 하우징 안전등 — 이번 달 원가 안정",
+        "subject_zh": "铝外壳安全灯——本月成本趋稳",
+        "subject_en": "Aluminium-housing safety lights — stable cost this month",
+        "first_line_en": "Copper and PCB costs rose this quarter, but aluminium housing costs eased — we're holding quotes on our aluminium-housing models for 14 days.",
+        "first_line_zh": "本季度铜和PCB成本上涨，但铝外壳成本回落——铝外壳型号报价维持14天。",
+        "proof_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+        "audience": "US warehouse / 3PL / forklift dealers"
+      },
+      "target": {
+        "module": "outreach",
+        "screen": "#sending",
+        "deeplink": "seller.html#boss-advisor?date=2026-12-24&item=xinruilai-7023cec6bfbf&action=act-xinruilai-02",
+        "record_id": null
+      },
+      "requires_confirmation": true,
+      "risk_note": {
+        "ko": "메일 발송은 사장님 확인 후에만 진행돼요.",
+        "zh": "邮件仅在厂主确认后发送。",
+        "en": "Emails are sent only after the owner confirms."
+      },
+      "status": "suggested"
+    },
+    {
+      "action_id": "act-xinruilai-03",
+      "item_id": "xinruilai-ad44c0839196",
+      "type": "shorts_hook",
+      "label": {
+        "ko": "쇼츠 첫 3초 훅 반영",
+        "zh": "加入短视频前3秒钩子",
+        "en": "Add to shorts 3-second hook"
+      },
+      "prefill": {
+        "hook_3s_en": "The US–China trade truce just got six more months — will your US quotes hold?",
+        "onscreen_text_en": "Trade truce extended to July 10, 2027",
+        "thumbnail_text_en": "Truce extended: 6 more months",
+        "caption_en": "The US and China extended their trade truce to July 10, 2027. Check your US DDP quote validity now.",
+        "source_url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+        "proof_shot": null
+      },
+      "target": {
+        "module": "video_queue",
+        "screen": "#video-queue",
+        "deeplink": "seller.html#boss-advisor?date=2026-12-24&item=xinruilai-ad44c0839196&action=act-xinruilai-03",
+        "record_id": null
+      },
+      "requires_confirmation": true,
+      "risk_note": {
+        "ko": "영상 게시는 사장님 확인 후에만 진행돼요.",
+        "zh": "视频仅在厂主确认后发布。",
+        "en": "Publishing happens only after the owner confirms."
+      },
+      "status": "suggested"
+    },
+    {
+      "action_id": "act-xinruilai-04",
+      "item_id": "xinruilai-b3f6352e2312",
+      "type": "cert_checklist",
+      "label": {
+        "ko": "레이저 안전 보고서 인증 체크리스트",
+        "zh": "激光安全报告证书清单",
+        "en": "Laser-report certificate checklist"
+      },
+      "prefill": {
+        "doc_name": "FDA laser product report (XRLL1334X)",
+        "standard": "21 CFR 1040",
+        "market": "US",
+        "due_date": "2026-12-31",
+        "source_url": "https://dok53594-wq.github.io/Aionb2b/buyer.html",
+        "status": "TODO",
+        "owner": "工厂主"
+      },
+      "target": {
+        "module": "cert",
+        "screen": "#cert",
+        "deeplink": "seller.html#boss-advisor?date=2026-12-24&item=xinruilai-b3f6352e2312&action=act-xinruilai-04",
+        "record_id": null
+      },
+      "requires_confirmation": false,
+      "risk_note": {
+        "ko": "인증 보유 여부는 공장 확인이 필요합니다. 참고용 체크리스트입니다.",
+        "zh": "工厂是否持有该证书需由厂长确认，仅供参考。",
+        "en": "Whether the factory holds the certificate must be confirmed by the owner — checklist for reference only."
+      },
+      "status": "suggested"
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm-ustr-20",
+      "value": 20,
+      "unit": "%",
+      "quote": "Up to 20 percent generally; up to 10 percent for Annex A goods; Annex B goods exempt; possibly up to 40 percent on all goods",
+      "url": "https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-ustr-40",
+      "value": 40,
+      "unit": "%",
+      "quote": "possibly up to 40 percent on all goods",
+      "url": "https://www.jdsupra.com/legalnews/ustr-proposes-excess-manufacturing-8507676/",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-duty-40",
+      "value": 40.0,
+      "unit": "%",
+      "quote": "40.0% (2.5% MFN + 25% Section 301 List 3 + 12.5% Section 301 2026)",
+      "url": "https://dok53594-wq.github.io/Aionb2b/buyer.html",
+      "checked_at": "2026-12-24T07:35:00+08:00",
+      "dna_source_id": "buyer_portal"
+    },
+    {
+      "id": "clm-copper-3",
+      "value": 3.0,
+      "unit": "%",
+      "quote": "电解铜（1#）吨 99512.5 2869.2 3.0",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-copper-price",
+      "value": 99512.5,
+      "unit": "CNY/t",
+      "quote": "电解铜（1#）吨 99512.5 2869.2 3.0",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-pe-77",
+      "value": 7.7,
+      "unit": "%",
+      "quote": "聚乙烯（LLDPE，熔融指数 2 薄膜料）吨 9808.3 697.5 7.7",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-pp-61",
+      "value": 6.1,
+      "unit": "%",
+      "quote": "聚丙烯（拉丝料）吨 10256.3 586.9 6.1",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-al-26",
+      "value": -2.6,
+      "unit": "%",
+      "quote": "铝锭（A00）吨 22088.8 -586.2 -2.6",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-al-price",
+      "value": 22088.8,
+      "unit": "CNY/t",
+      "quote": "铝锭（A00）吨 22088.8 -586.2 -2.6",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-pcb-10",
+      "value": 10,
+      "unit": "%",
+      "quote": "four-layer PCB costs rising particularly sharply by 10–15% QoQ",
+      "url": "https://www.trendforce.com/presscenter/news/20261124-13318.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    },
+    {
+      "id": "clm-pcb-15",
+      "value": 15,
+      "unit": "%",
+      "quote": "four-layer PCB costs rising particularly sharply by 10–15% QoQ",
+      "url": "https://www.trendforce.com/presscenter/news/20261124-13318.html",
+      "checked_at": "2026-12-24T07:35:00+08:00"
+    }
+  ],
+  "watchlist": [
+    {
+      "id": "w1",
+      "text": {
+        "ko": "철강 가격 지수 원문 확인 필요",
+        "zh": "需核实钢材价格指数原文",
+        "en": "Steel price index source to verify"
+      },
+      "reason": "steel_index_source_pending"
+    }
+  ],
+  "dna_gaps": [
+    {
+      "field": "certifications",
+      "dna_gap_id": "XIN-G01",
+      "text": {
+        "ko": "CE/RoHS/E-Mark 인증서·번호 확인 요청 중",
+        "zh": "CE/RoHS/E-Mark证书与编号正在核实",
+        "en": "CE/RoHS/E-Mark certificates and numbers requested"
+      },
+      "owner": "피클 1",
+      "due": "2026-12-27"
+    }
+  ],
+  "mockup_note": "navigation.v1 샘플(중문 기본): 항목 3건 모두 nav 포함 — 1·3은 미보정 확률(표본 2·1건), 2는 abstain=true(원가 방향 혼재·impact_pct 미상 → scoring.v1 28.3점 관찰 중). 표현은 가능성 문구만(POSSIBILITY_ONLY).",
+  "meta": {
+    "generated_by": "유나(피클 2) — navigation.v1 목업 샘플(zh 기본)",
+    "validation": {
+      "items_checked": 7,
+      "items_published": 3,
+      "rejected": 4,
+      "rejected_reasons": [
+        "G1_http_404",
+        "G2_no_published_date",
+        "G6_unsupported_number",
+        "G8_low_relevance"
+      ],
+      "http_ok": true,
+      "numeric_crosscheck": "pass"
+    },
+    "label": "[예시 템플릿 · 실제 수집 데이터 연동 전] — 샘플 데이터(목업용)",
+    "disclaimer": {
+      "ko": "팁은 참고용입니다. 최종 판단은 공장주가 합니다. 모든 수치는 원문 출처에서 확인하세요.",
+      "zh": "提示仅供参考，最终判断由工厂主决定。所有数值请以原文来源为准。",
+      "en": "Tips are for reference only — the final decision is the factory owner's. Check all figures at the original sources."
+    }
+  },
+  "primary_language": "zh"
+}
+</script>
+<script id="briefing-no-change" type="application/json">{
+  "schema_version": "briefing.v1",
+  "briefing_date": "2026-12-25",
+  "generated_at": "2026-12-25T07:30:00+08:00",
+  "as_of": "2026-12-25T07:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "factory_id": "xinruilai",
+  "factory_name": {
+    "zh": "鑫瑞莱",
+    "ko": "신루이라이",
+    "en": "Xinruilai"
+  },
+  "dna_version": "v1",
+  "status": "published",
+  "demo_label": true,
+  "summary3": {
+    "mode": "no_change",
+    "headline": {
+      "ko": "오늘의 신호등",
+      "zh": "今日信号灯",
+      "en": "Today's signal lights"
+    },
+    "light_counts": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0
+    },
+    "lines": [
+      {
+        "line_id": "s1",
+        "grade": null,
+        "cat": "world",
+        "text": {
+          "ko": "오늘은 새 변화 없음 — 감시 중",
+          "zh": "今日无新变化——持续监测中",
+          "en": "No new changes today — monitoring"
+        },
+        "tip": {
+          "ko": "어제와 같은 신호만 유지",
+          "zh": "仅维持昨日相同信号",
+          "en": "Same signals as yesterday only"
+        },
+        "item_refs": [],
+        "claim_ids": [],
+        "is_new": false,
+        "diff_status": "unchanged"
+      }
+    ]
+  },
+  "delta": {
+    "vs_date": "2026-12-24",
+    "new": [],
+    "updated": [],
+    "unchanged": [
+      "xinruilai-b3f6352e2312",
+      "xinruilai-7023cec6bfbf",
+      "xinruilai-ad44c0839196"
+    ],
+    "resolved": [],
+    "expired": [],
+    "headline": {
+      "ko": "어제와 같음 — 감시 중인 신호 3건",
+      "zh": "与昨日相同——监测中3条",
+      "en": "Same as yesterday — 3 signals monitored"
+    }
+  },
+  "items": [],
+  "actions": [],
+  "claims": [],
+  "watchlist": [
+    {
+      "id": "w1",
+      "text": {
+        "ko": "철강 가격 지수 원문 확인 필요",
+        "zh": "需核实钢材价格指数原文",
+        "en": "Steel price index source to verify"
+      },
+      "reason": "steel_index_source_pending"
+    }
+  ],
+  "dna_gaps": [
+    {
+      "field": "certifications",
+      "dna_gap_id": "XIN-G01",
+      "text": {
+        "ko": "CE/RoHS/E-Mark 인증서·번호 확인 요청 중",
+        "zh": "CE/RoHS/E-Mark证书与编号正在核实",
+        "en": "CE/RoHS/E-Mark certificates and numbers requested"
+      },
+      "owner": "피클 1",
+      "due": "2026-12-27"
+    }
+  ],
+  "mockup_note": "목업용 0건(no_change) 샘플 데이터. 전일(2026-12-24) 표준 샘플의 신호 3건을 계속 감시하는 상태.",
+  "meta": {
+    "generated_by": "유나(피클 2) — 목업 샘플",
+    "validation": {
+      "items_checked": 3,
+      "items_published": 0,
+      "rejected": 3,
+      "rejected_reasons": [
+        "G9_expired_none_new"
+      ],
+      "http_ok": true,
+      "numeric_crosscheck": "pass"
+    },
+    "label": "[예시 템플릿 · 실제 수집 데이터 연동 전] — 샘플 데이터(목업용)",
+    "disclaimer": {
+      "ko": "팁은 참고용입니다. 최종 판단은 공장주가 합니다. 모든 수치는 원문 출처에서 확인하세요.",
+      "zh": "提示仅供参考，最终判断由工厂主决定。所有数值请以原文来源为准。",
+      "en": "Tips are for reference only — the final decision is the factory owner's. Check all figures at the original sources."
+    }
+  }
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = {
+    standard: JSON.parse(document.getElementById("briefing-standard").textContent),
+    no_change: JSON.parse(document.getElementById("briefing-no-change").textContent)
+  };
+
+  // Live embed: xinruilai-nav.html?embed=1&lang=zh|ko inside the seller.html 每日导航 tab.
+  // The outer portal owns the language selector and chrome; this page posts its height back.
+  function queryParam(name) {
+    var m = new RegExp("[?&]" + name + "=([^&]*)").exec(window.location.search || "");
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  var EMBED = queryParam("embed") === "1" || (window.self !== window.top);
+  if (EMBED) document.documentElement.classList.add("embed");
+  var QLANG = queryParam("lang");
+
+  var state = { lang: QLANG === "ko" ? "ko" : "zh", view: "standard", answer: null, copied: {}, preview: {} };
+
+  // ------------------------------------------------------------------
+  // i18n
+  // ------------------------------------------------------------------
+  var I18N = {
+    crumb: ["工厂简报 / 今日总览", "공장 브리핑 / 오늘 총괄"],
+    doc_title: ["AION Industrial Supply · 每日导航 — 鑫瑞莱工厂仪表盘", "AION Industrial Supply · 일일 내비게이션 — 신루이라이 공장 대시보드"],
+    view_standard: ["标准样本", "표준 샘플"],
+    view_nochange: ["0 件状态", "0건 상태"],
+    index_k: ["今日指数", "오늘 지수"],
+    index_em: ["Health Index", "Health Index"],
+    index_cap: ["HEALTH INDEX / 100", "HEALTH INDEX / 100"],
+    index_health: ["工厂健康指数", "공장 건강지수"],
+    index_aria: ["今日指数 {v}，状态：{s}", "오늘 지수 {v}, 상태: {s}"],
+    cnt_crisis: ["危机", "위기"],
+    cnt_opp: ["机会", "기회"],
+    cnt_prep: ["准备", "준비"],
+    state_crisis: ["危机", "위기"],
+    state_watch: ["注意", "주의"],
+    state_calm: ["稳定", "안정"],
+    state_calm_monitor: ["稳定 · 监测中", "안정 · 감시 중"],
+    status_prefix: ["今日总体状态", "오늘 종합 상태"],
+    headline_n: ["今日头条 {n} 件 · 最高分 {s}", "오늘 헤드라인 {n}건 · 최고 점수 {s}"],
+    monitor_line: ["持续监测中 — 昨日信号 {n} 条保持不变", "감시 중 — 어제 신호 {n}건 그대로 유지"],
+    summary_standard: ["今日 3 行", "오늘의 3줄"],
+    summary_nochange: ["今日 1 行", "오늘의 1줄"],
+    delta_new: ["新增", "새 신호"],
+    delta_updated: ["更新", "변경"],
+    delta_unchanged: ["持平", "그대로"],
+    delta_resolved: ["已解决", "해소"],
+    delta_expired: ["已过期", "종료"],
+    side_asof: ["数据截至", "데이터 기준"],
+    matrix_title: ["影响 × 紧急度", "영향 × 긴급도"],
+    matrix_em: ["Matrix", "Matrix"],
+    matrix_signals: ["{n} 条信号", "{n}개 신호"],
+    ax_impact: ["影响度 ↑", "영향도 ↑"],
+    ax_urgency: ["紧急度 →", "긴급도 →"],
+    quadrant_note: ["右上：{tr} · 左上：{tl} · 右下：{br} · 左下：{bl}", "오른쪽 위: {tr} · 왼쪽 위: {tl} · 오른쪽 아래: {br} · 왼쪽 아래: {bl}"],
+    q_tr: ["立即处理", "즉시 대응"],
+    q_tl: ["提前布局", "미리 준비"],
+    q_br: ["关注", "주시"],
+    q_bl: ["持续观察", "지속 관찰"],
+    matrix_obs: ["虚线圈＝40 分未满（观察中）", "점선 원＝40점 미만(관찰 중)"],
+    matrix_gate: ["相关度 0 剔除", "관련도 0 제외"],
+    matrix_click: ["点击圆点跳到对应卡片", "점을 누르면 해당 카드로 이동"],
+    matrix_empty: ["今日无新变化 — 持续监测中", "오늘은 새 변화 없음 — 감시 중"],
+    axis_crisis: ["危机", "위기"],
+    axis_opportunity: ["机会", "기회"],
+    axis_trend: ["准备", "준비"],
+    axis_trend_em: ["Trend", "Trend"],
+    axis_empty: ["此轴今日没有信号", "이 축에는 오늘 신호가 없습니다"],
+    pill_top: ["最高优先", "최우선"],
+    pill_window: ["窗口 {n} 个月", "창 {n}개월"],
+    pill_new: ["新增信号", "새 신호"],
+    pill_opp: ["机会", "기회"],
+    pill_watch: ["持续观察", "지속 관찰"],
+    observe_chip: ["观察中", "관찰 중"],
+    headline_chip: ["入选头条", "헤드라인"],
+    dday: ["截止", "마감"],
+    no_deadline: ["无截止日", "마감 없음"],
+    score_lbl: ["影响分", "영향 점수"],
+    lbl_impact: ["影响", "영향"],
+    lbl_tip: ["建议", "팁"],
+    lbl_cause: ["原因", "원인"],
+    effect: ["影响", "영향"],
+    lbl_source: ["原文", "원문"],
+    copy: ["复制草稿", "초안 복사"],
+    no_external: ["只复制到剪贴板 · 不会对外发送或发布", "클립보드 복사까지만 · 외부 발송·게시 없음"],
+    preview_title: ["将要复制的草稿（仅此而已）", "복사될 초안(이것만)"],
+    copied_short: ["已复制", "복사됨"],
+    copied_toast: ["已复制到剪贴板 — 未对外发送", "클립보드에 복사됨 — 외부 발송 없음"],
+    copy_fail: ["复制失败 — 请手动选择文本", "복사 실패 — 텍스트를 직접 선택하세요"],
+    detail_toggle: ["详情 — 原因 · 影响 · 分数构成 · 出处", "상세 — 원인 · 영향 · 점수 구성 · 출처"],
+    score_break: ["分数构成", "점수 구성"],
+    wf_impact: ["影响", "영향"],
+    wf_urgency: ["紧急", "긴급"],
+    wf_relevance: ["相关", "관련"],
+    wf_freshness: ["新鲜", "신선"],
+    sources_title: ["原文来源", "원문 출처"],
+    watchlist_title: ["待收集（未验证）", "수집 대기(미검증)"],
+    ledger_summary: ["查看依据 — 数字台账（claim ledger）", "근거 보기 — claim ledger(숫자 대장)"],
+    ledger_empty: ["0 件发布 — 没有数字台账", "0건 발행 — 숫자 대장 없음"],
+    th_value: ["数值", "값"],
+    th_unit: ["单位", "단위"],
+    th_quote: ["原文引用", "원문 인용"],
+    th_url: ["来源", "출처"],
+    th_checked: ["确认时间", "확인 시각"],
+    th_evidence: ["证据水平", "근거 수준"],
+    ev_confirmed: ["官方原文", "확정 공시"],
+    ev_reported: ["行业报道", "업계 보도"],
+    ev_estimate: ["我方估计", "AION 추정"],
+    ev_unknown: ["未确认 · 需核实", "미확인 · 확인 필요"],
+    type_buyer_email_hook: ["邮件", "메일"],
+    type_shorts_hook: ["短视频", "쇼츠"],
+    type_quote_wording: ["报价", "견적"],
+    type_cert_checklist: ["证书", "인증"],
+    monthly_title: ["本月已执行行动数", "이번 달 실행 액션 수"],
+    monthly_sub: ["提案 {p} · 已执行 {d}", "제안 {p} · 실행 {d}"],
+    monthly_note: ["按样本计算 — 所有行动均为建议(suggested)状态，不虚构成果数字", "샘플 기준 계산 — 모든 액션은 제안(suggested) 상태, 실적 수치를 지어내지 않음"],
+    ask_k: ["AI 确认 · 一句话就够", "AI 확인 · 한 문장이면 충분"],
+    ask_later: ["稍后", "나중에"],
+    ask_now: ["是，现在更新", "네, 지금 반영"],
+    answer_later: ["已选「稍后」— 本原型不保存回答", "「나중에」 선택 — 이 목업은 답을 저장하지 않습니다"],
+    answer_now: ["已选「现在更新」— 本原型不保存回答，不会自动改动任何内容", "「지금 반영」 선택 — 이 목업은 답을 저장하지 않고 아무것도 자동으로 바뀌지 않습니다"],
+    confirm_note: ["回答会用于更新工厂 DNA（Phase 2~3）— 本原型不保存回答", "답변은 DNA 갱신으로 이어지는 흐름(Phase 2~3) — 이 목업에서는 저장되지 않습니다"],
+    confirm_none: ["今日没有需要确认的问题", "오늘은 확인 질문이 없습니다"],
+    dna_gaps_title: ["DNA 待补课题", "DNA 보완 과제"],
+    sample_label: ["[示例模板 · 尚未接入实时采集数据] — 样本数据（原型用）", "[예시 템플릿 · 실제 수집 데이터 연동 전] — 샘플 데이터(목업용)"],
+    footer_network: ["展示版 — 无外部请求 · 无 CDN · 无外部字体", "전시용 — 외부 요청 · CDN · 외부 폰트 없음"],
+    footer_sample: ["样本数据 — 仅用于画面确认。决策以原文来源为准。", "샘플 데이터 — 화면 확인용. 판단은 원문 출처 기준."],
+    footer_logo: ["官方标志：assets/brand/aion-avatar-official-final.png", "공식 로고: assets/brand/aion-avatar-official-final.png"],
+    hero_no_headline: ["今日暂无入选头条的信号 — 观察中", "오늘 헤드라인에 오른 신호 없음 — 관찰 중"],
+    grade_red: ["紧急 · 风险", "긴급 · 리스크"],
+    grade_yellow: ["注意 · 准备", "주의 · 준비"],
+    grade_green: ["机会", "기회"],
+    opp_chart_cap: ["报价有效期窗口", "견적 유효기간 창"],
+    published_tag: ["发布", "게시"],
+    cat_tariff: ["关税", "관세"],
+    cat_material: ["原材料", "원자재"],
+    cat_trade: ["贸易", "무역"],
+    cat_fx: ["汇率", "환율"],
+    cat_demand: ["需求", "수요"],
+    cat_policy: ["政策", "정책"],
+    cat_cert: ["认证", "인증"],
+    cat_world: ["全球", "글로벌"],
+    effective_from: ["生效日", "시행일"],
+    subject: ["主题", "제목"],
+    first_line: ["首句", "첫 문장"],
+    audience: ["对象", "대상"],
+    proof: ["依据 URL", "근거 URL"],
+    scoring_formula: ["100 × (0.40·影响度 + 0.25·紧急度 + 0.20·相关度 + 0.15·新鲜度)", "100 × (0.40·영향도 + 0.25·긴급도 + 0.20·관련도 + 0.15·신선도)"],
+    sc_rule: ["40 未满 → 观察中（不入头条）· 每日最多 3 件 · 相关度 0 乘法门剔除 · 0 件诚实发布", "40 미만 → 관찰 중(헤드라인 제외) · 하루 최대 3건 · 관련도 0 곱셈 게이트 탈락 · 0건이면 정직 발행"],
+    nav_k: ["可能性", "가능성"],
+    nav_horizon: ["{n} 日窗口", "{n}일 창"],
+    nav_uncal: ["未校准 · 观察中", "미보정 · 관찰 중"],
+    nav_cal: ["概率已校准", "확률 보정됨"],
+    nav_abstain: ["方向判断保留 — 观察中", "방향 판단 보류 — 관찰 중"],
+    nav_ptext_k: ["可能性表述", "가능성 문구"]
+  };
+
+  function t(key) {
+    var row = I18N[key];
+    if (!row) return key;
+    return row[state.lang === "ko" ? 1 : 0];
+  }
+  function fmt(key, map) {
+    var s = t(key);
+    Object.keys(map || {}).forEach(function (k) { s = s.replace("{" + k + "}", map[k]); });
+    return s;
+  }
+  function pick(field) {
+    if (field === null || field === undefined) return "";
+    if (typeof field === "string") return field;
+    return field[state.lang] || field.zh || field.ko || field.en || "";
+  }
+  function esc(v) {
+    return String(v === null || v === undefined ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  // ------------------------------------------------------------------
+  // dates / formatting
+  // ------------------------------------------------------------------
+  function parseYMD(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  }
+  function dayDiff(from, to) {
+    var a = parseYMD(from), b = parseYMD(to);
+    if (a === null || b === null) return null;
+    return Math.round((b - a) / 86400000);
+  }
+  function fmtAsOf(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ""));
+    return m ? (m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5]) : String(iso || "");
+  }
+  function timeOf(iso) {
+    var m = /T(\d{2}:\d{2})/.exec(String(iso || ""));
+    return m ? m[1] : "";
+  }
+  function fmtValue(v) {
+    if (typeof v !== "number") return String(v);
+    return v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+  function hostOf(url) {
+    try { return new URL(url).host.replace(/^www\./, ""); } catch (e) { return String(url || ""); }
+  }
+
+  // ------------------------------------------------------------------
+  // scoring.v1 (proposal) — identical formula to dashboard-v1
+  // ------------------------------------------------------------------
+  var W = { impact: 0.40, urgency: 0.25, relevance: 0.20, freshness: 0.15 };
+  var REL = { hs_match: 1.0, market_or_cert: 0.7, industry_only: 0.4, none: 0 };
+
+  function computeScore(item, briefingDate) {
+    var si = item.scoring_inputs || {};
+    var ip = si.impact_pct;
+    var impactUnknown = (ip === null || ip === undefined || ip === "" || isNaN(Number(ip)));
+    var impact;
+    if (impactUnknown) impact = 0.2;
+    else if (Number(ip) >= 10) impact = 1.0;
+    else if (Number(ip) >= 3) impact = 0.7;
+    else if (Number(ip) >= 1) impact = 0.4;
+    else impact = 0.2;
+
+    var ud = (si.urgency_days !== undefined && si.urgency_days !== null) ? si.urgency_days : dayDiff(briefingDate, item.deadline);
+    var urgency;
+    if (ud === null || ud === undefined) urgency = 0.2;
+    else if (ud <= 3) urgency = 1.0;
+    else if (ud <= 7) urgency = 0.8;
+    else if (ud <= 30) urgency = 0.5;
+    else urgency = 0.2;
+
+    var relKey = si.relevance || "none";
+    var relevance = REL.hasOwnProperty(relKey) ? REL[relKey] : 0;
+
+    var age = (typeof si.age_days === "number") ? si.age_days : dayDiff(item.published_at, briefingDate);
+    if (age === null || age === undefined || isNaN(age)) age = 999;
+    var freshness = Math.exp(-Math.max(0, age) / 14);
+
+    var gate = relevance > 0;
+    var raw = 100 * (W.impact * impact + W.urgency * urgency + W.relevance * relevance + W.freshness * freshness);
+    var score = gate ? raw : 0;
+    if (impactUnknown) score = Math.min(score, 50);
+    score = Math.round(score * 10) / 10;
+    return {
+      score: score, gate: gate, headline: gate && score >= 40,
+      impact: impact, urgency: urgency, relevance: relevance, freshness: freshness,
+      age: age, urgencyDays: ud, impactUnknown: impactUnknown
+    };
+  }
+
+  function scoreBreakdown(sc) {
+    return "100 × (0.40×" + sc.impact.toFixed(2) + " " + t("wf_impact") +
+      " + 0.25×" + sc.urgency.toFixed(2) + " " + t("wf_urgency") +
+      " + 0.20×" + sc.relevance.toFixed(2) + " " + t("wf_relevance") +
+      " + 0.15×" + sc.freshness.toFixed(2) + " " + t("wf_freshness") + ") = " + sc.score.toFixed(1);
+  }
+
+  function axisOf(item) {
+    if (item.grade === "red") return "crisis";
+    if (item.grade === "green") return "opportunity";
+    return "trend";
+  }
+
+  function overallState(b) {
+    if (!b.items || !b.items.length) return "calm_monitor";
+    var c = (b.summary3 && b.summary3.light_counts) || {};
+    if ((c.red || 0) > 0) return "crisis";
+    if ((c.yellow || 0) > 0) return "watch";
+    return "calm";
+  }
+
+  // Eligible items = pass the relevance gate, sorted by score desc.
+  function eligibleScored(b) {
+    return (b.items || []).map(function (it) {
+      return { it: it, sc: computeScore(it, b.briefing_date) };
+    }).filter(function (x) { return x.sc.gate; })
+      .sort(function (a, c) { return c.sc.score - a.sc.score; });
+  }
+
+  // Today's index = highest scoring.v1 score among gate-passing items (0 if none).
+  // Band: >=80 crisis, 40..79.9 watch, <40 calm, no items calm_monitor.
+  function computeIndex(scored) {
+    if (!scored || !scored.length) return { value: 0, band: "calm_monitor" };
+    var v = scored[0].sc.score;
+    var band = v >= 80 ? "crisis" : (v >= 40 ? "watch" : "calm");
+    return { value: v, band: band };
+  }
+
+  function gradeChip(grade) {
+    var key = grade === "red" ? "grade_red" : (grade === "green" ? "grade_green" : "grade_yellow");
+    return '<span class="chip-out">' + esc(t(key)) + '</span>';
+  }
+  function evidenceBadge(level) {
+    var lv = level || "unknown";
+    return '<span class="ev ev-' + lv + '">' + esc(t("ev_" + lv)) + '</span>';
+  }
+  function diffChip(status) {
+    var map = { "new": "delta_new", "updated": "delta_updated", "unchanged": "delta_unchanged", "resolved": "delta_resolved", "expired": "delta_expired" };
+    if (!map[status]) return "";
+    return '<span class="chip-out">' + esc(t(map[status])) + '</span>';
+  }
+  function ddayChip(item, briefingDate) {
+    if (!item.deadline) return "";
+    var d = dayDiff(briefingDate, item.deadline);
+    if (d === null) return "";
+    var label = d > 0 ? ("D-" + d) : (d === 0 ? "D-day" : "D+" + Math.abs(d));
+    return '<span class="chip-out num">' + esc(label + " · " + item.deadline) + '</span>';
+  }
+
+  // ------------------------------------------------------------------
+  // prefill text for copy (draft only — never sent anywhere)
+  // ------------------------------------------------------------------
+  function prefillText(a) {
+    var p = a.prefill || {};
+    var L = state.lang;
+    var lines = [];
+    if (a.type === "quote_wording") {
+      lines.push("[" + (p.field || "") + "]");
+      lines.push(L === "ko" ? p.text_ko : (L === "en" ? p.text_en : p.text_zh));
+      lines.push(t("effective_from") + ": " + (p.effective_from || ""));
+      lines.push(p.source_url || "");
+    } else if (a.type === "buyer_email_hook") {
+      var subj = L === "ko" ? (p.subject_ko || p.subject_en) : (L === "en" ? p.subject_en : (p.subject_zh || p.subject_en));
+      lines.push(t("subject") + ": " + (subj || ""));
+      lines.push(t("first_line") + ": " + (L === "ko" ? (p.first_line_en || p.first_line_zh) : (p.first_line_zh || p.first_line_en)));
+      lines.push(t("audience") + ": " + (p.audience || ""));
+      lines.push(t("proof") + ": " + (p.proof_url || ""));
+    } else if (a.type === "shorts_hook") {
+      lines.push("Hook 3s: " + (p.hook_3s_en || ""));
+      lines.push("Onscreen: " + (p.onscreen_text_en || ""));
+      lines.push("Thumbnail: " + (p.thumbnail_text_en || ""));
+      lines.push("Caption: " + (p.caption_en || ""));
+      lines.push(p.source_url || "");
+    } else if (a.type === "cert_checklist") {
+      lines.push("doc: " + (p.doc_name || ""));
+      lines.push("standard: " + (p.standard || ""));
+      lines.push("market: " + (p.market || ""));
+      lines.push("due_date: " + (p.due_date || ""));
+      lines.push("owner: " + (p.owner || ""));
+      lines.push("status: " + (p.status || ""));
+      lines.push(p.source_url || "");
+    }
+    return lines.join("\n");
+  }
+
+  function copyText(txt, done) {
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var p = navigator.clipboard.writeText(txt);
+      if (p && typeof p.then === "function") p.then(function () { done(true); }, fallback);
+      else done(true);
+    } else fallback();
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  // ------------------------------------------------------------------
+  // render helpers
+  // ------------------------------------------------------------------
+  function applyI18n() {
+    document.documentElement.setAttribute("data-lang", state.lang);
+    document.documentElement.setAttribute("lang", state.lang === "ko" ? "ko" : "zh-CN");
+    document.title = t("doc_title");
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    $$("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === state.lang ? "true" : "false"); });
+    $$("[data-set-view]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-view") === state.view ? "true" : "false"); });
+  }
+
+  // --- status strip (v1 sec-status) ---
+  function renderStatus(b, scored) {
+    var st = overallState(b);
+    var top = scored.length ? scored[0] : null;
+    var headlineCount = scored.filter(function (x) { return x.sc.headline; }).length;
+    var detail;
+    if (st === "calm_monitor") {
+      detail = fmt("monitor_line", { n: (b.delta && b.delta.unchanged ? b.delta.unchanged.length : 0) });
+    } else if (top) {
+      detail = fmt("headline_n", { n: headlineCount, s: top.sc.score.toFixed(1) });
+      if (headlineCount === 0) detail += " · " + t("hero_no_headline");
+    } else detail = "";
+    var d = b.delta || {};
+    var deltaChips = "";
+    [["new", "delta_new"], ["updated", "delta_updated"], ["unchanged", "delta_unchanged"], ["resolved", "delta_resolved"], ["expired", "delta_expired"]].forEach(function (row) {
+      var n = (d[row[0]] || []).length;
+      if (n === 0 && row[0] !== "new" && row[0] !== "unchanged") return;
+      deltaChips += '<span class="chip-out">' + esc(t(row[1]) + " " + n) + '</span>';
+    });
+    var lines = (b.summary3 && b.summary3.lines) || [];
+    var summaryHtml = lines.map(function (ln) {
+      var g = ln.grade || "null";
+      return '<div class="sline" data-grade="' + esc(g) + '"><span class="dot"></span><div><span class="txt">' + nwEsc(pick(ln.text)) + '</span> <span class="tip">· ' + nwEsc(pick(ln.tip)) + '</span></div></div>';
+    }).join("");
+    document.getElementById("sec-status").innerHTML =
+      '<div class="status-top">' +
+        '<span class="state-chip state-' + st + '">' + esc(t("state_" + st)) + '</span>' +
+        '<p class="status-text"><span class="dim">' + esc(t("status_prefix")) + ': </span>' +
+          (st === "calm_monitor" && detail ? esc(detail) : esc(t("state_" + st)) + " — " + esc(detail)) + '</p>' +
+        '<div class="delta-chips">' + deltaChips +
+          (d.headline ? '<span class="delta-headline">' + esc(pick(d.headline)) + '</span>' : "") + '</div>' +
+        '<span class="status-right num">' + esc(t("side_asof") + " " + fmtAsOf(b.as_of)) + '</span>' +
+      '</div>' +
+      '<div class="summary-strip">' +
+        '<span class="summary-label">' + esc(t(b.summary3 && b.summary3.mode === "no_change" ? "summary_nochange" : "summary_standard")) + '</span>' +
+        summaryHtml +
+      '</div>';
+  }
+
+  // --- index tile (A안 270° ring gauge inside B안 bento) ---
+  function gaugeSvg(value, ariaLabel) {
+    var L = 2 * Math.PI * 150 * 0.75;
+    var pct = Math.max(0, Math.min(100, value));
+    var dash = L * pct / 100;
+    var ang = (135 + 270 * pct / 100) * Math.PI / 180;
+    var ex = (200 + 150 * Math.cos(ang)).toFixed(1);
+    var ey = (200 + 150 * Math.sin(ang)).toFixed(1);
+    var arc = "M 93.93 306.07 A 150 150 0 1 1 306.07 306.07";
+    return '<svg class="pulse-svg" viewBox="0 0 400 400" role="img" aria-label="' + esc(ariaLabel) + '">' +
+      '<defs>' +
+        '<linearGradient id="arcGrad" x1="0.12" y1="0.9" x2="0.9" y2="0.12">' +
+          '<stop offset="0" stop-color="#2FD6BB"/><stop offset="0.42" stop-color="#7EDFBF"/>' +
+          '<stop offset="0.72" stop-color="#E6C369"/><stop offset="0.9" stop-color="#F0A468"/>' +
+          '<stop offset="1" stop-color="#EE7A62"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="coreGrad" cx="0.5" cy="0.5" r="0.5">' +
+          '<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>' +
+          '<stop offset="0.62" stop-color="#F1FBF7" stop-opacity="0.72"/>' +
+          '<stop offset="1" stop-color="#F1FBF7" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#D8B76A"/><stop offset="0.5" stop-color="#F0DDB0"/><stop offset="1" stop-color="#C39A48"/>' +
+        '</linearGradient>' +
+        '<filter id="arcGlow" x="-30%" y="-30%" width="160%" height="160%">' +
+          '<feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+        '</filter>' +
+      '</defs>' +
+      '<circle cx="200" cy="200" r="194" fill="none" stroke="url(#ringGold)" stroke-opacity="0.42" stroke-width="1.2"/>' +
+      '<circle cx="200" cy="200" r="178" fill="none" stroke="#00B89C" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="2 13" stroke-linecap="round"/>' +
+      '<circle cx="200" cy="200" r="160" fill="url(#coreGrad)"/>' +
+      '<circle cx="200" cy="200" r="132" fill="none" stroke="#0E2A2D" stroke-opacity="0.07" stroke-width="1"/>' +
+      '<circle cx="200" cy="200" r="118" fill="none" stroke="#0E2A2D" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="1 7"/>' +
+      '<circle cx="200" cy="200" r="88" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.2"/>' +
+      '<path d="' + arc + '" fill="none" stroke="#DCEBE6" stroke-width="18" stroke-linecap="round"/>' +
+      '<path d="' + arc + '" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"/>' +
+      (pct > 0 ? '<path class="gauge-progress" d="' + arc + '" fill="none" stroke="url(#arcGrad)" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + ' ' + L.toFixed(1) + '" filter="url(#arcGlow)"/>' : '') +
+      (pct > 0 ? '<circle cx="' + ex + '" cy="' + ey + '" r="15" fill="#EE9A62" fill-opacity="0.20"/><circle cx="' + ex + '" cy="' + ey + '" r="8" fill="#FFFFFF" stroke="#EB9B5F" stroke-width="4"/>' : '') +
+      '<circle cx="200" cy="6" r="3.2" fill="#D4B064" fill-opacity="0.8"/>' +
+      '<text x="60" y="338" font-family="Inter,Pretendard,sans-serif" font-size="18" font-weight="600" fill="#7A9396" opacity="0.85" text-anchor="middle">0</text>' +
+      '<text x="340" y="338" font-family="Inter,Pretendard,sans-serif" font-size="18" font-weight="600" fill="#7A9396" opacity="0.85" text-anchor="middle">100</text>' +
+    '</svg>';
+  }
+
+  function renderIndex(b, scored) {
+    var idx = computeIndex(scored);
+    var counts = { crisis: 0, opportunity: 0, trend: 0 };
+    scored.forEach(function (x) { counts[axisOf(x.it)] += 1; });
+    var bandLabel = t("state_" + idx.band);
+    var pillCls = idx.band === "crisis" ? "coral" : (idx.band === "watch" ? "amber" : "aqua");
+    var aria = fmt("index_aria", { v: idx.value.toFixed(1), s: bandLabel });
+    var sec = document.getElementById("sec-index");
+    sec.setAttribute("aria-label", t("index_k"));
+    sec.innerHTML =
+      '<div class="tile-head">' +
+        '<span class="k">' + esc(t("index_k")) + ' <em>' + esc(t("index_em")) + '</em></span>' +
+        '<span class="pill ' + pillCls + '"><i></i>' + esc(bandLabel) + '</span>' +
+      '</div>' +
+      '<div class="index-main">' +
+        '<div class="pulse-wrap">' + gaugeSvg(idx.value, aria) +
+          '<div class="pulse-center"><div class="pulse-num num">' + idx.value.toFixed(1) + '</div><div class="pulse-cap">' + esc(t("index_cap")) + '</div></div>' +
+        '</div>' +
+        '<div class="index-side">' +
+          '<div class="index-sub">' + esc(t("index_health")) + '</div>' +
+          '<div class="index-sub">' + esc(t("side_asof")) + ' <b class="num">' + esc(timeOf(b.as_of)) + '</b></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="counts">' +
+        '<span class="cnt c"><i></i>' + esc(t("cnt_crisis")) + '<b>' + counts.crisis + '</b></span>' +
+        '<span class="cnt o"><i></i>' + esc(t("cnt_opp")) + '<b>' + counts.opportunity + '</b></span>' +
+        '<span class="cnt p"><i></i>' + esc(t("cnt_prep")) + '<b>' + counts.trend + '</b></span>' +
+      '</div>';
+  }
+
+  // --- matrix tile ---
+  function bubbleTone(grade) {
+    if (grade === "red") return "b-red";
+    if (grade === "green") return "b-green";
+    return "b-gold";
+  }
+  function renderMatrix(b, scored) {
+    var dots = "", lgItems = "", n = 0, ariaItems = [];
+    scored.forEach(function (x) {
+      n += 1;
+      var left = 14 + x.sc.urgency * 72;
+      var top = 88 - x.sc.impact * 72;
+      var cls = bubbleTone(x.it.grade) + (x.sc.headline ? "" : " observe");
+      var title = pick(x.it.title);
+      var tip = n + ". " + title + " — " + t("score_lbl") + " " + x.sc.score.toFixed(1);
+      ariaItems.push(tip);
+      dots += '<button type="button" class="bubble ' + cls + '" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%" ' +
+        'data-goto="card-' + esc(x.it.id) + '" aria-label="' + esc(tip) + '" title="' + esc(tip) + '">' + n + '</button>';
+      var idxCls = x.it.grade === "red" ? "l1" : (x.it.grade === "green" ? "l2" : "l3");
+      lgItems += '<div class="lg-item"><span class="lg-idx ' + idxCls + '">' + n + '</span>' +
+        '<span class="lg-txt" title="' + esc(title) + '">' + esc(title) + '</span><b class="num">' + x.sc.score.toFixed(1) + '</b></div>';
+    });
+    var note = fmt("quadrant_note", { tr: t("q_tr"), tl: t("q_tl"), br: t("q_br"), bl: t("q_bl") });
+    var note2 = t("matrix_obs") + " · " + t("matrix_gate") + " · " + t("matrix_click");
+    var plotAria = t("matrix_title") + " — " + (ariaItems.length ? ariaItems.join(" / ") : t("matrix_empty"));
+    var sec = document.getElementById("sec-matrix");
+    sec.setAttribute("aria-label", t("matrix_title"));
+    sec.innerHTML =
+      '<div class="tile-head">' +
+        '<span class="k">' + esc(t("matrix_title")) + ' <em>' + esc(t("matrix_em")) + '</em></span>' +
+        '<span class="k"><em>' + esc(fmt("matrix_signals", { n: n })) + '</em></span>' +
+      '</div>' +
+      '<div class="matrix-wrap">' +
+        '<div class="ax-top"><span class="ax-y">' + esc(t("ax_impact")) + '</span></div>' +
+        '<div class="plot"' + (n === 0 ? ' aria-label="' + esc(plotAria) + '"' : '') + '>' +
+          (dots || '<div class="matrix-empty">' + esc(t("matrix_empty")) + '</div>') +
+        '</div>' +
+        '<div class="ax-x">' + esc(t("ax_urgency")) + '</div>' +
+        '<div class="matrix-foot">' +
+          (lgItems ? '<div class="matrix-legend">' + lgItems + '</div>' : '') +
+          (n ? '<div class="matrix-note">' + esc(note) + '</div><div class="matrix-note">' + esc(note2) + '</div>' : '') +
+        '</div>' +
+      '</div>';
+  }
+
+  // --- shared item pieces ---
+  function itemActions(b, it) {
+    var actions = (it.action_ids || []).map(function (id) {
+      return (b.actions || []).filter(function (a) { return a.action_id === id; })[0];
+    }).filter(Boolean);
+    (b.actions || []).forEach(function (a) {
+      if (a.item_id === it.id && actions.indexOf(a) === -1) actions.push(a);
+    });
+    return actions;
+  }
+  function actBtnHtml(a, cls) {
+    var key = state.view + ":" + a.action_id;
+    var done = !!state.copied[key];
+    return '<button type="button" class="btn ' + cls + ' act-btn' + (done ? " done" : "") + '" data-action-id="' + esc(a.action_id) + '" ' +
+      'data-action-type="' + esc(a.type) + '" data-item="' + esc(a.item_id || "") + '" title="' + esc(t("copy")) + '">' +
+      '<span class="type-tag">' + esc(t("type_" + a.type)) + '</span>' +
+      '<span class="bl">' + esc(pick(a.label)) + (done ? ' <span class="tiny">· ✓ ' + esc(t("copied_short")) + '</span>' : '') + '</span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+    '</button>';
+  }
+  function previewHtml(it) {
+    var key = state.view + ":" + it.id;
+    var txt = state.preview[key] || "";
+    var open = !!state.preview[key];
+    return '<div class="action-preview' + (open ? " open" : "") + '"><div class="pv-head">' + esc(t("preview_title")) + '</div><pre>' + esc(txt) + '</pre></div>';
+  }
+  function srcLine(it) {
+    var s = it.source || {};
+    return '<div class="src-line">' +
+      (s.name ? '<span class="src-name">' + esc(s.name) + '</span>' : '') +
+      (it.published_at ? '<span class="num">' + esc(it.published_at) + '</span>' : '') +
+      (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("lbl_source")) + ' ↗</a>' : '') +
+    '</div>';
+  }
+  function detailHtml(it, sc) {
+    var r3 = (it.impact && it.impact.reason3) || {};
+    var src = [it.source].concat(it.sources_extra || []).filter(Boolean);
+    var srcHtml = src.map(function (s) {
+      return '<div class="src-row"><span class="tier">T' + esc(s.tier) + '</span><b>' + esc(s.name || "") + '</b>' +
+        '<span class="u">' + esc(hostOf(s.url)) + '</span><span class="chip-out">HTTP ' + esc(s.http_status) + '</span>' +
+        (s.fetched_at ? '<span class="u num">' + esc(fmtAsOf(s.fetched_at)) + '</span>' : "") +
+        (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">↗</a>' : "") + '</div>';
+    }).join("");
+    return '<details class="more">' +
+      '<summary><span class="caret">▶</span>' + esc(t("detail_toggle")) + '</summary>' +
+      '<div class="more-body">' +
+        '<div class="mr"><span class="mr-l">' + esc(t("lbl_cause")) + '</span><p>' + nwEsc(pick(r3.fact || it.fact)) + '</p></div>' +
+        '<div class="mr"><span class="mr-l">' + esc(t("effect")) + '</span><p>' + nwEsc(pick(r3.effect || (it.impact && it.impact.text))) + '</p></div>' +
+        '<div class="mr"><span class="mr-l">' + esc(t("score_break")) + '</span><p class="num">' + esc(scoreBreakdown(sc)) + (sc.impactUnknown ? " · " + esc(t("observe_chip")) + " cap 50" : "") + '</p></div>' +
+        (srcHtml ? '<div class="mr"><span class="mr-l">' + esc(t("sources_title")) + '</span><div class="src-list">' + srcHtml + '</div></div>' : "") +
+      '</div>' +
+    '</details>';
+  }
+  function leverText(it) {
+    var lv = it.impact && it.impact.levers && it.impact.levers[0];
+    if (lv && lv.text) return pick(lv.text);
+    return pick(it.impact && it.impact.text);
+  }
+  // navigation.v1 가능성 블록 — 방향 배지 없이 가능성 문구 · 호라이즌 칩 · 보정 상태 칩 · 면책 줄만.
+  // nav가 없는 item이면 빈 문자열(기존 샘플 렌더링 100% 그대로).
+  function navBlock(it) {
+    var nav = it && it.nav;
+    if (!nav || typeof nav !== "object" || !nav.wording) return "";
+    var w = nav.wording || {};
+    var hh = nav.headline_horizon;
+    var abstain = nav.abstain === true;
+    var cal = nav.calibration_state === "CALIBRATED";
+    var stateChip = cal ? t("nav_cal") : t("nav_uncal");
+    var ptext = pick(w.possibility_text);
+    var disc = pick(w.disclaimer);
+    return '<div class="nav-block" data-nav-id="' + esc(nav.nav_id || "") + '" data-nav-state="' + esc(nav.calibration_state || "") + '" data-nav-abstain="' + (abstain ? "true" : "false") + '">' +
+      '<div class="nav-head">' +
+        '<span class="nav-k">' + esc(t("nav_k")) + '</span>' +
+        (hh ? '<span class="nav-chip horizon">' + esc(fmt("nav_horizon", { n: hh })) + '</span>' : '') +
+        '<span class="nav-chip ' + (cal ? "cal" : "uncal") + '">' + esc(stateChip) + '</span>' +
+        (abstain ? '<span class="nav-chip abstain">' + esc(t("nav_abstain")) + '</span>' : '') +
+      '</div>' +
+      (ptext ? '<div class="nav-text">' + esc(ptext) + '</div>' : '') +
+      (disc ? '<div class="nav-disclaimer">' + esc(disc) + '</div>' : '') +
+    '</div>';
+  }
+  function actionsBlock(b, it, tone) {
+    var actions = itemActions(b, it);
+    if (!actions.length) return "";
+    var btns = actions.map(function (a, i) { return actBtnHtml(a, i === 0 ? tone : "ghost"); }).join("");
+    return '<div class="tile-foot">' + btns + '</div>' +
+      '<div class="locknote">🔒 ' + esc(t("no_external")) + '</div>' +
+      previewHtml(it);
+  }
+  function extraItemsHtml(list, b, tone) {
+    return list.map(function (x) {
+      var it = x.it, sc = x.sc;
+      return '<article class="sub-item" id="card-' + esc(it.id) + '">' +
+        '<div class="sub-head"><span class="sub-title">' + esc(pick(it.title)) + '</span>' +
+          '<span class="score-chip">' + esc(t("score_lbl")) + ' <b class="num">' + sc.score.toFixed(1) + '</b></span></div>' +
+        '<div class="chips-mini">' + evidenceBadge(it.impact && it.impact.evidence_level) + diffChip(it.diff_status) +
+          (sc.headline ? '<span class="chip-out">' + esc(t("headline_chip")) + '</span>' : '<span class="chip-out">' + esc(t("observe_chip")) + '</span>') +
+          ddayChip(it, b.briefing_date) + '</div>' +
+        '<div class="impact-line" style="margin-top:5px"><em>' + esc(t("lbl_impact")) + '</em> <b>' + esc(leverText(it)) + '</b></div>' +
+        '<div class="tip-line"><em>' + esc(t("lbl_tip")) + '</em> <span>' + esc(pick(it.tip)) + '</span></div>' +
+        navBlock(it) +
+        actionsBlock(b, it, tone) +
+        srcLine(it) +
+        detailHtml(it, sc) +
+      '</article>';
+    }).join("");
+  }
+  function tileEmpty(idxCls, idxNum, labelKey) {
+    return '<div class="tile-head">' +
+      '<span class="k ' + idxCls + '"><span class="idx">' + idxNum + '</span>' + esc(t(labelKey)) + '</span>' +
+    '</div>' +
+    '<div class="axis-empty">' + esc(t("axis_empty")) + '</div>';
+  }
+  function axisGroups(scored) {
+    var g = { crisis: [], opportunity: [], trend: [] };
+    scored.forEach(function (x) { g[axisOf(x.it)].push(x); });
+    return g;
+  }
+
+  function nwEsc(str) {
+    return esc(str == null ? "" : String(str)).replace(/(\d{4}-\d{2}-\d{2})/g, '<span class="nw num">$1</span>');
+  }
+  function titleHtml(it) {
+    return nwEsc(pick(it.title));
+  }
+  // --- crisis tile (red axis) ---
+  function renderCrisis(b, scored) {
+    var list = axisGroups(scored).crisis;
+    var sec = document.getElementById("sec-crisis");
+    sec.setAttribute("aria-label", t("axis_crisis"));
+    if (!list.length) { sec.innerHTML = tileEmpty("c", 1, "axis_crisis"); return; }
+    var main = list[0], it = main.it, sc = main.sc;
+    var pillCls = sc.headline ? "coral" : "amber";
+    var pillTxt = sc.headline ? t("pill_top") : t("observe_chip");
+    var d = it.deadline ? dayDiff(b.briefing_date, it.deadline) : null;
+    var dLabel, dSub;
+    if (d === null || isNaN(d)) { dLabel = "—"; dSub = t("no_deadline"); }
+    else {
+      dLabel = d > 0 ? ("D-" + d) : (d === 0 ? "D-day" : "D+" + Math.abs(d));
+      dSub = it.deadline + " " + t("dday");
+    }
+    sec.innerHTML =
+      '<article class="tile-in" id="card-' + esc(it.id) + '" data-axis="crisis">' +
+        '<div class="tile-head">' +
+          '<span class="k c"><span class="idx">1</span>' + esc(t("axis_crisis")) + '</span>' +
+          '<span class="pill ' + pillCls + '"><i></i>' + esc(pillTxt) + '</span>' +
+        '</div>' +
+        '<div class="d-block">' +
+          '<div class="d-big num">' + esc(dLabel) + '</div>' +
+          '<div class="d-side">' +
+            '<span class="d-date num">' + esc(dSub) + '</span>' +
+            '<span class="score-chip">' + esc(t("score_lbl")) + ' <b class="num">' + sc.score.toFixed(1) + '</b></span>' +
+          '</div>' +
+        '</div>' +
+        '<h2 class="t-title">' + titleHtml(it) + '</h2>' +
+        '<div class="impact-line"><em>' + esc(t("lbl_impact")) + '</em> <b>' + esc(leverText(it)) + '</b></div>' +
+        '<div class="tip-line"><em>' + esc(t("lbl_tip")) + '</em> <span>' + esc(pick(it.tip)) + '</span></div>' +
+        navBlock(it) +
+        '<div class="chips-mini">' + evidenceBadge(it.impact && it.impact.evidence_level) + diffChip(it.diff_status) +
+          (sc.headline ? '<span class="chip-out">' + esc(t("headline_chip")) + '</span>' : "") + '</div>' +
+        actionsBlock(b, it, "coral") +
+        srcLine(it) +
+        detailHtml(it, sc) +
+      '</article>' +
+      extraItemsHtml(list.slice(1), b, "coral");
+  }
+
+  // --- opportunity tile (green axis) ---
+  function oppChartSvg() {
+    return '<svg class="chart" viewBox="0 0 236 112" preserveAspectRatio="none" aria-hidden="true">' +
+      '<defs><linearGradient id="oppFill" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#00B89C" stop-opacity=".24"/><stop offset="1" stop-color="#00B89C" stop-opacity="0"/>' +
+      '</linearGradient></defs>' +
+      '<line x1="0" y1="86" x2="236" y2="86" stroke="#E3E9EF" stroke-width="1" stroke-dasharray="3 5"/>' +
+      '<line x1="0" y1="48" x2="236" y2="48" stroke="#E3E9EF" stroke-width="1" stroke-dasharray="3 5"/>' +
+      '<path d="M0 88 C 22 86 34 78 54 78 S 88 68 108 64 S 140 52 160 44 S 198 28 220 16 L 236 10 L 236 112 L 0 112 Z" fill="url(#oppFill)"/>' +
+      '<path d="M0 88 C 22 86 34 78 54 78 S 88 68 108 64 S 140 52 160 44 S 198 28 220 16 L 236 10" fill="none" stroke="#00B89C" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="236" cy="10" r="6" fill="#fff" stroke="#00B89C" stroke-width="3.5"/>' +
+      '<circle cx="236" cy="10" r="13" fill="#00B89C" fill-opacity=".14"/>' +
+    '</svg>';
+  }
+  function renderOpportunity(b, scored) {
+    var list = axisGroups(scored).opportunity;
+    var sec = document.getElementById("sec-opportunity");
+    sec.setAttribute("aria-label", t("axis_opportunity"));
+    if (!list.length) { sec.innerHTML = tileEmpty("o", 2, "axis_opportunity"); return; }
+    var main = list[0], it = main.it, sc = main.sc;
+    var d = it.deadline ? dayDiff(b.briefing_date, it.deadline) : null;
+    var pillTxt;
+    if (d !== null && !isNaN(d)) pillTxt = fmt("pill_window", { n: Math.max(1, Math.floor(d / 30)) });
+    else if (it.diff_status === "new") pillTxt = t("pill_new");
+    else pillTxt = t("pill_opp");
+    var dateTag = it.deadline || it.published_at || "";
+    var dateIsPub = !it.deadline && !!it.published_at;
+    var chartCap = t("opp_chart_cap") + (it.deadline ? " · " + it.deadline : "");
+    sec.innerHTML =
+      '<article class="tile-in" id="card-' + esc(it.id) + '" data-axis="opportunity">' +
+        '<div class="tile-head">' +
+          '<span class="k o"><span class="idx">2</span>' + esc(t("axis_opportunity")) + '</span>' +
+          '<span class="pill aqua"><i></i>' + esc(pillTxt) + '</span>' +
+        '</div>' +
+        '<div class="opp-grid">' +
+          '<div class="opp-left">' +
+            '<div class="opp-num-row"><span class="big-score num">' + sc.score.toFixed(1) + '</span><span class="score-cap">' + esc(t("score_lbl")) + '</span></div>' +
+            '<h2 class="t-title">' + titleHtml(it) + '</h2>' +
+            '<div class="opp-meta">' +
+              (dateTag ? '<span class="date-tag num">' + esc(dateTag) + '</span>' : '') +
+              (dateIsPub ? '<span class="date-cap">' + esc(t("published_tag")) + '</span>' : '') +
+              '<span>' + esc(leverText(it)) + '</span>' +
+            '</div>' +
+            '<div class="tip-line"><em>' + esc(t("lbl_tip")) + '</em> <span>' + esc(pick(it.tip)) + '</span></div>' +
+            navBlock(it) +
+            '<div class="chips-mini">' + evidenceBadge(it.impact && it.impact.evidence_level) + diffChip(it.diff_status) +
+              (sc.headline ? '<span class="chip-out">' + esc(t("headline_chip")) + '</span>' : '<span class="chip-out">' + esc(t("observe_chip")) + '</span>') + '</div>' +
+            actionsBlock(b, it, "aqua") +
+            srcLine(it) +
+          '</div>' +
+          '<div class="opp-chart">' + oppChartSvg() + '<div class="chart-cap">' + esc(chartCap) + '</div></div>' +
+        '</div>' +
+        detailHtml(it, sc) +
+      '</article>' +
+      extraItemsHtml(list.slice(1), b, "aqua");
+  }
+
+  // --- trend / prepare tile (yellow axis) + material mini cards ---
+  var MAT_NAMES = {
+    copper: ["铜", "구리"],
+    aluminium: ["铝", "알루미늄"],
+    pcb: ["PCB", "PCB"],
+    pe: ["PE", "PE"],
+    pp: ["PP", "PP"]
+  };
+  function materialKeyOfClaim(c) {
+    var id = String(c.id || "").toLowerCase();
+    if (/copper/.test(id)) return "copper";
+    if (/alu/.test(id) || /(^|-)al(-|$)/.test(id)) return "aluminium";
+    if (/pcb/.test(id)) return "pcb";
+    if (/(^|-)pe(-|$)/.test(id)) return "pe";
+    if (/(^|-)pp(-|$)/.test(id)) return "pp";
+    return null;
+  }
+  function pctMag(v) {
+    var a = Math.abs(v);
+    if (Math.abs(a - Math.round(a)) < 1e-9) return a >= 10 ? String(Math.round(a)) : a.toFixed(1);
+    return String(Math.round(a * 10) / 10);
+  }
+  function materialCards(it, b) {
+    var claims = (b.claims || []).filter(function (c) {
+      return (it.claim_ids || []).indexOf(c.id) !== -1 && c.unit === "%" && typeof c.value === "number";
+    });
+    var byKey = {};
+    claims.forEach(function (c) {
+      var k = materialKeyOfClaim(c);
+      if (!k) return;
+      if (!byKey[k]) byKey[k] = [];
+      byKey[k].push(c);
+    });
+    var pref = [];
+    ((it.impact && it.impact.dna_refs) || []).forEach(function (r) {
+      var m = /^material:([a-z]+)$/.exec(r);
+      if (m && byKey[m[1]] && pref.indexOf(m[1]) === -1) pref.push(m[1]);
+    });
+    Object.keys(byKey).forEach(function (k) { if (pref.indexOf(k) === -1) pref.push(k); });
+    var cards = [];
+    pref.forEach(function (k) {
+      var cs = byKey[k];
+      if (!cs || !cs.length) return;
+      var vals = cs.map(function (c) { return c.value; });
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      var txt, dir;
+      if (vals.length > 1 && min !== max) {
+        dir = max >= 0 ? 1 : -1;
+        if (min >= 0) txt = "+" + pctMag(min) + "~" + pctMag(max) + "%";
+        else if (max <= 0) txt = "-" + pctMag(Math.abs(max)) + "~" + pctMag(Math.abs(min)) + "%";
+        else txt = pctMag(min) + "~+" + pctMag(max) + "%";
+      } else {
+        var v = vals[0];
+        dir = v > 0 ? 1 : (v < 0 ? -1 : 0);
+        txt = (v > 0 ? "+" : (v < 0 ? "-" : "")) + pctMag(v) + "%";
+      }
+      var nm = MAT_NAMES[k] || [k, k];
+      cards.push({
+        name: nm[state.lang === "ko" ? 1 : 0],
+        txt: txt,
+        cls: dir > 0 ? "up" : (dir < 0 ? "down" : "flat"),
+        dir: dir,
+        seed: cs[0].id || k
+      });
+      if (cards.length >= 3) return;
+    });
+    return cards.slice(0, 3);
+  }
+  function sparkSvg(seed, dir) {
+    var s = 0;
+    for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) >>> 0;
+    var n = 9, pts = [];
+    for (var j = 0; j < n; j++) {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      var r = (s % 1000) / 1000;
+      var x = Math.round(j * 100 / (n - 1));
+      var base = dir >= 0 ? (26 - j * 24 / (n - 1)) : (4 + j * 24 / (n - 1));
+      var y = Math.max(3, Math.min(28, base + (r - 0.5) * 6));
+      pts.push([x, Math.round(y * 10) / 10]);
+    }
+    var d = "M" + pts.map(function (p) { return p[0] + " " + p[1]; }).join(" L");
+    var last = pts[pts.length - 1];
+    var col = dir < 0 ? "#00A88F" : "#E8544E";
+    return '<svg class="mat-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3" fill="#fff" stroke="' + col + '" stroke-width="2"/></svg>';
+  }
+  function matCardHtml(m) {
+    return '<div class="mat">' +
+      '<div class="mat-top"><span class="mat-name">' + esc(m.name) + '</span><span class="mat-val ' + m.cls + '">' + esc(m.txt) + '</span></div>' +
+      sparkSvg(m.seed, m.dir) +
+    '</div>';
+  }
+  function renderTrend(b, scored) {
+    var list = axisGroups(scored).trend;
+    var sec = document.getElementById("sec-trend");
+    sec.setAttribute("aria-label", t("axis_trend"));
+    if (!list.length) { sec.innerHTML = tileEmpty("p", 3, "axis_trend"); return; }
+    var main = list[0], it = main.it, sc = main.sc;
+    var pillTxt = sc.headline ? t("pill_watch") : t("observe_chip");
+    var catKey = "cat_" + (it.legacy_cat || it.signal || "");
+    var catLabel = I18N[catKey] ? t(catKey) : (it.legacy_cat || it.signal || "");
+    var mats = materialCards(it, b);
+    var matHtml = mats.length ? '<div class="mat-row">' + mats.map(matCardHtml).join("") + '</div>' : "";
+    var actions = itemActions(b, it);
+    var btns = actions.map(function (a, i) { return actBtnHtml(a, i === 0 ? "gold" : "ghost"); }).join("");
+    sec.innerHTML =
+      '<article class="tile-in" id="card-' + esc(it.id) + '" data-axis="trend">' +
+        '<div class="tile-head">' +
+          '<span class="k p"><span class="idx">3</span>' + esc(t("axis_trend")) + ' <em>' + esc(catLabel) + '</em></span>' +
+          '<span class="pill amber"><i></i>' + esc(pillTxt) + '</span>' +
+        '</div>' +
+        '<div class="prep-top">' +
+          '<h2 class="t-title">' + titleHtml(it) + '</h2>' +
+          '<div class="opp-num-row"><span class="big-score num">' + sc.score.toFixed(1) + '</span><span class="score-cap">' + esc(t("score_lbl")) + '</span></div>' +
+        '</div>' +
+        matHtml +
+        '<div class="tip-line"><em>' + esc(t("lbl_tip")) + '</em> <span>' + esc(pick(it.tip)) + '</span></div>' +
+        navBlock(it) +
+        '<div class="chips-mini">' + evidenceBadge(it.impact && it.impact.evidence_level) + diffChip(it.diff_status) +
+          (sc.headline ? '<span class="chip-out">' + esc(t("headline_chip")) + '</span>' : '<span class="chip-out">' + esc(t("observe_chip")) + '</span>') + '</div>' +
+        '<div class="tile-foot">' +
+          '<span class="prep-note">' + esc(t("lbl_impact")) + ' <b>' + esc(leverText(it)) + '</b></span>' +
+          btns +
+        '</div>' +
+        (btns ? '<div class="locknote">🔒 ' + esc(t("no_external")) + '</div>' + previewHtml(it) : '') +
+        srcLine(it) +
+        detailHtml(it, sc) +
+      '</article>' +
+      extraItemsHtml(list.slice(1), b, "gold");
+  }
+
+  // --- AI confirm bar (ask) ---
+  function renderConfirm(b, scored) {
+    var qItem = null;
+    scored.forEach(function (x) { if (!qItem && x.it.confirm_question) qItem = x.it; });
+    var gaps = b.dna_gaps || [];
+    var icon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4c.62 4.9 2.38 6.66 7.3 7.3-4.92.62-6.68 2.38-7.3 7.3-.62-4.92-2.38-6.68-7.3-7.3 4.92-.64 6.68-2.4 7.3-7.3Z"/><path d="M19.1 14.2c.28 2.2 1.05 2.98 3.25 3.25-2.2.28-2.97 1.05-3.25 3.25-.28-2.2-1.05-2.97-3.25-3.25 2.2-.27 2.97-1.05 3.25-3.25Z" opacity=".85"/></svg>';
+    var gapHtml = "";
+    if (gaps.length) {
+      gapHtml = '<div class="gap-chips"><span class="gap-k">' + esc(t("dna_gaps_title")) + '</span>' +
+        gaps.map(function (g) {
+          return '<span class="gap-chip"><b>' + esc(g.dna_gap_id || g.field) + '</b><span>' + esc(pick(g.text)) + '</span>' +
+            (g.due ? '<i class="num">' + esc(g.due) + '</i>' : '') + '</span>';
+        }).join("") + '</div>';
+    }
+    var actions = "";
+    if (qItem) {
+      actions = '<div class="ask-actions">' +
+        '<button type="button" class="btn ghost lg' + (state.answer === "later" ? " chosen" : "") + '" data-answer="later" aria-pressed="' + (state.answer === "later" ? "true" : "false") + '">' + esc(t("ask_later")) + '</button>' +
+        '<button type="button" class="btn aqua lg' + (state.answer === "now" ? " chosen" : "") + '" data-answer="now" aria-pressed="' + (state.answer === "now" ? "true" : "false") + '">' + esc(t("ask_now")) +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+      '</div>';
+    }
+    var sec = document.getElementById("sec-confirm");
+    sec.setAttribute("aria-label", t("ask_k"));
+    sec.innerHTML =
+      '<div class="ask-ico" aria-hidden="true">' + icon + '</div>' +
+      '<div class="ask-copy">' +
+        '<div class="ask-k">' + esc(t("ask_k")) + '</div>' +
+        (qItem ? '<div class="ask-q">' + esc(pick(qItem.confirm_question)) + '</div>'
+               : '<div class="ask-q none">' + esc(t("confirm_none")) + '</div>') +
+        (qItem ? '<div class="ask-meta">' + esc(pick(qItem.title)) + ' · ' + esc(t("confirm_note")) + '</div>' : '') +
+        (state.answer && qItem ? '<div class="ask-answer">' + esc(t(state.answer === "now" ? "answer_now" : "answer_later")) + '</div>' : '') +
+        gapHtml +
+      '</div>' +
+      actions;
+  }
+
+  // --- ledger + monthly (collapsed) ---
+  function evidenceFor(claimId, items) {
+    var levels = [];
+    items.forEach(function (it) {
+      if ((it.claim_ids || []).indexOf(claimId) !== -1) {
+        var lv = (it.impact && it.impact.evidence_level) || "unknown";
+        if (levels.indexOf(lv) === -1) levels.push(lv);
+      }
+    });
+    if (!levels.length) return "—";
+    return levels.map(function (lv) { return evidenceBadge(lv); }).join(" ");
+  }
+  function renderLedger(b) {
+    var claims = b.claims || [];
+    var items = b.items || [];
+    var actions = b.actions || [];
+    var done = actions.filter(function (a) { return a.status === "applied" || a.status === "done"; }).length;
+    var proposed = actions.filter(function (a) { return a.status === "suggested"; }).length;
+    var body = "";
+    if (claims.length) {
+      var rows = claims.map(function (c) {
+        return '<tr>' +
+          '<td class="val num">' + esc(fmtValue(c.value)) + '</td>' +
+          '<td class="unit">' + esc(c.unit || "") + '</td>' +
+          '<td class="quote">' + esc(c.quote || "") + (c.dna_source_id ? '<span class="dna-tag">DNA: ' + esc(c.dna_source_id) + '</span>' : "") + '</td>' +
+          '<td><a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(c.url)) + ' ↗</a></td>' +
+          '<td class="when num">' + esc(fmtAsOf(c.checked_at)) + '</td>' +
+          '<td>' + evidenceFor(c.id, items) + '</td>' +
+        '</tr>';
+      }).join("");
+      body += '<h3>' + esc(t("ledger_summary")) + '</h3>' +
+        '<div class="table-scroll"><table class="ledger">' +
+        '<thead><tr><th>' + esc(t("th_value")) + '</th><th>' + esc(t("th_unit")) + '</th><th>' + esc(t("th_quote")) + '</th><th>' + esc(t("th_url")) + '</th><th>' + esc(t("th_checked")) + '</th><th>' + esc(t("th_evidence")) + '</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>';
+    } else {
+      body += '<div class="empty-note" style="margin-top:12px">' + esc(t("ledger_empty")) + '</div>';
+    }
+    var srcRows = "";
+    items.forEach(function (it) {
+      var list = [it.source].concat(it.sources_extra || []).filter(Boolean);
+      list.forEach(function (s) {
+        srcRows += '<div class="src-row"><span class="tier">T' + esc(s.tier) + '</span><b>' + esc(s.name || "") + '</b>' +
+          '<span class="u">' + esc(hostOf(s.url)) + '</span><span class="chip-out">HTTP ' + esc(s.http_status) + '</span>' +
+          (s.fetched_at ? '<span class="u num">' + esc(fmtAsOf(s.fetched_at)) + '</span>' : "") +
+          (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">↗</a>' : "") + '</div>';
+      });
+    });
+    if (srcRows) body += '<h3>' + esc(t("sources_title")) + '</h3><div class="src-list">' + srcRows + '</div>';
+    var wl = b.watchlist || [];
+    if (wl.length) {
+      body += '<h3>' + esc(t("watchlist_title")) + '</h3><div class="watchlist">' +
+        wl.map(function (w) { return '<div class="watch-row">' + esc(pick(w.text)) + '<span class="reason">(' + esc(w.reason || "") + ')</span></div>'; }).join("") + '</div>';
+    }
+    body += '<div class="monthly-note">scoring.v1: ' + esc(t("scoring_formula")) + ' · ' + esc(t("sc_rule")) + '</div>';
+    body += '<div class="monthly-note">' + esc(t("monthly_title")) + ' — ' + esc(t("monthly_note")) + '</div>';
+
+    document.getElementById("sec-ledger").innerHTML =
+      '<details class="ledger-details">' +
+        '<summary>' +
+          '<span class="caret">▶</span>' +
+          '<span class="k">' + esc(t("ledger_summary")) + '</span>' +
+          '<span class="cnt-badge num">' + claims.length + '</span>' +
+          '<span class="ledger-monthly">' + esc(t("monthly_title")) + ' <b class="num">' + done + '</b>/' + actions.length + ' · ' + esc(fmt("monthly_sub", { p: proposed, d: done })) + '</span>' +
+        '</summary>' +
+        '<div class="ledger-body">' + body + '</div>' +
+      '</details>';
+  }
+
+  function renderFoot(b) {
+    var meta = b.meta || {};
+    document.getElementById("page-foot").innerHTML =
+      '<span>' + esc(t("sample_label")) + '</span>' +
+      '<span>' + esc(pick(meta.disclaimer)) + '</span>' +
+      '<span>' + esc(t("footer_sample")) + '</span>' +
+      '<span>🔒 ' + esc(t("no_external")) + '</span>' +
+      '<span>' + esc(t("footer_network")) + ' · ' + esc(t("footer_logo")) + '</span>';
+  }
+
+  function postHeight() {
+    if (!EMBED) return;
+    try {
+      // documentElement.scrollHeight is never below the iframe viewport, so measure the .stage
+      // content box (min-height:0 in embed) to let the frame shrink as well as grow.
+      var st = document.querySelector(".stage");
+      var h = st ? Math.ceil(st.getBoundingClientRect().height) : Math.ceil(document.documentElement.scrollHeight);
+      window.parent.postMessage({ type: "aion-nav-height", height: h + 2 }, "*");
+    } catch (e) {}
+  }
+
+  function render() {
+    var b = DATA[state.view] || DATA.standard;
+    var scored = eligibleScored(b);
+    applyI18n();
+    document.getElementById("top-factory").textContent = pick(b.factory_name);
+    document.getElementById("top-date").textContent = b.briefing_date;
+    renderStatus(b, scored);
+    renderIndex(b, scored);
+    renderMatrix(b, scored);
+    renderCrisis(b, scored);
+    renderOpportunity(b, scored);
+    renderTrend(b, scored);
+    renderConfirm(b, scored);
+    renderLedger(b);
+    renderFoot(b);
+    postHeight();
+  }
+
+  // ------------------------------------------------------------------
+  // events (delegated — survives re-render)
+  // ------------------------------------------------------------------
+  function copyAction(aid) {
+    var b = DATA[state.view] || DATA.standard;
+    var action = (b.actions || []).filter(function (a) { return a.action_id === aid; })[0];
+    if (!action) return;
+    var txt = prefillText(action);
+    copyText(txt, function (ok) {
+      if (ok) {
+        state.copied[state.view + ":" + aid] = true;
+        state.preview[state.view + ":" + (action.item_id || "x")] = txt;
+        toast(t("copied_toast"));
+        render();
+      } else {
+        toast(t("copy_fail"));
+      }
+    });
+  }
+
+  document.addEventListener("click", function (ev) {
+    var target = ev.target;
+    if (!target || !target.closest) return;
+
+    var langBtn = target.closest("[data-set-lang]");
+    if (langBtn) {
+      var lang = langBtn.getAttribute("data-set-lang");
+      if (lang && lang !== state.lang) { state.lang = lang; render(); }
+      return;
+    }
+    var viewBtn = target.closest("[data-set-view]");
+    if (viewBtn) {
+      var view = viewBtn.getAttribute("data-set-view");
+      if (view && view !== state.view) {
+        state.view = view;
+        state.answer = null;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+    var ansBtn = target.closest("[data-answer]");
+    if (ansBtn) {
+      state.answer = ansBtn.getAttribute("data-answer");
+      toast(t(state.answer === "now" ? "answer_now" : "answer_later"));
+      render();
+      return;
+    }
+    var actBtn = target.closest("[data-action-id]");
+    if (actBtn) {
+      copyAction(actBtn.getAttribute("data-action-id"));
+      return;
+    }
+    var goto = target.closest("[data-goto]");
+    if (goto) {
+      var el = document.getElementById(goto.getAttribute("data-goto"));
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        var host = el.closest ? (el.closest(".tile") || el) : el;
+        host.classList.add("flash");
+        setTimeout(function () { host.classList.remove("flash"); }, 1400);
+      }
+      return;
+    }
+  });
+
+  // Small read-only hook for tests / future integration (static mockup, no network).
+  window.AIONMockup = {
+    computeScore: computeScore,
+    computeIndex: computeIndex,
+    eligibleScored: eligibleScored,
+    axisOf: axisOf,
+    overallState: overallState,
+    prefillText: prefillText,
+    navBlock: navBlock,
+    setView: function (v) { if (DATA[v]) { state.view = v; state.answer = null; render(); } },
+    setLang: function (l) { state.lang = (l === "ko") ? "ko" : "zh"; render(); },
+    answer: function (a) { state.answer = (a === "now" || a === "later") ? a : null; render(); },
+    copy: copyAction,
+    getState: function () { return { lang: state.lang, view: state.view, answer: state.answer, copied: Object.keys(state.copied) }; }
+  };
+
+  render();
+  if (EMBED) {
+    window.addEventListener("resize", postHeight);
+    document.addEventListener("toggle", function () { setTimeout(postHeight, 40); }, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(postHeight);
+    if (typeof ResizeObserver === "function") {
+      try { new ResizeObserver(postHeight).observe(document.body); } catch (e) {}
+    }
+    window.addEventListener("load", postHeight);
+  }
+})();
+</script>
+</body>
+</html>

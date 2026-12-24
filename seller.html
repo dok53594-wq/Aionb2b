@@ -1413,6 +1413,30 @@ nav button[data-tab="nav"].on::before,nav button[data-tab="nav"].gold-pulse::bef
   .assist-panel{right:8px !important;left:8px !important;width:auto !important;bottom:12px !important;height:min(648px,calc(100dvh - 24px)) !important;max-height:calc(100dvh - 24px) !important}
   body.nav-sheet-open aside{display:none !important}
 }
+/* ===== 2026-12-24 16:50 벨라 수정: 내비 박스 노란 바탕 제거·아래 메뉴와 같은 크기·눈 로고 커졌다 작아졌다 ===== */
+nav button[data-tab="nav"]{background:transparent !important;border:1.5px solid rgba(231,193,92,.85) !important;box-shadow:none !important;animation:none !important;overflow:visible !important;transform:none !important}
+nav button[data-tab="nav"]::before{content:none !important;display:none !important}
+nav button[data-tab="nav"]:hover,nav button[data-tab="nav"]:active,nav button[data-tab="nav"].on,nav button[data-tab="nav"].gold-pulse{background:rgba(255,255,255,.07) !important;box-shadow:0 0 0 1px rgba(255,224,138,.45) !important;animation:none !important;transform:none !important}
+nav button[data-tab="nav"].on{border-color:#F5D67B !important}
+nav button[data-tab="nav"] .nav-logo{animation:nav-eye-pulse 2.6s ease-in-out infinite !important;transform-origin:50% 50%;will-change:transform}
+nav button[data-tab="nav"].on .nav-logo,nav button[data-tab="nav"].gold-pulse .nav-logo{animation:nav-eye-pulse 1.8s ease-in-out infinite !important}
+@keyframes nav-eye-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,216,110,0))}50%{transform:scale(1.16);filter:drop-shadow(0 0 6px rgba(255,216,110,.9))}}
+nav button[data-tab="nav"] .full{color:#FFE08A !important;text-shadow:0 1px 2px rgba(0,0,0,.6) !important}
+nav button[data-tab="nav"] .short{color:#FFE08A !important;text-shadow:0 1px 2px rgba(0,0,0,.6) !important}
+@media(min-width:1025px){
+  nav button[data-tab="nav"]{width:100% !important;height:40px !important;min-height:40px !important;margin:4px 0 10px !important;padding:4px 12px !important;gap:10px !important;border-radius:10px !important;flex-direction:row !important;justify-content:flex-start !important}
+  nav button[data-tab="nav"] .nav-logo{width:26px !important;height:26px !important}
+}
+@media(max-width:1024px){
+  nav button[data-tab="nav"]{width:100% !important;max-width:none !important;height:46px !important;min-height:46px !important;margin:2px auto 6px !important;padding:2px 1px 3px !important;gap:1px !important;border-radius:9px !important;flex-direction:column !important;justify-content:center !important}
+  nav button[data-tab="nav"] .nav-logo{width:24px !important;height:24px !important}
+  nav button[data-tab="nav"] .short{font-size:8px !important;letter-spacing:0 !important}
+  nav button[data-tab="nav"]::after{top:-3px !important;right:-2px !important;font-size:7.5px !important;padding:2px 3px !important}
+}
+@media(max-width:767px){
+  #nav button[data-tab="nav"]{width:100% !important;max-width:none !important;height:46px !important;min-height:46px !important;margin:2px auto 6px !important;padding:2px 1px 3px !important}
+  #nav button[data-tab="nav"] .nav-logo{width:24px !important;height:24px !important}
+}
 </style>
 </head>
 <body translate="no" class="notranslate">

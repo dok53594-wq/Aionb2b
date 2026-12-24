@@ -38,8 +38,8 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;width:74px;flex-shrink:0;
 .side-head{padding:12px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.12)}
 /* AION账单은 언어 선택 바로 위(메뉴 맨 아래)에 고정한다 */
 #nav-bottom{padding:2px 8px 10px}
-@media(max-width:767px){#nav-bottom{margin-top:auto}}
-@media(min-width:768px){#nav-bottom{padding:2px 12px 12px}}
+@media(max-width:767px){#nav-bottom{display:none}}
+@media(min-width:1025px){#nav-bottom{padding:2px 12px 12px}}
 /* AION 배너는 페이지 맨 아래 왼쪽(푸터)에만 둔다. 바깥 테두리 없이 잘라낸 이미지라
    테두리·배경·둥근 모서리를 주지 않고, multiply로 페이지 배경에 녹아들게 한다 */
 .foot-logo-wrap{align-self:flex-start;max-width:100%;margin-top:10px}
@@ -62,7 +62,7 @@ nav button>span,.buyer-link>span{max-width:100%;word-break:keep-all;overflow-wra
 nav .cnt{position:absolute;top:4px;right:4px;background:var(--amber);color:#0F172A;border-radius:999px;padding:0 6px;font-size:11px;font-weight:900}
 .side-foot{display:none;margin-top:auto;padding:14px 16px 18px;font-size:11px;line-height:1.7;color:#94A3B8}
 .side-foot .dot{color:#34D399}
-@media(min-width:768px){
+@media(min-width:1025px){
   aside{width:238px}
   .side-head{align-items:stretch;padding:14px 16px 18px}
   .lang-wrap{width:auto;align-self:stretch;border-radius:999px;padding:0 10px 0 12px}
@@ -83,7 +83,7 @@ nav .cnt{position:absolute;top:4px;right:4px;background:var(--amber);color:#0F17
 .buyer-link svg{width:19px;height:19px;flex-shrink:0}
 .buyer-link:hover{background:rgba(245,185,33,.24)}
 .buyer-link .full{display:none}
-@media(min-width:768px){
+@media(min-width:1025px){
   .buyer-link{flex-direction:row;gap:10px;padding:9px 12px;font-size:13.5px;text-align:left;min-height:40px}
   .buyer-link svg{width:20px;height:20px}
   .buyer-link .short{display:none}
@@ -576,9 +576,9 @@ nav .cnt.act{background:var(--amber);color:#0F172A}
 nav .cnt.queue{background:#334155;color:#E2E8F0;box-shadow:inset 0 0 0 1px #64748B}
 nav .cnt.live{background:#065F46;color:#D1FAE5}
 nav .cnt .cnt-l{display:none;font-weight:800}
-@media(min-width:768px){nav .cnt .cnt-l{display:inline}}
+@media(min-width:1025px){nav .cnt .cnt-l{display:inline}}
 .nav-group{padding:12px 2px 3px;font-size:9px;font-weight:900;color:#7C8DA6;text-align:center;line-height:1.25}
-@media(min-width:768px){.nav-group{padding:14px 12px 4px;font-size:11px;text-align:left}}
+@media(min-width:1025px){.nav-group{padding:14px 12px 4px;font-size:11px;text-align:left}}
 .badge.demo{border:1px dashed rgba(217,119,6,.65)}
 .badge.real{background:var(--emerald-bg);color:var(--emerald);box-shadow:inset 0 0 0 1px rgba(15,118,110,.4)}
 .legend-box{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);
@@ -863,7 +863,7 @@ nav .cnt.queue{background:radial-gradient(90% 90% at 32% 18%,rgba(255,255,255,.5
 nav .cnt.live{background:radial-gradient(90% 90% at 32% 18%,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),
     linear-gradient(180deg,#159A78,#065F46 60%,#04382B);
   color:#ECFDF5;border-color:#E7C15C}
-@media(min-width:768px){
+@media(min-width:1025px){
   /* 데스크톱은 숫자+설명 두 조각이 한 줄에 들어가게 알약 높이를 내용에 맞춘다 */
   nav .cnt{display:inline-flex;align-items:center;gap:5px;min-width:0;height:auto;min-height:29px;
     padding:3px 11px;font-size:15px;white-space:nowrap;flex-shrink:0}
@@ -1226,6 +1226,157 @@ nav button[data-tab="nav"] .nav-logo{display:block;width:48px;height:48px;border
 nav button[data-tab="nav"]:hover .nav-logo{transform:scale(1.05);box-shadow:0 0 0 1.5px #FFEFB8,inset 0 3px 5px rgba(255,255,255,.6),inset 0 -4px 7px rgba(70,40,0,.45),0 6px 12px rgba(0,0,0,.5),0 0 22px rgba(250,205,90,.9)}
 nav button[data-tab="nav"].on .nav-logo{box-shadow:0 0 0 2px #FFF2BE,inset 0 3px 5px rgba(255,255,255,.6),inset 0 -4px 7px rgba(70,40,0,.45),0 0 0 4px rgba(246,196,80,.35),0 0 24px rgba(255,216,110,.95)}
 nav button[data-tab="nav"] .short{display:block !important;font-size:10px;font-weight:800;letter-spacing:.5px;color:#FFE08A;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+/* ===== 화면 크기별 자동 반응형 + 내비게이션 골드 타일 (2026-12-24 15:40) =====
+   · 1025px+ (노트북·데스크톱): 238px 사이드바 그대로. 내비 버튼은 아래 메뉴와 같은 가로 직사각형(골드).
+   · 768~1024px (태블릿): 70px 컴팩트 아이콘 사이드바.
+   · 767px 이하 (폰·폴드): 사이드바 → 하단 고정 탭바(가로 스크롤), 본문은 전체 폭. */
+@keyframes nav-gold-breathe{
+  0%,100%{box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -3px 5px rgba(96,58,0,.42),0 2.5px 0 #7A5606,0 8px 16px -8px rgba(87,64,10,.7),0 0 14px rgba(246,196,80,.5),inset 0 0 8px 1px rgba(255,224,120,.45)}
+  50%{box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 5px rgba(96,58,0,.42),0 2.5px 0 #7A5606,0 8px 16px -8px rgba(87,64,10,.7),0 0 14px rgba(246,196,80,.5),inset 0 0 18px 4px rgba(255,236,150,.9)}
+}
+@keyframes nav-gold-pulse{
+  0%{box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -3px 5px rgba(96,58,0,.42),0 2.5px 0 #7A5606,0 8px 16px -8px rgba(87,64,10,.7),0 0 14px rgba(246,196,80,.5),inset 0 0 0 0 rgba(255,224,120,0)}
+  35%{box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 5px rgba(96,58,0,.42),0 2.5px 0 #7A5606,0 8px 16px -8px rgba(87,64,10,.7),0 0 18px rgba(246,196,80,.7),inset 0 0 18px 4px rgba(255,236,150,.95)}
+  100%{box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -3px 5px rgba(96,58,0,.42),0 2.5px 0 #7A5606,0 8px 16px -8px rgba(87,64,10,.7),0 0 14px rgba(246,196,80,.5),inset 0 0 0 0 rgba(255,224,120,0)}
+}
+/* --- 데스크톱(1025+): 내비 버튼 = 다른 메뉴와 같은 직사각형 크기·모양 + 골드 3D --- */
+@media(min-width:1025px){
+  nav button[data-tab="nav"]{
+    width:100%;height:40px;min-height:40px;margin:4px 0 10px;padding:4px 12px;gap:10px;
+    flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;
+    border-radius:10px;border:1.5px solid #D9B84A;overflow:visible;font-size:13.5px;line-height:1.2;
+    color:#3A2700;
+    background:radial-gradient(120% 140% at 24% 0%,#FFF7D6 0%,#F9DC8C 24%,#E9B94F 56%,#C68E2A 82%,#9A6716 100%);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -3px 5px rgba(96,58,0,.42),
+      0 2.5px 0 #7A5606,0 8px 16px -8px rgba(87,64,10,.7),0 0 14px rgba(246,196,80,.5);
+    animation:none;
+  }
+  nav button[data-tab="nav"]:hover{
+    transform:translateY(-1px);
+    background:radial-gradient(120% 140% at 24% 0%,#FFFDF0 0%,#FCE39B 24%,#F0C35C 56%,#D19A34 82%,#A5741D 100%);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 5px rgba(96,58,0,.4),
+      0 3px 0 #7A5606,0 10px 18px -8px rgba(87,64,10,.75),0 0 18px rgba(250,203,90,.65);
+  }
+  nav button[data-tab="nav"]:active,
+  nav button[data-tab="nav"].on{
+    transform:none;
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 5px rgba(96,58,0,.42),
+      0 2.5px 0 #7A5606,0 8px 16px -8px rgba(87,64,10,.7),0 0 14px rgba(246,196,80,.5),
+      inset 0 0 10px 2px rgba(255,224,120,.85);
+  }
+  nav button[data-tab="nav"].on{animation:nav-gold-breathe 1.8s ease-in-out infinite}
+  nav button[data-tab="nav"].gold-pulse{animation:nav-gold-pulse 1.6s ease-in-out}
+  nav button[data-tab="nav"] .nav-logo{width:28px;height:28px;border-width:2px}
+  nav button[data-tab="nav"] .short{display:none !important}
+  nav button[data-tab="nav"] .full{display:inline-block !important;flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:850;letter-spacing:-.01em;color:#3A2700;text-shadow:0 1px 0 rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  nav button[data-tab="nav"]::after{top:2px;right:6px;font-size:8.5px;padding:1px 4px;border-width:1.2px}
+  nav button[data-tab="nav"].on .nav-logo{box-shadow:0 0 0 2px #FFF2BE,inset 0 3px 5px rgba(255,255,255,.6),inset 0 -4px 7px rgba(70,40,0,.45),0 0 16px rgba(255,216,110,.95)}
+}
+/* --- 컴팩트(1024 이하): 골드 타일 세로형(로고 30px + 짧은 라벨) --- */
+@media(max-width:1024px){
+  nav button[data-tab="nav"]{
+    width:100%;max-width:60px;height:auto;min-height:62px;margin:2px auto 8px;padding:4px 2px 5px;gap:2px;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    border-radius:12px;border:1.5px solid #D9B84A;overflow:visible;font-size:9.5px;line-height:1.15;
+    color:#3A2700;
+    background:radial-gradient(120% 140% at 24% 0%,#FFF7D6 0%,#F9DC8C 24%,#E9B94F 56%,#C68E2A 82%,#9A6716 100%);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -3px 5px rgba(96,58,0,.42),0 2px 0 #7A5606,0 5px 10px -5px rgba(87,64,10,.7);
+    animation:none;
+  }
+  nav button[data-tab="nav"]:hover{transform:none;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 5px rgba(96,58,0,.4),0 2px 0 #7A5606,0 5px 10px -5px rgba(87,64,10,.7)}
+  nav button[data-tab="nav"]:active,
+  nav button[data-tab="nav"].on{background:radial-gradient(120% 140% at 24% 0%,#FFFDF0 0%,#FCE39B 24%,#F0C35C 56%,#D19A34 82%,#A5741D 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 5px rgba(96,58,0,.42),0 2px 0 #7A5606,0 5px 10px -5px rgba(87,64,10,.7),inset 0 0 10px 2px rgba(255,224,120,.85);animation:none}
+  nav button[data-tab="nav"].on{animation:nav-gold-breathe 1.8s ease-in-out infinite}
+  nav button[data-tab="nav"].gold-pulse{animation:nav-gold-pulse 1.6s ease-in-out}
+  nav button[data-tab="nav"] .nav-logo{width:30px;height:30px;border-width:2px}
+  nav button[data-tab="nav"] .short{display:block !important;font-size:9.5px;font-weight:800;letter-spacing:.2px;color:#3A2700;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+  nav button[data-tab="nav"] .full{display:none !important}
+  nav button[data-tab="nav"]::after{top:-3px;right:-3px;font-size:8.5px;padding:2px 4px}
+}
+/* --- 태블릿(768~1024): 70px 컴팩트 아이콘 사이드바 --- */
+@media(min-width:768px) and (max-width:1024px){
+  aside{width:70px}
+  #nav-bottom{margin-top:auto;padding:2px 4px 8px}
+  nav{padding:8px 5px 12px}
+  .side-head{padding:10px 4px 12px}
+  .lang-wrap{padding:0 2px;border-radius:9px}
+  .lang-wrap svg{display:none}
+  .lang-wrap select{font-size:10.5px;padding:6px 0}
+  .nav-group{font-size:8.5px;padding:10px 1px 2px}
+}
+/* --- 폰·폴드(767 이하): 하단 고정 탭바(가로 스크롤) --- */
+@media(max-width:767px){
+  html,body{overflow-x:hidden}
+  .layout{display:block;min-height:100vh;min-height:100dvh}
+  aside{
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;width:100%;height:auto;
+    flex-direction:row;align-items:stretch;overflow:hidden;
+    padding:0 0 env(safe-area-inset-bottom,0px);
+    background:linear-gradient(180deg,#141F33,#0B1220);
+    border-top:1px solid rgba(231,193,92,.55);
+    box-shadow:0 -8px 24px rgba(15,23,42,.35);
+  }
+  #nav{
+    flex:1 1 auto;min-width:0;display:flex;flex-direction:row;align-items:stretch;gap:2px;
+    padding:5px 4px 4px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  #nav::-webkit-scrollbar{display:none}
+  #nav button{
+    flex:0 0 auto;min-width:56px;width:56px;height:52px;min-height:52px;padding:4px 2px 3px;gap:2px;
+    justify-content:center;font-size:9.5px;line-height:1.15;border-radius:10px;
+  }
+  #nav button svg{width:18px;height:18px}
+  #nav .cnt{top:1px;right:1px;min-width:18px;height:18px;padding:0 4px;font-size:10.5px;border-width:1.5px}
+  #nav .buyer-link{flex:0 0 auto;min-width:56px;min-height:52px;padding:4px 2px 3px;margin-top:0;gap:2px;font-size:9.5px;border-radius:10px}
+  #nav .buyer-link svg{width:18px;height:18px}
+  #nav button[data-tab="nav"]{width:54px;max-width:54px;min-height:52px;height:52px;margin:0 2px 0 0;padding:3px 1px 4px}
+  #nav button[data-tab="nav"] .nav-logo{width:26px;height:26px}
+  #nav button[data-tab="nav"] .short{font-size:8.5px}
+  #nav button[data-tab="nav"]::after{top:-4px;right:-3px}
+  aside>.side-head{
+    flex:0 0 auto;width:auto;padding:0;border-top:0;border-left:1px solid rgba(255,255,255,.12);
+    align-items:center;justify-content:center;
+  }
+  .side-head .lang-note{display:none !important}
+  .side-head .lang-wrap{border:0;background:transparent;padding:0 2px;width:auto;border-radius:0}
+  .side-head .lang-wrap select{width:62px;font-size:10.5px;padding:0;min-height:44px}
+  .side-head .lang-wrap svg{display:none}
+  main{padding:10px 10px calc(140px + env(safe-area-inset-bottom,0px))}
+  #quickbar{margin:-10px -10px 12px;padding:8px 8px 9px}
+  section[id],.card[id],.sns-panel[id],.qanchor{scroll-margin-top:74px}
+  .nav-frame{min-height:62vh;border-radius:14px}
+  .assist-fab{
+    right:10px;
+    bottom:calc(68px + env(safe-area-inset-bottom,0px));
+    padding:11px 15px;min-height:48px;font-size:14px;
+  }
+  .assist-fab svg{width:19px;height:19px}
+  .assist-panel{
+    right:8px;left:8px;width:auto;
+    bottom:calc(66px + env(safe-area-inset-bottom,0px));
+    height:min(648px,calc(100dvh - 84px - env(safe-area-inset-bottom,0px)));
+    max-height:calc(100dvh - 84px - env(safe-area-inset-bottom,0px));
+  }
+  /* 내비 iframe 안에서 상세 시트를 연 동안(부모에 body.nav-sheet-open)에는 하단 탭바를 숨겨 시트를 가리지 않는다 */
+  body.nav-sheet-open aside{display:none}
+}
+/* 내비 상세 시트가 열린 동안 AI 플로팅 버튼·패널이 시트를 가리지 않게 */
+body.nav-sheet-open .assist-fab,body.nav-sheet-open .assist-panel{display:none !important}
+/* --- 작은 폰(480 이하): 카드·그리드 1열, 큰 숫자 clamp, 가로 넘침 0 --- */
+@media(max-width:480px){
+  h1{font-size:clamp(18px,5.4vw,21px)}
+  .today .t-num{font-size:clamp(24px,8vw,30px)}
+  .boss-nums .bn-big{font-size:clamp(23px,7.6vw,29px)}
+  .banner .price{font-size:clamp(18px,5.4vw,23px)}
+  .kpi .v{font-size:clamp(17px,5vw,21px)}
+  .money .v{font-size:clamp(11px,3.4vw,12px)}
+  .g2,.g3,.g4,.grid{grid-template-columns:minmax(0,1fr)}
+  .fav-grid{grid-template-columns:minmax(0,1fr)}
+  .quick-grid{gap:6px}
+  .qbtn{height:50px}
+  .card{padding:12px}
+  .btn{padding:8px 11px}
+}
 </style>
 </head>
 <body translate="no" class="notranslate">
@@ -5098,6 +5249,8 @@ function render(){
   renderClock();
   renderFx();
   tidyExplain();
+  if (tab === "nav") wireNavFrame();
+  else if (document.body) document.body.classList.remove("nav-sheet-open");
   if (typeof assistSync === "function") assistSync();
 }
 function say(msg){ notice = msg; render(); }
@@ -5111,16 +5264,59 @@ function goTab(t){
   tab = t; notice = ""; quickCalc = null; quickActive = null; render(); scrollTopNow();
   if (window.requestAnimationFrame) requestAnimationFrame(scrollTopNow);
 }
-/* 每日导航 iframe(xinruilai-nav.html)이 알려 주는 문서 높이에 맞춰 iframe 높이를 조정 */
+/* 每日导航 iframe(xinruilai-nav.html) 높이를 내용에 맞춘다.
+   자식이 postMessage(aion-nav-height)로 알려 주고, 같은 출처라면 onload 뒤 document 높이를 직접 재어 보정한다. */
+function setNavFrameHeight(h){
+  var f = $("nav-frame");
+  if (!f || typeof h !== "number" || !isFinite(h) || h <= 0) return;
+  f.style.minHeight = "0";
+  f.style.height = Math.max(360, Math.min(Math.round(h), 20000)) + "px";
+}
+function fitNavFrame(){
+  var f = $("nav-frame");
+  if (!f) return;
+  try {
+    var d = f.contentDocument;
+    if (!d) return;
+    var de = d.documentElement, b = d.body;
+    var h = Math.max(de ? de.scrollHeight : 0, b ? b.scrollHeight : 0);
+    if (h > 0) setNavFrameHeight(h);
+  } catch (e) {}
+}
+function wireNavFrame(){
+  var f = $("nav-frame");
+  if (!f) return;
+  f.addEventListener("load", function(){
+    fitNavFrame();
+    setTimeout(fitNavFrame, 250);
+    setTimeout(fitNavFrame, 900);
+  });
+  setTimeout(fitNavFrame, 300);
+}
 window.addEventListener("message", function(e){
   var f = $("nav-frame");
   if (!f || !e.source || e.source !== f.contentWindow) return;
   var d = e.data || {};
   if (d.type === "aion-nav-height" && typeof d.height === "number" && isFinite(d.height)) {
-    f.style.minHeight = "0";
-    f.style.height = Math.max(420, Math.min(Math.round(d.height), 12000)) + "px";
+    setNavFrameHeight(d.height);
+  } else if (d.type === "aion-nav-sheet") {
+    /* 시트를 열면 iframe 상단이 화면에 보이게 맞추고, 열린 동안 하단 탭바·AI 버튼이 시트를 가리지 않게 한다 */
+    if (document.body) document.body.classList.toggle("nav-sheet-open", !!d.open);
+    if (d.open) {
+      try { f.scrollIntoView({ block:"start" }); }
+      catch (err) { window.scrollTo(0, Math.max(0, f.getBoundingClientRect().top + (window.pageYOffset || 0) - 8)); }
+    }
   }
 });
+/* 내비 골드 타일: 누를 때 안쪽으로 은은한 노란 불빛이 한 번 번졌다 사라진다 */
+function goldPulseNav(){
+  var b = document.querySelector('#nav button[data-tab="nav"]');
+  if (!b) return;
+  b.classList.remove("gold-pulse");
+  void b.offsetWidth;
+  b.classList.add("gold-pulse");
+  setTimeout(function(){ if (b) b.classList.remove("gold-pulse"); }, 1700);
+}
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 function copyText(text){
   function done(){ say(T("복사됐어요. 이메일/WhatsApp에 붙여넣어 보내세요","已复制，可粘贴到邮箱/WhatsApp 发送","Copied — paste into email/WhatsApp to send")); }
@@ -5146,7 +5342,12 @@ document.addEventListener("keydown", function(e){
 });
 document.addEventListener("click", function(e){
   var navBtn = e.target.closest("[data-tab]");
-  if (navBtn) { goTab(navBtn.dataset.tab); return; }
+  if (navBtn) {
+    var isNavGold = navBtn.getAttribute("data-tab") === "nav";
+    goTab(navBtn.dataset.tab);
+    if (isNavGold) goldPulseNav();
+    return;
+  }
   var btn = e.target.closest("[data-act]"); if (!btn) return;
   var act = btn.dataset.act, id = btn.dataset.id;
   if (S.overdueDemo && ["approve","auto-confirm","queue-send","doc-send-confirm","pay-link"].indexOf(act) >= 0) {

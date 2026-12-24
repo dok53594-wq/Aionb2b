@@ -25,20 +25,20 @@ a{color:var(--aqua-deep)}
 .wrap{max-width:560px;margin:0 auto;padding:8px 10px 14px}
 
 /* ---------- Bento top ---------- */
-header.top{display:flex;align-items:center;gap:8px;min-height:30px}
+header.top{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;min-height:30px;min-width:0}
 .logo-wrap{width:24px;height:24px;border-radius:7px;overflow:hidden;flex:none;background:#FBF3E7;border:1px solid #E8D9BC}
 .logo-wrap img{width:100%;height:100%;display:block;object-fit:contain}
-.brand{font-weight:800;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;color:var(--ink-2)}
-.spacer{flex:1 1 auto}
-.langbtns{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;padding:2px;gap:2px}
+.brand{flex:0 1 auto;min-width:0;font-weight:800;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.spacer{flex:1 1 auto;min-width:0}
+.langbtns{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:#fff;padding:2px;gap:2px}
 .langbtns button{border:0;background:transparent;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.5;white-space:nowrap}
 .langbtns button.on{background:var(--aqua-deep);color:#fff}
 
-.today{display:flex;align-items:baseline;gap:6px;margin:6px 2px 0;font-size:13.5px;min-width:0;white-space:nowrap}
-.today b{font-family:var(--num);font-weight:800;letter-spacing:.01em}
-.today .wd{color:var(--muted);font-size:12px}
+.today{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:6px 2px 0;font-size:13.5px;min-width:0;white-space:normal}
+.today b{font-family:var(--num);font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.today .wd{color:var(--muted);font-size:12px;white-space:nowrap}
 .today .tn{color:var(--aqua-deep);font-weight:800}
-.today .tnext{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:600}
+.today .tnext{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap}
 .disc{margin:3px 2px 0;font-size:10.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* ---------- compact tiles ---------- */
@@ -72,7 +72,8 @@ header.top{display:flex;align-items:center;gap:8px;min-height:30px}
 /* ---------- live strip ---------- */
 .livestrip{display:flex;align-items:center;gap:6px;width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:7px 10px;cursor:pointer;text-align:left;overflow:hidden}
 .ls-t{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
-.ls-chips{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;overflow:hidden}
+.ls-chips{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ls-chips::-webkit-scrollbar{display:none}
 .lchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);background:#F8FAFB;border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap}
 .dbar{display:inline-block;width:16px;height:4px;border-radius:2px;background:#EDF1F5;overflow:hidden;vertical-align:middle}
 .dbar i{display:block;height:100%}
@@ -111,7 +112,7 @@ details.fold[open] summary::before{content:"▾ "}
 .sheet-head{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
 .sh-btn{flex:0 0 auto;width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;line-height:1;cursor:pointer;color:var(--ink-2);display:grid;place-items:center;padding:0}
 .sh-title{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet-body{flex:1 1 auto;overflow-y:auto;padding:10px 10px 30px;-webkit-overflow-scrolling:touch}
+.sheet-body{flex:1 1 auto;overflow-y:auto;overflow-x:auto;padding:10px 10px 30px;-webkit-overflow-scrolling:touch}
 
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{display:inline-flex;align-items:center;height:20px;border-radius:999px;padding:0 8px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap}
@@ -158,7 +159,7 @@ details.fold[open] summary::before{content:"▾ "}
 .grp-rep{flex:1 1 auto;min-width:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .grp-rep b{font-family:var(--num);font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:3px}
 .grp-n{flex:0 0 auto;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;font-family:var(--num)}
-.grp-body{border-top:1px solid var(--line)}
+.grp-body{border-top:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.live{width:100%;border-collapse:collapse;font-size:11px}
 table.live th{text-align:left;font-size:10px;color:var(--muted);padding:5px 6px;background:#F8FAFB;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:700}
 table.live td{padding:5px 6px;border-bottom:1px solid #EEF2F6;vertical-align:top}
@@ -184,7 +185,7 @@ tr.detail-row td{background:#F8FAFB;font-size:11px;color:var(--ink-2)}
 .adv .cond{font-size:10.5px;color:var(--muted)}
 .comp .meta{font-size:10.5px;color:var(--muted)}
 .weekly .kv{font-size:12px}
-.demo{display:inline-block;font-size:9.5px;background:var(--gold-soft);border:1px solid #EBD6A8;color:var(--gold-deep);border-radius:999px;padding:0 7px;font-weight:700}
+.demo{display:inline-block;flex:0 0 auto;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;font-size:9.5px;background:var(--gold-soft);border:1px solid #EBD6A8;color:var(--gold-deep);border-radius:999px;padding:0 7px;font-weight:700}
 
 /* ---------- competitor visuals (charts · daily watch) ---------- */
 .daily-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--aqua-deep);background:var(--aqua-soft);border:1px solid #BCE6DC;border-radius:10px;padding:5px 9px;margin-bottom:5px}
@@ -332,6 +333,67 @@ table.ex td:first-child{font-family:var(--font);white-space:normal;color:var(--i
   .sh-fulltitle{font-size:16px}
   table.live{font-size:10.5px}
   table.live th,table.live td{padding:4px 5px}
+}
+/* ---------- 반응형 (2026-12-24): 폰(360·390·430) · 폴드 · 태블릿(768·1024) · 노트북(1280·1440) ----------
+   좁은 화면에서 헤더·오늘 줄은 줄바꿈, 배지 pill은 한 줄 유지(세로 글씨 금지),
+   그래프·표는 칸을 줄이거나 자기 영역 안에서만 가로 스크롤한다. 가로 넘침 0. */
+@media (max-width:560px){
+  /* 상단: 1줄 = 로고·브랜드·언어 / 2줄 = 템플릿 배지 (배지가 찌그러져 세로로 눕지 않게) */
+  header.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"logo brand lang" "demo demo demo";gap:5px 8px;align-items:center}
+  .logo-wrap{grid-area:logo}
+  .brand{grid-area:brand;flex:none;width:auto;max-width:100%}
+  .spacer{display:none}
+  .langbtns{grid-area:lang;margin-left:0;justify-self:end}
+  .demo{grid-area:demo;order:0;justify-self:start}
+  .today{font-size:13px}
+  .today .tnext{font-size:10px}
+}
+@media (max-width:480px){
+  .wrap{padding:6px 8px 14px}
+  header.top{gap:4px 6px}
+  .brand{font-size:12px}
+  .demo{font-size:9px;padding:0 6px}
+  .langbtns button{padding:2px 7px;font-size:10.5px}
+  .today{font-size:12.5px}
+  .tile{padding:8px 9px;gap:7px}
+  .tile-hl{font-size:13.5px}
+  .tile-side{width:56px}
+  .ring{width:52px;height:52px}
+  .ring-c b{font-size:13px}
+  .pbar{width:50px}
+  .ls-go{font-size:10px}
+  .sheet-body{padding:8px 8px 26px}
+  .prow{grid-template-columns:84px 1fr 52px;gap:4px}
+  .axis{margin:1px 56px 0 88px}
+  .hz-row{grid-template-columns:30px 40px 40px 40px 1fr;gap:3px;font-size:10px}
+  .vbars{gap:4px;height:84px}
+  .vbar b{font-size:9.5px}
+  .vbar span{font-size:8.5px}
+  .sheet-head{padding:7px 8px}
+}
+/* 태블릿(768~1023): 카드 한 줄 폭을 넓혀 720px 안에 가운데 정렬 */
+@media (min-width:720px){
+  .wrap{max-width:720px;padding:10px 14px 18px}
+  .sheet{max-width:640px}
+}
+/* 노트북·데스크톱(1024+): 타일 3장·미니 타일 3장을 가로로 펼쳐 화면 폭을 쓴다 */
+@media (min-width:1024px){
+  body{font-size:14.5px}
+  .wrap{max-width:1080px;padding:14px 20px 24px}
+  header.top{gap:8px;min-height:34px}
+  .brand{font-size:14px}
+  .demo{font-size:10.5px}
+  .langbtns button{padding:3px 12px;font-size:12px}
+  .today{font-size:14.5px;margin-top:10px}
+  .disc{font-size:11px;-webkit-line-clamp:1}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;margin-top:10px}
+  .tile{min-width:0;padding:11px 12px}
+  .tile-hl{font-size:16px}
+  .mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .mini{min-width:0}
+  .sheet{max-width:760px}
+  .sheet-body{padding:14px 16px 34px}
 }
 </style>
 </head>
@@ -562,7 +624,14 @@ var UI = {
   }
 };
 
-var state = { lang: (AION_DOC && AION_DOC.primary_language) || "zh", openRow: null, sheet: null, history: [], openGroups: {}, partsSort: "price" };
+function initialLang() {
+  var q = "";
+  try { if (typeof location !== "undefined" && location && location.search) q = String(location.search); } catch (e) { q = ""; }
+  var m = /[?&]lang=(zh|ko|en)(?:&|$)/.exec(q);
+  if (m) return m[1];
+  return (AION_DOC && AION_DOC.primary_language) || "zh";
+}
+var state = { lang: initialLang(), openRow: null, sheet: null, history: [], openGroups: {}, partsSort: "price" };
 var STRIP_IDS = ['lv-fx-usdcny', 'lv-fx-krw', 'lv-freight-ocean', 'lv-energy-oil'];
 var GROUP_ORDER = ['fx', 'tariff', 'freight', 'material', 'energy', 'china_cost', 'logistics', 'certification'];
 
@@ -621,6 +690,31 @@ function getEl(id) {
 function setHtml(id, html) { var el = getEl(id); if (el) el.innerHTML = html; }
 function setText(id, t) { var el = getEl(id); if (el) el.textContent = t; }
 function setClassName(id, c) { var el = getEl(id); if (el) el.className = c; }
+/* iframe(셀러 대시보드) 안에서 열릴 때: 문서 높이를 부모에 알려 iframe을 내용 높이에 맞춘다.
+   높이가 바뀌면(언어 전환·접힘 펼침·창 크기 변경) 다시 알린다. */
+function navDocHeight() {
+  var d = (typeof document !== "undefined") ? document.documentElement : null;
+  var b = (typeof document !== "undefined") ? document.body : null;
+  var h = 0;
+  if (d && typeof d.scrollHeight === "number") h = Math.max(h, d.scrollHeight);
+  if (b && typeof b.scrollHeight === "number") h = Math.max(h, b.scrollHeight);
+  return h;
+}
+function postHeight() {
+  try {
+    if (typeof window === "undefined" || !window.parent || window.parent === window) return;
+    var h = navDocHeight();
+    if (h > 0 && typeof window.parent.postMessage === "function")
+      window.parent.postMessage({ type: "aion-nav-height", height: h }, "*");
+  } catch (e) {}
+}
+function postSheetState() {
+  try {
+    if (typeof window === "undefined" || !window.parent || window.parent === window) return;
+    if (typeof window.parent.postMessage === "function")
+      window.parent.postMessage({ type: "aion-nav-sheet", open: !!state.sheet }, "*");
+  } catch (e) {}
+}
 function fmtNum(n) {
   if (n === null || n === undefined) return "—";
   var r = Math.round(n * 100) / 100;
@@ -1433,6 +1527,7 @@ function renderSheet() {
     setClassName("sheetBackdrop", "backdrop hidden");
     setHtml("sheetTitle", "");
     setHtml("sheetBody", "");
+    postSheetState();
     return;
   }
   var s = state.sheet, body = "";
@@ -1454,6 +1549,7 @@ function renderSheet() {
   setClassName("sheetBackdrop", "backdrop");
   setHtml("sheetTitle", esc(sheetTitleText(doc, lang)));
   setHtml("sheetBody", body);
+  postSheetState();
 }
 function openSheet(type, id) {
   if (state.sheet) state.history.push(state.sheet);
@@ -1506,6 +1602,7 @@ function renderAll(doc, lang) {
     if (b) b.className = (l === state.lang ? "on" : "");
   });
   if (state.sheet) renderSheet(); else renderSheet();
+  postHeight();
 }
 function setPartsSort(kind) {
   state.partsSort = (kind === "credit") ? "credit" : "price";
@@ -1557,7 +1654,9 @@ window.AIONSellerNav = {
   goBack: goBack,
   toggleGroup: toggleGroup,
   toggleRow: toggleRow,
-  setLang: setLang
+  setLang: setLang,
+  initialLang: initialLang,
+  postHeight: postHeight
 };
 
 if (typeof document !== "undefined" && document.addEventListener) {
@@ -1573,6 +1672,20 @@ if (typeof document !== "undefined" && document.addEventListener) {
       if (ev && ev.key === "Escape" && state.sheet) closeSheet();
     });
     renderAll(AION_DOC, state.lang);
+    postHeight();
+    var rsz = null;
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("resize", function () {
+        if (rsz) clearTimeout(rsz);
+        rsz = setTimeout(postHeight, 120);
+      });
+      window.addEventListener("load", function () { postHeight(); });
+    }
+    /* 접힘(주석·출처) 펼치면 높이가 바뀐다 */
+    document.addEventListener("toggle", function () { setTimeout(postHeight, 30); }, true);
+    if (typeof ResizeObserver !== "undefined" && document.body) {
+      try { new ResizeObserver(function () { postHeight(); }).observe(document.body); } catch (e) {}
+    }
   });
 }
 </script>

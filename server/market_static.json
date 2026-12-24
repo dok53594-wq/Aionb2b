@@ -2,8 +2,8 @@
   "schema": "market_static.v1",
   "notes": "Slow-moving market facts for GET /market/live. Only values with a dated source are listed as status=ok; anything unverified stays status=checking with value '—' (no guessed numbers). Per-row as_of/source/source_url/status are kept here for audit and are stripped when the server builds the live_market.v1 tariffs block (schema rows only allow dest, hs, duty_rate, duty_stack, vat_rate, vat_label, mpf_rate, clearance_usd, schedule).",
   "tariffs": {
-    "version": "2026-12-21",
-    "checked_at": "2026-12-21",
+    "version": "2026-12-24",
+    "checked_at": "2026-12-24",
     "refresh_policy": "The server re-checks official schedules once a day and bumps version only when a checked rate changes — tariffs do not move like FX.",
     "sources": [
       {
@@ -14,12 +14,27 @@
       {
         "name": "Korea Customs Service — UNI-PASS",
         "url": "https://unipass.customs.go.kr/",
-        "checked_at": "2026-12-21"
+        "checked_at": "2026-12-24"
       },
       {
         "name": "AION buyer portal — duty matrix (2026-12-21)",
         "url": "https://buyer.aionindustry.com/buyer.html",
         "checked_at": "2026-12-21"
+      },
+      {
+        "name": "USITC — Harmonized Tariff Schedule, Chapter 85 (2026 HTS Rev 24, in effect 2026-12-07)",
+        "url": "https://hts.usitc.gov/reststop/file?filename=Chapter+85&release=currentRelease",
+        "checked_at": "2026-12-24"
+      },
+      {
+        "name": "USITC — China Tariffs (Section 301) list, 2026 HTS Rev 15",
+        "url": "https://hts.usitc.gov/reststop/file?filename=China+Tariffs&release=2026HTSRev15",
+        "checked_at": "2026-12-24"
+      },
+      {
+        "name": "Korea Customs public tariff data (2026-02-12) via hscode.co.kr — HS 8512.20-2010 / 8531.80-9000",
+        "url": "https://hscode.co.kr/hs/8531809000",
+        "checked_at": "2026-12-24"
       }
     ],
     "rows": [
@@ -42,70 +57,60 @@
         "dest": "US",
         "hs": "8531.80",
         "duty_rate": 0.2,
-        "duty_stack": "MFN Free + 7.5% Section 301 List 4A + 12.5% Section 301 Forced Labor (9903.05.31, effective 2026-07-24)",
+        "duty_stack": "MFN Free + 7.5% Section 301 List 4A (9903.88.15) + 12.5% Section 301 Forced Labor (9903.05.31, effective 2026-07-24)",
         "vat_rate": 0,
         "vat_label": "",
         "mpf_rate": 0.003464,
         "clearance_usd": 25.0,
-        "schedule": "US HTS 8531.80 (2026, USITC)",
-        "as_of": "2026-12-21",
+        "schedule": "US HTS 8531.80.90 (2026 HTS Rev 24, USITC)",
+        "as_of": "2026-12-24",
         "source": "USITC Tariff Database — US HTS",
-        "source_url": "https://dataweb.usitc.gov/tariff/database",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+85&release=currentRelease",
         "status": "ok"
       },
       {
         "dest": "KR",
         "hs": "8512.20",
         "duty_rate": 0.08,
-        "duty_stack": "8.0% MFN (CIF) — 0% with a China–Korea FTA C/O to confirm per line",
+        "duty_stack": "8.0% basic — 0% China–Korea FTA preferential rate (FCN1) on both lines with C/O (2026-01-01–12-31, Korea Customs public data 2026-02-12); 8531.80-9000 also shows WTO 0% — confirm classification on UNI-PASS",
         "vat_rate": 0.1,
         "vat_label": "Korea VAT 10%",
         "clearance_usd": 15.0,
-        "schedule": "Korea Customs Tariff (via buyer_portal DUTY_MATRIX)",
-        "as_of": "2026-12-21",
-        "source": "Korea Customs Service — UNI-PASS",
-        "source_url": "https://unipass.customs.go.kr/",
+        "schedule": "Korea Customs Tariff — HS 8512.20-2010 / 8531.80-9000 (Korea Customs public data 2026-02-12)",
+        "as_of": "2026-12-24",
+        "source": "Korea Customs Service — public tariff data (2026-02-12)",
+        "source_url": "https://hscode.co.kr/hs/8512202010",
         "status": "ok"
       },
       {
         "dest": "KR",
         "hs": "8531.80",
         "duty_rate": 0.08,
-        "duty_stack": "8.0% MFN (CIF) — 0% with a China–Korea FTA C/O to confirm per line",
+        "duty_stack": "8.0% basic — 0% China–Korea FTA preferential rate (FCN1) on both lines with C/O (2026-01-01–12-31, Korea Customs public data 2026-02-12); 8531.80-9000 also shows WTO 0% — confirm classification on UNI-PASS",
         "vat_rate": 0.1,
         "vat_label": "Korea VAT 10%",
         "clearance_usd": 15.0,
-        "schedule": "Korea Customs Tariff (via buyer_portal DUTY_MATRIX)",
-        "as_of": "2026-12-21",
-        "source": "Korea Customs Service — UNI-PASS",
-        "source_url": "https://unipass.customs.go.kr/",
+        "schedule": "Korea Customs Tariff — HS 8512.20-2010 / 8531.80-9000 (Korea Customs public data 2026-02-12)",
+        "as_of": "2026-12-24",
+        "source": "Korea Customs Service — public tariff data (2026-02-12)",
+        "source_url": "https://hscode.co.kr/hs/8531809000",
         "status": "ok"
       }
     ],
     "unconfirmed": [
       {
-        "id": "lv-duty-kr-fta",
+        "id": "lv-duty-kr-8531-applied",
         "dest": "KR",
-        "hs": ["8512.20", "8531.80"],
-        "label": "Korea–China FTA preferential rate (per line)",
+        "hs": [
+          "8531.80"
+        ],
+        "label": "Korea applied MFN rate for 8531.80-9000 (8% basic vs WTO 0%)",
         "value": "—",
         "status": "checking",
         "as_of": null,
         "source": "Korea Customs Service — UNI-PASS",
         "source_url": "https://unipass.customs.go.kr/",
-        "note": "The buyer portal duty guide notes 0% with a China–Korea FTA Certificate of Origin, but the per-line preferential rate is not verified. The 8.0% MFN rate stays in effect for planning."
-      },
-      {
-        "id": "lv-duty-us-8531-hts8",
-        "dest": "US",
-        "hs": ["8531.80"],
-        "label": "US HTS 8-digit line for 8531.80",
-        "value": "—",
-        "status": "checking",
-        "as_of": null,
-        "source": "USITC Tariff Database — US HTS",
-        "source_url": "https://dataweb.usitc.gov/tariff/database",
-        "note": "The 20.0% duty (MFN Free + 7.5% Section 301 List 4A + 12.5% Forced Labor) is confirmed at HS6; the 8-digit subheading is still being checked."
+        "note": "Korea Customs public data (2026-02-12) lists 8% basic and 0% WTO rate for 8531.80-9000, so the applied general rate depends on the line; not confirmed directly on UNI-PASS. The 8.0% basic rate stays in the matrix for planning."
       }
     ]
   }

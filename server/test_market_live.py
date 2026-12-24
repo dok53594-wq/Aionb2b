@@ -117,8 +117,8 @@ class MarketLiveUnitTests(unittest.TestCase):
         self.assertEqual(p["fx"]["fetched_at"], p["fetched_at"])
         # tariffs from market_static.json
         t = p["tariffs"]
-        self.assertEqual(t["version"], "2026-12-21")
-        self.assertEqual(t["checked_at"], "2026-12-21")
+        self.assertEqual(t["version"], "2026-12-24")
+        self.assertEqual(t["checked_at"], "2026-12-24")
         self.assertTrue(len(t["refresh_policy"]) >= 10)
         self.assertTrue(t["sources"] and all(s["url"].startswith("https://") for s in t["sources"]))
         rows = {(r["dest"], r["hs"]): r for r in t["rows"]}
@@ -129,6 +129,10 @@ class MarketLiveUnitTests(unittest.TestCase):
         self.assertEqual(rows[("KR", "8531.80")]["duty_rate"], 0.08)
         self.assertIn("9903.88.03", rows[("US", "8512.20")]["duty_stack"])
         self.assertIn("9903.05.31", rows[("US", "8512.20")]["duty_stack"])
+        self.assertIn("8531.80.90", rows[("US", "8531.80")]["schedule"])
+        self.assertIn("9903.88.15", rows[("US", "8531.80")]["duty_stack"])
+        self.assertIn("FCN1", rows[("KR", "8531.80")]["duty_stack"])
+        self.assertIn("8531.80-9000", rows[("KR", "8531.80")]["schedule"])
         # schema strictness: no extra keys leak from market_static.json
         allowed_row = {"dest", "hs", "duty_rate", "duty_stack", "vat_rate", "vat_label", "mpf_rate", "clearance_usd", "schedule"}
         for r in t["rows"]:
@@ -156,7 +160,7 @@ class MarketLiveUnitTests(unittest.TestCase):
         self.assertNotIn("attribution_html", p["fx"]["fallback_source"])
         self.assertEqual(p["source_updated_at"], app._iso_utc(1798070551))
         self.assertEqual(p["fx"]["source_updated_at"], p["source_updated_at"])
-        self.assertEqual(p["tariffs"]["version"], "2026-12-21")
+        self.assertEqual(p["tariffs"]["version"], "2026-12-24")
 
     # ②b Frankfurter returns bad shape (422 body) -> er-api fallback
     def test_02b_frankfurter_bad_shape_falls_back(self):
@@ -340,7 +344,7 @@ class MarketLiveHttpTests(unittest.TestCase):
         self.assertEqual(p["schema"], "live_market.v1")
         self.assertIn(p["status"], ("live", "cached", "stale"))
         self.assertEqual(p["fx"]["rates"], FRANK_RATES)
-        self.assertEqual(p["tariffs"]["version"], "2026-12-21")
+        self.assertEqual(p["tariffs"]["version"], "2026-12-24")
         self.assertEqual(len(p["tariffs"]["rows"]), 4)
 
         # query string on the path still routes (self.path.split('?')[0])

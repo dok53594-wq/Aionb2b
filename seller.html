@@ -1653,7 +1653,7 @@ function outstanding(){ return Math.max(0, confirmedTotal() - confirmedPaid()); 
 function commissionDue(){ return confirmedTotal() * S.commission / 100; }
 /* 파이프라인은 확정 전(문의·견적·샘플)만 센다. 확정 매출과 중복 계산하지 않는다. */
 function pipeline(){ return S.orders.filter(function(o){ return !isConfirmed(o) && o.stage!=="lost"; }).reduce(function(s,o){ return s+o.amount; },0); }
-var BUYER_PAGE_URL = "https://muse.ai/s/aion-industrial-supply-baieo-peiji-xvi713hzxjovp/OOMH0ItDil6Oks94jKfgkoxobV4fbNVa_nhLVYWah0Y";
+var BUYER_PAGE_URL = "buyer.html";
 var CATALOG_URLS = {};
 function fmtSize(n){ if (!n) return "—"; if (n < 1024) return n+" B"; if (n < 1048576) return (n/1024).toFixed(0)+" KB"; return (n/1048576).toFixed(1)+" MB"; }
 function demoBadge(){ return '<span class="badge demo">DEMO · '+T("예시","示例","example")+"</span>"; }
@@ -6593,12 +6593,24 @@ function assistAsk(text){
       ? T("본사 대시보드로 옮기고 있어요…","正在转到总部控制台…","Passing it to the HQ dashboard…")
       : T("대시보드에서 찾아보고 있어요…","正在控制台里查找…","Looking it up in the dashboard…")) + "</span>", "ai");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(function(){
-    var ans = assistAnswer(q);
-    if (typing) typing.innerHTML = ans.html;
+  var ans = assistAnswer(q);
+  var done = function(html){
+    if (typing) typing.innerHTML = html;
     assistScroll();
-    assistSpeak(ans.html);
-  }, reduce ? 0 : 420);
+    assistSpeak(html);
+  };
+  if (forHq || !window.fetch) { setTimeout(function(){ done(ans.html); }, reduce ? 0 : 420); return; }
+  var ctx = String(ans.html || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 3500);
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
+  fetch("https://api.aionindustry.com/chat", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({side:"seller", question:q, context:"Answer in the same language as the question, briefly and helpfully, using only these dashboard facts. Do not invent numbers. Facts: " + ctx}),
+    signal: ctrl ? ctrl.signal : undefined})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (timer) clearTimeout(timer);
+      if (j && j.ok && j.answer) done("<p>" + esc(String(j.answer)).replace(/\n/g, "<br>") + "</p>");
+      else done(ans.html); })
+    .catch(function(){ if (timer) clearTimeout(timer); done(ans.html); });
 }
 function assistOpen(open){
   assistOpened = open;

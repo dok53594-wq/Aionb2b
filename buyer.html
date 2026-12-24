@@ -8,7 +8,7 @@
      비워 두면 Muse 안에서 열릴 때 같은 오리진의 본사 대시보드(aion-bonsa-daesibodeu) actions 주소로 자동 연결을 시도하고,
      그 밖의 배포(GitHub 등)에서는 보내지 않고 세션 큐(window.AIONInsights.queue)에만 쌓습니다.
      수집 항목은 국가(선택한 목적지)·제품·단계뿐입니다. 이름·이메일·메시지·쿠키·식별자는 모으지 않습니다. -->
-<meta name="aion-insight-endpoint" content="">
+<meta name="aion-insight-endpoint" content="https://api.aionindustry.com/insight">
 <link rel="icon" href="data:,">
 <title>AION Industrial Supply — Buyer Portal</title>
 <style>
@@ -2992,7 +2992,17 @@ function sendChat(text){
 text=(text||"").trim();if(!text)return;
 addMsg(text,"me");
 var ans=chatAnswer(text);
-setTimeout(function(){addMsg(ans.text,"bot",ans)},180);
+if(!window.fetch){setTimeout(function(){addMsg(ans.text,"bot",ans)},180);return}
+var ctrl=window.AbortController?new AbortController():null;
+var timer=ctrl?setTimeout(function(){ctrl.abort()},20000):null;
+fetch("https://api.aionindustry.com/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({side:"buyer",question:text,context:"Answer in the same language as the question, briefly and helpfully, using only these verified page facts. Do not invent price, certification or delivery. Facts: "+String(ans.text||"").slice(0,3500)}),
+signal:ctrl?ctrl.signal:undefined})
+.then(function(r){return r.json()})
+.then(function(j){if(timer)clearTimeout(timer);
+if(j&&j.ok&&j.answer){ans.text=String(j.answer);addMsg(ans.text,"bot",ans)}
+else addMsg(ans.text,"bot",ans)})
+.catch(function(){if(timer)clearTimeout(timer);addMsg(ans.text,"bot",ans)});
 }
 function toggleChat(open){
 var panel=$("chatPanel"),fab=$("chatFab");

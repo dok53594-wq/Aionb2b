@@ -1,0 +1,112 @@
+{
+  "schema": "market_static.v1",
+  "notes": "Slow-moving market facts for GET /market/live. Only values with a dated source are listed as status=ok; anything unverified stays status=checking with value '—' (no guessed numbers). Per-row as_of/source/source_url/status are kept here for audit and are stripped when the server builds the live_market.v1 tariffs block (schema rows only allow dest, hs, duty_rate, duty_stack, vat_rate, vat_label, mpf_rate, clearance_usd, schedule).",
+  "tariffs": {
+    "version": "2026-12-21",
+    "checked_at": "2026-12-21",
+    "refresh_policy": "The server re-checks official schedules once a day and bumps version only when a checked rate changes — tariffs do not move like FX.",
+    "sources": [
+      {
+        "name": "USITC Tariff Database — US HTS",
+        "url": "https://dataweb.usitc.gov/tariff/database",
+        "checked_at": "2026-12-21"
+      },
+      {
+        "name": "Korea Customs Service — UNI-PASS",
+        "url": "https://unipass.customs.go.kr/",
+        "checked_at": "2026-12-21"
+      },
+      {
+        "name": "AION buyer portal — duty matrix (2026-12-21)",
+        "url": "https://buyer.aionindustry.com/buyer.html",
+        "checked_at": "2026-12-21"
+      }
+    ],
+    "rows": [
+      {
+        "dest": "US",
+        "hs": "8512.20",
+        "duty_rate": 0.4,
+        "duty_stack": "2.5% MFN + 25% Section 301 List 3 (9903.88.03) + 12.5% Section 301 Forced Labor (9903.05.31, effective 2026-07-24)",
+        "vat_rate": 0,
+        "vat_label": "",
+        "mpf_rate": 0.003464,
+        "clearance_usd": 25.0,
+        "schedule": "US HTS 8512.20.40 (2026, USITC)",
+        "as_of": "2026-12-21",
+        "source": "USITC Tariff Database — US HTS",
+        "source_url": "https://dataweb.usitc.gov/tariff/database",
+        "status": "ok"
+      },
+      {
+        "dest": "US",
+        "hs": "8531.80",
+        "duty_rate": 0.2,
+        "duty_stack": "MFN Free + 7.5% Section 301 List 4A + 12.5% Section 301 Forced Labor (9903.05.31, effective 2026-07-24)",
+        "vat_rate": 0,
+        "vat_label": "",
+        "mpf_rate": 0.003464,
+        "clearance_usd": 25.0,
+        "schedule": "US HTS 8531.80 (2026, USITC)",
+        "as_of": "2026-12-21",
+        "source": "USITC Tariff Database — US HTS",
+        "source_url": "https://dataweb.usitc.gov/tariff/database",
+        "status": "ok"
+      },
+      {
+        "dest": "KR",
+        "hs": "8512.20",
+        "duty_rate": 0.08,
+        "duty_stack": "8.0% MFN (CIF) — 0% with a China–Korea FTA C/O to confirm per line",
+        "vat_rate": 0.1,
+        "vat_label": "Korea VAT 10%",
+        "clearance_usd": 15.0,
+        "schedule": "Korea Customs Tariff (via buyer_portal DUTY_MATRIX)",
+        "as_of": "2026-12-21",
+        "source": "Korea Customs Service — UNI-PASS",
+        "source_url": "https://unipass.customs.go.kr/",
+        "status": "ok"
+      },
+      {
+        "dest": "KR",
+        "hs": "8531.80",
+        "duty_rate": 0.08,
+        "duty_stack": "8.0% MFN (CIF) — 0% with a China–Korea FTA C/O to confirm per line",
+        "vat_rate": 0.1,
+        "vat_label": "Korea VAT 10%",
+        "clearance_usd": 15.0,
+        "schedule": "Korea Customs Tariff (via buyer_portal DUTY_MATRIX)",
+        "as_of": "2026-12-21",
+        "source": "Korea Customs Service — UNI-PASS",
+        "source_url": "https://unipass.customs.go.kr/",
+        "status": "ok"
+      }
+    ],
+    "unconfirmed": [
+      {
+        "id": "lv-duty-kr-fta",
+        "dest": "KR",
+        "hs": ["8512.20", "8531.80"],
+        "label": "Korea–China FTA preferential rate (per line)",
+        "value": "—",
+        "status": "checking",
+        "as_of": null,
+        "source": "Korea Customs Service — UNI-PASS",
+        "source_url": "https://unipass.customs.go.kr/",
+        "note": "The buyer portal duty guide notes 0% with a China–Korea FTA Certificate of Origin, but the per-line preferential rate is not verified. The 8.0% MFN rate stays in effect for planning."
+      },
+      {
+        "id": "lv-duty-us-8531-hts8",
+        "dest": "US",
+        "hs": ["8531.80"],
+        "label": "US HTS 8-digit line for 8531.80",
+        "value": "—",
+        "status": "checking",
+        "as_of": null,
+        "source": "USITC Tariff Database — US HTS",
+        "source_url": "https://dataweb.usitc.gov/tariff/database",
+        "note": "The 20.0% duty (MFN Free + 7.5% Section 301 List 4A + 12.5% Forced Labor) is confirmed at HS6; the 8-digit subheading is still being checked."
+      }
+    ]
+  }
+}

@@ -34,16 +34,27 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 </div>
 <div class="row">
 <div class="col"><label>物流单价 USD/KG（物流商报价）</label><input id="freightRate" type="number" step="0.01" value="1.2"></div>
+<div class="col"><label>箱数</label><input id="cartons" type="number" value="50"></div>
+<div class="col"><label>单箱长 cm</label><input id="len" type="number" value="60"></div>
+<div class="col"><label>单箱宽 cm</label><input id="wid" type="number" value="50"></div>
+<div class="col"><label>单箱高 cm</label><input id="hei" type="number" value="40"></div>
+</div><div class="row">
+<div class="col"><label>计费方式</label><select id="billMode"><option value="auto">自动（按运输方式）</option><option value="kg">按计费重 kg</option><option value="cbm">按 CBM / W-M</option></select></div>
+<div class="col"><label>物流单价（USD/kg 或 USD/CBM）</label><input id="freightRate2" type="number" step="0.01" value="80"></div>
 <div class="col"><label>清关及其他杂费 USD（填写）</label><input id="otherFee" type="number" step="1" value="180"></div>
 <div class="col"><label>保险费率 %（填写）</label><input id="insRate" type="number" step="0.01" value="0.2"></div>
 </div>
-<button onclick="calc()">开始测算</button>
+<button onclick="calc()">开始测算</button> <button onclick="window.print()">打印/保存报价单 PDF</button> <button onclick="copyQuote()">复制报价单（微信/WhatsApp）</button>
 <div class="small">说明：当前实时关税表覆盖美国、韩国的 8512.20 与 8531.80 两条税线；其他国家/编码暂不测算，避免使用虚假税率。</div>
 </div>
 
 <div class="card" id="resultBox" style="display:none"><h3>测算结果 & 风险提示</h3>
 <div id="riskBox"></div><div id="hsBox"></div>
 <table><tr><th>项目</th><th>金额 (USD)</th></tr>
+<tr><td>总体积 CBM</td><td id="rowCbm"></td></tr>
+<tr><td>体积重 kg（空运÷6000 / 快递÷5000）</td><td id="rowVol"></td></tr>
+<tr><td>计费重/计费吨</td><td id="rowCharge"></td></tr>
+<tr><td>密度 kg/CBM（抛货/重货）</td><td id="rowDensity"></td></tr>
 <tr><td>FOB 总价</td><td id="rowFob"></td></tr>
 <tr><td>运费</td><td id="rowFreight"></td></tr>
 <tr><td>保险</td><td id="rowIns"></td></tr>
@@ -85,7 +96,13 @@ function calc(){
   const fob=+document.getElementById('fobPrice').value, qty=+document.getElementById('qty').value,
     weight=+document.getElementById('weight').value, fr=+document.getElementById('freightRate').value,
     other=+document.getElementById('otherFee').value, insR=+document.getElementById('insRate').value/100;
-  const fobTotal=fob*qty, freight=weight*fr, ins=fobTotal*insR, cif=fobTotal+freight+ins;
+  const cartons=+document.getElementById('cartons').value, cbm=cartons*(+document.getElementById('len').value)*(+document.getElementById('wid').value)*(+document.getElementById('hei').value)/1000000;
+  const volAir=cbm*1000000/6000, volExp=cbm*1000000/5000, wm=Math.max(cbm,weight/1000);
+  const mode=document.getElementById('billMode').value, ship=document.getElementById('shipType').value;
+  const useCbm = mode==='cbm' || (mode==='auto'&&ship==='sea');
+  const chargeKg=Math.max(weight,volAir), rate2=+document.getElementById('freightRate2').value;
+  const freightCalc = useCbm ? wm*rate2 : chargeKg*fr;
+  const fobTotal=fob*qty, freight=freightCalc, ins=fobTotal*insR, cif=fobTotal+freight+ins;
   const duty=cif*row.duty_rate, vat=(cif+duty)*row.vat_rate, mpf=row.mpf_rate?cif*row.mpf_rate:0;
   const ddp=cif+duty+vat+mpf+other, cny=LIVE.fx.rates.CNY;
   let risk='';
@@ -95,7 +112,12 @@ function calc(){
   risk+='<div class="alert info">本结果为测算参考，不构成报关法律依据，最终以报关行确认为准。</div>';
   document.getElementById('riskBox').innerHTML=risk;
   document.getElementById('hsBox').innerHTML='<div class="alert success">HS 候选：'+guessHS(document.getElementById('prodName').value)+'（当前按 '+hs+' 测算，请人工复核）</div>';
+  document.getElementById('rowCbm').textContent=cbm.toFixed(3)+' CBM';
+  document.getElementById('rowVol').textContent=fmt(volAir)+' / '+fmt(volExp);
+  document.getElementById('rowCharge').textContent=useCbm?wm.toFixed(3)+' W/M（海运取大）':fmt(chargeKg)+' kg（实重与体积重取大）';
+  document.getElementById('rowDensity').textContent=cbm?fmt(weight/cbm)+' kg/CBM'+(weight/cbm<167?' · 抛货倾向':' · 重货倾向'):'-';
   document.getElementById('rowFob').textContent=fmt(fobTotal);
+  window._quote='AION DDP报价单\n产品:'+document.getElementById('prodName').value+' HS:'+hs+' 目的国:'+country+'\nCBM:'+cbm.toFixed(3)+' 计费:'+(useCbm?wm.toFixed(3)+'W/M':fmt(chargeKg)+'kg')+'\nFOB:'+fmt(fobTotal)+' 运费:'+fmt(freight)+' CIF:'+fmt(cif)+' 关税:'+fmt(duty)+' DDP USD:'+fmt(ddp)+' CNY:¥'+fmt(ddp*cny)+'\n汇率USD/CNY '+cny+' 关税版本'+LIVE.tariffs.version+' 来源AION实时数据，最终以报关行确认为准';
   document.getElementById('rowFreight').textContent=fmt(freight);
   document.getElementById('rowIns').textContent=fmt(ins);
   document.getElementById('rowCif').textContent=fmt(cif);
@@ -110,5 +132,6 @@ function calc(){
   document.getElementById('rowUnit').textContent=fmt(ddp/qty);
   document.getElementById('sourceBox').textContent='数据来源：AION /market/live · 关税版本 '+LIVE.tariffs.version+' · '+row.schedule+' · 汇率 '+LIVE.fx.source.name;
 }
+function copyQuote(){if(window._quote){navigator.clipboard.writeText(window._quote);alert('报价单已复制');}else alert('请先测算');}
 loadLive();
 </script></body></html>

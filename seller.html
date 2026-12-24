@@ -1437,6 +1437,14 @@ nav button[data-tab="nav"] .short{color:#FFE08A !important;text-shadow:0 1px 2px
   #nav button[data-tab="nav"]{width:100% !important;max-width:none !important;height:46px !important;min-height:46px !important;margin:2px auto 6px !important;padding:2px 1px 3px !important}
   #nav button[data-tab="nav"] .nav-logo{width:24px !important;height:24px !important}
 }
+/* 2026-12-24 16:52 벨라: 사각형 테두리 제거 · 눈 금테만 · 눈 맥동 크게 */
+nav button[data-tab="nav"]{border:0 !important;border-radius:0 !important;box-shadow:none !important}
+nav button[data-tab="nav"]:hover,nav button[data-tab="nav"]:active,nav button[data-tab="nav"].on,nav button[data-tab="nav"].gold-pulse{background:transparent !important;box-shadow:none !important;border:0 !important}
+nav button[data-tab="nav"] .nav-logo{width:32px !important;height:32px !important;border-width:2.5px !important}
+@keyframes nav-eye-pulse{0%,100%{transform:scale(.9);filter:drop-shadow(0 0 0 rgba(255,216,110,0))}50%{transform:scale(1.28);filter:drop-shadow(0 0 8px rgba(255,216,110,.95))}}
+@media(max-width:1024px){
+  nav button[data-tab="nav"] .nav-logo{width:30px !important;height:30px !important}
+}
 </style>
 </head>
 <body translate="no" class="notranslate">

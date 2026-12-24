@@ -1,136 +1,190 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AION DDP 测算引擎</title>
+<title>AION 货代报价测算引擎</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-body{margin:0;background:#f3efe4;color:#17301f;padding:18px}
-.wrap{max-width:1050px;margin:0 auto}
+body{margin:0;background:#f3efe4;color:#17301f;padding:16px}
+.wrap{max-width:1080px;margin:0 auto}
 .hero{background:linear-gradient(145deg,#0b6b3a,#063d22);color:#fff;border:2px solid #d4af37;border-radius:18px;padding:22px;box-shadow:0 8px 24px #0003}
 .hero h1{margin:0 0 8px;font-size:26px}.gold{color:#f2d06b}
 .card{background:#fffdf6;border:1px solid #d8c98a;border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 4px 14px #0001}
-.row{display:flex;gap:12px;flex-wrap:wrap}.col{flex:1;min-width:170px}
+.card h3{margin:0 0 6px}.row{display:flex;gap:12px;flex-wrap:wrap}.col{flex:1;min-width:150px}
 label{display:block;margin:8px 0 6px;font-weight:600;font-size:14px}
 input,select{width:100%;padding:11px;border:1px solid #b9c9bc;border-radius:10px;font-size:15px;background:#fff}
-button{margin-top:16px;padding:13px 26px;border:2px solid #d4af37;border-radius:12px;background:linear-gradient(145deg,#128a4c,#075c31);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #043d20}
+button{margin-top:14px;padding:12px 22px;border:2px solid #d4af37;border-radius:12px;background:linear-gradient(145deg,#128a4c,#075c31);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #043d20}
+button.ghost{background:#fff;color:#075c31;box-shadow:none}
 .alert{padding:12px;border-radius:10px;margin:10px 0}.danger{background:#fee2e2;color:#991b1b}.warning{background:#fff7db;color:#7a5200}.success{background:#e6f6ec;color:#065f46}.info{background:#eef4ff;color:#274b73}
-table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd6bd;padding:10px;text-align:left}th{background:#f5efdb}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.small{font-size:13px;color:#5b6b5e;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd6bd;padding:9px;text-align:left;font-size:14px}th{background:#f5efdb}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:#5b6b5e;line-height:1.6}.best{background:#e6f6ec;font-weight:700}
+.carton{border:1px dashed #c9b96a;border-radius:12px;padding:10px;margin-top:10px}
+@media print{button{display:none}body{background:#fff}}
 </style></head><body><div class="wrap">
-<div class="hero"><h1>📦 AION 物流 <span class="gold">DDP 测算引擎</span></h1>
+<div class="hero"><h1>📦 AION <span class="gold">货代报价测算引擎</span> v2</h1>
 <div id="liveStatus">正在连接 AION 实时汇率与关税数据…</div>
-<div class="small" style="color:#d9ecd9">汇率与关税来自 AION 服务器实时数据；物流单价、清关杂费由使用方填写。结果为测算参考，最终以报关行确认为准。</div></div>
+<div class="small" style="color:#d9ecd9">为中国货代日常询价设计：多箱型计费重三口径对比、起计/进位、费用分段、贸易术语阶梯、拼柜/整柜临界点。运价由使用方按当周报价填写，本页不编造运价；汇率与关税来自 AION 实时数据并标注来源与版本。</div></div>
 
-<div class="card"><h3>输入信息</h3>
+<div class="card"><h3>① 货物（装箱单口径：外箱尺寸 + 每箱毛重）</h3>
+<div class="small">一票货有几种箱型就加几行，不要用平均值。示例数值可直接改。</div>
+<div id="cartons"></div>
+<button class="ghost" onclick="addCarton()">＋ 加一种箱型</button>
 <div class="row">
-<div class="col"><label>产品名称</label><input id="prodName" placeholder="例如：工业安全警示灯" value="工业安全警示灯"></div>
-<div class="col"><label>目标国家</label><select id="country"><option value="US">美国</option><option value="KR">韩国</option></select></div>
+<div class="col"><label>产品名称</label><input id="prodName" value="工业安全警示灯"></div>
+<div class="col"><label>货值单价 USD（EXW/FOB）</label><input id="unitPrice" type="number" step="0.01" placeholder="填写"></div>
+<div class="col"><label>件数</label><input id="qty" type="number" placeholder="填写"></div>
+<div class="col"><label>目的国</label><select id="country"><option value="US">美国</option><option value="KR">韩国</option></select></div>
 <div class="col"><label>HS 编码（实时关税表）</label><select id="hs"><option value="8531.80">8531.80 警示/信号装置</option><option value="8512.20">8512.20 车用照明/信号</option></select></div>
-</div>
+</div></div>
+
+<div class="card"><h3>② 渠道运价（按当周报价填写，空着不算该渠道）</h3>
 <div class="row">
-<div class="col"><label>FOB 单价 (USD)</label><input id="fobPrice" type="number" step="0.01" value="100"></div>
-<div class="col"><label>数量</label><input id="qty" type="number" value="100"></div>
-<div class="col"><label>毛重 KG</label><input id="weight" type="number" value="500"></div>
-<div class="col"><label>运输方式</label><select id="shipType"><option value="sea">海运</option><option value="air">空运</option></select></div>
-</div>
-<div class="row">
-<div class="col"><label>物流单价 USD/KG（物流商报价）</label><input id="freightRate" type="number" step="0.01" value="1.2"></div>
-<div class="col"><label>箱数</label><input id="cartons" type="number" value="50"></div>
-<div class="col"><label>单箱长 cm</label><input id="len" type="number" value="60"></div>
-<div class="col"><label>单箱宽 cm</label><input id="wid" type="number" value="50"></div>
-<div class="col"><label>单箱高 cm</label><input id="hei" type="number" value="40"></div>
+<div class="col"><label>海运拼箱 USD / 计费吨(W/M)</label><input id="rateLcl" type="number" step="0.01" placeholder="填写"></div>
+<div class="col"><label>拼箱起计 计费吨</label><input id="minLcl" type="number" step="0.1" value="1"></div>
+<div class="col"><label>拼箱进位 计费吨</label><input id="stepLcl" type="number" step="0.1" value="0.1"></div>
 </div><div class="row">
-<div class="col"><label>计费方式</label><select id="billMode"><option value="auto">自动（按运输方式）</option><option value="kg">按计费重 kg</option><option value="cbm">按 CBM / W-M</option></select></div>
-<div class="col"><label>物流单价（USD/kg 或 USD/CBM）</label><input id="freightRate2" type="number" step="0.01" value="80"></div>
-<div class="col"><label>清关及其他杂费 USD（填写）</label><input id="otherFee" type="number" step="1" value="180"></div>
-<div class="col"><label>保险费率 %（填写）</label><input id="insRate" type="number" step="0.01" value="0.2"></div>
+<div class="col"><label>空运 USD / kg（÷6000）</label><input id="rateAir" type="number" step="0.01" placeholder="填写"></div>
+<div class="col"><label>快递 USD / kg（÷5000）</label><input id="rateExp" type="number" step="0.01" placeholder="填写"></div>
+<div class="col"><label>计费重进位 kg</label><input id="stepKg" type="number" step="0.5" value="0.5"></div>
+<div class="col"><label>整柜一口价 USD（选柜型）</label><input id="rateFcl" type="number" step="1" placeholder="填写"></div>
+</div>
+<div class="small">计费规则：海运拼箱 W/M = max(CBM, 毛重吨)；空运体积重 = 长×宽×高(cm)÷6000；快递 ÷5000；计费重取实重与体积重较大者。起计与进位按各家报价单小字填写，避免拆票被起计吃掉利润。</div>
+</div>
+
+<div class="card"><h3>③ 费用分段（USD，空着按 0）</h3>
+<div class="row">
+<div class="col"><label>起运港：拖车+报关+THC+文件+VGM</label><input id="feeOrigin" type="number" step="1" placeholder="0"></div>
+<div class="col"><label>附加费：BAF/PSS/GRI/燃油等</label><input id="feeSurch" type="number" step="1" placeholder="0"></div>
+<div class="col"><label>目的港：拆箱DDC+THC+文件</label><input id="feeDest" type="number" step="1" placeholder="0"></div>
+<div class="col"><label>末端派送（到门/FBA仓）</label><input id="feeLast" type="number" step="1" placeholder="0"></div>
+</div><div class="row">
+<div class="col"><label>保险费率 %（按货值，填写）</label><input id="insRate" type="number" step="0.01" placeholder="0"></div>
+<div class="col"><label>清关代理费 USD</label><input id="feeBroker" type="number" step="1" placeholder="0"></div>
+<div class="col"><label>报价有效期至</label><input id="validTo" type="date"></div>
+<div class="col"><label>韩国 FTA 原产地证（C/O）</label><select id="fta"><option value="no">无 / 不确定（按基本税率）</option><option value="yes">有 C/O（按优惠税率，见说明）</option></select></div>
 </div>
 <button onclick="calc()">开始测算</button> <button onclick="window.print()">打印/保存报价单 PDF</button> <button onclick="copyQuote()">复制报价单（微信/WhatsApp）</button>
-<div class="small">说明：当前实时关税表覆盖美国、韩国的 8512.20 与 8531.80 两条税线；其他国家/编码暂不测算，避免使用虚假税率。</div>
+<div class="small">实时关税表当前覆盖美国、韩国的 8512.20 与 8531.80；其他国家/编码不测算关税，避免虚假税率。双清包税/FBA 头程请把包税价填入渠道运价、贴标/打托/超重附加填入费用分段。</div>
 </div>
 
-<div class="card" id="resultBox" style="display:none"><h3>测算结果 & 风险提示</h3>
-<div id="riskBox"></div><div id="hsBox"></div>
-<table><tr><th>项目</th><th>金额 (USD)</th></tr>
-<tr><td>总体积 CBM</td><td id="rowCbm"></td></tr>
-<tr><td>体积重 kg（空运÷6000 / 快递÷5000）</td><td id="rowVol"></td></tr>
-<tr><td>计费重/计费吨</td><td id="rowCharge"></td></tr>
-<tr><td>密度 kg/CBM（抛货/重货）</td><td id="rowDensity"></td></tr>
-<tr><td>FOB 总价</td><td id="rowFob"></td></tr>
-<tr><td>运费</td><td id="rowFreight"></td></tr>
-<tr><td>保险</td><td id="rowIns"></td></tr>
-<tr><td>CIF</td><td id="rowCif"></td></tr>
-<tr><td id="dutyLabel">关税</td><td id="rowDuty"></td></tr>
-<tr><td id="vatLabel">进口增值税</td><td id="rowVat"></td></tr>
-<tr><td id="mpfRowLabel">美国 MPF</td><td id="rowMpf"></td></tr>
-<tr><td>清关及其他杂费</td><td id="rowOther"></td></tr>
-<tr><td><strong>DDP 总价 (USD)</strong></td><td id="rowDdp"><strong></strong></td></tr>
-<tr><td><strong>DDP 总价 (CNY，实时汇率)</strong></td><td id="rowDdpCny"></td></tr>
-<tr><td>单件 DDP (USD)</td><td id="rowUnit"></td></tr>
-</table><div class="small" id="sourceBox"></div></div>
+<div class="card" id="resultBox" style="display:none"><h3>测算结果</h3>
+<div id="riskBox"></div>
+<h4>货物计量</h4><table id="measureTable"></table>
+<h4>渠道对比（同一口径：主运费+附加费）</h4><table id="channelTable"></table>
+<div id="fclBox"></div>
+<h4>贸易术语阶梯（按最便宜已填渠道）</h4><table id="ladderTable"></table>
+<div class="small" id="sourceBox"></div></div>
 </div>
 <script>
-let LIVE=null;
+let LIVE=null, cartonSeq=0;
+function addCarton(n,l,w,h,kg){
+  cartonSeq++;
+  const d=document.createElement('div');d.className='carton';d.id='carton'+cartonSeq;
+  d.innerHTML='<div class="row">'
+  +'<div class="col"><label>箱数</label><input class="c-n" type="number" value="'+(n||'')+'" placeholder="箱数"></div>'
+  +'<div class="col"><label>长 cm</label><input class="c-l" type="number" value="'+(l||'')+'" placeholder="长"></div>'
+  +'<div class="col"><label>宽 cm</label><input class="c-w" type="number" value="'+(w||'')+'" placeholder="宽"></div>'
+  +'<div class="col"><label>高 cm</label><input class="c-h" type="number" value="'+(h||'')+'" placeholder="高"></div>'
+  +'<div class="col"><label>每箱毛重 kg</label><input class="c-kg" type="number" step="0.01" value="'+(kg||'')+'" placeholder="毛重"></div>'
+  +'<div class="col"><label>&nbsp;</label><button class="ghost" onclick="this.closest(\'.carton\').remove()">删除此箱型</button></div></div>';
+  document.getElementById('cartons').appendChild(d);
+}
+addCarton(50,60,50,40,10);
 async function loadLive(){
   try{
     const r=await fetch('https://api.aionindustry.com/market/live',{cache:'no-store'});
     if(!r.ok) throw new Error(r.status);
     LIVE=await r.json();
-    document.getElementById('liveStatus').innerHTML='✅ 实时数据已连接 · USD/CNY <b>'+LIVE.fx.rates.CNY+'</b> · 关税版本 '+LIVE.tariffs.version+' · 更新 '+LIVE.as_of;
+    document.getElementById('liveStatus').innerHTML='✅ 实时数据已连接 · USD/CNY <b>'+LIVE.fx.rates.CNY+'</b> · 关税版本 '+LIVE.tariffs.version+'（核对 '+LIVE.tariffs.checked_at+'）· 更新 '+LIVE.as_of;
   }catch(e){
     LIVE=null;
-    document.getElementById('liveStatus').innerHTML='⚠️ DEMO 模式：实时数据连接失败，暂不测算关税与汇率，请稍后重试。';
+    document.getElementById('liveStatus').innerHTML='⚠️ DEMO 模式：实时数据连接失败，关税与汇率不测算，计费重仍可算。';
   }
 }
-function guessHS(name){
-  const s=name.toLowerCase();
-  if(s.includes('灯')||s.includes('照明')||s.includes('警示')||s.includes('信号')) return '8531.80 / 8512.20';
-  return '请人工确认 HS 编码';
+const num=id=>{const v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v};
+const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ceilStep=(x,step)=>step>0?Math.ceil(x/step-1e-9)*step:x;
+function measure(){
+  let cbm=0,kg=0,boxes=0;
+  document.querySelectorAll('.carton').forEach(c=>{
+    const n=+c.querySelector('.c-n').value||0,l=+c.querySelector('.c-l').value||0,w=+c.querySelector('.c-w').value||0,h=+c.querySelector('.c-h').value||0,g=+c.querySelector('.c-kg').value||0;
+    cbm+=n*l*w*h/1e6; kg+=n*g; boxes+=n;
+  });
+  return {cbm,kg,boxes,volAir:cbm*1e6/6000,volExp:cbm*1e6/5000,wm:Math.max(cbm,kg/1000),density:cbm?kg/cbm:0};
 }
-function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function calc(){
-  const box=document.getElementById('resultBox');box.style.display='block';
-  if(!LIVE){document.getElementById('riskBox').innerHTML='<div class="alert danger">DEMO：实时数据未连接，不能给出关税测算。</div>';return;}
-  const country=document.getElementById('country').value, hs=document.getElementById('hs').value;
-  const row=LIVE.tariffs.rows.find(x=>x.dest===country&&x.hs===hs);
-  if(!row){document.getElementById('riskBox').innerHTML='<div class="alert danger">该国家/HS 暂无实时关税数据，不测算。</div>';return;}
-  const fob=+document.getElementById('fobPrice').value, qty=+document.getElementById('qty').value,
-    weight=+document.getElementById('weight').value, fr=+document.getElementById('freightRate').value,
-    other=+document.getElementById('otherFee').value, insR=+document.getElementById('insRate').value/100;
-  const cartons=+document.getElementById('cartons').value, cbm=cartons*(+document.getElementById('len').value)*(+document.getElementById('wid').value)*(+document.getElementById('hei').value)/1000000;
-  const volAir=cbm*1000000/6000, volExp=cbm*1000000/5000, wm=Math.max(cbm,weight/1000);
-  const mode=document.getElementById('billMode').value, ship=document.getElementById('shipType').value;
-  const useCbm = mode==='cbm' || (mode==='auto'&&ship==='sea');
-  const chargeKg=Math.max(weight,volAir), rate2=+document.getElementById('freightRate2').value;
-  const freightCalc = useCbm ? wm*rate2 : chargeKg*fr;
-  const fobTotal=fob*qty, freight=freightCalc, ins=fobTotal*insR, cif=fobTotal+freight+ins;
-  const duty=cif*row.duty_rate, vat=(cif+duty)*row.vat_rate, mpf=row.mpf_rate?cif*row.mpf_rate:0;
-  const ddp=cif+duty+vat+mpf+other, cny=LIVE.fx.rates.CNY;
+  const m=measure(), box=document.getElementById('resultBox');box.style.display='block';
+  const stepKg=num('stepKg')||0, minLcl=num('minLcl')||0, stepLcl=num('stepLcl')||0;
+  const chargeLcl=ceilStep(Math.max(m.wm,minLcl),stepLcl);
+  const chargeAir=ceilStep(Math.max(m.kg,m.volAir),stepKg);
+  const chargeExp=ceilStep(Math.max(m.kg,m.volExp),stepKg);
+  document.getElementById('measureTable').innerHTML=
+    '<tr><th>项目</th><th>数值</th><th>口径</th></tr>'
+   +'<tr><td>总箱数 / 总毛重</td><td class="n">'+m.boxes+' 箱 / '+fmt(m.kg)+' kg</td><td>装箱单实测</td></tr>'
+   +'<tr><td>总体积</td><td class="n">'+m.cbm.toFixed(3)+' CBM</td><td>长×宽×高÷1,000,000×箱数</td></tr>'
+   +'<tr><td>密度</td><td class="n">'+fmt(m.density)+' kg/CBM</td><td>'+(m.density<167?'抛货倾向（空运按体积重）':m.density>1000?'重货（拼箱按重量吨）':'中间货')+'</td></tr>'
+   +'<tr><td>海运拼箱计费吨 W/M</td><td class="n">'+chargeLcl.toFixed(3)+'</td><td>max(CBM,吨) 后按起计/进位</td></tr>'
+   +'<tr><td>空运计费重</td><td class="n">'+fmt(chargeAir)+' kg</td><td>体积重 '+fmt(m.volAir)+' kg（÷6000）与实重取大</td></tr>'
+   +'<tr><td>快递计费重</td><td class="n">'+fmt(chargeExp)+' kg</td><td>体积重 '+fmt(m.volExp)+' kg（÷5000）与实重取大</td></tr>';
+  const surch=num('feeSurch')||0;
+  const channels=[
+    {name:'海运拼箱 LCL',qty:chargeLcl,unit:'计费吨',rate:num('rateLcl')},
+    {name:'空运',qty:chargeAir,unit:'kg',rate:num('rateAir')},
+    {name:'国际快递',qty:chargeExp,unit:'kg',rate:num('rateExp')},
+    {name:'海运整柜 FCL',qty:1,unit:'柜',rate:num('rateFcl')}
+  ].map(c=>({...c,freight:c.rate==null?null:c.qty*c.rate,total:c.rate==null?null:c.qty*c.rate+surch}));
+  const filled=channels.filter(c=>c.total!=null);
+  const best=filled.length?filled.reduce((a,b)=>a.total<=b.total?a:b):null;
+  document.getElementById('channelTable').innerHTML='<tr><th>渠道</th><th>计费量</th><th>单价 USD</th><th>主运费+附加 USD</th></tr>'
+    +channels.map(c=>'<tr class="'+(best&&c.name===best.name?'best':'')+'"><td>'+c.name+(best&&c.name===best.name?' ★最便宜':'')+'</td><td class="n">'+fmt(c.qty)+' '+c.unit+'</td><td class="n">'+(c.rate==null?'未填写':fmt(c.rate))+'</td><td class="n">'+(c.total==null?'—':fmt(c.total))+'</td></tr>').join('');
+  // 整柜判断: 实际可装区间为行业典型值, 标注来源口径
+  const cont=[['20GP',25,28],['40GP',50,57],['40HQ',57,65]];
+  const fit=cont.find(c=>m.cbm<=c[2]);
+  let fcl='货物 '+m.cbm.toFixed(2)+' CBM：'+(m.cbm<15?'低于 15 CBM，通常拼箱；':m.cbm<=20?'15–20 CBM 是拼/整柜交叉带，两边都要算；':'超过 20 CBM，整柜通常更可控；')
+    +(fit?'按实际可装区间约需 '+fit[0]+'（可装约 '+fit[1]+'–'+fit[2]+' CBM，散箱口径，托盘货更低）':'超过单个 40HQ 实际可装区间，需多柜或分票');
+  const lcl=channels[0],fclCh=channels[3];
+  if(lcl.rate&&fclCh.rate) fcl+='；临界点 = 整柜价÷拼箱单价 ≈ '+(fclCh.rate/lcl.rate).toFixed(2)+' 计费吨，超过则整柜主运费更低（两端费用需同口径）';
+  document.getElementById('fclBox').innerHTML='<div class="alert info">🚢 拼柜/整柜：'+fcl+'。柜型容积为行业典型值，以订舱箱体参数为准。</div>';
+  // 阶梯
+  const unit=num('unitPrice'),qty=num('qty');
   let risk='';
-  if(document.getElementById('shipType').value==='air'&&freight>fobTotal*0.4) risk+='<div class="alert warning">⚠️ 运费占比偏高，请复核空运报价。</div>';
-  if(country==='US') risk+='<div class="alert danger">⚠️ 美国附加关税变动频繁：'+row.duty_stack+'</div>';
-  if(country==='KR') risk+='<div class="alert warning">⚠️ 韩国：'+row.duty_stack+'</div>';
-  risk+='<div class="alert info">本结果为测算参考，不构成报关法律依据，最终以报关行确认为准。</div>';
+  if(!best) risk+='<div class="alert warning">尚未填写任何渠道运价：先按当周报价填单价，才能比渠道与算到岸价。</div>';
+  if(unit==null||qty==null) risk+='<div class="alert warning">货值单价/件数未填写：贸易术语阶梯只算物流段，关税需货值。</div>';
+  const goods=(unit!=null&&qty!=null)?unit*qty:null;
+  const origin=num('feeOrigin')||0,dest=num('feeDest')||0,last=num('feeLast')||0,broker=num('feeBroker')||0;
+  const ins=goods!=null?goods*(num('insRate')||0)/100:0;
+  let duty=null,vat=null,mpf=null,dutyNote='';
+  const country=document.getElementById('country').value,hs=document.getElementById('hs').value;
+  const row=LIVE?LIVE.tariffs.rows.find(x=>x.dest===country&&x.hs===hs):null;
+  const cif=(goods!=null&&best)?goods+origin+best.total+ins:null;
+  if(!LIVE) dutyNote='DEMO：实时关税未连接，不测算关税。';
+  else if(!row) dutyNote='该国家/HS 暂无实时关税数据，不测算。';
+  else if(cif!=null){
+    let rate=row.duty_rate;
+    if(country==='KR'&&document.getElementById('fta').value==='yes'){rate=0;dutyNote='韩国 FTA C/O 优惠税率 0%（'+row.duty_stack+'）';}
+    else dutyNote='关税率 '+(rate*100).toFixed(2)+'%：'+row.duty_stack;
+    duty=cif*rate; vat=(cif+duty)*row.vat_rate; mpf=row.mpf_rate?cif*row.mpf_rate:0;
+  }
+  const ladder=[];
+  if(goods!=null) ladder.push(['EXW 货值',goods]);
+  if(goods!=null) ladder.push(['FOB（+起运港费用）',goods+origin]);
+  if(goods!=null&&best) ladder.push(['CFR（+主运费/附加）',goods+origin+best.total]);
+  if(cif!=null) ladder.push(['CIF（+保险）',cif]);
+  if(cif!=null) ladder.push(['DAP（+目的港+派送）',cif+dest+last]);
+  if(cif!=null&&duty!=null) ladder.push(['DDP（+关税+增值税'+(mpf?'+MPF':'')+'+清关代理）',cif+dest+last+duty+vat+mpf+broker]);
+  document.getElementById('ladderTable').innerHTML='<tr><th>术语</th><th>USD</th>'+(LIVE?'<th>CNY（实时汇率 '+LIVE.fx.rates.CNY+'）</th>':'')+'</tr>'
+    +(ladder.length?ladder.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+fmt(r[1])+'</td>'+(LIVE?'<td class="n">¥'+fmt(r[1]*LIVE.fx.rates.CNY)+'</td>':'')+'</tr>').join(''):'<tr><td colspan="3">填写货值与渠道运价后显示</td></tr>')
+    +(duty!=null?'<tr><td>其中关税 / 增值税'+(mpf?' / MPF':'')+'</td><td class="n">'+fmt(duty)+' / '+fmt(vat)+(mpf?' / '+fmt(mpf):'')+'</td>'+(LIVE?'<td></td>':'')+'</tr>':'');
+  if(country==='US'&&row) risk+='<div class="alert danger">⚠️ 美国附加关税变动频繁，最终以报关行确认为准。</div>';
+  risk+='<div class="alert info">本结果为测算参考，不构成报关法律依据；运价有效期、汇率结算口径、起计/进位请在报价单写明。</div>';
   document.getElementById('riskBox').innerHTML=risk;
-  document.getElementById('hsBox').innerHTML='<div class="alert success">HS 候选：'+guessHS(document.getElementById('prodName').value)+'（当前按 '+hs+' 测算，请人工复核）</div>';
-  document.getElementById('rowCbm').textContent=cbm.toFixed(3)+' CBM';
-  document.getElementById('rowVol').textContent=fmt(volAir)+' / '+fmt(volExp);
-  document.getElementById('rowCharge').textContent=useCbm?wm.toFixed(3)+' W/M（海运取大）':fmt(chargeKg)+' kg（实重与体积重取大）';
-  document.getElementById('rowDensity').textContent=cbm?fmt(weight/cbm)+' kg/CBM'+(weight/cbm<167?' · 抛货倾向':' · 重货倾向'):'-';
-  document.getElementById('rowFob').textContent=fmt(fobTotal);
-  window._quote='AION DDP报价单\n产品:'+document.getElementById('prodName').value+' HS:'+hs+' 目的国:'+country+'\nCBM:'+cbm.toFixed(3)+' 计费:'+(useCbm?wm.toFixed(3)+'W/M':fmt(chargeKg)+'kg')+'\nFOB:'+fmt(fobTotal)+' 运费:'+fmt(freight)+' CIF:'+fmt(cif)+' 关税:'+fmt(duty)+' DDP USD:'+fmt(ddp)+' CNY:¥'+fmt(ddp*cny)+'\n汇率USD/CNY '+cny+' 关税版本'+LIVE.tariffs.version+' 来源AION实时数据，最终以报关行确认为准';
-  document.getElementById('rowFreight').textContent=fmt(freight);
-  document.getElementById('rowIns').textContent=fmt(ins);
-  document.getElementById('rowCif').textContent=fmt(cif);
-  document.getElementById('dutyLabel').textContent='关税 ('+(row.duty_rate*100).toFixed(2)+'%)';
-  document.getElementById('rowDuty').textContent=fmt(duty);
-  document.getElementById('vatLabel').textContent='进口增值税 ('+(row.vat_rate*100).toFixed(2)+'%) '+(row.vat_label||'');
-  document.getElementById('rowVat').textContent=fmt(vat);
-  document.getElementById('rowMpf').textContent=fmt(mpf);
-  document.getElementById('rowOther').textContent=fmt(other);
-  document.getElementById('rowDdp').innerHTML='<strong>'+fmt(ddp)+'</strong>';
-  document.getElementById('rowDdpCny').innerHTML='<strong>¥'+fmt(ddp*cny)+'</strong>（USD/CNY '+cny+'）';
-  document.getElementById('rowUnit').textContent=fmt(ddp/qty);
-  document.getElementById('sourceBox').textContent='数据来源：AION /market/live · 关税版本 '+LIVE.tariffs.version+' · '+row.schedule+' · 汇率 '+LIVE.fx.source.name;
+  document.getElementById('sourceBox').textContent=LIVE?('数据来源：AION /market/live · 汇率 '+LIVE.fx.source.name+' · 关税版本 '+LIVE.tariffs.version+' 核对 '+LIVE.tariffs.checked_at+(row?' · '+row.schedule:'')+' · '+dutyNote):dutyNote;
+  const valid=document.getElementById('validTo').value;
+  window._quote='AION 货代报价单\n产品:'+document.getElementById('prodName').value+' HS:'+hs+' 目的国:'+country+'\n'
+    +m.boxes+'箱 '+m.cbm.toFixed(3)+'CBM 毛重'+fmt(m.kg)+'kg 密度'+fmt(m.density)+'kg/CBM\n'
+    +'计费: 拼箱'+chargeLcl.toFixed(3)+'计费吨 / 空运'+fmt(chargeAir)+'kg / 快递'+fmt(chargeExp)+'kg\n'
+    +channels.filter(c=>c.total!=null).map(c=>c.name+': USD '+fmt(c.total)+'（含附加费）').join('\n')
+    +(ladder.length?'\n'+ladder.map(r=>r[0]+': USD '+fmt(r[1])).join('\n'):'')
+    +(LIVE?'\n汇率 USD/CNY '+LIVE.fx.rates.CNY+' 关税版本 '+LIVE.tariffs.version:'')
+    +(valid?'\n报价有效期至 '+valid:'')+'\n最终以报关行与订舱确认为准';
 }
 function copyQuote(){if(window._quote){navigator.clipboard.writeText(window._quote);alert('报价单已复制');}else alert('请先测算');}
 loadLive();

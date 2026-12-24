@@ -1900,7 +1900,7 @@ function outstanding(){ return Math.max(0, confirmedTotal() - confirmedPaid()); 
 function commissionDue(){ return confirmedTotal() * S.commission / 100; }
 /* 파이프라인은 확정 전(문의·견적·샘플)만 센다. 확정 매출과 중복 계산하지 않는다. */
 function pipeline(){ return S.orders.filter(function(o){ return !isConfirmed(o) && o.stage!=="lost"; }).reduce(function(s,o){ return s+o.amount; },0); }
-var BUYER_PAGE_URL = "buyer.html";
+var BUYER_PAGE_URL = "https://buyer.aionindustry.com/xinruilai";
 var CATALOG_URLS = {};
 function fmtSize(n){ if (!n) return "—"; if (n < 1024) return n+" B"; if (n < 1048576) return (n/1024).toFixed(0)+" KB"; return (n/1048576).toFixed(1)+" MB"; }
 function demoBadge(){ return '<span class="badge demo">DEMO · '+T("예시","示例","example")+"</span>"; }

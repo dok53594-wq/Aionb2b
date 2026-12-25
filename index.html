@@ -464,6 +464,16 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
 .smp-card .link-btn{align-self:flex-start;margin-top:4px}
 .smp-note{margin:12px 2px 0;font-size:12px;color:#6b7c80;line-height:1.5}
 @media(max-width:800px){.smp-grid{grid-template-columns:1fr}}
+
+.rd12-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.rd12-shot{margin:0;background:#fff;border:1px solid rgba(18,32,40,.08);border-radius:18px;padding:10px;box-shadow:0 8px 26px rgba(18,32,40,.06)}
+.rd12-shot img{display:block;width:100%;height:auto;border-radius:12px}
+.rd12-shot figcaption{margin:8px 4px 2px;font-size:12px;color:#6b7c80;line-height:1.5}
+.rd12-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rd12-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rd12-list li{background:#fff;border:1px solid rgba(18,32,40,.08);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#22343a}
+.rd12-side .link-btn{align-self:flex-start}
+@media(max-width:860px){.rd12-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -654,6 +664,26 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
     <div class="stats" id="stats"></div>
     <div class="honest-note" id="honest-note"></div>
     <div class="legend" id="legend"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="radar-v12">
+  <div class="sec-in">
+   <div class="sec-head reveal">
+    <span class="kicker">C2C · PRODUCT RADAR v1.2</span>
+    <h2 class="sec-title" data-hk="radarT"></h2>
+    <p class="sec-lead" data-hk="radarL"></p>
+   </div>
+   <div class="rd12-grid reveal">
+    <figure class="rd12-shot">
+     <a href="https://aionindustry.com/radar-v12.html" target="_blank" rel="noopener"><img src="assets/radar-v12-preview.jpg" alt="Product Radar v1.2 — 6-step pipeline, candidate list and detail panel (demo)" loading="lazy" width="1200" height="750"></a>
+     <figcaption data-hk="radarCap"></figcaption>
+    </figure>
+    <div class="rd12-side">
+     <ul class="rd12-list" id="rd12-list"></ul>
+     <a class="link-btn primary" href="https://aionindustry.com/radar-v12.html" target="_blank" rel="noopener" data-hk="radarBtn"></a>
+    </div>
    </div>
   </div>
  </section>
@@ -887,7 +917,7 @@ b2b:[
 c2c:[
 {t:{ko:"AION PRODUCT INTELLIGENCE 1.0",zh:"AION PRODUCT INTELLIGENCE 1.0",en:"AION PRODUCT INTELLIGENCE 1.0"},d:{ko:"핵심 5종(WORLD·OPPORTUNITY 010·ECONOMIC BRIDGE·ROBUSTNESS·PORTFOLIO) + 보조 4종. 투트랙: 고가 $60+ / $29~$49 35% 마진. 외부 개발, 미연결",zh:"核心 5 种(WORLD·OPPORTUNITY 010·ECONOMIC BRIDGE·ROBUSTNESS·PORTFOLIO) + 辅助 4 种。双赛道：高价 $60+ / $29~$49 35% 毛利。外部开发，未接入",en:"5 core engines (WORLD, OPPORTUNITY 010, ECONOMIC BRIDGE, ROBUSTNESS, PORTFOLIO) + 4 support. Two tracks: premium $60+ / $29–$49 at 35% margin. External development, not connected"},s:"dev",e:"unknown"},
 {t:{ko:"영문 스토어 표준 폼 · GEO",zh:"英文站标准模板 · GEO",en:"Storefront Template · GEO"},d:{ko:"JSON-LD · sitemap · 48h 파손 증빙 · 다국어 표준 템플릿",zh:"JSON-LD · sitemap · 48h 破损凭证 · 多语言标准模板",en:"JSON-LD · sitemap · 48h damage proof · multilingual standard template"},s:"live",e:"pub"},
-{t:{ko:"Product Radar v3",zh:"Product Radar v3",en:"Product Radar v3"},d:{ko:"DEMO MODE — 본체 개발 중",zh:"DEMO MODE — 本体开发中",en:"DEMO MODE — core in development"},s:"demo",e:"demo"},
+{t:{ko:"Product Radar v1.2",zh:"Product Radar v1.2",en:"Product Radar v1.2"},d:{ko:"6단 수요채점·실사진 썸네일·단위 테스트 307/307 — 공개 데모(실시간 API 미연결)",zh:"6 阶段需求评分·实拍缩略图·单元测试 307/307 — 公开演示（未接入实时 API）",en:"6-step demand scoring · real thumbnails · 307/307 tests — public demo (live API not connected)"},s:"demo",e:"pub"},
 {t:{ko:"무기 ① 첫 3초 훅 A/B",zh:"武器① 前 3 秒钩子 A/B",en:"Weapon 1: first-3s hook A/B"},d:{ko:"훅 4버전 A/B 테스트, 승자 복제",zh:"钩子 4 版本 A/B，复制胜者",en:"4 hook versions A/B tested, winner replicated"},s:"dev",e:"demo"},
 {t:{ko:"무기 ② 현지 구매 심리",zh:"武器② 本地购买心理",en:"Weapon 2: local buying psychology"},d:{ko:"구매 심리 + 반박 선제 제거 문구",zh:"购买心理 + 预先消除异议文案",en:"Buying psychology + pre-emptive objection removal"},s:"dev",e:"demo"},
 {t:{ko:"무기 ③ 시청→결제 끊김 ZERO",zh:"武器③ 观看→付款零断点",en:"Weapon 3: view-to-pay, zero gaps"},d:{ko:"설명란 링크·Comment LINK·엔딩 CTA·GEO 동시 생성",zh:"简介链接·Comment LINK·结尾 CTA·GEO 同步生成",en:"Description link, Comment LINK, ending CTA and GEO generated together"},s:"dev",e:"demo"},
@@ -942,7 +972,7 @@ excavator:"Control: excavator",blocked:"PASS blocked — stops here",marginRate:
 };
 /* stage per card: 0 input,1 china,2 overseas,3 verify,4 output */
 var CSTAGE={b2b:[4,2,3,2,3,1,3,4,4,2,3,4],c2c:[3,4,1,4,2,4,3,3]};
-var CLINK={b2b:{0:"https://aionindustry.com/sample-seller.html",2:"https://seller.aionindustry.com/ddp.html",7:"https://aionindustry.com/sample-buyer.html",8:"https://aionindustry.com/sample-seller.html",9:"https://dok53594-wq.github.io/Aionb2b/trade-intelligence.html"},c2c:{2:"https://dok53594-wq.github.io/Aionb2b/radar/"}};
+var CLINK={b2b:{0:"https://aionindustry.com/sample-seller.html",2:"https://seller.aionindustry.com/ddp.html",7:"https://aionindustry.com/sample-buyer.html",8:"https://aionindustry.com/sample-seller.html",9:"https://dok53594-wq.github.io/Aionb2b/trade-intelligence.html"},c2c:{2:"https://aionindustry.com/radar-v12.html"}};
 
 var HOME={
 ko:{intro:"1. AION 회사 소개",engine:"2. 엔진 · 시연",catch:"공장은 생산만 하세요.<br>해외 영업은 AION이 봅니다.",sub:"중국 공장과 세계 바이어 사이 — 입력만 하면 각국의 AI가 분석·교차검증해 셀러와 바이어, 양쪽 화면까지 자동으로 만듭니다.",scroll:"↓ 우리가 하는 일",what:"우리가 하는 일",lead:"AI 하나가 아니라 중국 내수 AI × 해외 시장 AI × 통합 검증 AI가 협업합니다. 한 나라의 정보만으로는 놓치는 가격·인증·관세·리스크를 서로 대조해 걸러냅니다.",b2bt:"B2B · 공장 수출 인프라",b2bd:"공장에게는 해외 영업부, 바이어에게는 믿을 수 있는 소싱 창구. 환율·관세·경쟁사·수익성·DDP 견적을 한 흐름으로 연결합니다.",c2ct:"C2C · 셀러 런칭 인프라",c2cd:"상품을 고르기 전에 경제성·리스크·각국 AI 검증부터. 팔릴 이유가 확인된 상품만 영문 몰과 콘텐츠로 런칭합니다.",goEngine:"엔진 · 시연 보기 →",goSeller:"샘플 셀러 (DEMO)",goBuyer:"샘플 바이어 (DEMO)",goC2c:"C2C 시연",goChina:"AION C2C 중국 ↗",goKorea:"AION C2C 한국 ↗",goRadar:"Product Radar ↗"},
@@ -1007,6 +1037,11 @@ ko:{
  sampleBuyerD:"제품 5종 카탈로그·DDP 견적 계산기·인증·바이어 후보·FAQ. 전부 예시값입니다.",
  sampleOpen:"샘플 열기 ↗",
  sampleNote:"예시 공장(가상) 데이터이며 실제 공장이 아닙니다. 판단과 선택은 공장·바이어 몫입니다.",
+ radarT:"Product Radar v1.2 — 상품을 고르기 전에 수요부터 채점합니다",
+ radarL:"6단 파이프라인(수요 채점 → 1688 수집 → 정크 차단 → 품질 게이트 → 원가·스트레스 → 정직 판정)을 화면으로 직접 확인하세요.",
+ radarLi:["STEP 0 수요 채점 — 지불 의향 40·고통 35·빈도 25, 8.0 미만 컷","실사진 썸네일·1688 직링크, S/W 스트레스 토글","최종 VERIFIED_GO 0건 — DDP·인증 확인 전 판매 보류"],
+ radarBtn:"Product Radar v1.2 열기 ↗",
+ radarCap:"공개 데모 스냅샷 · 단위 테스트 307/307 · 실시간 API 미연결",
  pv2k:"B2B · DDP 견적 (DEMO)",
  pv2tariff:"관세 7.5%",
  pv3net:"순익 (예시)",
@@ -1053,6 +1088,11 @@ zh:{
  sampleBuyerD:"5 款产品目录·DDP 报价计算器·认证·买家候选·FAQ。全部为示例值。",
  sampleOpen:"打开示例 ↗",
  sampleNote:"虚拟示例工厂数据，并非真实工厂。判断与选择由工厂·买家作出。",
+ radarT:"Product Radar v1.2 — 选品之前先给需求打分",
+ radarL:"在屏幕上直接查看 6 阶段流水线（需求评分 → 1688 采集 → 垃圾拦截 → 品质关卡 → 成本·压力 → 诚实判定）。",
+ radarLi:["STEP 0 需求评分 — 支付意愿 40·痛点 35·频次 25，低于 8.0 淘汰","实拍缩略图·1688 直链，S/W 压力切换","最终 VERIFIED_GO 0 件 — DDP·认证确认前暂缓销售"],
+ radarBtn:"打开 Product Radar v1.2 ↗",
+ radarCap:"公开演示快照 · 单元测试 307/307 · 未接入实时 API",
  pv2k:"B2B · DDP 报价 (DEMO)",
  pv2tariff:"关税 7.5%",
  pv3net:"净利 (示例)",
@@ -1099,6 +1139,11 @@ en:{
  sampleBuyerD:"5-product catalog, DDP quote calculator, certificates, buyer candidates, FAQ. All sample values.",
  sampleOpen:"Open sample ↗",
  sampleNote:"Sample (fictional) factory data, not a real factory. Judgement and choice rest with the factory and buyer.",
+ radarT:"Product Radar v1.2 — score the demand before choosing a product",
+ radarL:"Walk through the 6-step pipeline on screen (demand scoring → 1688 collect → junk filter → quality gate → cost/stress → honest verdict).",
+ radarLi:["STEP 0 demand scoring — willingness 40 · pain 35 · frequency 25, below 8.0 cut","Real thumbnails, 1688 direct links, S/W stress toggle","Final VERIFIED_GO 0 — hold sale until DDP and certificates are confirmed"],
+ radarBtn:"Open Product Radar v1.2 ↗",
+ radarCap:"Public demo snapshot · 307/307 tests · live API not connected",
  pv2k:"B2B · DDP QUOTE (DEMO)",
  pv2tariff:"tariff 7.5%",
  pv3net:"net (example)",
@@ -1169,6 +1214,7 @@ function render(){
   return '<div class="stat'+(zero?" zero":"")+'"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span>'+(s.d?'<small>'+esc(s.d)+'</small>':"")+'<em><i>'+(zero?esc(h.honestTag):esc(t.st.live))+'</i></em></div>';
  }).join("");
  $("honest-note").textContent=h.honestNote;
+ var rl=$("rd12-list"); if(rl&&h.radarLi){rl.innerHTML=h.radarLi.map(function(t){return "<li>"+esc(t)+"</li>"}).join("");}
  var sts=["live","beta","check","demo","dev"],evs=["pub","factory","indep","demo","unknown"];
  $("legend").innerHTML='<span class="legend-lab">'+esc(h.legendStatus)+'</span>'+sts.map(function(k){return '<span class="b b-'+k+'">'+esc(t.st[k])+'</span>'}).join("")+'<span class="legend-lab">'+esc(h.legendEvidence)+'</span>'+evs.map(function(k){return '<span class="b '+(k==="factory"?"b-human":"b-ev")+'">'+esc(t.ev[k])+'</span>'}).join("");
  /* bento showcase */

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /server/
+
+Sitemap: https://aionindustry.com/sitemap.xml

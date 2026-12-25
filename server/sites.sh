@@ -25,6 +25,7 @@ server {
     location = / { try_files /seller.html =404; }
     location = /xinruilai { try_files /seller.html =404; }
     location = /oland { try_files /oland-seller.html =404; }
+    location = /intro-preview/ { try_files /intro-preview/index.html =404; }
     location / { try_files $uri $uri/ =404; }
 }
 server {

@@ -473,6 +473,9 @@ table.pft td.neg{color:var(--coral-deep)}
 .db-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--aqua-deep);white-space:nowrap}
 .tip-badge{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border:1px solid #EBD6A8;white-space:nowrap;line-height:1;flex:none}
 .tip-badge.sm{height:16px;padding:0 6px;font-size:9px}
+.tip-badge{animation:tipGlow 1.8s ease-in-out infinite;transform-origin:center}
+@keyframes tipGlow{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(214,164,46,0);filter:brightness(1)}45%{transform:scale(1.14);box-shadow:0 0 9px 2px rgba(226,180,70,.55);filter:brightness(1.14)}55%{transform:scale(1.14);box-shadow:0 0 9px 2px rgba(226,180,70,.55);filter:brightness(1.14)}}
+@media (prefers-reduced-motion: reduce){.tip-badge{animation:none;box-shadow:0 0 5px 1px rgba(226,180,70,.4)}}
 .db-conclusion{font-size:12.5px;line-height:1.45;font-weight:800;color:var(--ink);margin-top:5px;overflow-wrap:anywhere}
 .db-evidence{display:flex;flex-direction:column;gap:2px;margin-top:5px;min-width:0}
 .db-ev-k{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.06em}

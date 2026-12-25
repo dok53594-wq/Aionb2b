@@ -131,6 +131,104 @@ footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px
  table{font-size:12px}th,td{padding:8px}
  .node{flex-basis:132px}
 }
+
+/* ===== PREMIUM v3 override ===== */
+:root{--bg:#04080a;--panel:rgba(255,255,255,.045);--line:rgba(212,175,55,.22);--gold:#d4af37;--gold2:#f2d98c;--teal:#2dd4bf;--ink:#eef4f1;--mut:#9db4ab}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard",-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(900px 500px at 50% -10%,rgba(45,212,191,.16),transparent 60%),
+ radial-gradient(700px 420px at 90% 30%,rgba(212,175,55,.10),transparent 60%),
+ radial-gradient(700px 500px at 5% 70%,rgba(11,122,107,.14),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+header,nav,section,footer{position:relative;z-index:1}
+.top{background:rgba(4,10,11,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(212,175,55,.18);padding:14px 20px}
+.logo{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 24px rgba(212,175,55,.35)}
+.top h1{font-size:17px;letter-spacing:.22em;font-weight:800;background:linear-gradient(90deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan{font-size:12.5px;color:var(--mut);letter-spacing:.02em}
+.lang button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--mut);padding:7px 15px;transition:.25s}
+.lang button:hover{color:#fff;border-color:var(--gold)}
+.lang button.on{background:linear-gradient(120deg,#b8912a,var(--gold2));color:#141003;border-color:transparent;font-weight:800;box-shadow:0 4px 18px rgba(212,175,55,.35)}
+.maintabs{background:rgba(4,10,11,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.maintabs-in{max-width:900px;padding:12px 16px}
+.maintabs button{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);color:var(--mut);border-radius:14px;padding:13px 16px;font-size:14.5px;letter-spacing:.04em;transition:.3s}
+.maintabs button:hover{color:#fff}
+.maintabs button.on{background:linear-gradient(120deg,rgba(212,175,55,.22),rgba(45,212,191,.14));color:#fff;border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.25),0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+.intro-hero{position:relative;padding:84px 20px 44px;max-width:1100px}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.orb-a{width:420px;height:420px;background:rgba(45,212,191,.20);top:-60px;left:8%}
+.orb-b{width:360px;height:360px;background:rgba(212,175,55,.18);top:40px;right:6%}
+.eyebrow{font-size:11px;letter-spacing:.42em;color:var(--gold2);font-weight:700;margin-bottom:44px}
+.eye-wrap{position:relative;width:230px;height:230px;margin:0 auto}
+.eye-wrap .ring{position:absolute;width:auto;height:auto;flex:none;border-radius:50%;border:1px solid rgba(212,175,55,.35)}
+.r1{inset:-26px;border-style:dashed;animation:spin 46s linear infinite}
+.r2{inset:-52px;border-color:rgba(45,212,191,.22);animation:spinR 64s linear infinite}
+.r3{inset:-84px;border-color:rgba(255,255,255,.07)}
+.r1::after,.r2::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold2);top:8%;left:14%;box-shadow:0 0 14px var(--gold)}
+.r2::after{background:var(--teal);top:auto;bottom:6%;left:auto;right:12%;box-shadow:0 0 14px var(--teal)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
+.pulse-logo{width:230px;height:230px;border:1px solid rgba(212,175,55,.5);box-shadow:0 0 0 10px rgba(212,175,55,.06),0 0 90px rgba(212,175,55,.38),0 30px 80px rgba(0,0,0,.65)}
+.catch{font-size:clamp(34px,6vw,68px);letter-spacing:-.02em;font-weight:900;margin:64px 0 18px;background:linear-gradient(180deg,#ffffff 30%,#cfe3da 70%,#8fb3a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.catch-sub{color:var(--mut);font-size:clamp(15px,2.2vw,19px);line-height:1.75;font-weight:400}
+.scroll-hint{color:var(--gold2);letter-spacing:.3em;font-size:12px;margin-top:38px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:52px auto 0;max-width:920px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden}
+.stats div{background:rgba(6,14,15,.82);padding:20px 10px}
+.stats b{display:block;font-size:17px;letter-spacing:.06em;background:linear-gradient(90deg,var(--gold2),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:10.5px;letter-spacing:.24em;color:var(--mut);text-transform:uppercase}
+.what{max-width:1180px;padding:20px 20px 30px}
+.what h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.01em;color:#fff;margin:64px 0 12px}
+.what .lead{color:var(--mut);line-height:1.8}
+.hero-card{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);border-top:1px solid rgba(45,212,191,.55);border-radius:24px;padding:30px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:.35s}
+.hero-card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.45);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 40px rgba(212,175,55,.10)}
+.hero-card.buyer{border-top-color:rgba(212,175,55,.65)}
+.hero-card{text-align:left}.hero-card h2{font-size:21px;color:#fff;letter-spacing:.01em}
+.hero-card p{color:var(--mut);font-size:14.5px;line-height:1.8}
+.hero-mid .brand{color:var(--gold2);letter-spacing:.34em}
+.hero-mid .arrow{color:var(--teal);text-shadow:0 0 18px rgba(45,212,191,.7)}
+.hero-mid small{color:var(--mut)}
+.auto{background:linear-gradient(120deg,rgba(212,175,55,.20),rgba(45,212,191,.12));border:1px solid var(--line);border-radius:24px;padding:26px 28px;font-size:17px;letter-spacing:.01em;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.auto .honest{color:var(--gold2)}
+.shortcuts a,.shortcuts button{background:linear-gradient(120deg,#b8912a,var(--gold2));color:#141003;border:0;border-radius:999px;padding:14px 30px;box-shadow:0 12px 34px rgba(212,175,55,.30);transition:.3s}
+.shortcuts a:hover,.shortcuts button:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(212,175,55,.42)}
+.shortcuts .ghost{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.20);box-shadow:none}
+/* engine panel dark */
+.side button{background:var(--panel);border:1px solid rgba(255,255,255,.10);color:var(--ink);border-radius:18px;backdrop-filter:blur(12px)}
+.side button small{color:var(--mut)}
+.side button.on{background:linear-gradient(140deg,rgba(212,175,55,.25),rgba(45,212,191,.14));border-color:var(--gold);color:#fff;box-shadow:0 16px 44px rgba(0,0,0,.5)}
+.side button.on small{color:var(--gold2)}
+.tabs button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:var(--mut)}
+.tabs button.on{background:linear-gradient(120deg,#0f766e,#14b8a6);color:#fff;border-color:transparent;box-shadow:0 10px 30px rgba(20,184,166,.30)}
+.pipe-title{color:#fff;letter-spacing:.02em}
+.node{background:var(--panel);border:1px solid rgba(255,255,255,.12);color:var(--ink);backdrop-filter:blur(12px);border-radius:20px;transition:.3s}
+.node span{color:var(--mut)}
+.node.on{background:linear-gradient(150deg,rgba(212,175,55,.28),rgba(11,60,52,.85));border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.3),0 20px 50px rgba(0,0,0,.5)}
+.node.on span{color:#d8e8e0}
+.parrow{color:var(--gold)}
+.card,.view,.form{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.42)}
+.card h3,.view h3,h2.sec{color:#fff}
+.card p{color:var(--mut)}
+table{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+th{background:rgba(212,175,55,.12);color:var(--gold2);letter-spacing:.04em}
+td{border-bottom:1px solid rgba(255,255,255,.06);color:#dbe7e1}
+.note{background:rgba(212,175,55,.09);border:1px solid var(--line);color:#f0e2b6;border-radius:18px}
+label{color:var(--gold2);letter-spacing:.05em}
+input,select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+select option{color:#111}
+.btn{background:linear-gradient(120deg,#b8912a,var(--gold2));color:#141003;box-shadow:0 12px 32px rgba(212,175,55,.30);padding:13px 32px}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.stepbox{background:rgba(2,8,9,.85);border:1px solid rgba(45,212,191,.28);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 60px rgba(45,212,191,.05)}
+.kv{border-bottom:1px dashed rgba(255,255,255,.12);color:#dbe7e1}
+.chip{background:rgba(45,212,191,.10);border-color:rgba(45,212,191,.3);color:#a7f3ea}
+.mono{background:rgba(255,255,255,.05);color:#cfe3da}
+.ring .val b{color:#fff}.ring .val span{color:var(--mut)}
+.bookmarks span{background:rgba(255,255,255,.05);color:var(--mut)}
+.bookmarks span.on{background:linear-gradient(180deg,#12836f,#0b5c50);color:#fff}
+.rangebar{background:rgba(255,255,255,.10)}
+.mall{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+footer{color:#71867d;border-top:1px solid rgba(255,255,255,.07);margin-top:40px}
+a{color:var(--teal)}
+@media(max-width:720px){.eye-wrap,.pulse-logo{width:168px;height:168px}.stats{grid-template-columns:1fr 1fr}.eyebrow{letter-spacing:.24em;font-size:10px}.intro-hero{padding-top:56px}}
 </style>
 </head>
 <body>
@@ -152,11 +250,11 @@ footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px
 </div></nav>
 
 <section id="panel-intro">
-<div class="intro-hero">
-<img class="pulse-logo" src="assets/brand/aion-avatar-official-final.png" alt="AION">
+<div class="intro-hero"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="eyebrow">AION INDUSTRIAL SUPPLY · GLOBAL TRADE INTELLIGENCE</div>
+<div class="eye-wrap"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><img class="pulse-logo" src="assets/brand/aion-avatar-official-final.png" alt="AION"></div>
 <h2 class="catch" id="catch"></h2>
 <p class="catch-sub" id="catch-sub"></p>
-<div class="scroll-hint" id="scroll-hint"></div>
+<div class="scroll-hint" id="scroll-hint"></div><div class="stats"><div><b>B2B × C2C</b><span>Dual Infrastructure</span></div><div><b>3 AI</b><span>Cross-Verification</span></div><div><b>中文 · EN · 한국어</b><span>Multilingual</span></div><div><b>DDP</b><span>End-to-End Quote</span></div></div>
 </div>
 <div class="what">
 <h2 id="what-t"></h2>
@@ -374,31 +472,31 @@ rows:[
 ]}};
 
 var X={
-ko:{heroFT:"🏭 공장에게",heroFD:"해외 영업·환율·관세·바이어 발굴 부담을 최소화합니다. 공장은 생산에만 집중하세요.",
-heroBT:"🌍 바이어에게",heroBD:"스펙·인증·DDP 견적·소싱 확인을 한 번에. 공장과의 거리가 사라집니다.",
+ko:{heroFT:"공장에게",heroFD:"해외 영업·환율·관세·바이어 발굴 부담을 최소화합니다. 공장은 생산에만 집중하세요.",
+heroBT:"바이어에게",heroBD:"스펙·인증·DDP 견적·소싱 확인을 한 번에. 공장과의 거리가 사라집니다.",
 heroMid:"공장과 바이어를 잇는 양방향 인프라",
 auto:"입력만 하면 다국적 AI가 사람 개입 없이 분석·교차검증·결과 화면까지 자동 생성합니다",
-autoHonest:"⚠ 단, 최종 발송·결제·확인 필요 항목은 사람 승인 단계가 남습니다 — 아래 화면에 정직하게 표시합니다",
+autoHonest:"단, 최종 발송·결제·확인 필요 항목은 사람 승인 단계가 남습니다 — 아래 화면에 정직하게 표시합니다",
 pipeTitle:"엔진 통과 과정 — 단계를 눌러보세요",
 pipe:[["입력","공장 / 상품 정보"],["1단 · 중국 내수 AI","원부자재·법인·인증·내수 시세"],["2단 · 해외 시장 AI","관세·해외 시세·경쟁사·바이어"],["3단 · 통합 교차검증","리스크 / 경제성 게이트"],["출력","셀러 · 바이어 화면"]],
 portal:"실제 포털 열기 ↗",stepA:"Step A · 엔진 통과 타임라인 (DEMO)",stepB:"Step B · 결과 화면 미리보기 (예시 입력 기반 · DEMO)",
 human:"사람 승인 / 확인 필요",risk:"위험 시트",riskD:"환율·관세 변동 시 견적 유효기 내 재확인",gauge:"종합 가능성 지수",
 excavator:"대조군: 굴삭기",blocked:"PASS 차단 — 여기서 멈춤",marginRate:"마진율",dryrun:"드라이런 판정 (DEMO)"},
-zh:{heroFT:"🏭 对工厂",heroFD:"把海外销售·汇率·关税·买家挖掘的负担降到最低。工厂只需专注生产。",
-heroBT:"🌍 对买家",heroBD:"规格·认证·DDP 报价·采购核实一次完成。与工厂的距离消失。",
+zh:{heroFT:"对工厂",heroFD:"把海外销售·汇率·关税·买家挖掘的负担降到最低。工厂只需专注生产。",
+heroBT:"对买家",heroBD:"规格·认证·DDP 报价·采购核实一次完成。与工厂的距离消失。",
 heroMid:"连接工厂与买家的双向基础设施",
 auto:"只需输入，各国 AI 无需人工介入，自动完成分析·交叉验证·结果画面生成",
-autoHonest:"⚠ 但最终发送·付款·需确认事项保留人工批准环节 — 以下画面如实标注",
+autoHonest:"但最终发送·付款·需确认事项保留人工批准环节 — 以下画面如实标注",
 pipeTitle:"引擎通过过程 — 点击各阶段",
 pipe:[["输入","工厂 / 商品信息"],["第1段 · 中国内需 AI","原材料·法人·认证·内需行情"],["第2段 · 海外市场 AI","关税·海外行情·竞品·买家"],["第3段 · 综合交叉验证","风险 / 经济性闸门"],["输出","卖家 · 买家画面"]],
 portal:"打开真实门户 ↗",stepA:"Step A · 引擎通过时间线 (DEMO)",stepB:"Step B · 结果画面预览（示例输入 · DEMO）",
 human:"人工批准 / 需确认",risk:"风险表",riskD:"汇率·关税变动时在报价有效期内复核",gauge:"综合可能性指数",
 excavator:"对照组：挖掘机",blocked:"PASS 拦截 — 在此停止",marginRate:"毛利率",dryrun:"干跑判定 (DEMO)"},
-en:{heroFT:"🏭 For factories",heroFD:"Overseas sales, FX, tariffs and buyer discovery — minimized. Factories just produce.",
-heroBT:"🌍 For buyers",heroBD:"Specs, certifications, DDP quotes and sourcing checks in one place. The distance to the factory disappears.",
+en:{heroFT:"For factories",heroFD:"Overseas sales, FX, tariffs and buyer discovery — minimized. Factories just produce.",
+heroBT:"For buyers",heroBD:"Specs, certifications, DDP quotes and sourcing checks in one place. The distance to the factory disappears.",
 heroMid:"Two-way infrastructure connecting factories and buyers",
 auto:"Just enter the input — multinational AIs analyze, cross-verify and generate the result screens with no human intervention",
-autoHonest:"⚠ Final sending, payment and unconfirmed items still need human approval — shown honestly below",
+autoHonest:"Final sending, payment and unconfirmed items still need human approval — shown honestly below",
 pipeTitle:"How it passes through the engines — tap a stage",
 pipe:[["Input","Factory / product info"],["Stage 1 · China domestic AI","Materials, entity, certs, domestic prices"],["Stage 2 · Overseas market AI","Tariffs, overseas prices, competitors, buyers"],["Stage 3 · Integrated cross-check","Risk / economics gate"],["Output","Seller · Buyer screens"]],
 portal:"Open live portal ↗",stepA:"Step A · Engine timeline (DEMO)",stepB:"Step B · Result preview (example inputs · DEMO)",
@@ -419,11 +517,11 @@ function money(n){return "$"+n.toFixed(2)}
 function clearTimers(){TIMERS.forEach(clearTimeout);TIMERS=[]}
 
 var LOG={
-ko:{mat:"원부자재 ✓ · 법인/인증: ",pub:"공개 기록",need:"확인 필요",band:" · 내수 시세 구간 로드 (DEMO)",
+ko:{mat:"원부자재 · 법인/인증: ",pub:"공개 기록",need:"확인 필요",band:" · 내수 시세 구간 로드 (DEMO)",
 tariff:"관세 ",cmp:" · US/KR 시세 구간 비교 (DEMO)",
-lint:"POSSIBILITY_ONLY 린터: 과장·불확실 표현 필터 ✓ · 마진 게이트 ",
+lint:"POSSIBILITY_ONLY 린터: 과장·불확실 표현 필터 · 마진 게이트 ",
 ddp:"환율 피드 + DDP 계산기 통과 → DDP ",ex:" (예시) · 최종 발송: 사람 승인",
-world:"소스/Mock 분리 ✓ · ",oppPass:" 반증 통과 ✓",oppBlock:" 덤핑/중량 반증 ✗ ",
+world:"소스/Mock 분리 · ",oppPass:" 반증 통과 ",oppBlock:" 덤핑/중량 반증 ",
 bridge:"원가 ¥",freight:" · 운임 ",fee:" · 수수료/준비금 Decimal 검산 (DEMO)",
 robust:"가격/운임 변동 → 순익 ",gate:"투트랙 게이트: ",pay:" · 최종 결제: 사람 승인",
 presetSrc:"12-25 1688 실측 검증 (예시·DEMO)",unknown:"미확인(null)",
@@ -431,11 +529,11 @@ fqd:"1688 실가 ¥109~138 (기준 ¥115) · 0.5kg · $44.99 → 순익 $7.41 (1
 c6:"공개 도매가 ¥87~132 (기준 ¥97) · 0.436kg · $44.99 → 순익 $9.91 (22.03%) → HOLD · 35% 최소가 $54.62",
 p605:"1688 공개가·중량 미확인(null) → HOLD",
 exc:"AliExpress $13.89~19.02 덤핑 → PASS (제외)"},
-zh:{mat:"原材料 ✓ · 法人/认证：",pub:"公开记录",need:"需确认",band:" · 内需行情区间已加载 (DEMO)",
+zh:{mat:"原材料 · 法人/认证：",pub:"公开记录",need:"需确认",band:" · 内需行情区间已加载 (DEMO)",
 tariff:"关税 ",cmp:" · US/KR 行情区间对比 (DEMO)",
-lint:"POSSIBILITY_ONLY 检查：夸大·不确定表述已过滤 ✓ · 毛利闸门 ",
+lint:"POSSIBILITY_ONLY 检查：夸大·不确定表述已过滤 · 毛利闸门 ",
 ddp:"汇率数据 + DDP 计算器通过 → DDP ",ex:"（示例）· 最终发送：人工批准",
-world:"来源/Mock 分离 ✓ · ",oppPass:" 反证通过 ✓",oppBlock:" 倾销/重量反证 ✗ ",
+world:"来源/Mock 分离 · ",oppPass:" 反证通过 ",oppBlock:" 倾销/重量反证 ",
 bridge:"成本 ¥",freight:" · 运费 ",fee:" · 手续费/准备金 Decimal 核验 (DEMO)",
 robust:"价格/运费波动 → 净利 ",gate:"双赛道闸门：",pay:" · 最终付款：人工批准",
 presetSrc:"12-25 1688 实测验证（示例·DEMO）",unknown:"未确认(null)",
@@ -443,11 +541,11 @@ fqd:"1688 实价 ¥109~138（基准 ¥115）· 0.5kg · $44.99 → 净利 $7.41 
 c6:"公开批发价 ¥87~132（基准 ¥97）· 0.436kg · $44.99 → 净利 $9.91 (22.03%) → HOLD · 35% 最低价 $54.62",
 p605:"1688 公开价·重量未确认(null) → HOLD",
 exc:"AliExpress $13.89~19.02 倾销 → PASS（排除）"},
-en:{mat:"materials ✓ · entity/certs: ",pub:"public record",need:"check needed",band:" · domestic price band loaded (DEMO)",
+en:{mat:"materials · entity/certs: ",pub:"public record",need:"check needed",band:" · domestic price band loaded (DEMO)",
 tariff:"tariff ",cmp:" · US/KR price band compared (DEMO)",
-lint:"POSSIBILITY_ONLY linter: exaggerated/uncertain phrases filtered ✓ · margin gate ",
+lint:"POSSIBILITY_ONLY linter: exaggerated/uncertain phrases filtered · margin gate ",
 ddp:"FX feed + DDP calculator pass → DDP ",ex:" (example) · final send: human approval",
-world:"sources split from Mock ✓ · ",oppPass:" counter-proof pass ✓",oppBlock:" dumping/weight counter-proof ✗ ",
+world:"sources split from Mock · ",oppPass:" counter-proof pass ",oppBlock:" dumping/weight counter-proof ",
 bridge:"cost ¥",freight:" · freight ",fee:" · fee/reserve Decimal check (DEMO)",
 robust:"price/freight swing → net ",gate:"two-track gate: ",pay:" · final payment: human approval",
 presetSrc:"Dec 25 1688 live-SKU check (example · DEMO)",unknown:"unconfirmed (null)",
@@ -597,7 +695,7 @@ function runC2C(){LAST_RUN="c2c";
    '<div class="kv"><span>'+esc(t.profitRange)+"</span><b>"+(preset&&preset.profit===null?esc(LOG[LANG].unknown):(preset?money(profit):money(profit*0.8)+" ~ "+money(profit*1.15)))+"</b></div>"+
    '<div class="rangebar"><i style="left:'+(lo/scale*100)+"%;width:"+Math.max(2,(hi-lo)/scale*100)+'%"></i></div>'+
    "<p><b>"+esc(t.missing)+"</b></p><ul class=\"checklist\">"+
-   t.missingList.split("·").map(function(m){return "<li>☐ "+esc(m.trim())+"</li>"}).join("")+"</ul>"+
+   t.missingList.split("·").map(function(m){return "<li>"+esc(m.trim())+"</li>"}).join("")+"</ul>"+
    "<p><b>"+esc(t.hooks)+"</b></p>"+
    t.hookTpl.map(function(h,i){return '<div class="kv"><span>'+(i+1)+"</span><b>"+esc(h+item)+"</b></div>"}).join("");
   $("c-buyer").innerHTML=

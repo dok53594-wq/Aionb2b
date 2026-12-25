@@ -1,0 +1,20 @@
+test_demo_counts_and_no_action (test_aion_global_opportunity.OpportunityTests.test_demo_counts_and_no_action) ... ok
+test_demo_not_research (test_aion_global_opportunity.OpportunityTests.test_demo_not_research) ... ok
+test_duplicate_record_id (test_aion_global_opportunity.OpportunityTests.test_duplicate_record_id) ... ok
+test_duplicate_root_not_double_counted (test_aion_global_opportunity.OpportunityTests.test_duplicate_root_not_double_counted) ... ok
+test_empty_research (test_aion_global_opportunity.OpportunityTests.test_empty_research) ... ok
+test_expired_blocked (test_aion_global_opportunity.OpportunityTests.test_expired_blocked) ... ok
+test_future_company_data (test_aion_global_opportunity.OpportunityTests.test_future_company_data) ... ok
+test_future_record_excluded (test_aion_global_opportunity.OpportunityTests.test_future_record_excluded) ... ok
+test_invalid_quote_weights (test_aion_global_opportunity.OpportunityTests.test_invalid_quote_weights) ... ok
+test_native_integrity (test_aion_global_opportunity.OpportunityTests.test_native_integrity) ... ok
+test_no_product_match (test_aion_global_opportunity.OpportunityTests.test_no_product_match) ... ok
+test_quote_math (test_aion_global_opportunity.OpportunityTests.test_quote_math) ... ok
+test_research_reject_example_url (test_aion_global_opportunity.OpportunityTests.test_research_reject_example_url) ... ok
+test_root_conflict_held (test_aion_global_opportunity.OpportunityTests.test_root_conflict_held) ... ok
+test_unreviewed_blocked (test_aion_global_opportunity.OpportunityTests.test_unreviewed_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.045s
+
+OK

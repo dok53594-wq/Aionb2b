@@ -1,0 +1,283 @@
+{
+  "mode": "DEMO",
+  "as_of": "2026-12-25T00:00:00Z",
+  "companies": [
+    {
+      "company_id": "DEMO-C1",
+      "name": "DEMO German Logistics Company",
+      "country": "DE",
+      "tags": [
+        "forklift",
+        "warehouse_safety"
+      ],
+      "source_url": "https://demo.invalid/company/DEMO-C1",
+      "as_of": "2026-12-24T08:00:00Z",
+      "review_state": "REVIEWED",
+      "is_demo": true
+    },
+    {
+      "company_id": "DEMO-C2",
+      "name": "DEMO US Crane Distributor",
+      "country": "US",
+      "tags": [
+        "crane",
+        "industrial_safety"
+      ],
+      "source_url": "https://demo.invalid/company/DEMO-C2",
+      "as_of": "2026-12-24T08:00:00Z",
+      "review_state": "REVIEWED",
+      "is_demo": true
+    },
+    {
+      "company_id": "DEMO-C3",
+      "name": "DEMO Korean Logistics Company",
+      "country": "KR",
+      "tags": [
+        "forklift",
+        "warehouse_safety"
+      ],
+      "source_url": "https://demo.invalid/company/DEMO-C3",
+      "as_of": "2026-12-24T08:00:00Z",
+      "review_state": "REVIEWED",
+      "is_demo": true
+    }
+  ],
+  "products": [
+    {
+      "product_id": "AI-001",
+      "name": "DEMO AI forklift pedestrian detection",
+      "tags": [
+        "forklift",
+        "warehouse_safety"
+      ],
+      "source_url": "https://demo.invalid/product/AI-001",
+      "as_of": "2026-12-24T08:00:00Z",
+      "is_demo": true
+    },
+    {
+      "product_id": "LED-001",
+      "name": "DEMO forklift zone warning light",
+      "tags": [
+        "forklift"
+      ],
+      "source_url": "https://demo.invalid/product/LED-001",
+      "as_of": "2026-12-24T08:00:00Z",
+      "is_demo": true
+    },
+    {
+      "product_id": "CRANE-001",
+      "name": "DEMO overhead crane warning light",
+      "tags": [
+        "crane",
+        "industrial_safety"
+      ],
+      "source_url": "https://demo.invalid/product/CRANE-001",
+      "as_of": "2026-12-24T08:00:00Z",
+      "is_demo": true
+    },
+    {
+      "product_id": "LASER-001",
+      "name": "DEMO laser line projector",
+      "tags": [
+        "warehouse_safety",
+        "industrial_safety"
+      ],
+      "source_url": "https://demo.invalid/product/LASER-001",
+      "as_of": "2026-12-24T08:00:00Z",
+      "is_demo": true
+    }
+  ],
+  "events": [
+    {
+      "record_id": "REC-01",
+      "event_id": "EV-01",
+      "kind": "FACILITY_EXPANSION",
+      "country": "DE",
+      "company_id": "DEMO-C1",
+      "need_tags": [
+        "forklift",
+        "warehouse_safety"
+      ],
+      "excerpt": "FICTIONAL DEMO: logistics facility expansion may require material handling safety equipment.",
+      "publisher": "DEMO Publisher",
+      "issuer": "DEMO Issuer",
+      "document_id": "EV-01",
+      "version": "v1",
+      "published_at": "2026-12-24T08:00:00Z",
+      "observed_earliest": "2026-12-24T08:00:00Z",
+      "observed_at": "2026-12-24T08:00:00Z",
+      "observed_latest": "2026-12-24T08:00:00Z",
+      "source_type": "company",
+      "source_url": "https://demo.invalid/events/EV-01",
+      "review_state": "REVIEWED",
+      "is_demo": true,
+      "expires_at": "2027-01-10T00:00:00Z",
+      "analysis_seconds": [
+        3600,
+        7200
+      ],
+      "execution_seconds": [
+        3600,
+        7200
+      ]
+    },
+    {
+      "record_id": "REC-02",
+      "event_id": "EV-02",
+      "kind": "DISTRIBUTOR_EXPANSION",
+      "country": "US",
+      "company_id": "DEMO-C2",
+      "need_tags": [
+        "crane",
+        "industrial_safety"
+      ],
+      "excerpt": "FICTIONAL DEMO: crane distributor announces a potential industrial safety product line.",
+      "publisher": "DEMO Publisher",
+      "issuer": "DEMO Issuer",
+      "document_id": "EV-02",
+      "version": "v1",
+      "published_at": "2026-12-24T08:00:00Z",
+      "observed_earliest": "2026-12-24T08:00:00Z",
+      "observed_at": "2026-12-24T08:00:00Z",
+      "observed_latest": "2026-12-24T08:00:00Z",
+      "source_type": "company",
+      "source_url": "https://demo.invalid/events/EV-02",
+      "review_state": "REVIEWED",
+      "is_demo": true
+    },
+    {
+      "record_id": "REC-03",
+      "event_id": "EV-03",
+      "kind": "TRADE_POLICY_CHANGE",
+      "country": "KR",
+      "company_id": null,
+      "need_tags": [
+        "industrial_safety"
+      ],
+      "excerpt": "FICTIONAL DEMO: a proposed tariff schedule change requires HS code review.",
+      "publisher": "DEMO Publisher",
+      "issuer": "DEMO Issuer",
+      "document_id": "EV-03",
+      "version": "v1",
+      "published_at": "2026-12-24T08:00:00Z",
+      "observed_earliest": "2026-12-24T08:00:00Z",
+      "observed_at": "2026-12-24T08:00:00Z",
+      "observed_latest": "2026-12-24T08:00:00Z",
+      "source_type": "company",
+      "source_url": "https://demo.invalid/events/EV-03",
+      "review_state": "REVIEWED",
+      "is_demo": true
+    },
+    {
+      "record_id": "REC-04",
+      "event_id": "EV-04",
+      "kind": "PROCUREMENT_NOTICE",
+      "country": "KR",
+      "company_id": "DEMO-C3",
+      "need_tags": [
+        "forklift"
+      ],
+      "excerpt": "FICTIONAL DEMO: old procurement notice with an elapsed response deadline.",
+      "publisher": "DEMO Publisher",
+      "issuer": "DEMO Issuer",
+      "document_id": "EV-04",
+      "version": "v1",
+      "published_at": "2026-12-24T08:00:00Z",
+      "observed_earliest": "2026-12-24T08:00:00Z",
+      "observed_at": "2026-12-24T08:00:00Z",
+      "observed_latest": "2026-12-24T08:00:00Z",
+      "source_type": "company",
+      "source_url": "https://demo.invalid/events/EV-04",
+      "review_state": "REVIEWED",
+      "is_demo": true,
+      "expires_at": "2026-12-24T10:00:00Z"
+    },
+    {
+      "record_id": "REC-01-COPY",
+      "event_id": "EV-01",
+      "kind": "FACILITY_EXPANSION",
+      "country": "DE",
+      "company_id": "DEMO-C1",
+      "need_tags": [
+        "forklift",
+        "warehouse_safety"
+      ],
+      "excerpt": "FICTIONAL DEMO: logistics facility expansion may require material handling safety equipment.",
+      "publisher": "DEMO Publisher",
+      "issuer": "DEMO Issuer",
+      "document_id": "EV-01",
+      "version": "v1",
+      "published_at": "2026-12-24T08:00:00Z",
+      "observed_earliest": "2026-12-24T08:00:00Z",
+      "observed_at": "2026-12-24T08:00:00Z",
+      "observed_latest": "2026-12-24T08:00:00Z",
+      "source_type": "company",
+      "source_url": "https://demo.invalid/events/EV-01",
+      "review_state": "REVIEWED",
+      "is_demo": true,
+      "expires_at": "2027-01-10T00:00:00Z",
+      "analysis_seconds": [
+        3600,
+        7200
+      ],
+      "execution_seconds": [
+        3600,
+        7200
+      ]
+    }
+  ],
+  "quote_options": [
+    {
+      "event_id": "EV-01",
+      "product_id": "AI-001",
+      "as_of": "2026-12-24T08:00:00Z",
+      "basis": "ASSUMPTION",
+      "currency": "USD",
+      "tv_radius": "0.10",
+      "scenarios": [
+        {
+          "scenario": "LOW",
+          "quantity": 50,
+          "unit_invoice_price": "200",
+          "unit_fob_value": "200",
+          "manufacturing_per_unit": "160",
+          "packaging_per_unit": "2",
+          "seller_logistics_total": "100",
+          "seller_duty_tax_total": "0",
+          "other_seller_cost_total": "100",
+          "risk_reserve_total": "100",
+          "commission_rate": "0.03",
+          "weight": "0.3"
+        },
+        {
+          "scenario": "BASE",
+          "quantity": 100,
+          "unit_invoice_price": "220",
+          "unit_fob_value": "220",
+          "manufacturing_per_unit": "155",
+          "packaging_per_unit": "2",
+          "seller_logistics_total": "150",
+          "seller_duty_tax_total": "0",
+          "other_seller_cost_total": "100",
+          "risk_reserve_total": "100",
+          "commission_rate": "0.03",
+          "weight": "0.5"
+        },
+        {
+          "scenario": "HIGH",
+          "quantity": 150,
+          "unit_invoice_price": "230",
+          "unit_fob_value": "230",
+          "manufacturing_per_unit": "150",
+          "packaging_per_unit": "2",
+          "seller_logistics_total": "200",
+          "seller_duty_tax_total": "0",
+          "other_seller_cost_total": "100",
+          "risk_reserve_total": "100",
+          "commission_rate": "0.03",
+          "weight": "0.2"
+        }
+      ]
+    }
+  ]
+}

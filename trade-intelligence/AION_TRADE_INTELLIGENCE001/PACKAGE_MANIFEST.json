@@ -1,0 +1,42 @@
+{
+  "engine": "AION-TRADE-INTELLIGENCE-001",
+  "test_count": 34,
+  "live_api_measured": false,
+  "demo": {
+    "companies": 4,
+    "eog_event_candidates": 1,
+    "contact_channels": 4,
+    "messages_sent": 0
+  },
+  "files": {
+    "COLAB_RUN.ipynb": "f1e9abe2756ce354e43ac55b37607dcb12d0a43616cac49954350c60e48cb89d",
+    "EOG_TEST_RESULTS.txt": "c118d05caf1faa28e0cc0ca90b094799e97c65a3f6ae45601b91aca40f1abb48",
+    "README_KO.md": "8bbd775f8c7153b55947cf46cc5b49fed804337353c3b69e3a8688681918583f",
+    "TEST_RESULTS.txt": "444c2d24261c1fda17c11d729667197b0c5e950e0cbfa93c760aa8e6760a50bb",
+    "aion_trade.py": "be628628b3ebd1aae86c518a8ef1252e00cc0ff2c3afd4fed66c65866ee7ab63",
+    "buyer_discovery.py": "8c78de895824f3a0aa7904baf470aaab1c930d312f85d0a61ffe41a9d99a33de",
+    "contact_intelligence.py": "f6b8d81e60e99e6198d15a879a57ce3153e1ba3de28d677738bcbb693b478e55",
+    "demo_input.json": "2fbfaa9807f370c51eaa786c83de081780944a6fe10a21ae553d66a71d32e64a",
+    "opportunity/README_KO.md": "88d1102cb652e611c473411cb6b3098aeadb013cd71b2135c1a86b2d3276fa8e",
+    "opportunity/aion_global_opportunity.py": "d702b7a0410e01571cc8606a35283f5a73502cdf6619d87a114b2e752c8fbff4",
+    "opportunity/demo_input.json": "1fe78c6f396c1bfc650a60417f26301d67e5b7ab0a22aa8e041f298088bb37c4",
+    "opportunity/native/forecast_robustness.py": "d897e64e16d2c2cc829742d1a9c044a4c25ead1b598d2ce8e25298bd970d7564",
+    "opportunity/native/oi_capital_collision.py": "15f4487cf15db1034b2f88559a498776b3c645df04aa4842aa39e51cbdbad111",
+    "opportunity/native/oi_discovery.py": "1331f97a550e1baa360d5833b53362914fafecad538d2edf93bd9a99b4764916",
+    "opportunity/native/oi_economic_bridge.py": "c33c6567ae210df2cb437d56c171a2696b4b9c61a6626eec603773bdb6b3fb30",
+    "opportunity/native/oi_information_value.py": "d8101d65f9d8d24c3718c033506bc8a4ad97e48c3174e3fe3cb19333bfb9fe57",
+    "opportunity/native/source_manifest.json": "c166dcf424e638adf2d7d329ebc9efdae4efa950c4289e1736139ffdeed9b41f",
+    "opportunity/native/transfer134.py": "297d42650ad875b764ba9bc3d44bb8873615873cddd0082283d1f7d3f27db9db",
+    "opportunity/native/world_claim.py": "aa5f428817586b3e61d925798bdd5cb8128534461a01b0a2a28125559a558fb4",
+    "opportunity/native/world_extract.py": "5f88519ed9356876369cae8276fe2f47cd5578d481df5cb12c8b8dc66f632623",
+    "opportunity/native/world_lineage.py": "1af556c88e0a4250e485a0a2d76e329f3363e2b61e476e6041b0ccb4e5e72ce1",
+    "opportunity/native/world_origin.py": "d6ec39642f30cf5a801db29d22a241a8ed78f0121022f6dfb6c24f57f9aa7640",
+    "opportunity/native/world_temporal.py": "448ad3da0782bcd6521ef1e65d095c0481c861c20c25b081db1cf92705410b64",
+    "opportunity/test_aion_global_opportunity.py": "87dd13cfc598e4167c03ae0bcc4c5d43036ab5d3892e8dfb91a4a5dc01aa6f0d",
+    "output_demo/buyer_radar.csv": "fe73f91763628e0cd8f14ae20d8cb4544f9aa2767ff042ffcec2aa5a731f95a6",
+    "output_demo/trade_intelligence.json": "6c918e0e5c333de43f059cfdae353d0365fd1f13241f6c2a55cc4383b35fc6d7",
+    "public_web.py": "9fa02dbb2ab52971e1ea1d5d4cf595591a4dd386ce83c965d621ba5713441249",
+    "research_input_template.json": "9ac0471cab512c5553866ef9b6c9008762f0c96c9995e2aa271a39cbe970d0c3",
+    "test_trade_intelligence.py": "2b51b01db0271bda8ab4dd1335adbc6eb2029f2e0167d806ab17ce68f106e6eb"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "source_archive": "EOG_OI_010_AUTONOMOUS_ECONOMIC_OPPORTUNITY_DISCOVERY_20261206.zip",
+  "archive_sha256": "276058043b3ba532fca5321d0b2e49394a35d92f4a803b8c587d4bb6dc029ea3",
+  "members": {
+    "native/oi_discovery.py": {
+      "original_member": "oi_discovery.py",
+      "sha256": "1331f97a550e1baa360d5833b53362914fafecad538d2edf93bd9a99b4764916"
+    },
+    "native/oi_economic_bridge.py": {
+      "original_member": "oi_economic_bridge.py",
+      "sha256": "c33c6567ae210df2cb437d56c171a2696b4b9c61a6626eec603773bdb6b3fb30"
+    },
+    "native/oi_capital_collision.py": {
+      "original_member": "oi_capital_collision.py",
+      "sha256": "15f4487cf15db1034b2f88559a498776b3c645df04aa4842aa39e51cbdbad111"
+    },
+    "native/oi_information_value.py": {
+      "original_member": "oi_information_value.py",
+      "sha256": "d8101d65f9d8d24c3718c033506bc8a4ad97e48c3174e3fe3cb19333bfb9fe57"
+    },
+    "native/forecast_robustness.py": {
+      "original_member": "forecast_robustness.py",
+      "sha256": "d897e64e16d2c2cc829742d1a9c044a4c25ead1b598d2ce8e25298bd970d7564"
+    },
+    "native/transfer134.py": {
+      "original_member": "transfer134.py",
+      "sha256": "297d42650ad875b764ba9bc3d44bb8873615873cddd0082283d1f7d3f27db9db"
+    },
+    "native/world_temporal.py": {
+      "original_member": "world010/world_temporal.py",
+      "sha256": "448ad3da0782bcd6521ef1e65d095c0481c861c20c25b081db1cf92705410b64"
+    },
+    "native/world_lineage.py": {
+      "original_member": "world010/world_lineage.py",
+      "sha256": "1af556c88e0a4250e485a0a2d76e329f3363e2b61e476e6041b0ccb4e5e72ce1"
+    },
+    "native/world_claim.py": {
+      "original_member": "world010/world_claim.py",
+      "sha256": "aa5f428817586b3e61d925798bdd5cb8128534461a01b0a2a28125559a558fb4"
+    },
+    "native/world_extract.py": {
+      "original_member": "world010/world_extract.py",
+      "sha256": "5f88519ed9356876369cae8276fe2f47cd5578d481df5cb12c8b8dc66f632623"
+    },
+    "native/world_origin.py": {
+      "original_member": "world010/world_origin.py",
+      "sha256": "d6ec39642f30cf5a801db29d22a241a8ed78f0121022f6dfb6c24f57f9aa7640"
+    }
+  }
+}

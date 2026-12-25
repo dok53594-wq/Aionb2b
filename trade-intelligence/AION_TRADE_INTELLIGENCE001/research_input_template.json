@@ -1,0 +1,24 @@
+{
+  "mode": "RESEARCH",
+  "as_of": "2026-12-25T00:00:00Z",
+  "product": {
+    "product_id": "FACTORY-PRODUCT-001",
+    "name": "REPLACE with actual product name",
+    "description": "REPLACE with verified product description",
+    "source_url": "https://replace-me.invalid/product",
+    "as_of": "2026-12-25T00:00:00Z",
+    "is_demo": false,
+    "factory_country": "CN",
+    "factory_country_qid": "Q148",
+    "tags": [
+      "REPLACE with actual controlled product tags"
+    ],
+    "specifications": {},
+    "technical_requirements": [],
+    "buyer_use_cases": [],
+    "buyer_sectors": []
+  },
+  "reviewed_companies": [],
+  "events": [],
+  "quote_options": []
+}

@@ -1,0 +1,24 @@
+test_ambiguous_resolution_held (test_trade_intelligence.TradeTests.test_ambiguous_resolution_held) ... ok
+test_ambiguous_site_held (test_trade_intelligence.TradeTests.test_ambiguous_site_held) ... ok
+test_api_failure_not_fabricated (test_trade_intelligence.TradeTests.test_api_failure_not_fabricated) ... ok
+test_contact_links_no_personal_or_external (test_trade_intelligence.TradeTests.test_contact_links_no_personal_or_external) ... ok
+test_contact_unavailable (test_trade_intelligence.TradeTests.test_contact_unavailable) ... ok
+test_demo_network_blocked (test_trade_intelligence.TradeTests.test_demo_network_blocked) ... ok
+test_exact_resolution_and_correct_host (test_trade_intelligence.TradeTests.test_exact_resolution_and_correct_host) ... ok
+test_factory_country_excluded (test_trade_intelligence.TradeTests.test_factory_country_excluded) ... ok
+test_full_demo_three_stages (test_trade_intelligence.TradeTests.test_full_demo_three_stages) ... ok
+test_https_only_credentials_blocked (test_trade_intelligence.TradeTests.test_https_only_credentials_blocked) ... ok
+test_missing_operator_contact_invalid (test_trade_intelligence.TradeTests.test_missing_operator_contact_invalid) ... ok
+test_native_source_integrity (test_trade_intelligence.TradeTests.test_native_source_integrity) ... ok
+test_no_invented_contact (test_trade_intelligence.TradeTests.test_no_invented_contact) ... ok
+test_producer_not_assumed_buyer (test_trade_intelligence.TradeTests.test_producer_not_assumed_buyer) ... ok
+test_query_adapter_result_dedup_and_country (test_trade_intelligence.TradeTests.test_query_adapter_result_dedup_and_country) ... ok
+test_query_reject_injection (test_trade_intelligence.TradeTests.test_query_reject_injection) ... ok
+test_rule_inference (test_trade_intelligence.TradeTests.test_rule_inference) ... ok
+test_unknown_product_no_guess (test_trade_intelligence.TradeTests.test_unknown_product_no_guess) ... ok
+test_unreviewed_directory_does_not_get_fake_event (test_trade_intelligence.TradeTests.test_unreviewed_directory_does_not_get_fake_event) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.016s
+
+OK

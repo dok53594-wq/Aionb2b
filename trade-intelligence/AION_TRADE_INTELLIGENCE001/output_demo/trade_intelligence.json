@@ -1,0 +1,645 @@
+{
+  "engine": "AION-TRADE-INTELLIGENCE-001",
+  "mode": "DEMO",
+  "as_of": "2026-12-25T00:00:00Z",
+  "product": {
+    "product_id": "AI-001",
+    "name": "DEMO AI forklift pedestrian detection",
+    "specifications": {
+      "detection": "pedestrian detection",
+      "voltage": "24 V"
+    }
+  },
+  "buyer_discovery": {
+    "source": "DEMO_OFFLINE_API_FIXTURE",
+    "resolved_sectors": [
+      {
+        "term": "DEMO logistics industry",
+        "qid": "Q999999999991",
+        "resolution": "USER_QID"
+      }
+    ],
+    "unresolved_sectors": [],
+    "errors": [],
+    "companies": [
+      {
+        "company_id": "Q999999999992",
+        "name": "DEMO Directory Logistics Operator",
+        "country": "GB",
+        "country_name": "Fictional test country label",
+        "country_qid": "Q999999999993",
+        "source_url": "https://demo.invalid/directory/Q999999999992",
+        "official_sites": [
+          "https://demo-directory.invalid/"
+        ],
+        "associations": [
+          {
+            "qid": "Q999999999991",
+            "label": "DEMO logistics industry",
+            "relation": "P452",
+            "role": "INDUSTRY_ASSOCIATION_ONLY",
+            "matched_tags": [
+              "forklift",
+              "warehouse_safety"
+            ],
+            "source_url": "https://demo.invalid/directory/Q999999999992",
+            "observed_at": "2026-12-25T00:00:00Z"
+          }
+        ],
+        "observed_at": "2026-12-25T00:00:00Z",
+        "source_type": "FICTIONAL_DEMO_DIRECTORY_ASSERTION",
+        "identity_reviewed": false,
+        "is_demo": true
+      },
+      {
+        "company_id": "DEMO-C1",
+        "name": "DEMO German Logistics Company",
+        "country": "DE",
+        "country_name": null,
+        "source_url": "https://demo.invalid/company/DEMO-C1",
+        "official_sites": [
+          "https://demo-c1.invalid/"
+        ],
+        "observed_at": "2026-12-24T08:00:00Z",
+        "source_type": "USER_DECLARED_COMPANY_EVIDENCE",
+        "identity_reviewed": true,
+        "is_demo": true,
+        "associations": [
+          {
+            "role": "USER_DECLARED_SECTOR_MATCH",
+            "matched_tags": [
+              "forklift",
+              "warehouse_safety"
+            ],
+            "source_url": "https://demo.invalid/company/DEMO-C1",
+            "observed_at": "2026-12-24T08:00:00Z"
+          }
+        ]
+      },
+      {
+        "company_id": "DEMO-C2",
+        "name": "DEMO US Crane Distributor",
+        "country": "US",
+        "country_name": null,
+        "source_url": "https://demo.invalid/company/DEMO-C2",
+        "official_sites": [
+          "https://demo-c2.invalid/"
+        ],
+        "observed_at": "2026-12-24T08:00:00Z",
+        "source_type": "USER_DECLARED_COMPANY_EVIDENCE",
+        "identity_reviewed": true,
+        "is_demo": true,
+        "associations": [
+          {
+            "role": "USER_DECLARED_SECTOR_MATCH",
+            "matched_tags": [
+              "crane",
+              "industrial_safety"
+            ],
+            "source_url": "https://demo.invalid/company/DEMO-C2",
+            "observed_at": "2026-12-24T08:00:00Z"
+          }
+        ]
+      },
+      {
+        "company_id": "DEMO-C3",
+        "name": "DEMO Korean Logistics Company",
+        "country": "KR",
+        "country_name": null,
+        "source_url": "https://demo.invalid/company/DEMO-C3",
+        "official_sites": [
+          "https://demo-c3.invalid/"
+        ],
+        "observed_at": "2026-12-24T08:00:00Z",
+        "source_type": "USER_DECLARED_COMPANY_EVIDENCE",
+        "identity_reviewed": true,
+        "is_demo": true,
+        "associations": [
+          {
+            "role": "USER_DECLARED_SECTOR_MATCH",
+            "matched_tags": [
+              "forklift",
+              "warehouse_safety"
+            ],
+            "source_url": "https://demo.invalid/company/DEMO-C3",
+            "observed_at": "2026-12-24T08:00:00Z"
+          }
+        ]
+      }
+    ],
+    "coverage": "PARTIAL_NOT_EXHAUSTIVE",
+    "purchase_intent_verified": false,
+    "proposed_sectors": [
+      {
+        "term": "DEMO logistics industry",
+        "qid": "Q999999999991",
+        "tags": [
+          "forklift",
+          "warehouse_safety"
+        ]
+      }
+    ],
+    "discovery_coverage": "PARTIAL_NOT_EXHAUSTIVE"
+  },
+  "opportunity_intelligence": {
+    "company_fit": [
+      {
+        "company_id": "DEMO-C1",
+        "product_id": "AI-001",
+        "company_name": "DEMO German Logistics Company",
+        "country": "DE",
+        "country_name": null,
+        "source_url": "https://demo.invalid/company/DEMO-C1",
+        "matched_sector_tags": [
+          "forklift",
+          "warehouse_safety"
+        ],
+        "technical_mentions": [
+          {
+            "requirement": "forklift safety application",
+            "observed_phrases": [
+              "forklift safety"
+            ],
+            "status": "MENTION_OBSERVED_NOT_TECHNICAL_COMPATIBILITY"
+          },
+          {
+            "requirement": "24V electrical specification",
+            "observed_phrases": [],
+            "status": "NOT_CONFIRMED"
+          }
+        ],
+        "priority_score": 70,
+        "score_max": 80,
+        "score_type": "UNVALIDATED_DISCOVERY_HEURISTIC_NOT_PROBABILITY",
+        "status": "SECTOR_FIT_RESEARCH_CANDIDATE",
+        "potential_competitor": false,
+        "actual_purchase_probability": null,
+        "actual_purchase_intent_verified": false,
+        "identity_reviewed": true,
+        "eog_opportunities": [
+          {
+            "event_id": "EV-01",
+            "kind": "FACILITY_EXPANSION",
+            "priority_score": 100,
+            "source_url": "https://demo.invalid/events/EV-01",
+            "economics": {
+              "status": "CONDITIONAL_ASSUMPTIONS_NOT_FORECAST",
+              "scenarios": [
+                {
+                  "scenario": "LOW",
+                  "quantity": 50,
+                  "sales_revenue_usd": "10000.00",
+                  "commission_usd": "300.00",
+                  "seller_costs_usd": "8700.00",
+                  "transaction_contribution_usd": "1300.00",
+                  "contribution_margin_pct": "13.00"
+                },
+                {
+                  "scenario": "BASE",
+                  "quantity": 100,
+                  "sales_revenue_usd": "22000.00",
+                  "commission_usd": "660.00",
+                  "seller_costs_usd": "16710.00",
+                  "transaction_contribution_usd": "5290.00",
+                  "contribution_margin_pct": "24.05"
+                },
+                {
+                  "scenario": "HIGH",
+                  "quantity": 150,
+                  "sales_revenue_usd": "34500.00",
+                  "commission_usd": "1035.00",
+                  "seller_costs_usd": "24235.00",
+                  "transaction_contribution_usd": "10265.00",
+                  "contribution_margin_pct": "29.75"
+                }
+              ],
+              "min_contribution_usd": "1300.00",
+              "max_contribution_usd": "10265.00",
+              "expected_profit": null,
+              "actual_profit": null,
+              "actual_purchase_probability": null,
+              "conditional_weighted_contribution": {
+                "nominal_usd": "5088.00",
+                "lower_usd": "4191.50",
+                "upper_usd": "5984.50",
+                "weights": "USER_ASSUMED_NOT_LEARNED",
+                "tv_radius": "1/10"
+              }
+            },
+            "status": "DEMO_RESEARCH_CANDIDATE"
+          }
+        ],
+        "eog_best_priority_score": 100,
+        "eog_status": "RESEARCH_EVENT_CANDIDATE"
+      },
+      {
+        "company_id": "DEMO-C3",
+        "product_id": "AI-001",
+        "company_name": "DEMO Korean Logistics Company",
+        "country": "KR",
+        "country_name": null,
+        "source_url": "https://demo.invalid/company/DEMO-C3",
+        "matched_sector_tags": [
+          "forklift",
+          "warehouse_safety"
+        ],
+        "technical_mentions": [
+          {
+            "requirement": "forklift safety application",
+            "observed_phrases": [],
+            "status": "NOT_CONFIRMED"
+          },
+          {
+            "requirement": "24V electrical specification",
+            "observed_phrases": [],
+            "status": "NOT_CONFIRMED"
+          }
+        ],
+        "priority_score": 60,
+        "score_max": 80,
+        "score_type": "UNVALIDATED_DISCOVERY_HEURISTIC_NOT_PROBABILITY",
+        "status": "SECTOR_FIT_RESEARCH_CANDIDATE",
+        "potential_competitor": false,
+        "actual_purchase_probability": null,
+        "actual_purchase_intent_verified": false,
+        "identity_reviewed": true,
+        "eog_opportunities": [],
+        "eog_best_priority_score": null,
+        "eog_status": "NO_QUALIFIED_EVENT_NO_FORECAST"
+      },
+      {
+        "company_id": "Q999999999992",
+        "product_id": "AI-001",
+        "company_name": "DEMO Directory Logistics Operator",
+        "country": "GB",
+        "country_name": "Fictional test country label",
+        "source_url": "https://demo.invalid/directory/Q999999999992",
+        "matched_sector_tags": [
+          "forklift",
+          "warehouse_safety"
+        ],
+        "technical_mentions": [
+          {
+            "requirement": "forklift safety application",
+            "observed_phrases": [
+              "forklift safety"
+            ],
+            "status": "MENTION_OBSERVED_NOT_TECHNICAL_COMPATIBILITY"
+          },
+          {
+            "requirement": "24V electrical specification",
+            "observed_phrases": [],
+            "status": "NOT_CONFIRMED"
+          }
+        ],
+        "priority_score": 50,
+        "score_max": 80,
+        "score_type": "UNVALIDATED_DISCOVERY_HEURISTIC_NOT_PROBABILITY",
+        "status": "SECTOR_FIT_RESEARCH_CANDIDATE",
+        "potential_competitor": false,
+        "actual_purchase_probability": null,
+        "actual_purchase_intent_verified": false,
+        "identity_reviewed": false,
+        "eog_opportunities": [],
+        "eog_best_priority_score": null,
+        "eog_status": "NO_QUALIFIED_EVENT_NO_FORECAST"
+      },
+      {
+        "company_id": "DEMO-C2",
+        "product_id": "AI-001",
+        "company_name": "DEMO US Crane Distributor",
+        "country": "US",
+        "country_name": null,
+        "source_url": "https://demo.invalid/company/DEMO-C2",
+        "matched_sector_tags": [],
+        "technical_mentions": [
+          {
+            "requirement": "forklift safety application",
+            "observed_phrases": [],
+            "status": "NOT_CONFIRMED"
+          },
+          {
+            "requirement": "24V electrical specification",
+            "observed_phrases": [],
+            "status": "NOT_CONFIRMED"
+          }
+        ],
+        "priority_score": 20,
+        "score_max": 80,
+        "score_type": "UNVALIDATED_DISCOVERY_HEURISTIC_NOT_PROBABILITY",
+        "status": "INSUFFICIENT_FIT_EVIDENCE",
+        "potential_competitor": false,
+        "actual_purchase_probability": null,
+        "actual_purchase_intent_verified": false,
+        "identity_reviewed": true,
+        "eog_opportunities": [],
+        "eog_best_priority_score": null,
+        "eog_status": "NO_QUALIFIED_EVENT_NO_FORECAST"
+      }
+    ],
+    "eog_native_report": {
+      "engine": "AION-GLOBAL-OPPORTUNITY-001",
+      "mode": "DEMO",
+      "as_of": "2026-12-25T00:00:00Z",
+      "native_archive_sha256": "276058043b3ba532fca5321d0b2e49394a35d92f4a803b8c587d4bb6dc029ea3",
+      "inference_type": "EVIDENCE_CONDITIONED_ROUTE_MATCHING_AND_SCENARIO_ARITHMETIC",
+      "data_authenticated": false,
+      "model_trained": false,
+      "industry_prediction_validated": false,
+      "actual_external_actions": 0,
+      "actual_profit": null,
+      "count": {
+        "input_event_records": 5,
+        "visible": 5,
+        "native_routes": 4,
+        "sales_candidates": 1,
+        "monitor_events": 1,
+        "rejected": 2
+      },
+      "opportunities": [
+        {
+          "event_id": "EV-01",
+          "record_id": "REC-01",
+          "kind": "FACILITY_EXPANSION",
+          "country": "DE",
+          "company_id": "DEMO-C1",
+          "company_name": "DEMO German Logistics Company",
+          "company_source_url": "https://demo.invalid/company/DEMO-C1",
+          "source_url": "https://demo.invalid/events/EV-01",
+          "publisher": "DEMO Publisher",
+          "excerpt": "FICTIONAL DEMO: logistics facility expansion may require material handling safety equipment.",
+          "excerpt_sha256": "45393f21f74f36cb1c61ec8dc09c4a58b317a82c3bcee0bce720332f25f240bf",
+          "declared_envelope_sha256": "357952e9d2b680ddf85c44c2e1451b78e262a989fb1ea56560b8a03e36798024",
+          "published_at": "2026-12-24T08:00:00Z",
+          "observed_at": "2026-12-24T08:00:00Z",
+          "observation_latest": "2026-12-24T08:00:00Z",
+          "root_record_ids": [
+            "REC-01",
+            "REC-01-COPY"
+          ],
+          "evidence_status": "HUMAN_DECLARED_SOURCE_NOT_AUTHENTICATED",
+          "native_route_id": "R01",
+          "native_route_status": "RESEARCH_CANDIDATE_ONLY",
+          "mechanism_hypothesis": [
+            "Published expansion",
+            "Potential equipment use",
+            "Research procurement needs"
+          ],
+          "falsifiers": [
+            "source is stale, duplicate or contradicted",
+            "product/market mismatch or opportunity expired",
+            "no incremental qualified lead or economic value in later evaluation"
+          ],
+          "required_evidence": [
+            "documentary source and observation time",
+            "human-reviewed event classification",
+            "company and product identity",
+            "independently observed outcome for performance claims"
+          ],
+          "native_event_window_status": "UNKNOWN",
+          "core_status": "MISSING_CORE_OUTPUT",
+          "actual_purchase_probability": null,
+          "actual_expected_net": null,
+          "execution_authorized": false,
+          "commercial_claim_authorized": false,
+          "candidate_id": "028d09795fb798b5a3ada07a20f2e0e4bea758416d16dbb0411ad2201f003dc4",
+          "product_id": "AI-001",
+          "product_name": "DEMO AI forklift pedestrian detection",
+          "product_source_url": "https://demo.invalid/product/AI-001",
+          "matched_need_tags": [
+            "forklift",
+            "warehouse_safety"
+          ],
+          "matched_company_tags": [
+            "forklift",
+            "warehouse_safety"
+          ],
+          "status": "DEMO_RESEARCH_CANDIDATE",
+          "priority_score": 100,
+          "priority_score_type": "UNCALIBRATED_HEURISTIC_NOT_PROBABILITY",
+          "score_breakdown": {
+            "product_fit": 40,
+            "company_fit": 20,
+            "publication_recency": 15,
+            "declared_source_type": 25
+          },
+          "economics": {
+            "status": "CONDITIONAL_ASSUMPTIONS_NOT_FORECAST",
+            "scenarios": [
+              {
+                "scenario": "LOW",
+                "quantity": 50,
+                "sales_revenue_usd": "10000.00",
+                "commission_usd": "300.00",
+                "seller_costs_usd": "8700.00",
+                "transaction_contribution_usd": "1300.00",
+                "contribution_margin_pct": "13.00"
+              },
+              {
+                "scenario": "BASE",
+                "quantity": 100,
+                "sales_revenue_usd": "22000.00",
+                "commission_usd": "660.00",
+                "seller_costs_usd": "16710.00",
+                "transaction_contribution_usd": "5290.00",
+                "contribution_margin_pct": "24.05"
+              },
+              {
+                "scenario": "HIGH",
+                "quantity": 150,
+                "sales_revenue_usd": "34500.00",
+                "commission_usd": "1035.00",
+                "seller_costs_usd": "24235.00",
+                "transaction_contribution_usd": "10265.00",
+                "contribution_margin_pct": "29.75"
+              }
+            ],
+            "min_contribution_usd": "1300.00",
+            "max_contribution_usd": "10265.00",
+            "expected_profit": null,
+            "actual_profit": null,
+            "actual_purchase_probability": null,
+            "conditional_weighted_contribution": {
+              "nominal_usd": "5088.00",
+              "lower_usd": "4191.50",
+              "upper_usd": "5984.50",
+              "weights": "USER_ASSUMED_NOT_LEARNED",
+              "tv_radius": "1/10"
+            }
+          },
+          "recommended_action": "Review technical application, procurement authority and contact channel; no message sent.",
+          "buyer_portal_note": "Build a product comparison / indicative quote after human qualification."
+        }
+      ],
+      "monitor_events": [
+        {
+          "event_id": "EV-03",
+          "record_id": "REC-03",
+          "kind": "TRADE_POLICY_CHANGE",
+          "country": "KR",
+          "company_id": null,
+          "company_name": null,
+          "company_source_url": null,
+          "source_url": "https://demo.invalid/events/EV-03",
+          "publisher": "DEMO Publisher",
+          "excerpt": "FICTIONAL DEMO: a proposed tariff schedule change requires HS code review.",
+          "excerpt_sha256": "35812936241fd78313aa872c4816d3321a82d22e1cd5e620167b77b9d4702ece",
+          "declared_envelope_sha256": "7cc35cfb2a310ffd6ddc7ae7e644ce8ca9cdd2fdcb0c071e819e140e6935e7d3",
+          "published_at": "2026-12-24T08:00:00Z",
+          "observed_at": "2026-12-24T08:00:00Z",
+          "observation_latest": "2026-12-24T08:00:00Z",
+          "root_record_ids": [
+            "REC-03"
+          ],
+          "evidence_status": "HUMAN_DECLARED_SOURCE_NOT_AUTHENTICATED",
+          "native_route_id": "R06",
+          "native_route_status": "RESEARCH_CANDIDATE_ONLY",
+          "mechanism_hypothesis": [
+            "Reported trade policy change",
+            "Confirm HS/origin/effective date",
+            "Review landed cost"
+          ],
+          "falsifiers": [
+            "source is stale, duplicate or contradicted",
+            "product/market mismatch or opportunity expired",
+            "no incremental qualified lead or economic value in later evaluation"
+          ],
+          "required_evidence": [
+            "documentary source and observation time",
+            "human-reviewed event classification",
+            "company and product identity",
+            "independently observed outcome for performance claims"
+          ],
+          "native_event_window_status": "UNKNOWN",
+          "core_status": "MISSING_CORE_OUTPUT",
+          "actual_purchase_probability": null,
+          "actual_expected_net": null,
+          "execution_authorized": false,
+          "commercial_claim_authorized": false,
+          "status": "REVIEW_MARKET_CHANGE",
+          "recommended_action": "Review landed cost"
+        }
+      ],
+      "rejections": [
+        {
+          "event_id": "EV-04",
+          "record_id": "REC-04",
+          "reason": "EXPIRED_OR_INSUFFICIENT_CURRENT_WINDOW"
+        },
+        {
+          "event_id": "EV-02",
+          "record_id": "REC-02",
+          "reason": "NO_EXPLICIT_PRODUCT_COMPANY_NEED_MATCH"
+        }
+      ],
+      "world_diagnostics": {
+        "visible_record_ids": [
+          "REC-01",
+          "REC-01-COPY",
+          "REC-02",
+          "REC-03",
+          "REC-04"
+        ],
+        "missing_observation_bounds": [],
+        "unresolved_version_identity": [],
+        "lexical_candidate_pairs": 1,
+        "independence_verified": false
+      },
+      "limitations": [
+        "Input event labels and source facts are human declarations, not independently authenticated.",
+        "Native OI matching is catalogue-based and does not prove cause, future demand or purchase intent.",
+        "Priority score is heuristic, not a probability; no market revenue or deal forecast produced.",
+        "Conditional quote economics omit costs absent from inputs; no real order or actual profit.",
+        "No live data collection, contact, buyer/seller integration or automatic deployment."
+      ]
+    },
+    "held_events": [],
+    "held_quotes": []
+  },
+  "contact_intelligence": [
+    {
+      "company_id": "DEMO-C1",
+      "source_website": "https://demo-c1.invalid/",
+      "site_status": "DEMO_SNAPSHOT",
+      "channels": [
+        {
+          "url": "https://demo-c1.invalid/contact",
+          "label": "Contact us",
+          "type": "GENERAL_CONTACT",
+          "discovered_on": "https://demo-c1.invalid/",
+          "status": "PUBLISHED_LINK_NOT_VISITED",
+          "submission_authorized": false
+        },
+        {
+          "url": "https://demo-c1.invalid/suppliers",
+          "label": "Suppliers",
+          "type": "GENERAL_CONTACT",
+          "discovered_on": "https://demo-c1.invalid/",
+          "status": "PUBLISHED_LINK_NOT_VISITED",
+          "submission_authorized": false
+        }
+      ],
+      "official_identity_independently_verified": false,
+      "personal_contact_data_collected": false,
+      "messages_sent": 0
+    },
+    {
+      "company_id": "DEMO-C3",
+      "source_website": null,
+      "site_status": "NO_OFFLINE_SNAPSHOT",
+      "channels": [],
+      "official_identity_independently_verified": false,
+      "personal_contact_data_collected": false,
+      "messages_sent": 0
+    },
+    {
+      "company_id": "Q999999999992",
+      "source_website": "https://demo-directory.invalid/",
+      "site_status": "DEMO_SNAPSHOT",
+      "channels": [
+        {
+          "url": "https://demo-directory.invalid/procurement",
+          "label": "Procurement",
+          "type": "PROCUREMENT_OR_SUPPLIER",
+          "discovered_on": "https://demo-directory.invalid/",
+          "status": "PUBLISHED_LINK_NOT_VISITED",
+          "submission_authorized": false
+        }
+      ],
+      "official_identity_independently_verified": false,
+      "personal_contact_data_collected": false,
+      "messages_sent": 0
+    },
+    {
+      "company_id": "DEMO-C2",
+      "source_website": "https://demo-c2.invalid/",
+      "site_status": "DEMO_SNAPSHOT",
+      "channels": [
+        {
+          "url": "https://demo-c2.invalid/contact",
+          "label": "Contact",
+          "type": "GENERAL_CONTACT",
+          "discovered_on": "https://demo-c2.invalid/",
+          "status": "PUBLISHED_LINK_NOT_VISITED",
+          "submission_authorized": false
+        }
+      ],
+      "official_identity_independently_verified": false,
+      "personal_contact_data_collected": false,
+      "messages_sent": 0
+    }
+  ],
+  "website_observed_at": null,
+  "counts": {
+    "discovered_companies": 4,
+    "eog_event_candidates": 1,
+    "contact_channels": 4,
+    "messages_sent": 0
+  },
+  "limitations": [
+    "Company associations do not prove buying intent. Sector and phrase match are unvalidated heuristics.",
+    "Wikidata is a community-maintained partial directory. Live source access can fail.",
+    "EOG is called only with supplied evidence events; no automated event extraction or prediction trained.",
+    "Published channels are not verified decision makers; no messages, purchases or factory integration."
+  ]
+}

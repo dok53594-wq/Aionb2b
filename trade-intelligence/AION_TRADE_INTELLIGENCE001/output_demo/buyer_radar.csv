@@ -1,0 +1,5 @@
+﻿company_id,company_name,country,country_name,priority_score,score_max,status,eog_best_priority_score,eog_status,source_url,contact_urls,actual_purchase_probability
+DEMO-C1,DEMO German Logistics Company,DE,,70,80,SECTOR_FIT_RESEARCH_CANDIDATE,100,RESEARCH_EVENT_CANDIDATE,https://demo.invalid/company/DEMO-C1,https://demo-c1.invalid/contact | https://demo-c1.invalid/suppliers,
+DEMO-C3,DEMO Korean Logistics Company,KR,,60,80,SECTOR_FIT_RESEARCH_CANDIDATE,,NO_QUALIFIED_EVENT_NO_FORECAST,https://demo.invalid/company/DEMO-C3,,
+Q999999999992,DEMO Directory Logistics Operator,GB,Fictional test country label,50,80,SECTOR_FIT_RESEARCH_CANDIDATE,,NO_QUALIFIED_EVENT_NO_FORECAST,https://demo.invalid/directory/Q999999999992,https://demo-directory.invalid/procurement,
+DEMO-C2,DEMO US Crane Distributor,US,,20,80,INSUFFICIENT_FIT_EVIDENCE,,NO_QUALIFIED_EVENT_NO_FORECAST,https://demo.invalid/company/DEMO-C2,https://demo-c2.invalid/contact,

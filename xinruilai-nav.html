@@ -2295,7 +2295,7 @@ function toggleRow(id) {
   if (state.tab === "live") applyTab(AION_DOC, state.lang);
 }
 
-var BM_TABS = ["today", "live", "logi", "comp", "weekly", "parts", "profit", "engines"];
+var BM_TABS = ["today", "engines", "profit", "live", "logi", "comp", "parts", "weekly"];
 function bmTabLabel(doc, lang, t) {
   var u = UI[lang];
   if (t === "today") return u.tabToday;

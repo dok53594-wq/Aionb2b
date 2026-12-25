@@ -34,7 +34,9 @@ a{color:var(--teal)}
 /* ============ TOP BAR ============ */
 .topbar{position:sticky;top:0;z-index:60;background:rgba(250,250,247,.72);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;text-decoration:none;color:inherit;cursor:pointer;border-radius:12px}
+.brand:hover .brand-word{filter:brightness(1.12)}
+.brand:focus-visible{outline:2px solid #0F766E;outline-offset:4px}
 .brand img{width:42px;height:42px;filter:drop-shadow(0 4px 10px rgba(212,168,83,.28))}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15}
 .brand-word{font-size:20px;font-weight:900;letter-spacing:.18em;background:linear-gradient(92deg,#8E6F24 0%,#0F766E 48%,#14B8A6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -581,10 +583,10 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
 
 <header class="topbar">
  <div class="topbar-in">
-  <div class="brand">
+  <a class="brand" id="brandHome" href="#intro" aria-label="AION 홈으로" title="AION 홈으로">
    <img class="logo-sync" alt="AION" width="42" height="42">
    <span class="brand-txt"><b class="brand-word">AION</b><small>INDUSTRIAL SUPPLY · B2B / C2C</small></span>
-  </div>
+  </a>
   <p class="slogan" id="slogan"></p>
   <nav class="seg" role="tablist" aria-label="main tabs">
    <button id="main-intro" class="on" role="tab"></button>
@@ -932,6 +934,47 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
 <script>
 "use strict";
 var LANG="ko", MAIN="intro", SIDE="b2b", TAB="explain", STAGE=null, TIMERS=[], C2C_PRESET=null, LAST_RUN=null;
+/* ---- Browser history routing: #intro / #engine/{b2b|c2c}/{explain|demo} (LANG is not recorded) ---- */
+function histHash(st){var s=st||{main:MAIN,side:SIDE,tab:TAB};return s.main==="intro"?"#intro":"#engine/"+s.side+"/"+s.tab;}
+function parseHash(h){
+ var raw=String(h||"").replace(/^#/,"").replace(/\/+$/,"");
+ if(raw===""||raw==="intro")return {main:"intro",side:"b2b",tab:"explain",valid:true};
+ var p=raw.split("/");
+ if(p[0]==="engine"){
+  if(p.length===3&&(p[1]==="b2b"||p[1]==="c2c")&&(p[2]==="explain"||p[2]==="demo"))return {main:"engine",side:p[1],tab:p[2],valid:true};
+  if(p.length===2&&(p[1]==="b2b"||p[1]==="c2c"))return {main:"engine",side:p[1],tab:"explain",valid:true};
+  if(p.length===1)return {main:"engine",side:"b2b",tab:"explain",valid:true};
+ }
+ return {main:"intro",side:"b2b",tab:"explain",valid:false};
+}
+function histStateFromEvent(e){
+ var st=e&&e.state;
+ if(st&&st.aionNav&&(st.main==="intro"||st.main==="engine")){
+  var sd=st.side==="c2c"?"c2c":"b2b", tb=st.tab==="demo"?"demo":"explain";
+  return {main:st.main,side:sd,tab:tb};
+ }
+ return parseHash(location.hash);
+}
+function writeHistory(st,mode){
+ var s={aionNav:true,main:st.main,side:st.side,tab:st.tab};
+ try{ if(mode==="replace")history.replaceState(s,"",histHash(st)); else history.pushState(s,"",histHash(st)); }catch(e){}
+}
+function afterNav(){
+ render();
+ if(MAIN==="engine"&&TAB==="demo"&&SIDE==="b2b")loadMarket();
+ if(MAIN==="engine"&&TAB==="demo"&&SIDE==="c2c"){setTimeout(function(){try{fitRd12()}catch(e){}},60);setTimeout(function(){try{fitRd12()}catch(e){}},320);}
+}
+function navTo(nx,opts){
+ opts=opts||{};
+ var next={main:nx.main||MAIN,side:nx.side||SIDE,tab:nx.tab||TAB};
+ var changed=!(next.main===MAIN&&next.side===SIDE&&next.tab===TAB);
+ MAIN=next.main;SIDE=next.side;TAB=next.tab;
+ if(opts.resetStage)STAGE=null;
+ afterNav();
+ if(changed||opts.forcePush)writeHistory(next,"push");
+ if(opts.scrollTop)window.scrollTo(0,0);
+ return changed;
+}
 var T={
 ko:{slogan:"AI 하나가 아니라 각국의 AI(중국 내수 AI × 해외 시장 AI × 통합 검증 AI)가 합쳐져 최상의 결과값을 냅니다",
 b2bSub:"공장 수출",c2cSub:"셀러 런칭",explain:"1. 설명",demo:"2. 시연",
@@ -1881,14 +1924,36 @@ function runC2C(){LAST_RUN="c2c";
  });
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){LANG=b.dataset.lang;render();if(LAST_RUN==="b2b"&&B2B_LAST)paintB2B(B2B_LAST,false);if(LAST_RUN==="c2c"&&!$("c-stepa").classList.contains("hidden"))runC2C()})});
-$("main-intro").addEventListener("click",function(){MAIN="intro";render();window.scrollTo(0,0)});
-$("main-engine").addEventListener("click",function(){MAIN="engine";render();window.scrollTo(0,0)});
-document.querySelectorAll(".js-go-engine").forEach(function(b){b.addEventListener("click",function(){MAIN="engine";SIDE="b2b";TAB="explain";STAGE=null;render();window.scrollTo(0,0)})});
-document.querySelectorAll(".js-go-c2c").forEach(function(b){b.addEventListener("click",function(){MAIN="engine";SIDE="c2c";TAB="demo";STAGE=null;render();window.scrollTo(0,0)})});
-$("side-b2b").addEventListener("click",function(){SIDE="b2b";STAGE=null;render();if(TAB==="demo")loadMarket()});
-$("side-c2c").addEventListener("click",function(){SIDE="c2c";STAGE=null;render()});
-$("tab-explain").addEventListener("click",function(){TAB="explain";render()});
-$("tab-demo").addEventListener("click",function(){TAB="demo";render();if(SIDE==="b2b")loadMarket()});
+$("main-intro").addEventListener("click",function(){navTo({main:"intro"},{scrollTop:true})});
+$("main-engine").addEventListener("click",function(){navTo({main:"engine"},{scrollTop:true})});
+document.querySelectorAll(".js-go-engine").forEach(function(b){b.addEventListener("click",function(){navTo({main:"engine",side:"b2b",tab:"explain"},{resetStage:true,scrollTop:true})})});
+document.querySelectorAll(".js-go-c2c").forEach(function(b){b.addEventListener("click",function(){navTo({main:"engine",side:"c2c",tab:"demo"},{resetStage:true,scrollTop:true})})});
+$("side-b2b").addEventListener("click",function(){navTo({side:"b2b"},{resetStage:true})});
+$("side-c2c").addEventListener("click",function(){navTo({side:"c2c"},{resetStage:true})});
+$("tab-explain").addEventListener("click",function(){navTo({tab:"explain"})});
+$("tab-demo").addEventListener("click",function(){navTo({tab:"demo"})});
+$("brandHome").addEventListener("click",function(e){
+ e.preventDefault();
+ var changed=!(MAIN==="intro"&&SIDE==="b2b"&&TAB==="explain");
+ MAIN="intro";SIDE="b2b";TAB="explain";STAGE=null;
+ afterNav();
+ if(changed)writeHistory({main:MAIN,side:SIDE,tab:TAB},"push");
+ window.scrollTo(0,0);
+});
+window.addEventListener("popstate",function(e){
+ var st=histStateFromEvent(e);
+ if(st.main===MAIN&&st.side===SIDE&&st.tab===TAB){render();return;}
+ MAIN=st.main;SIDE=st.side;TAB=st.tab;STAGE=null;
+ afterNav();
+});
+/* result flow pills (#rx-N) scroll inside the page without touching the route hash */
+document.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a[href^="#rx-"]'):null;
+ if(!a)return;
+ e.preventDefault();
+ var target=$(a.getAttribute("href").slice(1));
+ if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+});
 $("b-run").addEventListener("click",function(){runB2B(true)});
 $("b-preset").addEventListener("click",function(){$("b-factory").value="SAMPLE ELECTRIC";$("b-product").value="Solar pump inverter";$("b-hs").value="8504.40";$("b-price").value="95";$("b-qty").value="100";$("b-country").value="US";runB2B(true)});
 $("b-hshint").addEventListener("click",function(e){var el=(e.target&&e.target.closest)?e.target.closest("[data-hs]"):null;if(!el)return;$("b-hs").value=el.getAttribute("data-hs");runB2B(true)});
@@ -1906,7 +1971,14 @@ $("c-run").addEventListener("click",function(){
 
 function fitRd12(){var f=document.getElementById("rd12-frame");if(!f){return;}try{var d=f.contentDocument,w=f.contentWindow;if(!d||!d.body){return;}var el=d.querySelector(".app")||d.body;var r=el.getBoundingClientRect();var h=Math.ceil(r.bottom+(w.scrollY||0));if(h>300){var px=h+"px";if(f.style.height!==px){f.style.height=px;}}}catch(e){}}
 (function(){var f=document.getElementById("rd12-frame");if(!f){return;}f.addEventListener("load",fitRd12);window.addEventListener("resize",fitRd12);var n=0,t=setInterval(function(){fitRd12();if(++n>40){clearInterval(t);}},400);})();
+/* initial route: deep link (#engine/b2b/demo ...) or fallback to intro; replaceState only, no extra back entry */
+(function(){
+ var st=parseHash(location.hash);
+ MAIN=st.main;SIDE=st.side;TAB=st.tab;
+ writeHistory(st,"replace");
+})();
 render();
+if(MAIN==="engine"&&TAB==="demo"&&SIDE==="b2b")loadMarket();
 initReveal();
 onScrollProgress();
 

@@ -456,6 +456,14 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
  .eng-main table{font-size:12px}
  .eng-main th,.eng-main td{padding:9px 10px}
 }
+
+.smp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.smp-card{background:#fff;border:1px solid rgba(18,32,40,.08);border-radius:18px;padding:18px 18px 16px;box-shadow:0 8px 26px rgba(18,32,40,.06);display:flex;flex-direction:column;gap:8px;min-width:0}
+.smp-card h3{margin:2px 0 0;font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.smp-card p{margin:0;font-size:13.5px;line-height:1.55;color:#51636a;flex:1 1 auto}
+.smp-card .link-btn{align-self:flex-start;margin-top:4px}
+.smp-note{margin:12px 2px 0;font-size:12px;color:#6b7c80;line-height:1.5}
+@media(max-width:800px){.smp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -493,8 +501,8 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
     <p class="hero-sub" id="catch-sub"></p>
     <div class="hero-ctas">
      <button class="btn-primary js-go-engine" data-hk="goEngine"></button>
-     <a class="btn-ghost" href="https://seller.aionindustry.com/xinruilai" target="_blank" rel="noopener" data-hk="goSeller"></a>
-     <a class="btn-ghost" href="https://buyer.aionindustry.com/xinruilai" target="_blank" rel="noopener" data-hk="goBuyer"></a>
+     <a class="btn-ghost" href="https://aionindustry.com/sample-seller.html" target="_blank" rel="noopener" data-hk="goSeller"></a>
+     <a class="btn-ghost" href="https://aionindustry.com/sample-buyer.html" target="_blank" rel="noopener" data-hk="goBuyer"></a>
     </div>
     <div class="hero-meta"><span>B2B × C2C</span><span>DDP</span><span>中文 · EN · 한국어</span></div>
     <div class="hero-honest">
@@ -611,8 +619,8 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
       <div class="mini-kv total"><span data-t="marginEst"></span><b>$51.00</b></div>
      </div>
      <div class="b-links">
-      <a class="link-btn primary" href="https://seller.aionindustry.com/xinruilai" target="_blank" rel="noopener" data-hk="goSeller"></a>
-      <a class="link-btn" href="https://buyer.aionindustry.com/xinruilai" target="_blank" rel="noopener" data-hk="goBuyer"></a>
+      <a class="link-btn primary" href="https://aionindustry.com/sample-seller.html" target="_blank" rel="noopener" data-hk="goSeller"></a>
+      <a class="link-btn" href="https://aionindustry.com/sample-buyer.html" target="_blank" rel="noopener" data-hk="goBuyer"></a>
       <a class="link-btn" href="https://dok53594-wq.github.io/Aionb2b/ddp.html" target="_blank" rel="noopener" data-hk="goDdp"></a>
      </div>
     </article>
@@ -650,6 +658,31 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
   </div>
  </section>
 
+ <section class="sec" id="samples">
+  <div class="sec-in">
+   <div class="sec-head reveal">
+    <span class="kicker">SAMPLE PAGES · DEMO</span>
+    <h2 class="sec-title" data-hk="sampleT"></h2>
+    <p class="sec-lead" data-hk="sampleL"></p>
+   </div>
+   <div class="smp-grid reveal">
+    <article class="smp-card">
+     <div class="bento-top"><span class="pill pill-aqua">B2B · SELLER</span><span class="pill">DEMO</span></div>
+     <h3 data-hk="sampleSellerT"></h3>
+     <p data-hk="sampleSellerD"></p>
+     <a class="link-btn primary" href="https://aionindustry.com/sample-seller.html" target="_blank" rel="noopener" data-hk="sampleOpen"></a>
+    </article>
+    <article class="smp-card">
+     <div class="bento-top"><span class="pill pill-aqua">B2B · BUYER</span><span class="pill">DEMO</span></div>
+     <h3 data-hk="sampleBuyerT"></h3>
+     <p data-hk="sampleBuyerD"></p>
+     <a class="link-btn primary" href="https://aionindustry.com/sample-buyer.html" target="_blank" rel="noopener" data-hk="sampleOpen"></a>
+    </article>
+   </div>
+   <p class="smp-note" data-hk="sampleNote"></p>
+  </div>
+ </section>
+
  <section class="cta-band">
   <div class="cta-panel reveal">
    <span class="cta-eyebrow">SEE IT WORK</span>
@@ -657,7 +690,7 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
    <p class="cta-lead" data-hk="ctaL"></p>
    <div class="cta-btns">
     <button class="btn-primary js-go-engine" data-hk="goEngine"></button>
-    <a class="btn-ghost" href="https://seller.aionindustry.com/xinruilai" target="_blank" rel="noopener" data-hk="goSeller"></a>
+    <a class="btn-ghost" href="https://aionindustry.com/sample-seller.html" target="_blank" rel="noopener" data-hk="goSeller"></a>
    </div>
   </div>
  </section>
@@ -838,7 +871,7 @@ hookTpl:["The key scene in 3 seconds: ","Why everyone is looking for this: ","Ho
 /* status: live/beta/check/demo/dev ; evidence: pub/factory/indep/demo/unknown */
 var CARDS={
 b2b:[
-{t:{ko:"셀러 내비게이션 每日导航",zh:"卖家导航 每日导航",en:"Seller navigation"},d:{ko:"탭 7개 — 오늘·실시간·물류·경쟁사·주간·부자재·수익성",zh:"7 个标签 — 今日·实时·物流·竞品·周报·辅料·收益性",en:"7 tabs — today, live, logistics, competitors, weekly, materials, profitability"},s:"live",e:"pub"},
+{t:{ko:"셀러 내비게이션 每日导航",zh:"卖家导航 每日导航",en:"Seller navigation"},d:{ko:"탭 8개 — 오늘·AI 발견·수익성·실시간·물류·경쟁사·부자재·주간",zh:"8 个标签 — 今日·AI 发现·盈利性·实时·物流·竞品·辅料·周报",en:"8 tabs — today, AI findings, profitability, live, logistics, competitors, materials, weekly"},s:"live",e:"pub"},
 {t:{ko:"실시간 환율·관세",zh:"实时汇率·关税",en:"Live FX & tariffs"},d:{ko:"환율·관세 실시간 피드 연동",zh:"汇率·关税实时数据接入",en:"Live exchange-rate and tariff feed"},s:"live",e:"pub"},
 {t:{ko:"DDP 견적 계산기 v2",zh:"DDP 报价计算器 v2",en:"DDP quote calculator v2"},d:{ko:"다중 박스·운송 방식별 비교·견적 유효기",zh:"多箱型·运输方式对比·报价有效期",en:"Multi-carton, mode comparison, quote validity"},s:"live",e:"pub"},
 {t:{ko:"경쟁사 레이더",zh:"竞品雷达",en:"Competitor radar"},d:{ko:"가격 위치·90일 바이어·48h 출고율·동종업체 15곳. 가격 변동은 기준선만 있음",zh:"价格位置·90 天买家·48h 发货率·同行 15 家。价格变动仅有基准线",en:"Price position, 90-day buyers, 48h ship rate, 15 peers. Price movement has a baseline only"},s:"live",e:"pub"},
@@ -909,12 +942,12 @@ excavator:"Control: excavator",blocked:"PASS blocked — stops here",marginRate:
 };
 /* stage per card: 0 input,1 china,2 overseas,3 verify,4 output */
 var CSTAGE={b2b:[4,2,3,2,3,1,3,4,4,2,3,4],c2c:[3,4,1,4,2,4,3,3]};
-var CLINK={b2b:{0:"https://seller.aionindustry.com/xinruilai",2:"https://seller.aionindustry.com/ddp.html",7:"https://buyer.aionindustry.com/xinruilai",8:"https://seller.aionindustry.com/xinruilai",9:"https://dok53594-wq.github.io/Aionb2b/trade-intelligence.html"},c2c:{2:"https://dok53594-wq.github.io/Aionb2b/radar/"}};
+var CLINK={b2b:{0:"https://aionindustry.com/sample-seller.html",2:"https://seller.aionindustry.com/ddp.html",7:"https://aionindustry.com/sample-buyer.html",8:"https://aionindustry.com/sample-seller.html",9:"https://dok53594-wq.github.io/Aionb2b/trade-intelligence.html"},c2c:{2:"https://dok53594-wq.github.io/Aionb2b/radar/"}};
 
 var HOME={
-ko:{intro:"1. AION 회사 소개",engine:"2. 엔진 · 시연",catch:"공장은 생산만 하세요.<br>해외 영업은 AION이 봅니다.",sub:"중국 공장과 세계 바이어 사이 — 입력만 하면 각국의 AI가 분석·교차검증해 셀러와 바이어, 양쪽 화면까지 자동으로 만듭니다.",scroll:"↓ 우리가 하는 일",what:"우리가 하는 일",lead:"AI 하나가 아니라 중국 내수 AI × 해외 시장 AI × 통합 검증 AI가 협업합니다. 한 나라의 정보만으로는 놓치는 가격·인증·관세·리스크를 서로 대조해 걸러냅니다.",b2bt:"B2B · 공장 수출 인프라",b2bd:"공장에게는 해외 영업부, 바이어에게는 믿을 수 있는 소싱 창구. 환율·관세·경쟁사·수익성·DDP 견적을 한 흐름으로 연결합니다.",c2ct:"C2C · 셀러 런칭 인프라",c2cd:"상품을 고르기 전에 경제성·리스크·각국 AI 검증부터. 팔릴 이유가 확인된 상품만 영문 몰과 콘텐츠로 런칭합니다.",goEngine:"엔진 · 시연 보기 →",goSeller:"셀러 포털",goBuyer:"바이어 포털",goC2c:"C2C 시연",goChina:"AION C2C 중국 ↗",goKorea:"AION C2C 한국 ↗",goRadar:"Product Radar ↗"},
-zh:{intro:"1. AION 公司介绍",engine:"2. 引擎 · 演示",catch:"工厂只管生产。<br>海外销售交给 AION。",sub:"在中国工厂与全球买家之间 — 只需输入，各国 AI 自动分析·交叉验证，并生成卖家与买家双侧画面。",scroll:"↓ 我们做什么",what:"我们做什么",lead:"不是单个 AI，而是中国内需 AI × 海外市场 AI × 综合验证 AI 协作。单靠一国信息会漏掉的价格·认证·关税·风险，互相对照筛除。",b2bt:"B2B · 工厂出口基础设施",b2bd:"对工厂是海外销售部，对买家是可信的采购窗口。汇率·关税·竞品·收益性·DDP 报价连成一条流。",c2ct:"C2C · 卖家启动基础设施",c2cd:"选品之前先做经济性·风险·各国 AI 验证。只有确认了能卖的理由，才用英文商城与内容启动。",goEngine:"查看引擎 · 演示 →",goSeller:"卖家门户",goBuyer:"买家门户",goC2c:"C2C 演示",goChina:"AION C2C 中国 ↗",goKorea:"AION C2C 韩国 ↗",goRadar:"Product Radar ↗"},
-en:{intro:"1. About AION",engine:"2. Engines · Demo",catch:"Factories just produce.<br>AION handles overseas sales.",sub:"Between Chinese factories and global buyers — just enter the input, and AIs from each country analyze, cross-verify, and generate both seller and buyer screens automatically.",scroll:"↓ What we do",what:"What we do",lead:"Not one AI — China domestic AI × overseas market AI × integrated verification AI working together, cross-checking the prices, certifications, tariffs and risks that one country's view would miss.",b2bt:"B2B · Factory export infrastructure",b2bd:"An overseas sales department for factories, a trusted sourcing window for buyers — FX, tariffs, competitors, profitability and DDP quotes in one flow.",c2ct:"C2C · Seller launch infrastructure",c2cd:"Economics, risk and per-country AI verification before choosing a product. Only products with a confirmed reason to sell launch as an English store with content.",goEngine:"See engines · demo →",goSeller:"Seller portal",goBuyer:"Buyer portal",goC2c:"C2C demo",goChina:"AION C2C China ↗",goKorea:"AION C2C Korea ↗",goRadar:"Product Radar ↗"}};
+ko:{intro:"1. AION 회사 소개",engine:"2. 엔진 · 시연",catch:"공장은 생산만 하세요.<br>해외 영업은 AION이 봅니다.",sub:"중국 공장과 세계 바이어 사이 — 입력만 하면 각국의 AI가 분석·교차검증해 셀러와 바이어, 양쪽 화면까지 자동으로 만듭니다.",scroll:"↓ 우리가 하는 일",what:"우리가 하는 일",lead:"AI 하나가 아니라 중국 내수 AI × 해외 시장 AI × 통합 검증 AI가 협업합니다. 한 나라의 정보만으로는 놓치는 가격·인증·관세·리스크를 서로 대조해 걸러냅니다.",b2bt:"B2B · 공장 수출 인프라",b2bd:"공장에게는 해외 영업부, 바이어에게는 믿을 수 있는 소싱 창구. 환율·관세·경쟁사·수익성·DDP 견적을 한 흐름으로 연결합니다.",c2ct:"C2C · 셀러 런칭 인프라",c2cd:"상품을 고르기 전에 경제성·리스크·각국 AI 검증부터. 팔릴 이유가 확인된 상품만 영문 몰과 콘텐츠로 런칭합니다.",goEngine:"엔진 · 시연 보기 →",goSeller:"샘플 셀러 (DEMO)",goBuyer:"샘플 바이어 (DEMO)",goC2c:"C2C 시연",goChina:"AION C2C 중국 ↗",goKorea:"AION C2C 한국 ↗",goRadar:"Product Radar ↗"},
+zh:{intro:"1. AION 公司介绍",engine:"2. 引擎 · 演示",catch:"工厂只管生产。<br>海外销售交给 AION。",sub:"在中国工厂与全球买家之间 — 只需输入，各国 AI 自动分析·交叉验证，并生成卖家与买家双侧画面。",scroll:"↓ 我们做什么",what:"我们做什么",lead:"不是单个 AI，而是中国内需 AI × 海外市场 AI × 综合验证 AI 协作。单靠一国信息会漏掉的价格·认证·关税·风险，互相对照筛除。",b2bt:"B2B · 工厂出口基础设施",b2bd:"对工厂是海外销售部，对买家是可信的采购窗口。汇率·关税·竞品·收益性·DDP 报价连成一条流。",c2ct:"C2C · 卖家启动基础设施",c2cd:"选品之前先做经济性·风险·各国 AI 验证。只有确认了能卖的理由，才用英文商城与内容启动。",goEngine:"查看引擎 · 演示 →",goSeller:"示例卖家 (DEMO)",goBuyer:"示例买家 (DEMO)",goC2c:"C2C 演示",goChina:"AION C2C 中国 ↗",goKorea:"AION C2C 韩国 ↗",goRadar:"Product Radar ↗"},
+en:{intro:"1. About AION",engine:"2. Engines · Demo",catch:"Factories just produce.<br>AION handles overseas sales.",sub:"Between Chinese factories and global buyers — just enter the input, and AIs from each country analyze, cross-verify, and generate both seller and buyer screens automatically.",scroll:"↓ What we do",what:"What we do",lead:"Not one AI — China domestic AI × overseas market AI × integrated verification AI working together, cross-checking the prices, certifications, tariffs and risks that one country's view would miss.",b2bt:"B2B · Factory export infrastructure",b2bd:"An overseas sales department for factories, a trusted sourcing window for buyers — FX, tariffs, competitors, profitability and DDP quotes in one flow.",c2ct:"C2C · Seller launch infrastructure",c2cd:"Economics, risk and per-country AI verification before choosing a product. Only products with a confirmed reason to sell launch as an English store with content.",goEngine:"See engines · demo →",goSeller:"Sample seller (DEMO)",goBuyer:"Sample buyer (DEMO)",goC2c:"C2C demo",goChina:"AION C2C China ↗",goKorea:"AION C2C Korea ↗",goRadar:"Product Radar ↗"}};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return "$"+n.toFixed(2)}
@@ -965,7 +998,15 @@ exc:{item:null,cost:"85000",weight:"12000",target:"19999",track:"high",profit:nu
 /* ===== Home page extended copy (3 languages) ===== */
 var HX={
 ko:{
- pv1foot:"탭 7개 · 수익성 시트",
+ pv1foot:"탭 8개 · 방향 제안",
+ sampleT:"샘플 페이지 — 예시 공장(DEMO)으로 먼저 보세요",
+ sampleL:"계약한 공장의 자료는 공개하지 않습니다. AION이 만드는 셀러 대시보드와 바이어 페이지를 예시 공장 데이터로 그대로 보여 드립니다.",
+ sampleSellerT:"샘플 셀러 대시보드",
+ sampleSellerD:"8탭 내비게이션·방향 제안·수익성 시뮬레이터·경쟁사·부자재·주간 요약. 전부 예시값입니다.",
+ sampleBuyerT:"샘플 바이어 페이지",
+ sampleBuyerD:"제품 5종 카탈로그·DDP 견적 계산기·인증·바이어 후보·FAQ. 전부 예시값입니다.",
+ sampleOpen:"샘플 열기 ↗",
+ sampleNote:"예시 공장(가상) 데이터이며 실제 공장이 아닙니다. 판단과 선택은 공장·바이어 몫입니다.",
  pv2k:"B2B · DDP 견적 (DEMO)",
  pv2tariff:"관세 7.5%",
  pv3net:"순익 (예시)",
@@ -981,7 +1022,7 @@ ko:{
  showT:"두 개의 트랙, 하나의 인프라",
  showL:"B2B는 공장의 해외 영업을, C2C는 셀러의 런칭을 맡습니다. 같은 검증 엔진 위에서 돌아갑니다.",
  b2bPill:"공장 수출 인프라",
- b2bList:["셀러 내비게이션 7탭 — 오늘·실시간·물류·경쟁사·주간·부자재·수익성","DDP 견적 계산기 v2 — 다중 박스·운송 방식 비교·견적 유효기","실시간 환율·관세 피드와 경쟁사 레이더","바이어 페이지 5개 언어 · 공개 정보 어필 · 견적"],
+ b2bList:["셀러 내비게이션 8탭 — 오늘·AI 발견·수익성·실시간·물류·경쟁사·부자재·주간","탭마다 방향 제안 — 💡 팁 배지·결론·근거·요약 (선택은 공장주)","DDP 견적 계산기 v2 — 다중 박스·운송 방식 비교·견적 유효기","실시간 환율·관세 피드와 경쟁사 레이더","바이어 페이지 5개 언어 · 공개 정보 어필 · 견적"],
  goDdp:"DDP 계산기 ↗",
  c2cPill:"셀러 런칭 인프라",
  c2cList:["210/210 코어 테스트 검증 — Decimal 원장·강건성·오류 경계 자동 검산","실API 80건 벤치마크 검증 — FQD61 ¥115 → $7.41 / 16.47% 소수점 일치 재현 · 1:64 RC ¥32~53 기본 원장 통과 vs 스트레스 HOLD 정직 분리","투트랙 경제·리스크 게이트 — $60+ / $29~$49 · 35% 마진 + S/W 스트레스 시뮬레이션 + GEO/JSON-LD 자동화","각국 AI 검증 통과 후 런칭 · 상품마다 정직한 판정: GO · 조건부 GO · HOLD"],
@@ -989,7 +1030,7 @@ ko:{
  honestL:"과장 대신 현재 상태를 그대로 적습니다. DEMO와 확인 중 항목을 숨기지 않습니다.",
  honestTag:"정직 표기",
  stats:[
-  {n:"7",l:"셀러 내비게이션 탭",d:"오늘·실시간·물류·경쟁사·주간·부자재·수익성"},
+  {n:"8",l:"셀러 내비게이션 탭",d:"오늘·AI 발견·수익성·실시간·물류·경쟁사·부자재·주간"},
   {n:"5",l:"언어 바이어 포털",d:"공개 정보 어필 · 견적"},
   {n:"2",l:"트랙 경제성 게이트",d:"고가 $60+ · $29~$49 35% 마진"},
   {n:"0",l:"자동 이메일 영업 · 입점 계약 · 유료 셀러 · 실결제",d:"현재 실제 0건 — 정직하게 표기"}
@@ -1003,7 +1044,15 @@ ko:{
  engSub:"설명 탭에서 엔진 카드와 경쟁사 비교표를, 시연 탭에서 B2B·C2C 결과 화면을 직접 실행해 볼 수 있습니다."
 },
 zh:{
- pv1foot:"7 个标签 · 收益性表",
+ pv1foot:"8 个标签 · 方向建议",
+ sampleT:"示例页面 — 先用示例工厂(DEMO)看看",
+ sampleL:"合作工厂的资料不会公开。AION 制作的卖家控制台与买家页面，用示例工厂数据原样展示。",
+ sampleSellerT:"示例卖家控制台",
+ sampleSellerD:"8 标签导航·方向建议·收益性模拟·竞品·辅料·周报。全部为示例值。",
+ sampleBuyerT:"示例买家页面",
+ sampleBuyerD:"5 款产品目录·DDP 报价计算器·认证·买家候选·FAQ。全部为示例值。",
+ sampleOpen:"打开示例 ↗",
+ sampleNote:"虚拟示例工厂数据，并非真实工厂。判断与选择由工厂·买家作出。",
  pv2k:"B2B · DDP 报价 (DEMO)",
  pv2tariff:"关税 7.5%",
  pv3net:"净利 (示例)",
@@ -1019,7 +1068,7 @@ zh:{
  showT:"两条赛道，一个基础设施",
  showL:"B2B 负责工厂的海外销售，C2C 负责卖家的启动。二者运行在同一套验证引擎之上。",
  b2bPill:"工厂出口基础设施",
- b2bList:["卖家导航 7 标签 — 今日·实时·物流·竞品·周报·辅料·收益性","DDP 报价计算器 v2 — 多箱型·运输方式对比·报价有效期","实时汇率·关税数据与竞品雷达","买家页面 5 种语言 · 公开信息展示 · 报价"],
+ b2bList:["卖家导航 8 标签 — 今日·AI 发现·盈利性·实时·物流·竞品·辅料·周报","每标签给出方向建议 — 💡 提示徽章·结论·依据·小结（选择由厂长决定）","DDP 报价计算器 v2 — 多箱型·运输方式对比·报价有效期","实时汇率·关税数据与竞品雷达","买家页面 5 种语言 · 公开信息展示 · 报价"],
  goDdp:"DDP 计算器 ↗",
  c2cPill:"卖家启动基础设施",
  c2cList:["210/210 核心测试验证 — Decimal 账本·稳健性·错误边界自动校验","实 API 80 件基准验证 — FQD61 ¥115 → $7.41 / 16.47% 小数位一致复现 · 1:64 RC ¥32~53 基础账本通过 vs 压力测试 HOLD 如实分离","双赛道经济·风险闸门 — $60+ / $29~$49 · 35% 毛利 + S/W 压力模拟 + GEO/JSON-LD 自动化","通过各国 AI 验证后启动 · 每个商品如实判定：GO · 有条件 GO · HOLD"],
@@ -1027,7 +1076,7 @@ zh:{
  honestL:"不夸大，如实标注当前状态。DEMO 与验证中项目绝不隐藏。",
  honestTag:"如实标注",
  stats:[
-  {n:"7",l:"卖家导航标签",d:"今日·实时·物流·竞品·周报·辅料·收益性"},
+  {n:"8",l:"卖家导航标签",d:"今日·AI 发现·盈利性·实时·物流·竞品·辅料·周报"},
   {n:"5",l:"买家门户语言",d:"公开信息展示 · 报价"},
   {n:"2",l:"赛道经济性闸门",d:"高价 $60+ · $29~$49 35% 毛利"},
   {n:"0",l:"自动邮件营销 · 入驻合同 · 付费卖家 · 真实付款",d:"目前实际 0 件 — 如实标注"}
@@ -1041,7 +1090,15 @@ zh:{
  engSub:"在说明标签查看引擎卡片与竞品对比表，在演示标签直接运行 B2B·C2C 结果画面。"
 },
 en:{
- pv1foot:"7 tabs · Profitability sheet",
+ pv1foot:"8 tabs · direction layer",
+ sampleT:"Sample pages — see it first with a demo factory (DEMO)",
+ sampleL:"We do not publish a contracted factory's data. Here are the seller dashboard and buyer page AION builds, shown with sample factory data.",
+ sampleSellerT:"Sample seller dashboard",
+ sampleSellerD:"8-tab navigation, direction layer, profit simulator, competitors, materials, weekly summary. All sample values.",
+ sampleBuyerT:"Sample buyer page",
+ sampleBuyerD:"5-product catalog, DDP quote calculator, certificates, buyer candidates, FAQ. All sample values.",
+ sampleOpen:"Open sample ↗",
+ sampleNote:"Sample (fictional) factory data, not a real factory. Judgement and choice rest with the factory and buyer.",
  pv2k:"B2B · DDP QUOTE (DEMO)",
  pv2tariff:"tariff 7.5%",
  pv3net:"net (example)",
@@ -1057,7 +1114,7 @@ en:{
  showT:"Two tracks, one infrastructure",
  showL:"B2B runs a factory's overseas sales; C2C runs a seller's launch. Both run on the same verification engines.",
  b2bPill:"Factory export infrastructure",
- b2bList:["Seller navigation, 7 tabs — today, live, logistics, competitors, weekly, materials, profitability","DDP quote calculator v2 — multi-carton, mode comparison, quote validity","Live FX & tariff feeds and competitor radar","Buyer page in 5 languages · public-information appeal · quotes"],
+ b2bList:["Seller navigation, 8 tabs — today, AI findings, profitability, live, logistics, competitors, materials, weekly","Direction per tab — 💡 tip badge, conclusion, basis, summary (owner decides)","DDP quote calculator v2 — multi-carton, mode comparison, quote validity","Live FX & tariff feeds and competitor radar","Buyer page in 5 languages · public-information appeal · quotes"],
  goDdp:"DDP calculator ↗",
  c2cPill:"Seller launch infrastructure",
  c2cList:["210/210 core tests verified — Decimal ledger, robustness and error-boundary auto-checks","Live-API 80-item benchmark — FQD61 ¥115 → $7.41 / 16.47% reproduced to the cent · 1:64 RC ¥32–53 passes base ledger vs honest stress HOLD separation","Two-track economics & risk gate — $60+ / $29–$49 · 35% margin + S/W stress simulation + GEO/JSON-LD automation","Launch only after per-country AI verification · Honest verdict per product: GO · Conditional GO · HOLD"],
@@ -1065,7 +1122,7 @@ en:{
  honestL:"No exaggeration — the current state, stated as is. DEMO and verifying items are never hidden.",
  honestTag:"HONEST",
  stats:[
-  {n:"7",l:"Seller navigation tabs",d:"Today · Live · Logistics · Competitors · Weekly · Materials · Profitability"},
+  {n:"8",l:"Seller navigation tabs",d:"Today · AI findings · Profitability · Live · Logistics · Competitors · Materials · Weekly"},
   {n:"5",l:"Buyer portal languages",d:"Public-information appeal · quotes"},
   {n:"2",l:"Economics gate tracks",d:"Premium $60+ · $29–$49 at 35% margin"},
   {n:"0",l:"Automated emails · signed factories · paid sellers · real payments",d:"Actually zero today — stated honestly"}

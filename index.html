@@ -465,15 +465,13 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
 .smp-note{margin:12px 2px 0;font-size:12px;color:#6b7c80;line-height:1.5}
 @media(max-width:800px){.smp-grid{grid-template-columns:1fr}}
 
-.rd12-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
-.rd12-shot{margin:0;background:#fff;border:1px solid rgba(18,32,40,.08);border-radius:18px;padding:10px;box-shadow:0 8px 26px rgba(18,32,40,.06)}
-.rd12-shot img{display:block;width:100%;height:auto;border-radius:12px}
-.rd12-shot figcaption{margin:8px 4px 2px;font-size:12px;color:#6b7c80;line-height:1.5}
-.rd12-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.rd12-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rd12-list li{background:#fff;border:1px solid rgba(18,32,40,.08);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#22343a}
-.rd12-side .link-btn{align-self:flex-start}
-@media(max-width:860px){.rd12-grid{grid-template-columns:1fr}}
+.rd12-embed{background:#fff;border:1px solid rgba(18,32,40,.08);border-radius:18px;padding:14px;margin:0 0 16px;box-shadow:0 8px 26px rgba(18,32,40,.06)}
+.rd12-embed-head{padding:4px 4px 10px}
+.rd12-embed-head h3{margin:6px 0 6px;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.rd12-embed-head p{margin:0;font-size:13.5px;line-height:1.55;color:#51636a}
+.rd12-embed iframe{display:block;width:100%;height:1200px;border:0;border-radius:12px;background:#FAF8F4}
+.rd12-embed-cap{margin:8px 4px 0;font-size:12px;color:#6b7c80;line-height:1.5}
+.rd12-embed-cap a{color:#0F766E;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -668,26 +666,6 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
   </div>
  </section>
 
- <section class="sec" id="radar-v12">
-  <div class="sec-in">
-   <div class="sec-head reveal">
-    <span class="kicker">C2C · PRODUCT RADAR v1.2</span>
-    <h2 class="sec-title" data-hk="radarT"></h2>
-    <p class="sec-lead" data-hk="radarL"></p>
-   </div>
-   <div class="rd12-grid reveal">
-    <figure class="rd12-shot">
-     <a href="https://aionindustry.com/radar-v12.html" target="_blank" rel="noopener"><img src="assets/radar-v12-preview.jpg" alt="Product Radar v1.2 — 6-step pipeline, candidate list and detail panel (demo)" loading="lazy" width="1200" height="750"></a>
-     <figcaption data-hk="radarCap"></figcaption>
-    </figure>
-    <div class="rd12-side">
-     <ul class="rd12-list" id="rd12-list"></ul>
-     <a class="link-btn primary" href="https://aionindustry.com/radar-v12.html" target="_blank" rel="noopener" data-hk="radarBtn"></a>
-    </div>
-   </div>
-  </div>
- </section>
-
  <section class="sec" id="samples">
   <div class="sec-in">
    <div class="sec-head reveal">
@@ -792,6 +770,15 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
     </div>
 
     <div id="demo-c2c" class="hidden">
+     <div class="rd12-embed" id="rd12-embed">
+      <div class="rd12-embed-head">
+       <span class="kicker">C2C · PRODUCT RADAR v1.2</span>
+       <h3 data-hk="radarT"></h3>
+       <p data-hk="radarL"></p>
+      </div>
+      <iframe id="rd12-frame" src="https://aionindustry.com/radar-v12.html" title="Product Radar v1.2 — C2C product intelligence demo" loading="lazy"></iframe>
+      <p class="rd12-embed-cap"><span data-hk="radarCap"></span> · <a href="https://aionindustry.com/radar-v12.html" target="_blank" rel="noopener" data-hk="radarBtn"></a></p>
+     </div>
      <div class="form">
       <div class="row">
        <div><label data-t="fItem"></label><input id="c-item" value="FQD61/62 RC Drift"></div>
@@ -1214,7 +1201,6 @@ function render(){
   return '<div class="stat'+(zero?" zero":"")+'"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span>'+(s.d?'<small>'+esc(s.d)+'</small>':"")+'<em><i>'+(zero?esc(h.honestTag):esc(t.st.live))+'</i></em></div>';
  }).join("");
  $("honest-note").textContent=h.honestNote;
- var rl=$("rd12-list"); if(rl&&h.radarLi){rl.innerHTML=h.radarLi.map(function(t){return "<li>"+esc(t)+"</li>"}).join("");}
  var sts=["live","beta","check","demo","dev"],evs=["pub","factory","indep","demo","unknown"];
  $("legend").innerHTML='<span class="legend-lab">'+esc(h.legendStatus)+'</span>'+sts.map(function(k){return '<span class="b b-'+k+'">'+esc(t.st[k])+'</span>'}).join("")+'<span class="legend-lab">'+esc(h.legendEvidence)+'</span>'+evs.map(function(k){return '<span class="b '+(k==="factory"?"b-human":"b-ev")+'">'+esc(t.ev[k])+'</span>'}).join("");
  /* bento showcase */
@@ -1403,6 +1389,9 @@ $("c-run").addEventListener("click",function(){
   if(!same)C2C_PRESET=null;}
  runC2C()});
 
+
+function fitRd12(){var f=document.getElementById("rd12-frame");if(!f){return;}try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200){f.style.height=(h+24)+"px";}}}catch(e){}}
+(function(){var f=document.getElementById("rd12-frame");if(!f){return;}f.addEventListener("load",fitRd12);window.addEventListener("resize",fitRd12);var n=0,t=setInterval(function(){fitRd12();if(++n>120){clearInterval(t);}},500);})();
 render();
 initReveal();
 onScrollProgress();

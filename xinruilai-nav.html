@@ -460,6 +460,7 @@ table.pft td.neg{color:var(--coral-deep)}
 .bm-tab:nth-child(4){z-index:4;transform:translateY(3px)}.bm-tab:nth-child(5){z-index:5}.bm-tab:nth-child(6){z-index:6;transform:translateY(7px)}
 .bm-tab:nth-child(7){z-index:7;transform:translateY(5px)}
 .bm-tab:nth-child(8){z-index:8;transform:translateY(5px)}
+.bm-short{display:none}
 .bm-tab sup{font-size:9px;color:var(--gold-deep);background:#fff;border:1px solid var(--gold);border-radius:999px;padding:0 4px;margin-left:2px}
 .bm-tab.sel{color:#fff;background:linear-gradient(180deg,var(--aqua),var(--aqua-deep));border:2px solid var(--gold);border-bottom:none;font-size:12.5px;font-weight:800;z-index:20;transform:translateY(0);padding-top:10px;padding-bottom:9px;box-shadow:0 -4px 14px rgba(4,139,120,.35),0 0 14px rgba(210,147,18,.75),inset 0 1px 0 rgba(255,255,255,.6)}
 .bm-panel{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:10px;margin-top:-2px;position:relative;z-index:1;box-shadow:0 0 16px rgba(210,147,18,.45),0 10px 24px rgba(12,31,36,.08)}
@@ -520,6 +521,13 @@ table.pft td.neg{color:var(--coral-deep)}
   .bm-tab:first-child{flex:1.35 1 0}
   .bm-tab.sel{font-size:10px;padding-top:10px;padding-bottom:9px}
   .bm-tab sup{font-size:8px;padding:0 2px;margin-left:1px}
+  .bm-full{display:none}
+  .bm-short{display:inline}
+}
+@media (max-width:370px){
+  .bm-tab{font-size:9.5px;margin-left:-13px;letter-spacing:-.4px}
+  .bm-tab:first-child{flex:1.5 1 0}
+  .bm-tab.sel{font-size:9.5px}
 }
 </style>
 </head>
@@ -2299,6 +2307,15 @@ function bmTabLabel(doc, lang, t) {
   if (t === "engines") return u.enginesMiniTitle;
   return u.partsMiniTitle;
 }
+var BM_SHORT = {
+  zh: { today: "今日", live: "行情", logi: "物流", comp: "竞品", weekly: "周报", parts: "辅料", profit: "盈利", engines: "发现" },
+  ko: { today: "오늘", live: "시세", logi: "물류", comp: "경쟁", weekly: "주간", parts: "부자재", profit: "수익", engines: "AI" },
+  en: { today: "Today", live: "Live", logi: "Logi", comp: "Comp", weekly: "Week", parts: "Parts", profit: "Profit", engines: "AI" }
+};
+function bmTabShort(lang, t) {
+  var m = BM_SHORT[lang] || BM_SHORT.zh;
+  return m[t] || "";
+}
 function renderBmTabs(doc, lang) {
   var nTasks = 0;
   (doc.now || []).forEach(function (c) { nTasks += (c.do_this_week || []).length; });
@@ -2306,7 +2323,7 @@ function renderBmTabs(doc, lang) {
     var sel = state.tab === t;
     return '<button type="button" role="tab" aria-selected="' + sel + '" class="bm-tab' + (sel ? " sel" : "") +
       '" data-testid="bm-tab-' + t + '" onclick="AIONSellerNav.selectTab(\'' + t + '\')">' +
-      esc(bmTabLabel(doc, lang, t)) + (t === "today" ? "<sup>" + nTasks + "</sup>" : "") + "</button>";
+      '<span class="bm-full">' + esc(bmTabLabel(doc, lang, t)) + '</span><span class="bm-short">' + esc(bmTabShort(lang, t)) + '</span>' + (t === "today" ? "<sup>" + nTasks + "</sup>" : "") + "</button>";
   }).join("");
 }
 function renderBmPanel(doc, lang) {

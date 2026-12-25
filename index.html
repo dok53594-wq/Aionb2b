@@ -1,1 +1,565 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AION B2B</title><style>body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0d1020;color:#f5eeda;display:flex;min-height:100vh;align-items:center;justify-content:center}main{max-width:520px;padding:32px 22px;text-align:center}h1{color:#e8c476;letter-spacing:.18em;font-size:34px}p{color:#cfc7ae;line-height:1.7}a{display:block;margin:16px 0;padding:18px;border:1px solid #e8c476;border-radius:14px;color:#0d1020;background:linear-gradient(135deg,#f3d68b,#d9a94a);text-decoration:none;font-size:19px;font-weight:700}a.alt{background:transparent;color:#e8c476}</style></head><body><main><h1>AION</h1><p>工厂只管生产，剩下的交给AION。<br>请选择要打开的页面：</p><a href="seller.html">工厂控制台（老板看的页面）</a><a class="alt" href="buyer.html">海外买家页面（客户看的页面）</a></main></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AION — B2B · C2C</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans KR",sans-serif;background:#f7f5ee;color:#17332e;line-height:1.55}
+a{color:#0b7a6b}
+.top{background:linear-gradient(120deg,#0d3b34,#0b7a6b 60%,#19b3a6);color:#fff;padding:20px 20px 16px}
+.top-in{max-width:1280px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:56px;height:56px;border-radius:16px;object-fit:cover;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.top h1{font-size:20px;margin:0;font-weight:800}
+.slogan{font-size:15px;margin:4px 0 0;opacity:.95;max-width:820px}
+.lang{margin-left:auto;display:flex;gap:6px}
+.lang button{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.lang button.on{background:#fff;color:#0b5c50;font-weight:800}
+.hero{max-width:1280px;margin:18px auto 0;padding:0 16px}
+.hero-grid{display:grid;grid-template-columns:1fr 150px 1fr;gap:14px;align-items:stretch}
+.hero-card{background:#fff;border:1px solid #e4ead9;border-top:5px solid #0b7a6b;border-radius:22px;padding:20px;box-shadow:0 6px 22px rgba(23,51,46,.07)}
+.hero-card.buyer{border-top-color:#c9a227}
+.hero-card h2{margin:0 0 8px;font-size:19px}
+.hero-card p{margin:0;font-size:14px;color:#4c625b}
+.hero-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.hero-mid .brand{font-weight:900;letter-spacing:.14em;color:#0d3b34;font-size:18px}
+.hero-mid .arrow{font-size:30px;color:#c9a227;line-height:1}
+.hero-mid small{color:#6b7d76;font-size:12px}
+.auto{margin-top:14px;background:linear-gradient(120deg,#0d3b34,#0b7a6b);color:#fff;border-radius:20px;padding:16px 20px;font-size:16px;font-weight:800;text-align:center;box-shadow:0 8px 24px rgba(13,59,52,.25)}
+.auto .honest{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:#ffe9a8}
+.wrap{max-width:1280px;margin:0 auto;display:flex;gap:18px;padding:18px 16px 8px;align-items:flex-start}
+.side{flex:0 0 190px;display:flex;flex-direction:column;gap:10px;position:sticky;top:14px}
+.side button{text-align:left;border:1px solid #dfe8dd;background:#fff;border-radius:18px;padding:16px;cursor:pointer;font-size:15px;color:#17332e}
+.side button small{display:block;color:#6b7d76;font-size:12px;margin-top:3px}
+.side button.on{background:#0d3b34;color:#fff;border-color:#0d3b34;box-shadow:0 8px 22px rgba(13,59,52,.25)}
+.side button.on small{color:#bfe6dd}
+main{flex:1;min-width:0;width:100%}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border:1px solid #cfe3dc;background:#fff;border-radius:999px;padding:9px 20px;cursor:pointer;font-size:14px;font-weight:700;color:#33524b}
+.tabs button.on{background:#12a594;color:#fff;border-color:#12a594}
+.pipe-title{font-size:16px;font-weight:800;margin:4px 0 10px;overflow-wrap:anywhere}
+.pipe{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 2px 12px}
+.node{flex:1 0 150px;border:2px solid #cfe3dc;background:#fff;border-radius:18px;padding:14px 12px;cursor:pointer;text-align:left;color:#17332e;position:relative}
+.node b{display:block;font-size:14px;margin-bottom:4px}
+.node span{font-size:12px;color:#6b7d76}
+.node .step{font-size:11px;font-weight:900;color:#c9a227;letter-spacing:.08em}
+.node.on{border-color:#c9a227;box-shadow:0 0 0 3px rgba(201,162,39,.35),0 10px 24px rgba(13,59,52,.18);background:#0d3b34;color:#fff}
+.node.on span{color:#bfe6dd}
+.parrow{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:#c9a227;font-weight:900;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e4ead9;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(23,51,46,.05)}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:0;font-size:13px;color:#4c625b}
+.card .portal{margin-top:10px;font-size:12.5px;font-weight:800}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.b{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px}
+.b-live{background:#d9f5e9;color:#067647}.b-beta{background:#e3ecff;color:#2b4acb}
+.b-check{background:#fff0d6;color:#9a6200}.b-demo{background:#ffe4ec;color:#b4235a}
+.b-dev{background:#eceff1;color:#546e7a}.b-ev{background:#eef7f2;color:#0b7a6b;border:1px solid #cfe8dc}
+.b-human{background:#fff0d6;color:#9a6200;border:1px solid #e8c87a}
+h2.sec{font-size:18px;margin:22px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:13px;box-shadow:0 2px 10px rgba(23,51,46,.05)}
+th,td{padding:11px 12px;border-bottom:1px solid #eef1e6;text-align:left;vertical-align:top}
+th{background:#eaf6f1}
+.note{background:#fff8e6;border:1px solid #f0dfae;border-radius:16px;padding:13px 16px;font-size:13px;margin:14px 0}
+.form{background:#fff;border:1px solid #e4ead9;border-radius:20px;padding:18px}
+.form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:12px;font-weight:800;color:#33524b;display:block;margin-bottom:5px}
+input,select{width:100%;padding:10px 12px;border:1px solid #cfddd4;border-radius:12px;font-size:14px;background:#fbfdfb}
+.btn{margin-top:14px;background:#0b7a6b;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:14px;font-weight:800;cursor:pointer}
+.btn.ghost{background:#fff;color:#0b7a6b;border:1px solid #0b7a6b;margin-left:8px}
+.stepbox{background:#0d2b26;color:#dff5ee;border-radius:20px;padding:18px;margin-top:16px}
+.stepbox h3{margin:0 0 12px;color:#fff;font-size:16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{opacity:.25;padding:10px 12px;border-left:3px solid #33524b;margin-left:8px;transition:opacity .3s}
+.tl li.on{opacity:1;border-left-color:#c9a227}
+.tl b{color:#fff;font-size:14px}
+.tl .log{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#9fd8c9;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.view{background:#fff;border:1px solid #e4ead9;border-radius:20px;padding:18px;min-width:0}
+.view h3{margin:0 0 10px;font-size:16px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px dashed #e6eee4}
+.kv b{text-align:right}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:11px;background:#eaf6f1;border:1px solid #cfe8dc;border-radius:999px;padding:3px 10px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f2f7f3;border-radius:10px;padding:8px 10px;word-break:break-all}
+.ringwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:132px;height:132px;flex:0 0 132px}
+.ring svg{transform:rotate(135deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val b{font-size:26px;color:#0d3b34}
+.ring .val span{font-size:11px;color:#6b7d76}
+.bookmarks{display:flex;margin:12px 0 4px;padding-left:6px;flex-wrap:wrap}
+.bookmarks span{font-size:11.5px;font-weight:800;background:#eef4ec;border:1px solid #c9a227;border-bottom:0;border-radius:10px 14px 0 0;padding:6px 12px;margin-left:-6px;color:#33524b}
+.bookmarks span.on{background:linear-gradient(180deg,#12836f,#0b5c50);color:#fff;box-shadow:0 0 10px rgba(201,162,39,.8);position:relative;z-index:2}
+.rangebar{height:14px;background:#eef1e6;border-radius:999px;position:relative;margin:10px 0 4px}
+.rangebar i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#19b3a6,#c9a227);border-radius:999px}
+.checklist{font-size:13px;margin:6px 0;padding-left:18px}
+.mall{border:1px solid #e4ead9;border-radius:16px;padding:14px;background:#fbfdfb}
+footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px;color:#6b7d76}
+.hidden{display:none!important}
+@media(max-width:720px){
+ .hero-grid{grid-template-columns:1fr}
+ .hero-mid{flex-direction:row;padding:2px}
+ .wrap{flex-direction:column;padding:14px 12px}
+ .side{flex:none;flex-direction:row;position:static;width:100%}
+ .side button{flex:1;padding:11px 12px;font-size:13px}
+ .views{grid-template-columns:1fr}
+ .lang{margin-left:0}
+ .top h1{font-size:17px}.slogan{font-size:13px}
+ table{font-size:12px}th,td{padding:8px}
+ .node{flex-basis:132px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<img class="logo" src="assets/brand/aion-avatar-official-final.png" alt="AION">
+<div>
+<h1>AION · B2B / C2C</h1>
+<p class="slogan" id="slogan"></p>
+</div>
+<nav class="lang" aria-label="language">
+<button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="ko">한국어</button>
+</nav>
+</div></header>
+
+<section class="hero">
+<div class="hero-grid">
+<div class="hero-card"><h2 id="hero-f-t"></h2><p id="hero-f-d"></p></div>
+<div class="hero-mid"><span class="arrow">⇄</span><span class="brand">AION</span><small id="hero-mid-d"></small></div>
+<div class="hero-card buyer"><h2 id="hero-b-t"></h2><p id="hero-b-d"></p></div>
+</div>
+<div class="auto"><span id="auto-t"></span><span class="honest" id="auto-honest"></span></div>
+</section>
+
+<div class="wrap">
+<aside class="side">
+<button id="side-b2b" class="on">B2B<small id="side-b2b-sub"></small></button>
+<button id="side-c2c">C2C<small id="side-c2c-sub"></small></button>
+</aside>
+
+<main>
+<div class="tabs">
+<button id="tab-explain" class="on"></button>
+<button id="tab-demo"></button>
+</div>
+
+<section id="panel-explain">
+<div class="pipe-title" id="pipe-title"></div>
+<div class="pipe" id="pipe"></div>
+<div class="grid" id="cards"></div>
+<h2 class="sec" id="cmp-title"></h2>
+<div style="overflow-x:auto"><table id="cmp"></table></div>
+<div class="note" id="explain-note"></div>
+</section>
+
+<section id="panel-demo" class="hidden">
+<div id="demo-b2b">
+<div class="form">
+<div class="row">
+<div><label data-t="fFactory"></label><input id="b-factory" value="신루이라이"></div>
+<div><label data-t="fProduct"></label><input id="b-product" value="LED forklift safety light"></div>
+<div><label data-t="fHs"></label><input id="b-hs" value="8512.20"></div>
+<div><label data-t="fPrice"></label><input id="b-price" type="number" value="85" min="0" step="0.01"></div>
+<div><label data-t="fCountry"></label><select id="b-country"><option>US</option><option>KR</option><option>DE</option><option>JP</option></select></div>
+</div>
+<button class="btn" id="b-run"></button>
+<button class="btn ghost" id="b-preset"></button>
+</div>
+<div class="stepbox hidden" id="b-stepa"><h3 id="b-stepa-t"></h3><ul class="tl" id="b-tl"></ul></div>
+<div class="pipe-title hidden" id="b-stepb" style="margin-top:16px"></div><div class="views hidden" id="b-views">
+<div class="view"><h3>Seller View</h3><div id="b-seller"></div></div>
+<div class="view"><h3>Buyer View</h3><div id="b-buyer"></div></div>
+</div>
+</div>
+
+<div id="demo-c2c" class="hidden">
+<div class="form">
+<div class="row">
+<div><label data-t="fItem"></label><input id="c-item" value="FQD61/62 RC Drift"></div>
+<div><label data-t="fCost"></label><input id="c-cost" type="number" value="115" min="0" step="0.01"></div>
+<div><label data-t="fWeight"></label><input id="c-weight" type="number" value="0.5" min="0" step="0.01"></div>
+<div><label data-t="fTarget"></label><input id="c-target" type="number" value="44.99" min="0" step="0.01"></div>
+<div><label data-t="fTrack"></label><select id="c-track"><option value="high"></option><option value="mid"></option></select></div>
+</div>
+<button class="btn" id="c-run"></button>
+<button class="btn ghost" id="c-preset1">FQD61/62</button>
+<button class="btn ghost" id="c-preset2">C6 FPV</button>
+<button class="btn ghost" id="c-preset4">P605 FPV</button>
+<button class="btn ghost" id="c-preset3"></button>
+</div>
+<div class="stepbox hidden" id="c-stepa"><h3 id="c-stepa-t"></h3><ul class="tl" id="c-tl"></ul></div>
+<div class="pipe-title hidden" id="c-stepb" style="margin-top:16px"></div><div class="views hidden" id="c-views">
+<div class="view"><h3>Seller View</h3><div id="c-seller"></div></div>
+<div class="view"><h3>Buyer View</h3><div id="c-buyer"></div></div>
+</div>
+</div>
+<div class="note" id="demo-note"></div>
+</section>
+</main>
+</div>
+
+<footer><span id="disclaimer"></span><br><span id="checked"></span></footer>
+
+<script>
+"use strict";
+var LANG="ko", SIDE="b2b", TAB="explain", STAGE=null, TIMERS=[], C2C_PRESET=null, LAST_RUN=null;
+var T={
+ko:{slogan:"AI 하나가 아니라 각국의 AI(중국 내수 AI × 해외 시장 AI × 통합 검증 AI)가 합쳐져 최상의 결과값을 냅니다",
+b2bSub:"공장 수출",c2cSub:"셀러 런칭",explain:"1. 설명",demo:"2. 시연",
+cmpB2B:"경쟁사 비교 — 대체가 아닌 병행 보완",cmpC2C:"비교 — 경제성·리스크·각국 AI 검증·매출 직결 전환",
+noteB2B:"정직 표기: 자동 이메일 영업 발송 0건, 입점 계약 0곳입니다. 전기장비 후보 104곳은 조사 단계입니다.",
+noteC2C:"정직 표기: 유료 셀러·실결제와 실주문은 아직 0건입니다. 아래 수치는 예시 입력 기준입니다.",
+demoNote:"시연은 이 브라우저 안에서만 계산됩니다. 입력값은 어디에도 전송되지 않습니다. 모든 숫자는 예시 입력 기반입니다.",
+run:"미리보기 만들기",preset:"프리셋: 신루이라이",
+fFactory:"공장명",fProduct:"주력 제품",fHs:"HS코드",fPrice:"단가 (USD)",fCountry:"국가",
+fItem:"상품명",fCost:"1688 원가 (¥)",fWeight:"무게 (kg)",fTarget:"목표가 (USD)",fTrack:"트랙",
+trackHigh:"고가 $60+",trackMid:"$29~$49 · 35% 마진",
+disclaimer:"이 페이지는 시연용 미리보기입니다. 수치는 공개 자료 또는 예시 입력 기준이며, 결과는 판단 보조일 뿐 판단·책임은 공장·셀러·바이어 본인에게 있습니다.",
+checked:"확인일 2026-12-25",
+st:{live:"라이브",beta:"베타",check:"검증 중",demo:"시연용",dev:"개발 중"},
+ev:{pub:"공개 출처",factory:"공장 확인 필요",indep:"독립 검증",demo:"데모",unknown:"미확인"},
+nav7:["오늘","실시간","물류","경쟁사","주간","부자재","수익성"],
+assump:"가정: 제조원가 40% 등 가정값 포함",poss:"POSSIBILITY_ONLY — 가능성 판단이며 결과를 보장하지 않습니다",
+publicNum:"신루이라이 공개 수치 기준",exampleNum:"예시 입력 기준",
+profit:"수익성 시트",unit:"단가",costEst:"제조원가 추정(40% 가정)",marginEst:"단위 마진 추정",
+ddp:"DDP 견적(예시)",freight:"운임·관세 추정",total:"DDP 합계 추정",
+sample:"SAMPLE MOQ",commercial:"상업 MOQ",oem:"OEM MOQ",pcs:"개",
+verdict:"판정",profitRange:"순익 범위(예시)",missing:"부족한 증거",hooks:"첫 3초 훅 4안",
+freeShip:"무료배송",damage:"48h 파손 증빙",buyNow:"구매하기(시연)",
+go:"GO",cond:"조건부 GO",hold:"HOLD",
+missingList:"실판매 데이터 · 반품률 · 광고 단가",
+hookTpl:["3초 만에 보여주는 핵심 장면: ","왜 다들 이걸 찾는지: ","실패 없이 고르는 법: ","지금 가격, 다음엔 없을 수 있어요: "]},
+zh:{slogan:"不是单个 AI，而是各国 AI（中国内需 AI × 海外市场 AI × 综合验证 AI）合力给出最优结果",
+b2bSub:"工厂出口",c2cSub:"卖家启动",explain:"1. 说明",demo:"2. 演示",
+cmpB2B:"竞品对比 — 不是替代，而是并行补充",cmpC2C:"对比 — 经济性·风险·各国 AI 验证·直达成交转化",
+noteB2B:"如实标注：自动邮件营销发送 0，入驻合同 0 家。电气设备候选 104 家仍在调研阶段。",
+noteC2C:"如实标注：付费卖家、真实付款与真实订单目前均为 0。以下数字基于示例输入。",
+demoNote:"演示仅在本浏览器内计算，输入不会发送到任何地方。所有数字均基于示例输入。",
+run:"生成预览",preset:"预设：鑫瑞莱",
+fFactory:"工厂名",fProduct:"主打产品",fHs:"HS 编码",fPrice:"单价 (USD)",fCountry:"国家",
+fItem:"商品名",fCost:"1688 成本 (¥)",fWeight:"重量 (kg)",fTarget:"目标价 (USD)",fTrack:"赛道",
+trackHigh:"高价 $60+",trackMid:"$29~$49 · 35% 毛利",
+disclaimer:"本页面为演示预览。数字基于公开资料或示例输入，结果仅为判断辅助，判断与责任由工厂·卖家·买家本人承担。",
+checked:"核对日期 2026-12-25",
+st:{live:"已上线",beta:"测试版",check:"验证中",demo:"演示用",dev:"开发中"},
+ev:{pub:"公开来源",factory:"需工厂确认",indep:"独立验证",demo:"演示",unknown:"未确认"},
+nav7:["今日","实时","物流","竞品","周报","辅料","收益性"],
+assump:"假设：含制造成本 40% 等假设值",poss:"POSSIBILITY_ONLY — 仅为可能性判断，不保证结果",
+publicNum:"基于鑫瑞莱公开数字",exampleNum:"基于示例输入",
+profit:"收益性表",unit:"单价",costEst:"制造成本估算(40% 假设)",marginEst:"单位毛利估算",
+ddp:"DDP 报价(示例)",freight:"运费·关税估算",total:"DDP 合计估算",
+sample:"SAMPLE MOQ",commercial:"商业 MOQ",oem:"OEM MOQ",pcs:"件",
+verdict:"判定",profitRange:"净利范围(示例)",missing:"缺失证据",hooks:"前 3 秒钩子 4 案",
+freeShip:"免运费",damage:"48h 破损凭证",buyNow:"立即购买(演示)",
+go:"GO",cond:"有条件 GO",hold:"HOLD",
+missingList:"真实销售数据 · 退货率 · 广告单价",
+hookTpl:["3 秒展示核心画面：","为什么大家都在找它：","不踩坑的挑选方法：","当前价格，之后可能没有："]},
+en:{slogan:"Not one AI — AIs from each country (China domestic AI × overseas market AI × integrated verification AI) combine for the best result",
+b2bSub:"Factory export",c2cSub:"Seller launch",explain:"1. Explain",demo:"2. Demo",
+cmpB2B:"Competitor comparison — complements existing tools, does not replace them",cmpC2C:"Comparison — economics · risk · per-country AI verification · sales-direct conversion",
+noteB2B:"Honest status: automated email outreach sent 0, signed factories 0. 104 electrical-equipment candidates are still under research.",
+noteC2C:"Honest status: paid sellers, real payments and real orders are still 0. Figures below use example inputs.",
+demoNote:"The demo calculates only in this browser. Inputs are sent nowhere. All figures are based on example inputs.",
+run:"Build preview",preset:"Preset: Xinruilai",
+fFactory:"Factory name",fProduct:"Main product",fHs:"HS code",fPrice:"Unit price (USD)",fCountry:"Country",
+fItem:"Product name",fCost:"1688 cost (¥)",fWeight:"Weight (kg)",fTarget:"Target price (USD)",fTrack:"Track",
+trackHigh:"Premium $60+",trackMid:"$29–$49 · 35% margin",
+disclaimer:"This page is a demo preview. Figures are based on public sources or example inputs; results only assist judgment, and judgment and responsibility rest with the factory, seller, and buyer.",
+checked:"Checked 2026-12-25",
+st:{live:"Live",beta:"Beta",check:"Verifying",demo:"Demo",dev:"In development"},
+ev:{pub:"Public source",factory:"Factory check needed",indep:"Independent check",demo:"Demo",unknown:"Unconfirmed"},
+nav7:["Today","Live","Logistics","Competitors","Weekly","Materials","Profitability"],
+assump:"Assumptions include manufacturing cost at 40%",poss:"POSSIBILITY_ONLY — a possibility judgment, not a guaranteed outcome",
+publicNum:"Based on Xinruilai public figures",exampleNum:"Based on example inputs",
+profit:"Profitability sheet",unit:"Unit price",costEst:"Est. manufacturing cost (40% assumption)",marginEst:"Est. unit margin",
+ddp:"DDP quote (example)",freight:"Est. freight & duty",total:"Est. DDP total",
+sample:"SAMPLE MOQ",commercial:"Commercial MOQ",oem:"OEM MOQ",pcs:"pcs",
+verdict:"Verdict",profitRange:"Net profit range (example)",missing:"Missing evidence",hooks:"First-3-seconds hooks (4)",
+freeShip:"Free shipping",damage:"48h damage proof",buyNow:"Buy now (demo)",
+go:"GO",cond:"Conditional GO",hold:"HOLD",
+missingList:"Real sales data · return rate · ad cost",
+hookTpl:["The key scene in 3 seconds: ","Why everyone is looking for this: ","How to choose without failing: ","This price may not come back: "]}
+};
+/* status: live/beta/check/demo/dev ; evidence: pub/factory/indep/demo/unknown */
+var CARDS={
+b2b:[
+{t:{ko:"셀러 내비게이션 每日导航",zh:"卖家导航 每日导航",en:"Seller navigation"},d:{ko:"탭 7개 — 오늘·실시간·물류·경쟁사·주간·부자재·수익성",zh:"7 个标签 — 今日·实时·物流·竞品·周报·辅料·收益性",en:"7 tabs — today, live, logistics, competitors, weekly, materials, profitability"},s:"live",e:"pub"},
+{t:{ko:"실시간 환율·관세",zh:"实时汇率·关税",en:"Live FX & tariffs"},d:{ko:"환율·관세 실시간 피드 연동",zh:"汇率·关税实时数据接入",en:"Live exchange-rate and tariff feed"},s:"live",e:"pub"},
+{t:{ko:"DDP 견적 계산기 v2",zh:"DDP 报价计算器 v2",en:"DDP quote calculator v2"},d:{ko:"다중 박스·운송 방식별 비교·견적 유효기",zh:"多箱型·运输方式对比·报价有效期",en:"Multi-carton, mode comparison, quote validity"},s:"live",e:"pub"},
+{t:{ko:"경쟁사 레이더",zh:"竞品雷达",en:"Competitor radar"},d:{ko:"가격 위치·90일 바이어·48h 출고율·동종업체 15곳. 가격 변동은 기준선만 있음",zh:"价格位置·90 天买家·48h 发货率·同行 15 家。价格变动仅有基准线",en:"Price position, 90-day buyers, 48h ship rate, 15 peers. Price movement has a baseline only"},s:"live",e:"pub"},
+{t:{ko:"물류 최적 루트",zh:"物流最优路线",en:"Logistics route optimizer"},d:{ko:"손익분기 계산, 일부 확인 중",zh:"盈亏平衡计算，部分确认中",en:"Break-even calculation, partly under verification"},s:"check",e:"unknown"},
+{t:{ko:"부자재 레이더",zh:"辅料雷达",en:"Materials radar"},d:{ko:"시세 11카테고리·공급업체 24곳·1688 링크. 일일 점검 시작 단계",zh:"行情 11 类·供应商 24 家·1688 链接。每日检查刚起步",en:"11 price categories, 24 suppliers, 1688 links. Daily checks just started"},s:"live",e:"pub"},
+{t:{ko:"수익성·위험 시뮬레이터",zh:"收益性·风险模拟器",en:"Profitability & risk simulator"},d:{ko:"제조원가 40% 가정 등 가정값을 명시해 계산",zh:"明示制造成本 40% 等假设值后计算",en:"Calculates with stated assumptions, incl. 40% manufacturing cost"},s:"live",e:"factory"},
+{t:{ko:"바이어 페이지",zh:"买家页面",en:"Buyer page"},d:{ko:"5개 언어·공개 정보 어필·견적",zh:"5 种语言·公开信息展示·报价",en:"5 languages, public-information appeal, quotes"},s:"live",e:"pub"},
+{t:{ko:"셀러 대시보드 표준 폼",zh:"卖家控制台标准版",en:"Seller dashboard standard form"},d:{ko:"셀러 로그인·공장당 3명 역할, 1호 파일럿",zh:"卖家登录·每厂 3 人角色，1 号试点",en:"Seller login, 3 roles per factory, pilot No.1"},s:"live",e:"factory"},
+{t:{ko:"AION TRADE INTELLIGENCE 004",zh:"AION TRADE INTELLIGENCE 004",en:"AION TRADE INTELLIGENCE 004"},d:{ko:"해외 기업·시설 발굴 + 우선순위 점수 + 공개 문의 링크. 라이브 검증: 몬테레이 13·호치민 21·첸나이 2·자카르타 6, 문의 링크 1. 상용 벤치마크 표본 42/150으로 증거 부족. 셀러 내비 미연결",zh:"海外企业·设施挖掘 + 优先级评分 + 公开咨询链接。实测：蒙特雷 13·胡志明 21·金奈 2·雅加达 6，咨询链接 1。商业基准样本 42/150，证据不足。未接入卖家导航",en:"Overseas company/facility discovery + priority score + public inquiry links. Live check: Monterrey 13, Ho Chi Minh 21, Chennai 2, Jakarta 6, inquiry links 1. Benchmark sample 42/150 — insufficient evidence. Not yet linked to seller navigation"},s:"beta",e:"indep"},
+{t:{ko:"EOG CORE003 · SEOLYUN",zh:"EOG CORE003 · SEOLYUN",en:"EOG CORE003 · SEOLYUN"},d:{ko:"예측 엔진, 검증 전 로드맵. 아직 미연결",zh:"预测引擎，验证前路线图。尚未接入",en:"Forecast engines, pre-verification roadmap. Not connected yet"},s:"dev",e:"unknown"},
+{t:{ko:"AI 顾问",zh:"AI 顾问",en:"AI Advisor"},d:{ko:"규칙 엔진 + 말하기, 건의 로컬 저장",zh:"规则引擎 + 语音，建议本地保存",en:"Rule engine + speech, suggestions saved locally"},s:"demo",e:"demo"}
+],
+c2c:[
+{t:{ko:"AION PRODUCT INTELLIGENCE 1.0",zh:"AION PRODUCT INTELLIGENCE 1.0",en:"AION PRODUCT INTELLIGENCE 1.0"},d:{ko:"핵심 5종(WORLD·OPPORTUNITY 010·ECONOMIC BRIDGE·ROBUSTNESS·PORTFOLIO) + 보조 4종. 투트랙: 고가 $60+ / $29~$49 35% 마진. 외부 개발, 미연결",zh:"核心 5 种(WORLD·OPPORTUNITY 010·ECONOMIC BRIDGE·ROBUSTNESS·PORTFOLIO) + 辅助 4 种。双赛道：高价 $60+ / $29~$49 35% 毛利。外部开发，未接入",en:"5 core engines (WORLD, OPPORTUNITY 010, ECONOMIC BRIDGE, ROBUSTNESS, PORTFOLIO) + 4 support. Two tracks: premium $60+ / $29–$49 at 35% margin. External development, not connected"},s:"dev",e:"unknown"},
+{t:{ko:"PocketHaul 표준 폼 · GEO",zh:"PocketHaul 标准版 · GEO",en:"PocketHaul standard form · GEO"},d:{ko:"영문 몰 표준 폼과 GEO, 48h 파손 증빙",zh:"英文商城标准版与 GEO，48h 破损凭证",en:"English store standard form and GEO, 48h damage proof"},s:"live",e:"pub"},
+{t:{ko:"Product Radar v3",zh:"Product Radar v3",en:"Product Radar v3"},d:{ko:"DEMO MODE — 본체 개발 중",zh:"DEMO MODE — 本体开发中",en:"DEMO MODE — core in development"},s:"demo",e:"demo"},
+{t:{ko:"무기 ① 첫 3초 훅 A/B",zh:"武器① 前 3 秒钩子 A/B",en:"Weapon 1: first-3s hook A/B"},d:{ko:"훅 4버전 A/B 테스트, 승자 복제",zh:"钩子 4 版本 A/B，复制胜者",en:"4 hook versions A/B tested, winner replicated"},s:"dev",e:"demo"},
+{t:{ko:"무기 ② 현지 구매 심리",zh:"武器② 本地购买心理",en:"Weapon 2: local buying psychology"},d:{ko:"구매 심리 + 반박 선제 제거 문구",zh:"购买心理 + 预先消除异议文案",en:"Buying psychology + pre-emptive objection removal"},s:"dev",e:"demo"},
+{t:{ko:"무기 ③ 시청→결제 끊김 ZERO",zh:"武器③ 观看→付款零断点",en:"Weapon 3: view-to-pay, zero gaps"},d:{ko:"설명란 링크·Comment LINK·엔딩 CTA·GEO 동시 생성",zh:"简介链接·Comment LINK·结尾 CTA·GEO 同步生成",en:"Description link, Comment LINK, ending CTA and GEO generated together"},s:"dev",e:"demo"},
+{t:{ko:"무기 ④ 중복 스팸 차단",zh:"武器④ 重复垃圾拦截",en:"Weapon 4: duplicate-spam blocking"},d:{ko:"상품당 슬롯 3~5명·자동 변주",zh:"每商品 3~5 个名额·自动变体",en:"3–5 seller slots per product, automatic variation"},s:"dev",e:"demo"},
+{t:{ko:"무기 ⑤ 실결제 역류 학습",zh:"武器⑤ 真实付款回流学习",en:"Weapon 5: real-payment feedback learning"},d:{ko:"조회수가 아닌 실결제 데이터로 학습",zh:"以真实付款而非播放量学习",en:"Learns from real payments, not view counts"},s:"dev",e:"unknown"}
+]};
+var CMP={
+b2b:{head:{ko:["구분","Alibaba","Made-in-China","OKKI","AION"],zh:["项目","Alibaba","Made-in-China","OKKI","AION"],en:["","Alibaba","Made-in-China","OKKI","AION"]},
+rows:[
+{ko:["역할","마켓플레이스 노출·문의","마켓플레이스 노출","CRM·메일 영업","공장 운영 판단 보조(병행 보완)"],zh:["角色","平台曝光·询盘","平台曝光","CRM·邮件营销","工厂运营判断辅助（并行补充）"],en:["Role","Marketplace exposure & inquiries","Marketplace exposure","CRM & email sales","Factory decision support (parallel complement)"]},
+{ko:["강점","바이어 트래픽 규모","제조업체 풀","고객 관리 흐름","환율·관세·경쟁사·수익성을 한 화면에"],zh:["优势","买家流量规模","制造商资源池","客户管理流程","汇率·关税·竞品·收益性同屏"],en:["Strength","Buyer traffic scale","Manufacturer pool","Customer management flow","FX, tariffs, competitors and profitability on one screen"]},
+{ko:["정직한 한계","—","—","—","자동 이메일 영업 0, 입점 계약 0. 기존 툴 대체 아님"],zh:["如实局限","—","—","—","自动邮件营销 0，入驻合同 0。不替代现有工具"],en:["Honest limits","—","—","—","Automated email outreach 0, signed factories 0. Does not replace existing tools"]}
+]},
+c2c:{head:{ko:["구분","AutoDS","1688","Shopify","AION"],zh:["项目","AutoDS","1688","Shopify","AION"],en:["","AutoDS","1688","Shopify","AION"]},
+rows:[
+{ko:["역할","상품 등록 자동화","중국 내수 소싱","몰 구축","경제성·리스크 검증 후 런칭"],zh:["角色","商品上架自动化","中国内需采购","建站","经济性·风险验证后启动"],en:["Role","Listing automation","China domestic sourcing","Store building","Launch after economics & risk verification"]},
+{ko:["차별점","—","—","—","각국 AI 검증 + 매출 직결 전환 설계"],zh:["差异点","—","—","—","各国 AI 验证 + 直达成交转化设计"],en:["Difference","—","—","—","Per-country AI verification + sales-direct conversion design"]},
+{ko:["정직한 한계","—","—","—","핵심 엔진 개발 중, 실결제·실주문 0"],zh:["如实局限","—","—","—","核心引擎开发中，真实付款·订单 0"],en:["Honest limits","—","—","—","Core engine in development, real payments/orders 0"]}
+]}};
+
+var X={
+ko:{heroFT:"🏭 공장에게",heroFD:"해외 영업·환율·관세·바이어 발굴 부담을 최소화합니다. 공장은 생산에만 집중하세요.",
+heroBT:"🌍 바이어에게",heroBD:"스펙·인증·DDP 견적·소싱 확인을 한 번에. 공장과의 거리가 사라집니다.",
+heroMid:"공장과 바이어를 잇는 양방향 인프라",
+auto:"입력만 하면 다국적 AI가 사람 개입 없이 분석·교차검증·결과 화면까지 자동 생성합니다",
+autoHonest:"⚠ 단, 최종 발송·결제·확인 필요 항목은 사람 승인 단계가 남습니다 — 아래 화면에 정직하게 표시합니다",
+pipeTitle:"엔진 통과 과정 — 단계를 눌러보세요",
+pipe:[["입력","공장 / 상품 정보"],["1단 · 중국 내수 AI","원부자재·법인·인증·내수 시세"],["2단 · 해외 시장 AI","관세·해외 시세·경쟁사·바이어"],["3단 · 통합 교차검증","리스크 / 경제성 게이트"],["출력","셀러 · 바이어 화면"]],
+portal:"실제 포털 열기 ↗",stepA:"Step A · 엔진 통과 타임라인 (DEMO)",stepB:"Step B · 결과 화면 미리보기 (예시 입력 기반 · DEMO)",
+human:"사람 승인 / 확인 필요",risk:"위험 시트",riskD:"환율·관세 변동 시 견적 유효기 내 재확인",gauge:"종합 가능성 지수",
+excavator:"대조군: 굴삭기",blocked:"PASS 차단 — 여기서 멈춤",marginRate:"마진율",dryrun:"드라이런 판정 (DEMO)"},
+zh:{heroFT:"🏭 对工厂",heroFD:"把海外销售·汇率·关税·买家挖掘的负担降到最低。工厂只需专注生产。",
+heroBT:"🌍 对买家",heroBD:"规格·认证·DDP 报价·采购核实一次完成。与工厂的距离消失。",
+heroMid:"连接工厂与买家的双向基础设施",
+auto:"只需输入，各国 AI 无需人工介入，自动完成分析·交叉验证·结果画面生成",
+autoHonest:"⚠ 但最终发送·付款·需确认事项保留人工批准环节 — 以下画面如实标注",
+pipeTitle:"引擎通过过程 — 点击各阶段",
+pipe:[["输入","工厂 / 商品信息"],["第1段 · 中国内需 AI","原材料·法人·认证·内需行情"],["第2段 · 海外市场 AI","关税·海外行情·竞品·买家"],["第3段 · 综合交叉验证","风险 / 经济性闸门"],["输出","卖家 · 买家画面"]],
+portal:"打开真实门户 ↗",stepA:"Step A · 引擎通过时间线 (DEMO)",stepB:"Step B · 结果画面预览（示例输入 · DEMO）",
+human:"人工批准 / 需确认",risk:"风险表",riskD:"汇率·关税变动时在报价有效期内复核",gauge:"综合可能性指数",
+excavator:"对照组：挖掘机",blocked:"PASS 拦截 — 在此停止",marginRate:"毛利率",dryrun:"干跑判定 (DEMO)"},
+en:{heroFT:"🏭 For factories",heroFD:"Overseas sales, FX, tariffs and buyer discovery — minimized. Factories just produce.",
+heroBT:"🌍 For buyers",heroBD:"Specs, certifications, DDP quotes and sourcing checks in one place. The distance to the factory disappears.",
+heroMid:"Two-way infrastructure connecting factories and buyers",
+auto:"Just enter the input — multinational AIs analyze, cross-verify and generate the result screens with no human intervention",
+autoHonest:"⚠ Final sending, payment and unconfirmed items still need human approval — shown honestly below",
+pipeTitle:"How it passes through the engines — tap a stage",
+pipe:[["Input","Factory / product info"],["Stage 1 · China domestic AI","Materials, entity, certs, domestic prices"],["Stage 2 · Overseas market AI","Tariffs, overseas prices, competitors, buyers"],["Stage 3 · Integrated cross-check","Risk / economics gate"],["Output","Seller · Buyer screens"]],
+portal:"Open live portal ↗",stepA:"Step A · Engine timeline (DEMO)",stepB:"Step B · Result preview (example inputs · DEMO)",
+human:"Human approval / check needed",risk:"Risk sheet",riskD:"Re-check within quote validity if FX/tariffs move",gauge:"Overall possibility index",
+excavator:"Control: excavator",blocked:"PASS blocked — stops here",marginRate:"Margin rate",dryrun:"Dry-run verdict (DEMO)"}
+};
+/* stage per card: 0 input,1 china,2 overseas,3 verify,4 output */
+var CSTAGE={b2b:[4,2,3,2,3,1,3,4,4,2,3,4],c2c:[3,4,1,4,2,4,3,3]};
+var CLINK={b2b:{0:"https://seller.aionindustry.com/xinruilai",2:"https://seller.aionindustry.com/ddp.html",7:"https://buyer.aionindustry.com/xinruilai",8:"https://seller.aionindustry.com/xinruilai",9:"https://dok53594-wq.github.io/Aionb2b/trade-intelligence.html"},c2c:{1:"https://pockethaul.vercel.app/"}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "$"+n.toFixed(2)}
+function clearTimers(){TIMERS.forEach(clearTimeout);TIMERS=[]}
+
+var LOG={
+ko:{mat:"원부자재 ✓ · 법인/인증: ",pub:"공개 기록",need:"확인 필요",band:" · 내수 시세 구간 로드 (DEMO)",
+tariff:"관세 ",cmp:" · US/KR 시세 구간 비교 (DEMO)",
+lint:"POSSIBILITY_ONLY 린터: 과장·불확실 표현 필터 ✓ · 마진 게이트 ",
+ddp:"환율 피드 + DDP 계산기 통과 → DDP ",ex:" (예시) · 최종 발송: 사람 승인",
+world:"소스/Mock 분리 ✓ · ",oppPass:" 반증 통과 ✓",oppBlock:" 덤핑/중량 반증 ✗ ",
+bridge:"원가 ¥",freight:" · 운임 ",fee:" · 수수료/준비금 Decimal 검산 (DEMO)",
+robust:"가격/운임 변동 → 순익 ",gate:"투트랙 게이트: ",pay:" · 최종 결제: 사람 승인",
+presetSrc:"12-25 1688 실측 검증 (예시·DEMO)",unknown:"미확인(null)",
+fqd:"1688 실가 ¥109~138 (기준 ¥115) · 0.5kg · $44.99 → 순익 $7.41 (16.47%) → HOLD · BASE_MARGIN_GATE_FAIL · 35% 최소가 $58.73",
+c6:"공개 도매가 ¥87~132 (기준 ¥97) · 0.436kg · $44.99 → 순익 $9.91 (22.03%) → HOLD · 35% 최소가 $54.62",
+p605:"1688 공개가·중량 미확인(null) → HOLD",
+exc:"AliExpress $13.89~19.02 덤핑 → PASS (제외)"},
+zh:{mat:"原材料 ✓ · 法人/认证：",pub:"公开记录",need:"需确认",band:" · 内需行情区间已加载 (DEMO)",
+tariff:"关税 ",cmp:" · US/KR 行情区间对比 (DEMO)",
+lint:"POSSIBILITY_ONLY 检查：夸大·不确定表述已过滤 ✓ · 毛利闸门 ",
+ddp:"汇率数据 + DDP 计算器通过 → DDP ",ex:"（示例）· 最终发送：人工批准",
+world:"来源/Mock 分离 ✓ · ",oppPass:" 反证通过 ✓",oppBlock:" 倾销/重量反证 ✗ ",
+bridge:"成本 ¥",freight:" · 运费 ",fee:" · 手续费/准备金 Decimal 核验 (DEMO)",
+robust:"价格/运费波动 → 净利 ",gate:"双赛道闸门：",pay:" · 最终付款：人工批准",
+presetSrc:"12-25 1688 实测验证（示例·DEMO）",unknown:"未确认(null)",
+fqd:"1688 实价 ¥109~138（基准 ¥115）· 0.5kg · $44.99 → 净利 $7.41 (16.47%) → HOLD · BASE_MARGIN_GATE_FAIL · 35% 最低价 $58.73",
+c6:"公开批发价 ¥87~132（基准 ¥97）· 0.436kg · $44.99 → 净利 $9.91 (22.03%) → HOLD · 35% 最低价 $54.62",
+p605:"1688 公开价·重量未确认(null) → HOLD",
+exc:"AliExpress $13.89~19.02 倾销 → PASS（排除）"},
+en:{mat:"materials ✓ · entity/certs: ",pub:"public record",need:"check needed",band:" · domestic price band loaded (DEMO)",
+tariff:"tariff ",cmp:" · US/KR price band compared (DEMO)",
+lint:"POSSIBILITY_ONLY linter: exaggerated/uncertain phrases filtered ✓ · margin gate ",
+ddp:"FX feed + DDP calculator pass → DDP ",ex:" (example) · final send: human approval",
+world:"sources split from Mock ✓ · ",oppPass:" counter-proof pass ✓",oppBlock:" dumping/weight counter-proof ✗ ",
+bridge:"cost ¥",freight:" · freight ",fee:" · fee/reserve Decimal check (DEMO)",
+robust:"price/freight swing → net ",gate:"two-track gate: ",pay:" · final payment: human approval",
+presetSrc:"Dec 25 1688 live-SKU check (example · DEMO)",unknown:"unconfirmed (null)",
+fqd:"1688 real price ¥109–138 (base ¥115) · 0.5kg · $44.99 → net $7.41 (16.47%) → HOLD · BASE_MARGIN_GATE_FAIL · 35% needs ≥ $58.73",
+c6:"public wholesale ¥87–132 (base ¥97) · 0.436kg · $44.99 → net $9.91 (22.03%) → HOLD · 35% needs ≥ $54.62",
+p605:"1688 public price & weight unconfirmed (null) → HOLD",
+exc:"AliExpress $13.89–19.02 dumping → PASS (excluded)"}};
+var C2C_PRESETS={
+fqd:{item:"FQD61/62",cost:"115",weight:"0.5",target:"44.99",track:"mid",profit:7.41,margin:16.47,verdict:"HOLD"},
+c6:{item:"C6 2.4\" LCD FPV",cost:"97",weight:"0.436",target:"44.99",track:"mid",profit:9.91,margin:22.03,verdict:"HOLD"},
+p605:{item:"P605 2.8\" LCD FPV",cost:"",weight:"",target:"44.99",track:"mid",profit:null,margin:null,verdict:"HOLD"},
+exc:{item:null,cost:"85000",weight:"12000",target:"19999",track:"high",profit:null,margin:null,verdict:"PASS"}};
+function render(){
+ var t=T[LANG],x=X[LANG];
+ document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
+ $("slogan").textContent=t.slogan;
+ $("hero-f-t").textContent=x.heroFT;$("hero-f-d").textContent=x.heroFD;
+ $("hero-b-t").textContent=x.heroBT;$("hero-b-d").textContent=x.heroBD;
+ $("hero-mid-d").textContent=x.heroMid;$("auto-t").textContent=x.auto;$("auto-honest").textContent=x.autoHonest;
+ $("pipe-title").textContent=x.pipeTitle+" — "+x.auto;
+ $("side-b2b-sub").textContent=t.b2bSub;$("side-c2c-sub").textContent=t.c2cSub;
+ $("tab-explain").textContent=t.explain;$("tab-demo").textContent=t.demo;
+ $("side-b2b").classList.toggle("on",SIDE==="b2b");$("side-c2c").classList.toggle("on",SIDE==="c2c");
+ $("tab-explain").classList.toggle("on",TAB==="explain");$("tab-demo").classList.toggle("on",TAB==="demo");
+ $("panel-explain").classList.toggle("hidden",TAB!=="explain");
+ $("panel-demo").classList.toggle("hidden",TAB!=="demo");
+ $("demo-b2b").classList.toggle("hidden",SIDE!=="b2b");
+ $("demo-c2c").classList.toggle("hidden",SIDE!=="c2c");
+ document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===LANG)});
+ document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=t[el.dataset.t]||""});
+ $("b-run").textContent=t.run;$("c-run").textContent=t.run;$("b-preset").textContent=t.preset;
+ $("c-preset3").textContent=x.excavator;
+ $("b-stepa-t").textContent=x.stepA;$("c-stepa-t").textContent=x.stepA;$("b-stepb").textContent=x.stepB;$("c-stepb").textContent=x.stepB;
+ $("c-track").options[0].textContent=t.trackHigh;$("c-track").options[1].textContent=t.trackMid;
+ $("disclaimer").textContent=t.disclaimer;$("checked").textContent=t.checked;
+ $("demo-note").textContent=t.demoNote;
+ /* pipeline */
+ $("pipe").innerHTML=x.pipe.map(function(p,i){
+  return (i?'<div class="parrow">→</div>':"")+'<button class="node'+(STAGE===i?" on":"")+'" data-stage="'+i+'"><span class="step">STEP '+i+'</span><b>'+esc(p[0])+"</b><span>"+esc(p[1])+"</span></button>";
+ }).join("");
+ document.querySelectorAll(".node").forEach(function(n){n.addEventListener("click",function(){
+  var s=parseInt(n.dataset.stage,10);STAGE=(STAGE===s?null:s);render();
+ })});
+ /* cards filtered by stage */
+ $("cards").innerHTML=CARDS[SIDE].map(function(c,i){
+  if(STAGE!==null&&CSTAGE[SIDE][i]!==STAGE)return "";
+  var link=CLINK[SIDE][i]?'<div class="portal"><a href="'+CLINK[SIDE][i]+'" target="_blank" rel="noopener">'+esc(x.portal)+"</a></div>":"";
+  return '<article class="card"><div class="badges"><span class="b b-'+c.s+'">'+esc(t.st[c.s])+'</span><span class="b b-ev">'+esc(t.ev[c.e])+'</span></div><h3>'+esc(c.t[LANG])+'</h3><p>'+esc(c.d[LANG])+"</p>"+link+"</article>";
+ }).join("")||'<div class="note">—</div>';
+ var cmp=CMP[SIDE];
+ $("cmp-title").textContent=SIDE==="b2b"?t.cmpB2B:t.cmpC2C;
+ $("cmp").innerHTML="<tr>"+cmp.head[LANG].map(function(h){return "<th>"+esc(h)+"</th>"}).join("")+"</tr>"+
+  cmp.rows.map(function(r){return "<tr>"+r[LANG].map(function(c,i){return i===0?"<th>"+esc(c)+"</th>":"<td>"+esc(c)+"</td>"}).join("")+"</tr>"}).join("");
+ $("explain-note").textContent=SIDE==="b2b"?t.noteB2B:t.noteC2C;
+}
+function timeline(ulId,steps,done){
+ clearTimers();
+ var ul=$(ulId);
+ ul.innerHTML=steps.map(function(s){return "<li><b>"+esc(s[0])+'</b><span class="log">'+esc(s[1])+"</span></li>"}).join("");
+ var lis=ul.querySelectorAll("li");
+ lis.forEach(function(li,i){TIMERS.push(setTimeout(function(){li.classList.add("on")},220*(i+1)))});
+ TIMERS.push(setTimeout(done,220*(lis.length+1)));
+}
+function ringSVG(v){
+ var r=54,c=2*Math.PI*r,arc=c*0.75,fill=arc*v/100;
+ return '<svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="#e6eee4" stroke-width="13" stroke-dasharray="'+arc+" "+c+'" stroke-linecap="round"/><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="#12a594" stroke-width="13" stroke-dasharray="'+fill+" "+c+'" stroke-linecap="round"/></svg>';
+}
+function runB2B(){LAST_RUN="b2b";
+ var t=T[LANG],x=X[LANG];
+ var factory=$("b-factory").value.trim(),product=$("b-product").value.trim()||"—",
+     hs=$("b-hs").value.trim()||"—",price=parseFloat($("b-price").value)||0,country=$("b-country").value;
+ var isPreset=/신루이라이|鑫瑞莱|xinruilai/i.test(factory);
+ var cost=price*0.4,margin=price-cost;
+ var dutyRate={US:0.075,KR:0,DE:0.045,JP:0.03}[country]||0;
+ var freight=price*0.18,duty=price*dutyRate,total=price+freight+duty;
+ var L=LOG[LANG];
+ var steps=[
+  ["① "+x.pipe[1][0],L.mat+(isPreset?L.pub:L.need)+L.band],
+  ["② "+x.pipe[2][0],"HS "+hs+" "+L.tariff+country+" "+(dutyRate*100).toFixed(1)+"%"+L.cmp],
+  ["③ "+x.pipe[3][0],L.lint+money(margin)],
+  ["④ /market/live + ddp.html",L.ddp+money(total)+L.ex]];
+ $("b-stepa").classList.remove("hidden");$("b-views").classList.add("hidden");
+ timeline("b-tl",steps,function(){
+  $("b-views").classList.remove("hidden");$("b-stepb").classList.remove("hidden");
+  $("b-seller").innerHTML=
+   '<div class="badges"><span class="b b-demo">DEMO</span><span class="b b-ev">'+esc(isPreset?t.ev.pub:t.ev.demo)+'</span><span class="b b-human">'+esc(x.human)+"</span></div>"+
+   '<div class="ringwrap"><div class="ring">'+ringSVG(75.8)+'<div class="val"><b>75.8</b><span>'+esc(x.gauge)+"</span></div></div>"+
+   "<div><p><b>"+esc(factory||"—")+"</b> · "+esc(product)+"<br>HS "+esc(hs)+" · "+esc(isPreset?t.publicNum:t.exampleNum)+"</p></div></div>"+
+   '<div class="bookmarks">'+t.nav7.map(function(n,i){return '<span class="'+(i===6?"on":"")+'">'+esc(n)+"</span>"}).join("")+"</div>"+
+   "<p><b>"+esc(t.profit)+"</b></p>"+
+   '<div class="kv"><span>'+esc(t.unit)+"</span><b>"+money(price)+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.costEst)+"</span><b>"+money(cost)+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.marginEst)+"</span><b>"+money(margin)+"</b></div>"+
+   "<p><b>"+esc(x.risk)+"</b></p><p>"+esc(x.riskD)+"</p>"+
+   '<p class="mono">'+esc(t.assump)+"<br>"+esc(t.poss)+"</p>";
+  $("b-buyer").innerHTML=
+   '<div class="badges"><span class="b b-demo">DEMO</span><span class="b b-ev">'+esc(t.ev.demo)+'</span><span class="b b-human">'+esc(x.human)+"</span></div>"+
+   "<p><b>"+esc(product)+"</b> · "+esc(country)+" · HS "+esc(hs)+"</p>"+
+   "<p><b>"+esc(t.ddp)+"</b></p>"+
+   '<div class="kv"><span>'+esc(t.unit)+"</span><b>"+money(price)+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.freight)+"</span><b>"+money(freight+duty)+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.total)+"</span><b>"+money(total)+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.sample)+"</span><b>1 "+esc(t.pcs)+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.commercial)+"</span><b>100 "+esc(t.pcs)+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.oem)+"</span><b>500 "+esc(t.pcs)+"</b></div>";
+ });
+}
+function runC2C(){LAST_RUN="c2c";
+ var t=T[LANG],x=X[LANG];
+ var item=$("c-item").value.trim()||"—",costY=parseFloat($("c-cost").value)||0,
+     weight=parseFloat($("c-weight").value)||0,target=parseFloat($("c-target").value)||0,track=$("c-track").value;
+ var costUsd=costY/7.1,ship=6+weight*9,fee=target*0.13,reserve=target*0.083;
+ var profit=target-costUsd-ship-fee-reserve;
+ var marginPct=target>0?profit/target*100:0;
+ var preset=C2C_PRESET?C2C_PRESETS[C2C_PRESET]:null;
+ if(preset&&preset.profit!==null){profit=preset.profit;marginPct=preset.margin}
+ var heavy=weight>=50;
+ var verdict,vc;
+ if(heavy){verdict=t.hold}
+ else if(track==="high"){verdict=target>=60&&profit>=15?t.go:(profit>0?t.cond:t.hold)}
+ else{verdict=marginPct>=35?t.go:(profit>0?t.cond:t.hold)}
+ if(preset)verdict=preset.verdict==="PASS"?x.blocked:t.hold;
+ vc=verdict===t.go?"b-live":(verdict===t.hold?"b-demo":"b-check");
+ var L=LOG[LANG];
+ var steps=[
+  ["① WORLD",L.world+item+(preset?" · "+L.presetSrc:"")],
+  ["② OPPORTUNITY 010",heavy?(weight+"kg →"+L.oppBlock+x.blocked):(weight+"kg"+L.oppPass)],
+  ["③ ECONOMIC BRIDGE",preset?L[C2C_PRESET]:(L.bridge+costY+" → "+money(costUsd)+L.freight+money(ship)+L.fee)],
+  ["④ ROBUSTNESS",preset&&preset.profit===null?L[C2C_PRESET]:(L.robust+money(profit*0.8)+" ~ "+money(profit*1.15))],
+  ["⑤ PORTFOLIO",L.gate+(track==="high"?"$30 premium":"$12 + ≥35%")+" → "+verdict+L.pay]];
+ $("c-stepa").classList.remove("hidden");$("c-views").classList.add("hidden");
+ timeline("c-tl",steps,function(){
+  $("c-views").classList.remove("hidden");$("c-stepb").classList.remove("hidden");
+  var lo=Math.max(0,profit*0.8),hi=Math.max(lo,profit*1.15),scale=Math.max(hi,30);
+  $("c-seller").innerHTML=
+   '<div class="badges"><span class="b '+vc+'">'+esc(x.dryrun)+": "+esc(verdict)+'</span><span class="b b-ev">DEMO</span><span class="b b-human">'+esc(x.human)+"</span></div>"+
+   "<p><b>"+esc(item)+"</b></p>"+
+   (preset?'<p class="mono">'+esc(LOG[LANG].presetSrc)+"<br>"+esc(LOG[LANG][C2C_PRESET])+"</p>":"")+
+   '<div class="kv"><span>'+esc(x.marginRate)+"</span><b>"+(preset&&preset.margin===null?esc(LOG[LANG].unknown):marginPct.toFixed(2)+"%")+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.profitRange)+"</span><b>"+(preset&&preset.profit===null?esc(LOG[LANG].unknown):(preset?money(profit):money(profit*0.8)+" ~ "+money(profit*1.15)))+"</b></div>"+
+   '<div class="rangebar"><i style="left:'+(lo/scale*100)+"%;width:"+Math.max(2,(hi-lo)/scale*100)+'%"></i></div>'+
+   "<p><b>"+esc(t.missing)+"</b></p><ul class=\"checklist\">"+
+   t.missingList.split("·").map(function(m){return "<li>☐ "+esc(m.trim())+"</li>"}).join("")+"</ul>"+
+   "<p><b>"+esc(t.hooks)+"</b></p>"+
+   t.hookTpl.map(function(h,i){return '<div class="kv"><span>'+(i+1)+"</span><b>"+esc(h+item)+"</b></div>"}).join("");
+  $("c-buyer").innerHTML=
+   '<div class="badges"><span class="b b-demo">DEMO</span><span class="b b-human">'+esc(x.human)+"</span></div>"+
+   '<div class="mall"><p><b>'+esc(item)+"</b></p>"+
+   '<div class="kv"><span>'+esc(t.unit)+"</span><b>"+money(target)+"</b></div>"+
+   '<div class="chips"><span class="chip">'+esc(t.freeShip)+'</span><span class="chip">'+esc(t.damage)+"</span></div>"+
+   '<button class="btn" type="button">'+esc(t.buyNow)+"</button></div>";
+ });
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){LANG=b.dataset.lang;render();if(LAST_RUN==="b2b"&&!$("b-stepa").classList.contains("hidden"))runB2B();if(LAST_RUN==="c2c"&&!$("c-stepa").classList.contains("hidden"))runC2C()})});
+$("side-b2b").addEventListener("click",function(){SIDE="b2b";STAGE=null;render()});
+$("side-c2c").addEventListener("click",function(){SIDE="c2c";STAGE=null;render()});
+$("tab-explain").addEventListener("click",function(){TAB="explain";render()});
+$("tab-demo").addEventListener("click",function(){TAB="demo";render()});
+$("b-run").addEventListener("click",runB2B);
+$("b-preset").addEventListener("click",function(){$("b-factory").value="신루이라이";$("b-product").value="LED forklift safety light";$("b-hs").value="8512.20";$("b-price").value="85";runB2B()});
+function applyPreset(k){C2C_PRESET=k;var pr=C2C_PRESETS[k];$("c-item").value=pr.item||X[LANG].excavator;$("c-cost").value=pr.cost;$("c-weight").value=pr.weight;$("c-target").value=pr.target;$("c-track").value=pr.track;runC2C()}
+$("c-preset1").addEventListener("click",function(){applyPreset("fqd")});
+$("c-preset2").addEventListener("click",function(){applyPreset("c6")});
+$("c-preset4").addEventListener("click",function(){applyPreset("p605")});
+$("c-preset3").addEventListener("click",function(){applyPreset("exc")});
+$("c-run").addEventListener("click",function(){C2C_PRESET=null;runC2C()});
+render();
+</script>
+</body>
+</html>

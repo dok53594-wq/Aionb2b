@@ -19,6 +19,19 @@ chmod 644 /etc/cron.d/aion-sites
 cat > /etc/nginx/conf.d/aion-sites.conf <<'NG'
 server {
     listen 80;
+    server_name aionindustry.com;
+    root /var/www/aion;
+    index index.html;
+    location = / { try_files /index.html =404; }
+    location / { try_files $uri $uri/ =404; }
+}
+server {
+    listen 80;
+    server_name www.aionindustry.com;
+    return 301 https://aionindustry.com$request_uri;
+}
+server {
+    listen 80;
     server_name seller.aionindustry.com;
     root /var/www/aion;
     index seller.html;
@@ -42,9 +55,11 @@ NG
 nginx -t
 systemctl enable --now nginx
 systemctl reload nginx
-certbot --nginx -d seller.aionindustry.com -d buyer.aionindustry.com --non-interactive --agree-tos -m admin@aionindustry.com --redirect --keep-until-expiring
+certbot --nginx -d aionindustry.com -d www.aionindustry.com -d seller.aionindustry.com -d buyer.aionindustry.com --non-interactive --agree-tos -m admin@aionindustry.com --redirect --keep-until-expiring
 systemctl enable --now certbot-renew.timer 2>/dev/null || true
 certbot renew --dry-run || true
+curl -sI https://aionindustry.com/ | head -1
+curl -sI https://www.aionindustry.com/ | head -1
 curl -sI https://seller.aionindustry.com/ | head -1
 curl -sI https://buyer.aionindustry.com/ | head -1
 curl -s https://api.aionindustry.com/health; echo

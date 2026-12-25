@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AION — B2B · C2C Preview v2</title>
+<title>AION — B2B · C2C</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans KR",sans-serif;background:#f7f5ee;color:#17332e;line-height:1.55}
@@ -179,14 +179,15 @@ footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px
 <div class="form">
 <div class="row">
 <div><label data-t="fItem"></label><input id="c-item" value="FQD61/62 RC Drift"></div>
-<div><label data-t="fCost"></label><input id="c-cost" type="number" value="118" min="0" step="0.01"></div>
-<div><label data-t="fWeight"></label><input id="c-weight" type="number" value="0.9" min="0" step="0.01"></div>
-<div><label data-t="fTarget"></label><input id="c-target" type="number" value="69" min="0" step="0.01"></div>
+<div><label data-t="fCost"></label><input id="c-cost" type="number" value="115" min="0" step="0.01"></div>
+<div><label data-t="fWeight"></label><input id="c-weight" type="number" value="0.5" min="0" step="0.01"></div>
+<div><label data-t="fTarget"></label><input id="c-target" type="number" value="44.99" min="0" step="0.01"></div>
 <div><label data-t="fTrack"></label><select id="c-track"><option value="high"></option><option value="mid"></option></select></div>
 </div>
 <button class="btn" id="c-run"></button>
-<button class="btn ghost" id="c-preset1">FQD61/62 RC Drift</button>
-<button class="btn ghost" id="c-preset2">1:64 FPV RC</button>
+<button class="btn ghost" id="c-preset1">FQD61/62</button>
+<button class="btn ghost" id="c-preset2">C6 FPV</button>
+<button class="btn ghost" id="c-preset4">P605 FPV</button>
 <button class="btn ghost" id="c-preset3"></button>
 </div>
 <div class="stepbox hidden" id="c-stepa"><h3 id="c-stepa-t"></h3><ul class="tl" id="c-tl"></ul></div>
@@ -204,7 +205,7 @@ footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px
 
 <script>
 "use strict";
-var LANG="ko", SIDE="b2b", TAB="explain", STAGE=null, TIMERS=[];
+var LANG="ko", SIDE="b2b", TAB="explain", STAGE=null, TIMERS=[], C2C_PRESET=null, LAST_RUN=null;
 var T={
 ko:{slogan:"AI 하나가 아니라 각국의 AI(중국 내수 AI × 해외 시장 AI × 통합 검증 AI)가 합쳐져 최상의 결과값을 냅니다",
 b2bSub:"공장 수출",c2cSub:"셀러 런칭",explain:"1. 설명",demo:"2. 시연",
@@ -361,6 +362,49 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return "$"+n.toFixed(2)}
 function clearTimers(){TIMERS.forEach(clearTimeout);TIMERS=[]}
+
+var LOG={
+ko:{mat:"원부자재 ✓ · 법인/인증: ",pub:"공개 기록",need:"확인 필요",band:" · 내수 시세 구간 로드 (DEMO)",
+tariff:"관세 ",cmp:" · US/KR 시세 구간 비교 (DEMO)",
+lint:"POSSIBILITY_ONLY 린터: 과장·불확실 표현 필터 ✓ · 마진 게이트 ",
+ddp:"환율 피드 + DDP 계산기 통과 → DDP ",ex:" (예시) · 최종 발송: 사람 승인",
+world:"소스/Mock 분리 ✓ · ",oppPass:" 반증 통과 ✓",oppBlock:" 덤핑/중량 반증 ✗ ",
+bridge:"원가 ¥",freight:" · 운임 ",fee:" · 수수료/준비금 Decimal 검산 (DEMO)",
+robust:"가격/운임 변동 → 순익 ",gate:"투트랙 게이트: ",pay:" · 최종 결제: 사람 승인",
+presetSrc:"12-25 1688 실측 검증 (예시·DEMO)",unknown:"미확인(null)",
+fqd:"1688 실가 ¥109~138 (기준 ¥115) · 0.5kg · $44.99 → 순익 $7.41 (16.47%) → HOLD · BASE_MARGIN_GATE_FAIL · 35% 최소가 $58.73",
+c6:"공개 도매가 ¥87~132 (기준 ¥97) · 0.436kg · $44.99 → 순익 $9.91 (22.03%) → HOLD · 35% 최소가 $54.62",
+p605:"1688 공개가·중량 미확인(null) → HOLD",
+exc:"AliExpress $13.89~19.02 덤핑 → PASS (제외)"},
+zh:{mat:"原材料 ✓ · 法人/认证：",pub:"公开记录",need:"需确认",band:" · 内需行情区间已加载 (DEMO)",
+tariff:"关税 ",cmp:" · US/KR 行情区间对比 (DEMO)",
+lint:"POSSIBILITY_ONLY 检查：夸大·不确定表述已过滤 ✓ · 毛利闸门 ",
+ddp:"汇率数据 + DDP 计算器通过 → DDP ",ex:"（示例）· 最终发送：人工批准",
+world:"来源/Mock 分离 ✓ · ",oppPass:" 反证通过 ✓",oppBlock:" 倾销/重量反证 ✗ ",
+bridge:"成本 ¥",freight:" · 运费 ",fee:" · 手续费/准备金 Decimal 核验 (DEMO)",
+robust:"价格/运费波动 → 净利 ",gate:"双赛道闸门：",pay:" · 最终付款：人工批准",
+presetSrc:"12-25 1688 实测验证（示例·DEMO）",unknown:"未确认(null)",
+fqd:"1688 实价 ¥109~138（基准 ¥115）· 0.5kg · $44.99 → 净利 $7.41 (16.47%) → HOLD · BASE_MARGIN_GATE_FAIL · 35% 最低价 $58.73",
+c6:"公开批发价 ¥87~132（基准 ¥97）· 0.436kg · $44.99 → 净利 $9.91 (22.03%) → HOLD · 35% 最低价 $54.62",
+p605:"1688 公开价·重量未确认(null) → HOLD",
+exc:"AliExpress $13.89~19.02 倾销 → PASS（排除）"},
+en:{mat:"materials ✓ · entity/certs: ",pub:"public record",need:"check needed",band:" · domestic price band loaded (DEMO)",
+tariff:"tariff ",cmp:" · US/KR price band compared (DEMO)",
+lint:"POSSIBILITY_ONLY linter: exaggerated/uncertain phrases filtered ✓ · margin gate ",
+ddp:"FX feed + DDP calculator pass → DDP ",ex:" (example) · final send: human approval",
+world:"sources split from Mock ✓ · ",oppPass:" counter-proof pass ✓",oppBlock:" dumping/weight counter-proof ✗ ",
+bridge:"cost ¥",freight:" · freight ",fee:" · fee/reserve Decimal check (DEMO)",
+robust:"price/freight swing → net ",gate:"two-track gate: ",pay:" · final payment: human approval",
+presetSrc:"Dec 25 1688 live-SKU check (example · DEMO)",unknown:"unconfirmed (null)",
+fqd:"1688 real price ¥109–138 (base ¥115) · 0.5kg · $44.99 → net $7.41 (16.47%) → HOLD · BASE_MARGIN_GATE_FAIL · 35% needs ≥ $58.73",
+c6:"public wholesale ¥87–132 (base ¥97) · 0.436kg · $44.99 → net $9.91 (22.03%) → HOLD · 35% needs ≥ $54.62",
+p605:"1688 public price & weight unconfirmed (null) → HOLD",
+exc:"AliExpress $13.89–19.02 dumping → PASS (excluded)"}};
+var C2C_PRESETS={
+fqd:{item:"FQD61/62",cost:"115",weight:"0.5",target:"44.99",track:"mid",profit:7.41,margin:16.47,verdict:"HOLD"},
+c6:{item:"C6 2.4\" LCD FPV",cost:"97",weight:"0.436",target:"44.99",track:"mid",profit:9.91,margin:22.03,verdict:"HOLD"},
+p605:{item:"P605 2.8\" LCD FPV",cost:"",weight:"",target:"44.99",track:"mid",profit:null,margin:null,verdict:"HOLD"},
+exc:{item:null,cost:"85000",weight:"12000",target:"19999",track:"high",profit:null,margin:null,verdict:"PASS"}};
 function render(){
  var t=T[LANG],x=X[LANG];
  document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
@@ -416,7 +460,7 @@ function ringSVG(v){
  var r=54,c=2*Math.PI*r,arc=c*0.75,fill=arc*v/100;
  return '<svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="#e6eee4" stroke-width="13" stroke-dasharray="'+arc+" "+c+'" stroke-linecap="round"/><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="#12a594" stroke-width="13" stroke-dasharray="'+fill+" "+c+'" stroke-linecap="round"/></svg>';
 }
-function runB2B(){
+function runB2B(){LAST_RUN="b2b";
  var t=T[LANG],x=X[LANG];
  var factory=$("b-factory").value.trim(),product=$("b-product").value.trim()||"—",
      hs=$("b-hs").value.trim()||"—",price=parseFloat($("b-price").value)||0,country=$("b-country").value;
@@ -424,11 +468,12 @@ function runB2B(){
  var cost=price*0.4,margin=price-cost;
  var dutyRate={US:0.075,KR:0,DE:0.045,JP:0.03}[country]||0;
  var freight=price*0.18,duty=price*dutyRate,total=price+freight+duty;
+ var L=LOG[LANG];
  var steps=[
-  ["① "+x.pipe[1][0],"materials ✓ · entity/certs: "+(isPreset?"public record":"check needed")+" · domestic price band loaded (DEMO)"],
-  ["② "+x.pipe[2][0],"HS "+hs+" tariff "+country+" "+(dutyRate*100).toFixed(1)+"% · US/KR price band compared (DEMO)"],
-  ["③ "+x.pipe[3][0],"POSSIBILITY_ONLY linter: exaggerated/uncertain phrases filtered ✓ · margin gate "+money(margin)],
-  ["④ /market/live + ddp.html","FX feed + DDP calculator pass → DDP "+money(total)+" (example) · final send: human approval"]];
+  ["① "+x.pipe[1][0],L.mat+(isPreset?L.pub:L.need)+L.band],
+  ["② "+x.pipe[2][0],"HS "+hs+" "+L.tariff+country+" "+(dutyRate*100).toFixed(1)+"%"+L.cmp],
+  ["③ "+x.pipe[3][0],L.lint+money(margin)],
+  ["④ /market/live + ddp.html",L.ddp+money(total)+L.ex]];
  $("b-stepa").classList.remove("hidden");$("b-views").classList.add("hidden");
  timeline("b-tl",steps,function(){
   $("b-views").classList.remove("hidden");$("b-stepb").classList.remove("hidden");
@@ -455,25 +500,29 @@ function runB2B(){
    '<div class="kv"><span>'+esc(t.oem)+"</span><b>500 "+esc(t.pcs)+"</b></div>";
  });
 }
-function runC2C(){
+function runC2C(){LAST_RUN="c2c";
  var t=T[LANG],x=X[LANG];
  var item=$("c-item").value.trim()||"—",costY=parseFloat($("c-cost").value)||0,
      weight=parseFloat($("c-weight").value)||0,target=parseFloat($("c-target").value)||0,track=$("c-track").value;
  var costUsd=costY/7.1,ship=6+weight*9,fee=target*0.13,reserve=target*0.083;
  var profit=target-costUsd-ship-fee-reserve;
  var marginPct=target>0?profit/target*100:0;
+ var preset=C2C_PRESET?C2C_PRESETS[C2C_PRESET]:null;
+ if(preset&&preset.profit!==null){profit=preset.profit;marginPct=preset.margin}
  var heavy=weight>=50;
  var verdict,vc;
  if(heavy){verdict=t.hold}
  else if(track==="high"){verdict=target>=60&&profit>=15?t.go:(profit>0?t.cond:t.hold)}
  else{verdict=marginPct>=35?t.go:(profit>0?t.cond:t.hold)}
+ if(preset)verdict=preset.verdict==="PASS"?x.blocked:t.hold;
  vc=verdict===t.go?"b-live":(verdict===t.hold?"b-demo":"b-check");
+ var L=LOG[LANG];
  var steps=[
-  ["① WORLD","sources split from Mock ✓ · "+item],
-  ["② OPPORTUNITY 010",heavy?("weight "+weight+"kg → dumping/weight counter-proof ✗ "+x.blocked):"weight "+weight+"kg counter-proof pass ✓"],
-  ["③ ECONOMIC BRIDGE","cost ¥"+costY+" → "+money(costUsd)+" · freight "+money(ship)+" · fee/reserve Decimal check (DEMO)"],
-  ["④ ROBUSTNESS","price/freight swing → net "+money(profit*0.8)+" ~ "+money(profit*1.15)],
-  ["⑤ PORTFOLIO","two-track gate: "+(track==="high"?"$30 premium":"$12 + ≥35%")+" → "+verdict+" · final payment: human approval"]];
+  ["① WORLD",L.world+item+(preset?" · "+L.presetSrc:"")],
+  ["② OPPORTUNITY 010",heavy?(weight+"kg →"+L.oppBlock+x.blocked):(weight+"kg"+L.oppPass)],
+  ["③ ECONOMIC BRIDGE",preset?L[C2C_PRESET]:(L.bridge+costY+" → "+money(costUsd)+L.freight+money(ship)+L.fee)],
+  ["④ ROBUSTNESS",preset&&preset.profit===null?L[C2C_PRESET]:(L.robust+money(profit*0.8)+" ~ "+money(profit*1.15))],
+  ["⑤ PORTFOLIO",L.gate+(track==="high"?"$30 premium":"$12 + ≥35%")+" → "+verdict+L.pay]];
  $("c-stepa").classList.remove("hidden");$("c-views").classList.add("hidden");
  timeline("c-tl",steps,function(){
   $("c-views").classList.remove("hidden");$("c-stepb").classList.remove("hidden");
@@ -481,8 +530,9 @@ function runC2C(){
   $("c-seller").innerHTML=
    '<div class="badges"><span class="b '+vc+'">'+esc(x.dryrun)+": "+esc(verdict)+'</span><span class="b b-ev">DEMO</span><span class="b b-human">'+esc(x.human)+"</span></div>"+
    "<p><b>"+esc(item)+"</b></p>"+
-   '<div class="kv"><span>'+esc(x.marginRate)+"</span><b>"+marginPct.toFixed(1)+"%</b></div>"+
-   '<div class="kv"><span>'+esc(t.profitRange)+"</span><b>"+money(profit*0.8)+" ~ "+money(profit*1.15)+"</b></div>"+
+   (preset?'<p class="mono">'+esc(LOG[LANG].presetSrc)+"<br>"+esc(LOG[LANG][C2C_PRESET])+"</p>":"")+
+   '<div class="kv"><span>'+esc(x.marginRate)+"</span><b>"+(preset&&preset.margin===null?esc(LOG[LANG].unknown):marginPct.toFixed(2)+"%")+"</b></div>"+
+   '<div class="kv"><span>'+esc(t.profitRange)+"</span><b>"+(preset&&preset.profit===null?esc(LOG[LANG].unknown):(preset?money(profit):money(profit*0.8)+" ~ "+money(profit*1.15)))+"</b></div>"+
    '<div class="rangebar"><i style="left:'+(lo/scale*100)+"%;width:"+Math.max(2,(hi-lo)/scale*100)+'%"></i></div>'+
    "<p><b>"+esc(t.missing)+"</b></p><ul class=\"checklist\">"+
    t.missingList.split("·").map(function(m){return "<li>☐ "+esc(m.trim())+"</li>"}).join("")+"</ul>"+
@@ -496,17 +546,19 @@ function runC2C(){
    '<button class="btn" type="button">'+esc(t.buyNow)+"</button></div>";
  });
 }
-document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){LANG=b.dataset.lang;render()})});
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){LANG=b.dataset.lang;render();if(LAST_RUN==="b2b"&&!$("b-stepa").classList.contains("hidden"))runB2B();if(LAST_RUN==="c2c"&&!$("c-stepa").classList.contains("hidden"))runC2C()})});
 $("side-b2b").addEventListener("click",function(){SIDE="b2b";STAGE=null;render()});
 $("side-c2c").addEventListener("click",function(){SIDE="c2c";STAGE=null;render()});
 $("tab-explain").addEventListener("click",function(){TAB="explain";render()});
 $("tab-demo").addEventListener("click",function(){TAB="demo";render()});
 $("b-run").addEventListener("click",runB2B);
-$("c-run").addEventListener("click",runC2C);
 $("b-preset").addEventListener("click",function(){$("b-factory").value="신루이라이";$("b-product").value="LED forklift safety light";$("b-hs").value="8512.20";$("b-price").value="85";runB2B()});
-$("c-preset1").addEventListener("click",function(){$("c-item").value="FQD61/62 RC Drift";$("c-cost").value="118";$("c-weight").value="0.9";$("c-target").value="69";$("c-track").value="high";runC2C()});
-$("c-preset2").addEventListener("click",function(){$("c-item").value="1:64 FPV RC";$("c-cost").value="86";$("c-weight").value="0.4";$("c-target").value="45";$("c-track").value="mid";runC2C()});
-$("c-preset3").addEventListener("click",function(){$("c-item").value=X[LANG].excavator;$("c-cost").value="85000";$("c-weight").value="12000";$("c-target").value="19999";$("c-track").value="high";runC2C()});
+function applyPreset(k){C2C_PRESET=k;var pr=C2C_PRESETS[k];$("c-item").value=pr.item||X[LANG].excavator;$("c-cost").value=pr.cost;$("c-weight").value=pr.weight;$("c-target").value=pr.target;$("c-track").value=pr.track;runC2C()}
+$("c-preset1").addEventListener("click",function(){applyPreset("fqd")});
+$("c-preset2").addEventListener("click",function(){applyPreset("c6")});
+$("c-preset4").addEventListener("click",function(){applyPreset("p605")});
+$("c-preset3").addEventListener("click",function(){applyPreset("exc")});
+$("c-run").addEventListener("click",function(){C2C_PRESET=null;runC2C()});
 render();
 </script>
 </body>

@@ -99,6 +99,26 @@ input,select{width:100%;padding:10px 12px;border:1px solid #cfddd4;border-radius
 .mall{border:1px solid #e4ead9;border-radius:16px;padding:14px;background:#fbfdfb}
 footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px;color:#6b7d76}
 .hidden{display:none!important}
+
+.maintabs{position:sticky;top:0;z-index:20;background:rgba(247,245,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e4ead9}
+.maintabs-in{max-width:1280px;margin:0 auto;display:flex;gap:8px;padding:10px 16px}
+.maintabs button{flex:1;border:1px solid #cfe3dc;background:#fff;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:900;color:#33524b;cursor:pointer}
+.maintabs button.on{background:linear-gradient(120deg,#0d3b34,#0b7a6b);color:#fff;border-color:#c9a227;box-shadow:0 6px 20px rgba(13,59,52,.25)}
+.intro-hero{text-align:center;padding:54px 20px 30px;max-width:1000px;margin:0 auto}
+.pulse-logo{width:190px;height:190px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px rgba(201,162,39,.35),0 18px 50px rgba(13,59,52,.35);animation:aionPulse 3.2s ease-in-out infinite}
+@keyframes aionPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.pulse-logo{animation:none}}
+.catch{font-size:clamp(28px,5vw,52px);line-height:1.18;font-weight:950;color:#0d3b34;margin:28px 0 14px}
+.catch-sub{font-size:clamp(15px,2.4vw,20px);color:#4c625b;max-width:820px;margin:0 auto}
+.scroll-hint{margin-top:26px;color:#c9a227;font-weight:900;animation:aionPulse 2s ease-in-out infinite}
+.what{max-width:1280px;margin:0 auto;padding:8px 16px 10px}
+.what h2{font-size:26px;text-align:center;margin:28px 0 6px;color:#0d3b34}
+.what .lead{text-align:center;color:#4c625b;max-width:860px;margin:0 auto 18px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.shortcuts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 8px}
+.shortcuts a,.shortcuts button{background:#0b7a6b;color:#fff;border:1px solid #c9a227;border-radius:999px;padding:12px 22px;font-weight:900;text-decoration:none;cursor:pointer;font-size:14px}
+.shortcuts .ghost{background:#fff;color:#0b5c50}
+@media(max-width:720px){.pulse-logo{width:140px;height:140px}.summary-grid{grid-template-columns:1fr}.maintabs button{font-size:13px;padding:10px 8px}}
 @media(max-width:720px){
  .hero-grid{grid-template-columns:1fr}
  .hero-mid{flex-direction:row;padding:2px}
@@ -125,6 +145,22 @@ footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px
 </nav>
 </div></header>
 
+
+<nav class="maintabs"><div class="maintabs-in">
+<button id="main-intro" class="on"></button>
+<button id="main-engine"></button>
+</div></nav>
+
+<section id="panel-intro">
+<div class="intro-hero">
+<img class="pulse-logo" src="assets/brand/aion-avatar-official-final.png" alt="AION">
+<h2 class="catch" id="catch"></h2>
+<p class="catch-sub" id="catch-sub"></p>
+<div class="scroll-hint" id="scroll-hint"></div>
+</div>
+<div class="what">
+<h2 id="what-t"></h2>
+<p class="lead" id="what-lead"></p>
 <section class="hero">
 <div class="hero-grid">
 <div class="hero-card"><h2 id="hero-f-t"></h2><p id="hero-f-d"></p></div>
@@ -133,7 +169,20 @@ footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px
 </div>
 <div class="auto"><span id="auto-t"></span><span class="honest" id="auto-honest"></span></div>
 </section>
+<div class="summary-grid">
+<div class="hero-card"><h2 id="sum-b2b-t"></h2><p id="sum-b2b-d"></p></div>
+<div class="hero-card buyer"><h2 id="sum-c2c-t"></h2><p id="sum-c2c-d"></p></div>
+</div>
+<div class="shortcuts">
+<button id="go-engine"></button>
+<a href="https://seller.aionindustry.com/xinruilai" target="_blank" rel="noopener" id="go-seller"></a>
+<a class="ghost" href="https://buyer.aionindustry.com/xinruilai" target="_blank" rel="noopener" id="go-buyer"></a>
+<button class="ghost" id="go-c2c"></button>
+</div>
+</div>
+</section>
 
+<section id="panel-engine" class="hidden">
 <div class="wrap">
 <aside class="side">
 <button id="side-b2b" class="on">B2B<small id="side-b2b-sub"></small></button>
@@ -201,11 +250,12 @@ footer{max-width:1280px;margin:10px auto 0;padding:16px 20px 34px;font-size:12px
 </main>
 </div>
 
+</section>
 <footer><span id="disclaimer"></span><br><span id="checked"></span></footer>
 
 <script>
 "use strict";
-var LANG="ko", SIDE="b2b", TAB="explain", STAGE=null, TIMERS=[], C2C_PRESET=null, LAST_RUN=null;
+var LANG="ko", MAIN="intro", SIDE="b2b", TAB="explain", STAGE=null, TIMERS=[], C2C_PRESET=null, LAST_RUN=null;
 var T={
 ko:{slogan:"AI 하나가 아니라 각국의 AI(중국 내수 AI × 해외 시장 AI × 통합 검증 AI)가 합쳐져 최상의 결과값을 냅니다",
 b2bSub:"공장 수출",c2cSub:"셀러 런칭",explain:"1. 설명",demo:"2. 시연",
@@ -358,6 +408,11 @@ excavator:"Control: excavator",blocked:"PASS blocked — stops here",marginRate:
 /* stage per card: 0 input,1 china,2 overseas,3 verify,4 output */
 var CSTAGE={b2b:[4,2,3,2,3,1,3,4,4,2,3,4],c2c:[3,4,1,4,2,4,3,3]};
 var CLINK={b2b:{0:"https://seller.aionindustry.com/xinruilai",2:"https://seller.aionindustry.com/ddp.html",7:"https://buyer.aionindustry.com/xinruilai",8:"https://seller.aionindustry.com/xinruilai",9:"https://dok53594-wq.github.io/Aionb2b/trade-intelligence.html"},c2c:{1:"https://pockethaul.vercel.app/"}};
+
+var HOME={
+ko:{intro:"1. AION 회사 소개",engine:"2. 엔진 · 시연",catch:"공장은 생산만 하세요.<br>해외 영업은 AION이 봅니다.",sub:"중국 공장과 세계 바이어 사이 — 입력만 하면 각국의 AI가 분석·교차검증해 셀러와 바이어, 양쪽 화면까지 자동으로 만듭니다.",scroll:"↓ 우리가 하는 일",what:"우리가 하는 일",lead:"AI 하나가 아니라 중국 내수 AI × 해외 시장 AI × 통합 검증 AI가 협업합니다. 한 나라의 정보만으로는 놓치는 가격·인증·관세·리스크를 서로 대조해 걸러냅니다.",b2bt:"B2B · 공장 수출 인프라",b2bd:"공장에게는 해외 영업부, 바이어에게는 믿을 수 있는 소싱 창구. 환율·관세·경쟁사·수익성·DDP 견적을 한 흐름으로 연결합니다.",c2ct:"C2C · 셀러 런칭 인프라",c2cd:"상품을 고르기 전에 경제성·리스크·각국 AI 검증부터. 팔릴 이유가 확인된 상품만 영문 몰과 콘텐츠로 런칭합니다.",goEngine:"엔진 · 시연 보기 →",goSeller:"셀러 포털",goBuyer:"바이어 포털",goC2c:"C2C 시연"},
+zh:{intro:"1. AION 公司介绍",engine:"2. 引擎 · 演示",catch:"工厂只管生产。<br>海外销售交给 AION。",sub:"在中国工厂与全球买家之间 — 只需输入，各国 AI 自动分析·交叉验证，并生成卖家与买家双侧画面。",scroll:"↓ 我们做什么",what:"我们做什么",lead:"不是单个 AI，而是中国内需 AI × 海外市场 AI × 综合验证 AI 协作。单靠一国信息会漏掉的价格·认证·关税·风险，互相对照筛除。",b2bt:"B2B · 工厂出口基础设施",b2bd:"对工厂是海外销售部，对买家是可信的采购窗口。汇率·关税·竞品·收益性·DDP 报价连成一条流。",c2ct:"C2C · 卖家启动基础设施",c2cd:"选品之前先做经济性·风险·各国 AI 验证。只有确认了能卖的理由，才用英文商城与内容启动。",goEngine:"查看引擎 · 演示 →",goSeller:"卖家门户",goBuyer:"买家门户",goC2c:"C2C 演示"},
+en:{intro:"1. About AION",engine:"2. Engines · Demo",catch:"Factories just produce.<br>AION handles overseas sales.",sub:"Between Chinese factories and global buyers — just enter the input, and AIs from each country analyze, cross-verify, and generate both seller and buyer screens automatically.",scroll:"↓ What we do",what:"What we do",lead:"Not one AI — China domestic AI × overseas market AI × integrated verification AI working together, cross-checking the prices, certifications, tariffs and risks that one country's view would miss.",b2bt:"B2B · Factory export infrastructure",b2bd:"An overseas sales department for factories, a trusted sourcing window for buyers — FX, tariffs, competitors, profitability and DDP quotes in one flow.",c2ct:"C2C · Seller launch infrastructure",c2cd:"Economics, risk and per-country AI verification before choosing a product. Only products with a confirmed reason to sell launch as an English store with content.",goEngine:"See engines · demo →",goSeller:"Seller portal",goBuyer:"Buyer portal",goC2c:"C2C demo"}};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return "$"+n.toFixed(2)}
@@ -406,7 +461,14 @@ c6:{item:"C6 2.4\" LCD FPV",cost:"97",weight:"0.436",target:"44.99",track:"mid",
 p605:{item:"P605 2.8\" LCD FPV",cost:"",weight:"",target:"44.99",track:"mid",profit:null,margin:null,verdict:"HOLD"},
 exc:{item:null,cost:"85000",weight:"12000",target:"19999",track:"high",profit:null,margin:null,verdict:"PASS"}};
 function render(){
- var t=T[LANG],x=X[LANG];
+ var t=T[LANG],x=X[LANG],h=HOME[LANG];
+ $("main-intro").textContent=h.intro;$("main-engine").textContent=h.engine;
+ $("main-intro").classList.toggle("on",MAIN==="intro");$("main-engine").classList.toggle("on",MAIN==="engine");
+ $("panel-intro").classList.toggle("hidden",MAIN!=="intro");$("panel-engine").classList.toggle("hidden",MAIN!=="engine");
+ $("catch").innerHTML=h.catch;$("catch-sub").textContent=h.sub;$("scroll-hint").textContent=h.scroll;
+ $("what-t").textContent=h.what;$("what-lead").textContent=h.lead;
+ $("sum-b2b-t").textContent=h.b2bt;$("sum-b2b-d").textContent=h.b2bd;$("sum-c2c-t").textContent=h.c2ct;$("sum-c2c-d").textContent=h.c2cd;
+ $("go-engine").textContent=h.goEngine;$("go-seller").textContent=h.goSeller;$("go-buyer").textContent=h.goBuyer;$("go-c2c").textContent=h.goC2c;
  document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
  $("slogan").textContent=t.slogan;
  $("hero-f-t").textContent=x.heroFT;$("hero-f-d").textContent=x.heroFD;
@@ -547,6 +609,10 @@ function runC2C(){LAST_RUN="c2c";
  });
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){LANG=b.dataset.lang;render();if(LAST_RUN==="b2b"&&!$("b-stepa").classList.contains("hidden"))runB2B();if(LAST_RUN==="c2c"&&!$("c-stepa").classList.contains("hidden"))runC2C()})});
+$("main-intro").addEventListener("click",function(){MAIN="intro";render();window.scrollTo(0,0)});
+$("main-engine").addEventListener("click",function(){MAIN="engine";render();window.scrollTo(0,0)});
+$("go-engine").addEventListener("click",function(){MAIN="engine";SIDE="b2b";render();window.scrollTo(0,0)});
+$("go-c2c").addEventListener("click",function(){MAIN="engine";SIDE="c2c";TAB="demo";STAGE=null;render();window.scrollTo(0,0)});
 $("side-b2b").addEventListener("click",function(){SIDE="b2b";STAGE=null;render()});
 $("side-c2c").addEventListener("click",function(){SIDE="c2c";STAGE=null;render()});
 $("tab-explain").addEventListener("click",function(){TAB="explain";render()});
@@ -558,7 +624,11 @@ $("c-preset1").addEventListener("click",function(){applyPreset("fqd")});
 $("c-preset2").addEventListener("click",function(){applyPreset("c6")});
 $("c-preset4").addEventListener("click",function(){applyPreset("p605")});
 $("c-preset3").addEventListener("click",function(){applyPreset("exc")});
-$("c-run").addEventListener("click",function(){C2C_PRESET=null;runC2C()});
+$("c-run").addEventListener("click",function(){
+ if(C2C_PRESET){var pr=C2C_PRESETS[C2C_PRESET];
+  var same=String($("c-cost").value)===String(pr.cost)&&String($("c-weight").value)===String(pr.weight)&&String($("c-target").value)===String(pr.target)&&$("c-track").value===pr.track;
+  if(!same)C2C_PRESET=null;}
+ runC2C()});
 render();
 </script>
 </body>

@@ -7,7 +7,7 @@ const labels={LCL:'海运拼箱 LCL',AIR:'空运',EXPRESS:'国际快递',FCL:'�
 const feeLabels={origin:'起运费用',surcharge:'附加费',destination:'目的港/站费用',last_mile:'末端派送',broker:'清关代理',other:'其他费用'};
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function control(parent,label,field,type,value='',options=[]){const wrap=el('div',undefined,'col'),lab=el('label',label);const id='aion-'+(++seq);lab.htmlFor=id;const n=el(type==='select'?'select':'input');n.id=id;n.dataset.field=field;if(type==='select'){for(const [val,txt] of options){const o=el('option',txt);o.value=val;n.append(o)}}else{n.type=type;if(type==='number'){n.min='0';n.step='any';}}if(type==='checkbox'){lab.className='check';n.checked=!!value;lab.prepend(n);wrap.append(lab)}else{n.value=value;wrap.append(lab,n)}parent.append(wrap);return n;}
-function invalidate(){current=null;request=null;$('copyBtn').disabled=true;$('printBtn').disabled=true;$('jsonBtn').disabled=true;document.body.classList.remove('print-ok');if(!$('resultBox').hidden){$('riskBox').replaceChildren(el('div','输入已变更；原报价失效，请重新测算。','alert warning'));$('channelDetail').replaceChildren();$('measureTable').replaceChildren();$('channelTable').replaceChildren();$('kpis').replaceChildren();}}
+function invalidate(){current=null;request=null;$('copyBtn').disabled=true;$('printBtn').disabled=true;$('jsonBtn').disabled=true;document.body.classList.remove('print-ok');if(!$('resultBox').hidden){$('riskBox').replaceChildren(el('div','输入已变更；原报价失效，请重新测算。','alert warning'));$('channelDetail').replaceChildren();$('measureTable').replaceChildren();$('channelTable').replaceChildren();$('kpis').replaceChildren();$('termLadder').replaceChildren();}}
 function carton(data={}){const b=el('div',undefined,'carton'),row=el('div',undefined,'row');for(const [key,label] of [['count','箱数'],['length_cm','长 cm'],['width_cm','宽 cm'],['height_cm','高 cm'],['gross_kg','每箱毛重 kg']])control(row,label,key,'number',data[key]??'');control(row,'可叠放','stackable','checkbox',data.stackable!==false);control(row,'可旋转','rotate','checkbox',data.rotate!==false);const btn=el('button','删除箱型','ghost');btn.type='button';btn.addEventListener('click',()=>{b.remove();invalidate()});b.append(row,btn);$('cartons').append(b)}
 function channel(mode='LCL',data={}){const b=el('fieldset',undefined,'channel');b.append(el('legend','货代渠道报价'));let row=el('div',undefined,'row');
  const select=control(row,'渠道','mode','select',mode,Object.entries(labels));control(row,'货代/报价编号','provider','text',data.provider??'');control(row,'运价 USD','rate','number',data.rate??'');control(row,'计价范围','scope','select',data.scope??'UNBUNDLED',[['UNBUNDLED','按计费量单价（税费另列）'],['DDP_INCLUDED','包税整票总价']]);control(row,'有效期至','valid_until','date',data.valid_until??'');control(row,'报价证据 URL','source_url','url',data.source_url??'');control(row,'预计运输天数','eta_days','number',data.eta_days??'');b.append(row);
@@ -28,9 +28,26 @@ function collect(){const taxComponents=v('components').trim()?JSON.parse(v('comp
 }
 const fmt=x=>x===null||x===undefined?'—':typeof x==='number'?x.toLocaleString('en-US',{maximumFractionDigits:4}):String(x);
 function table(parent,headers,rows){parent.replaceChildren();let body=el('tbody'),h=el('tr');headers.forEach(x=>h.append(el('th',x)));body.append(h);for(const r of rows){const tr=el('tr');r.forEach(x=>tr.append(el('td',fmt(x))));body.append(tr)}parent.append(body)}
+let ladderPick=null;
+function renderLadder(res){
+ const box=$('termLadder');if(!box)return;box.replaceChildren();if(!res||!res.channels||!res.channels.length)return;
+ const comp=id=>res.comparable.find(r=>r.id===id);
+ let pick=ladderPick;if(!res.channels.some(c=>c.id===pick))pick=res.best_channel||(res.comparable[0]&&res.comparable[0].id)||res.channels[0].id;
+ const wrap=el('div',undefined,'ladder-top');const head=el('div',undefined,'ladder-head');head.append(el('b','贸易术语阶梯 · Incoterms'),el('span','同一票货在各术语下的累计成本（USD）','small'));wrap.append(head);
+ const chips=el('div',undefined,'ladder-chips');
+ res.channels.forEach(c=>{const bt=el('button',(c.provider||c.id)+' · '+labels[c.mode],'ladder-chip');bt.type='button';bt.setAttribute('aria-pressed',c.id===pick?'true':'false');bt.addEventListener('click',()=>{ladderPick=c.id;renderLadder(res)});chips.append(bt)});
+ wrap.append(chips);
+ const c=res.channels.find(x=>x.id===pick);const row=el('div',undefined,'ladder-row');
+ const steps=(c.ladder||[]).map(s=>({term:s.term==='DDP_ESTIMATE'?'DDP':s.term,value:s.value}));const ddp=comp(c.id)?.ddp;if(!steps.some(s=>s.term==='DDP')&&ddp!==null&&ddp!==undefined)steps.push({term:'DDP',value:ddp});
+ steps.forEach((s,i)=>{if(i)row.append(el('span','→','ladder-arrow'));const st=el('div',undefined,'ladder-step'+(s.term==='DDP'?' ddp':(/^(FOB|FCA|CIF|CIP|DAP)$/.test(s.term)?' hi':'')));st.append(el('b',s.term),el('span',fmt(s.value)+' USD'));row.append(st)});
+ wrap.append(row);
+ wrap.append(el('div','DDP 只在全部成本与税额可核对时显示；有缺项或未确认时只列到 DAP。术语阶梯是本次输入资料下的条件测算，不是承运人的正式报价。','ladder-note'));
+ box.append(wrap);
+}
 function render(req,res){$('resultBox').hidden=false;const risk=$('riskBox');risk.replaceChildren(el('div',res.status==='ESTIMATE_READY'?'资料已按声明检查 · 非约束性测算（未独立验证）':'需要核对 · 未形成完整可复制 DDP 报价','alert '+(res.status==='ESTIMATE_READY'?'success':'warning')));
  if(res.global_flags.length)risk.append(el('div',res.global_flags.join(' · '),'alert warning'));const m=res.measurements;
  $('kpis').replaceChildren(...[['总箱数',m.boxes],['总体积 m³',m.cbm],['最佳完整到门估算 USD',res.comparable[0]?.ddp??null]].map(([k,x])=>{const b=el('div',undefined,'kpi');b.append(el('span',k),el('b',fmt(x)));return b}));
+ ladderPick=null;renderLadder(res);
  table($('measureTable'),['项目','数值','口径'],[['毛重 kg',m.kg,'箱规'],['密度 kg/CBM',m.density,'箱规'],['拼箱 W/M',m.lcl,'起计/进位'],['空运 kg',m.air,m.air_mode],['快递 kg',m.express,m.express_mode],['整柜数量（保守）',m.packing.count,m.packing.type+' / 最低 '+m.packing.lower_bound]]);
  table($('channelTable'),['货代','渠道','计费量','主运费 USD','DAP USD','DDP USD','每件 USD','显示本币','天数','状态'],res.channels.map(c=>[c.provider||c.id,labels[c.mode],c.charge,c.main_freight,c.dap,c.ddp,res.comparable.find(r=>r.id===c.id)?.per_unit,res.comparable.find(r=>r.id===c.id)?.display_cost===null||!res.comparable.find(r=>r.id===c.id)?null:fmt(res.comparable.find(r=>r.id===c.id).display_cost)+' '+res.comparable.find(r=>r.id===c.id).display_currency,c.eta_days,c.id===res.best_channel?'最低完整估算':c.status]));
  $('channelDetail').replaceChildren();for(const b of res.break_even){$('channelDetail').append(el('div','拼箱/整柜主运费参考 '+b.lcl+' vs '+b.fcl+'：'+fmt(b.one_container_main_wm_threshold)+' W/M（单柜，仅主运费；完整差额 USD '+fmt(b.full_cost_difference)+'）','alert warning'));}for(const c of res.channels){const b=el('article',undefined,'quote-card');b.append(el('h4',(c.provider||c.id)+' · '+labels[c.mode]));if(c.flags.length)b.append(el('div',c.flags.join(' · '),'alert warning'));if(c.conditional_total!==null&&c.conditional_total!==undefined)b.append(el('div','条件金额（不可作为报价）USD '+fmt(c.conditional_total),'alert info'));const t=el('table');table(t,['术语','USD'],(c.ladder||[]).map(x=>[x.term,x.value]));b.append(t);

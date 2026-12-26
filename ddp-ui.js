@@ -39,8 +39,8 @@ function renderLadder(res){
  wrap.append(chips);
  const c=res.channels.find(x=>x.id===pick);const row=el('div',undefined,'ladder-row');
  const steps=(c.ladder||[]).map(s=>({term:s.term==='DDP_ESTIMATE'?'DDP':s.term,value:s.value}));const ddp=comp(c.id)?.ddp;if(!steps.some(s=>s.term==='DDP')&&ddp!==null&&ddp!==undefined)steps.push({term:'DDP',value:ddp});
- steps.forEach((s,i)=>{if(i)row.append(el('span','→','ladder-arrow'));const st=el('div',undefined,'ladder-step'+(s.term==='DDP'?' ddp':(/^(FOB|FCA|CIF|CIP|DAP)$/.test(s.term)?' hi':'')));st.append(el('b',s.term),el('span',fmt(s.value)+' USD'));row.append(st)});
- wrap.append(row);
+ if(steps.length){steps.forEach((s,i)=>{if(i)row.append(el('span','→','ladder-arrow'));const st=el('div',undefined,'ladder-step'+(s.term==='DDP'?' ddp':(/^(FOB|FCA|CIF|CIP|DAP)$/.test(s.term)?' hi':'')));st.append(el('b',s.term),el('span',fmt(s.value)+' USD'));row.append(st)});wrap.append(row);}
+ else wrap.append(el('div',c.delivered_cost_kind==='PROVIDER_ALL_IN'?'此渠道为货代整票包税价（DDP INCLUDED），未拆分各术语金额。':'此渠道暂无拆分的术语阶梯（有缺项或未确认）。','alert info'));
  wrap.append(el('div','DDP 只在全部成本与税额可核对时显示；有缺项或未确认时只列到 DAP。术语阶梯是本次输入资料下的条件测算，不是承运人的正式报价。','ladder-note'));
  box.append(wrap);
 }

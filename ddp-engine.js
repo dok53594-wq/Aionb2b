@@ -13,7 +13,7 @@ const CONTAINERS={
 const RULE_SOURCES={
  US:'https://cbpcomplaints.cbp.gov/s/article/Article1126?language=en_US',
  US_MPF:'https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15530.htm',
- US_HMF:'https://www.help.cbp.gov/s/article/Article-1105?language=en_US',
+ US_HMF:'https://www.law.cornell.edu/cfr/text/19/24.24',
  KR:'https://unipass.customs.go.kr/clip/lworsrch/openULS0101032Q.do?lworAdmnRulNo=001556&lworUtSrno=44&pmgtDtTpNo=2025122301',
  KR_VAT:'https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032155397',
  CONTAINER:'https://www.maersk.com/support/faqs/cargo-weight-limit',
@@ -87,12 +87,15 @@ function tariffPlan(req,c,base,goods,fee,ins,freight,flags,asof){const p={...(re
  if(!Array.isArray(p.components)||!p.components.length||p.components.length>30)missing.push('DUTY_COMPONENTS_REQUIRED');
  else if(value!==null){let keys=new Set();for(const part of p.components){if(!validText(part.code,80)||keys.has(part.code)||!['PERCENT','FIXED'].includes(part.kind))throw Error('INVALID_OR_DUPLICATE_DUTY_COMPONENT');keys.add(part.code);const rate=val(part.value,'DUTY_COMPONENT',{max:part.kind==='PERCENT'?1000:1000000000});const amount=cents(part.kind==='PERCENT'?value.mul(rate).div(100):rate);parts.push({code:part.code,kind:part.kind,value:rate.num(),amount:amount.num()});duty=duty.add(amount);}}
  let mpf=zero,hmf=zero,other=val(p.other_import_tax,'OTHER_IMPORT_TAX',{optional:true});if(other===null){missing.push('OTHER_IMPORT_TAX_UNKNOWN');other=zero;}other=cents(other);
- if(dest==='US'&&value!==null){if(!date(req.entry_date)||req.entry_date<'2026-10-01'||req.entry_date>'2027-09-30')missing.push('US_MPF_RULE_OUT_OF_VERSION');
+ if(dest==='US'&&value!==null){const informal=['INFORMAL_AUTO','INFORMAL_MANUAL','INFORMAL_CBP'].includes(p.entry_type);
+  if(informal&&value.cmp('2500')>0)missing.push('US_INFORMAL_ENTRY_NOT_ELIGIBLE_OVER_2500');
+  if(!date(req.entry_date)||req.entry_date<'2026-10-01'||req.entry_date>'2027-09-30')missing.push('US_MPF_RULE_OUT_OF_VERSION');
   else if(p.entry_type==='FORMAL')mpf=cents(min(max(value.mul('0.003464'),rat('34.58')),rat('670.86')));
   else if(p.entry_type==='FORMAL_MANUAL')mpf=cents(min(max(value.mul('0.003464'),rat('34.58')),rat('670.86')).add('4.15'));
   else if(p.entry_type==='INFORMAL_AUTO')mpf=rat('2.77');else if(p.entry_type==='INFORMAL_MANUAL')mpf=rat('8.30');else if(p.entry_type==='INFORMAL_CBP')mpf=rat('12.45');
   else if(p.entry_type==='EXEMPT'&&validText(p.mpf_exemption_reason))mpf=zero;else missing.push('US_ENTRY_TYPE_REQUIRED');
-  if(sea){if(p.hmf==='APPLICABLE')hmf=cents(value.mul('0.00125'));else if(p.hmf!=='EXEMPT'||!validText(p.hmf_exemption_reason))missing.push('US_HMF_SCOPE_REQUIRED');}
+  // 19 CFR 24.24(d)(3)(i): HMF is not assessed on imported cargo that may be entered under informal entry (19 CFR 143.21).
+  if(sea&&!informal){if(p.hmf==='APPLICABLE')hmf=cents(value.mul('0.00125'));else if(p.hmf!=='EXEMPT'||!validText(p.hmf_exemption_reason))missing.push('US_HMF_SCOPE_REQUIRED');}
  }
  const vatRate=val(p.vat_rate,'VAT_RATE',{optional:true,max:1000});let vat=null,vatBase=null;
  if(vatRate===null)missing.push('VAT_RATE_UNKNOWN');

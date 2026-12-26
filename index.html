@@ -577,6 +577,25 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
 .rd12-embed iframe{display:block;width:100%;height:1200px;border:0;border-radius:12px;background:#FAF8F4}
 .rd12-embed-cap{margin:8px 4px 0;font-size:12px;color:#6b7c80;line-height:1.5}
 .rd12-embed-cap a{color:#0F766E;text-decoration:underline}
+
+/* ===== AION TRUST & DECISION 1.0 — 검증 납품 패널 CSS (스코프 .atd-panel, 읽기 전용) ===== */
+/* Scoped styles: no global page reset; compatible with ivory / teal / gold AION tone. */
+.atd-panel{--atd-bg:#FAF8F4;--atd-teal:#0F766E;--atd-gold:#D4A853;--atd-ink:#193632;--atd-muted:#536762;--atd-line:#dedbd2;font:inherit;color:var(--atd-ink);background:var(--atd-bg);border:1px solid var(--atd-line);border-radius:16px;padding:clamp(12px,2.5vw,24px);box-sizing:border-box;overflow-wrap:anywhere}
+.atd-panel *{box-sizing:border-box}.atd-panel h3,.atd-panel h4,.atd-panel p{margin:0}.atd-panel h3{font-size:1.4rem;color:var(--atd-teal)}.atd-panel h4{font-size:1rem;line-height:1.5}.atd-header,.atd-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.atd-mode{background:#f1e5c7;color:#714d12;font-size:.76rem;font-weight:700;padding:6px 10px;border-radius:8px;max-width:100%}.atd-target,.atd-basis,.atd-label,.atd-note,.atd-quote small{color:var(--atd-muted);font-size:.82rem;line-height:1.5}.atd-basis,.atd-note{margin-top:8px!important}.atd-note{border-left:3px solid var(--atd-gold);padding:4px 8px}
+.atd-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 12px}.atd-tab{border:1px solid #c3d5d0;min-height:44px;border-radius:9px;background:#fff;color:var(--atd-teal);font:inherit;font-weight:650;cursor:pointer;padding:8px}.atd-tab[aria-selected=true]{background:var(--atd-teal);color:white;border-color:var(--atd-teal)}.atd-tab:focus-visible,.atd-details summary:focus-visible,.atd-link:focus-visible{outline:3px solid var(--atd-gold);outline-offset:2px}.atd-view[hidden]{display:none!important}.atd-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.atd-view>h4,.atd-view>.atd-counts,.atd-view>.atd-alert{grid-column:1/-1}
+.atd-card{background:white;border:1px solid var(--atd-line);border-radius:12px;padding:15px;min-width:0;display:grid;gap:10px}.atd-badge{display:inline-block;font-size:.76rem;line-height:1.3;padding:5px 8px;border-radius:7px;font-weight:650;background:#f2eee4;color:#625025;max-width:100%;white-space:normal}.atd-warning{background:#fce6df;color:#8d2c17}.atd-candidate{background:#e2f3ee;color:#115e59}
+.atd-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.atd-field{display:grid;gap:4px;min-width:0}.atd-field strong{font-size:1rem;font-variant-numeric:tabular-nums}.atd-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.atd-quote{border:1px solid #e3ddd1;background:#faf8f4;border-radius:8px;padding:8px;min-width:0}.atd-quote p{font-size:.94rem;margin:4px 0;white-space:pre-wrap}.atd-quote small{font-size:.7rem}.atd-details{font-size:.82rem;color:var(--atd-muted)}.atd-details summary{color:var(--atd-teal);cursor:pointer;font-weight:650;padding:5px 0}.atd-details ul{padding-left:18px;margin:5px 0;line-height:1.5}
+.atd-counts{display:flex;flex-wrap:wrap;gap:8px}.atd-count{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--atd-line);border-radius:8px;padding:7px}.atd-alert{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-size:.8rem;border-left:3px solid var(--atd-gold);padding:6px 8px;background:#fff}.atd-link{color:var(--atd-teal);text-decoration:underline;min-height:26px}.atd-change{margin-top:18px;display:grid;gap:10px}.atd-change-row{display:grid;grid-template-columns:minmax(0,1fr) auto repeat(2,minmax(0,1fr));gap:8px;align-items:start;font-size:.85rem;border-top:1px solid #eee9df;padding-top:8px}
+@media(max-width:880px){.atd-view{grid-template-columns:1fr}.atd-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.atd-panel{border-radius:10px;padding:10px}.atd-tabs{gap:4px}.atd-tab{font-size:.82rem;padding:7px 4px}.atd-compare,.atd-metrics{grid-template-columns:1fr}.atd-change-row{grid-template-columns:1fr 1fr}.atd-card{padding:11px}.atd-panel h3{font-size:1.2rem}.atd-card .atd-row{gap:6px}}
+/* ===== B2B 시연 9번 카드(전체폭) — 홈 팔레트 맞춤 ===== */
+.rx.wide{grid-column:1/-1}
+#rx-9{border-color:rgba(212,168,83,.55);background:linear-gradient(170deg,#FFFDF6,#fff 46%)}
+#rx-9 .rx-id{background:linear-gradient(135deg,#8A5A12,#D4A853)}
+#rx-9 .atd-panel{margin-top:6px;background:#FCFBF7;border-color:#E7E0CE}
+#rx-9 .atd-host{display:block;min-width:0}
+@media(max-width:520px){#rx-9 .atd-panel{padding:11px 10px}}
 </style>
 <link rel="canonical" href="https://aionindustry.com/">
 <meta name="robots" content="index,follow">
@@ -961,9 +980,88 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
  </div>
 </section>
 
+<script id="aion-trust-b2b-bundle" type="application/json">{"schema_version":"AION_TRUST_DECISION_1_0","target_id":"b2b:sample-electric:se-7k5-11k","track":"b2b","as_of":"2026-12-26T00:30:00Z","mode_label":"DEMO/REPORTED MIXED — NOT VERIFIED","is_sample":true,"source_basis":"DEMO — 가상 공장 SAMPLE ELECTRIC(SE-7K5/11K 인버터 · $95 · HS 8504.40 · 미국)의 시연용 합성 입력. 모든 수치·문서·대조·변경은 합성 예시이며 실제 공장·인증·가격·계약 검증이 아님. 공개 출처 1건은 IEC IP 등급 설명 페이지(비공장·일반 정의)만 인용.","information_value":[{"target_id":"b2b:sample-electric:se-7k5-11k","track":"b2b","action_type":"factory_audit","decision":"WORTH_INVESTIGATING","status":"WORTH_INVESTIGATING","info_cost_usd":350.0,"current_profit_low_usd":-494.0,"current_profit_high_usd":3990.0,"max_affordable_info_cost_usd":439.5762,"robust_lower_headroom_usd":0.0,"cost_vs_upside_summary":"Conditional optimistic perfect-information ceiling USD 439.5762; supplied cost USD 350.0000; guaranteed empirical gain unknown.","expected_uncertainty_reduction_note":"예시: 가상 공장 실사·인증서 원본 확인 비용 $350. 순익 범위는 시연 입력의 100개 주문 기준(단가 $95·제조원가 40% 가정 $38·운임 18% 가정 $17.10): 미국 40% 관세 가정 −$494 ↔ 한국 FTA 0% 가정 +$3,990. 모두 가정 산술이며 예측이 아닙니다.","time_cost_hours":6.0,"unverified_assumptions":["Profit bounds are supplied per target, not authenticated or predictive.","Perfect information reveals the binary endpoint before commitment; real information may be partial or useless.","Prior weights are chosen to maximize perfect-information headroom, not measured probabilities.","No opportunity expiry or monetized time loss supplied; wait assumed same outcome. Time cost is recorded not monetized.","Native receipt uses net profit proxy and synthetic capital reservation, not actual gross ledger or verified budget.","Full-distribution robustness radius 1; no empirical gain, payment or execution authority."],"basis":"OPTIMISTIC_CONDITIONAL_BINARY_ENDPOINT_BOUND_NOT_PREDICTION","native_called":true,"native_owner_cost_reconciled":true,"scenario_weights":{"low":0.8898305084745762,"high":0.11016949152542373},"native_contrasts":{"delay_effect":{"nominal":0.0,"lower":0.0,"upper":0.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"information_effect_before_fee":{"nominal":439.5762711864407,"lower":0.0,"upper":494.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"fee_effect":{"nominal":-350.0,"lower":-350.0,"upper":-350.0,"status":"ROBUST_NEGATIVE","capacity_comparable":true},"total_vs_immediate":{"nominal":89.57627118644068,"lower":-350.0,"upper":144.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"total_vs_wait":{"nominal":89.57627118644068,"lower":-350.0,"upper":144.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"total_vs_cash":{"nominal":89.57627118644068,"lower":-350.0,"upper":3640.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true}},"execution_authorized":false,"empirical_value_verified":false,"is_payment_authorization":false,"source_basis":"DEMO — 합성 비용 가정; 실제 공장 실사 견적 아님"},{"target_id":"b2b:sample-electric:se-7k5-11k","track":"b2b","action_type":"price_check","decision":"WORTH_INVESTIGATING","status":"WORTH_INVESTIGATING","info_cost_usd":45.0,"current_profit_low_usd":-494.0,"current_profit_high_usd":3990.0,"max_affordable_info_cost_usd":439.5762,"robust_lower_headroom_usd":0.0,"cost_vs_upside_summary":"Conditional optimistic perfect-information ceiling USD 439.5762; supplied cost USD 45.0000; guaranteed empirical gain unknown.","expected_uncertainty_reduction_note":"예시: 공개 자료·직접 문의로 공급 단가와 MOQ를 다시 확인하는 비용 $45 — 100개 주문 기준.","time_cost_hours":1.0,"unverified_assumptions":["Profit bounds are supplied per target, not authenticated or predictive.","Perfect information reveals the binary endpoint before commitment; real information may be partial or useless.","Prior weights are chosen to maximize perfect-information headroom, not measured probabilities.","No opportunity expiry or monetized time loss supplied; wait assumed same outcome. Time cost is recorded not monetized.","Native receipt uses net profit proxy and synthetic capital reservation, not actual gross ledger or verified budget.","Full-distribution robustness radius 1; no empirical gain, payment or execution authority."],"basis":"OPTIMISTIC_CONDITIONAL_BINARY_ENDPOINT_BOUND_NOT_PREDICTION","native_called":true,"native_owner_cost_reconciled":true,"scenario_weights":{"low":0.8898305084745762,"high":0.11016949152542373},"native_contrasts":{"delay_effect":{"nominal":0.0,"lower":0.0,"upper":0.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"information_effect_before_fee":{"nominal":439.5762711864407,"lower":0.0,"upper":494.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"fee_effect":{"nominal":-45.0,"lower":-45.0,"upper":-45.0,"status":"ROBUST_NEGATIVE","capacity_comparable":true},"total_vs_immediate":{"nominal":394.5762711864407,"lower":-45.0,"upper":449.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"total_vs_wait":{"nominal":394.5762711864407,"lower":-45.0,"upper":449.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"total_vs_cash":{"nominal":394.5762711864407,"lower":-45.0,"upper":3945.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true}},"execution_authorized":false,"empirical_value_verified":false,"is_payment_authorization":false,"source_basis":"DEMO — 합성 비용 가정; 실제 단가·MOQ 미확인"},{"target_id":"b2b:sample-electric:se-7k5-11k","track":"b2b","action_type":"sample_buy","decision":"NOT_WORTH_COST","status":"NOT_WORTH_COST","info_cost_usd":112.1,"current_profit_low_usd":-4.94,"current_profit_high_usd":39.9,"max_affordable_info_cost_usd":4.3957,"robust_lower_headroom_usd":0.0,"cost_vs_upside_summary":"Conditional optimistic perfect-information ceiling USD 4.3957; supplied cost USD 112.1000; guaranteed empirical gain unknown.","expected_uncertainty_reduction_note":"예시: 샘플 1대 구매($95 + 운임 $17.10)로 스펙을 확인할 가치 — 개당 기준 순익 범위(미국 40% 가정 −$4.94 ↔ 한국 FTA 0% 가정 +$39.90).","time_cost_hours":2.0,"unverified_assumptions":["Profit bounds are supplied per target, not authenticated or predictive.","Perfect information reveals the binary endpoint before commitment; real information may be partial or useless.","Prior weights are chosen to maximize perfect-information headroom, not measured probabilities.","No opportunity expiry or monetized time loss supplied; wait assumed same outcome. Time cost is recorded not monetized.","Native receipt uses net profit proxy and synthetic capital reservation, not actual gross ledger or verified budget.","Full-distribution robustness radius 1; no empirical gain, payment or execution authority."],"basis":"OPTIMISTIC_CONDITIONAL_BINARY_ENDPOINT_BOUND_NOT_PREDICTION","native_called":true,"native_owner_cost_reconciled":true,"scenario_weights":{"low":0.8898305084745762,"high":0.11016949152542373},"native_contrasts":{"delay_effect":{"nominal":0.0,"lower":0.0,"upper":0.0,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"information_effect_before_fee":{"nominal":4.395762711864407,"lower":0.0,"upper":4.94,"status":"SIGN_UNRESOLVED","capacity_comparable":true},"fee_effect":{"nominal":-112.1,"lower":-112.1,"upper":-112.1,"status":"ROBUST_NEGATIVE","capacity_comparable":true},"total_vs_immediate":{"nominal":-107.70423728813559,"lower":-112.1,"upper":-107.16,"status":"ROBUST_NEGATIVE","capacity_comparable":true},"total_vs_wait":{"nominal":-107.70423728813559,"lower":-112.1,"upper":-107.16,"status":"ROBUST_NEGATIVE","capacity_comparable":true},"total_vs_cash":{"nominal":-107.70423728813559,"lower":-112.1,"upper":-72.2,"status":"ROBUST_NEGATIVE","capacity_comparable":true}},"execution_authorized":false,"empirical_value_verified":false,"is_payment_authorization":false,"source_basis":"DEMO — 합성 비용 가정; 실제 샘플 견적 아님"}],"multilingual":[{"status":"CONFLICT_REVIEW","source_span_zh":[{"text":"IP65","start":5,"end":9,"byte_start":13,"byte_end":17,"line":1}],"target_span_en_or_ko":[{"text":"IP67","start":18,"end":22,"byte_start":18,"byte_end":22,"line":1}],"conflict_detail":["ip_rating:NORMALIZED_VALUE_DIFFERS"],"comparisons":[{"field":"ip_rating","status":"CONFLICT_REVIEW","source_span_zh":[{"text":"IP65","start":5,"end":9,"byte_start":13,"byte_end":17,"line":1}],"target_span_en_or_ko":[{"text":"IP67","start":18,"end":22,"byte_start":18,"byte_end":22,"line":1}],"source_values":[{"value":"IP65","unit":"IP_CODE"}],"target_values":[{"value":"IP67","unit":"IP_CODE"}],"conflict_detail":"NORMALIZED_VALUE_DIFFERS"}],"native_world011":{"native_called":true,"structured_pairs":[],"eligible_segments":0,"authenticated":false},"basis":"EXACT_TYPED_FEATURE_CANDIDATE_NOT_TRANSLATION_OR_CERTIFICATION","authenticated":false,"execution_authorized":false,"source_basis":"DEMO 합성 — 가상 공장 중문 스펙 시트 vs 영문 스펙 시트 (IP 보호등급 상충 예시)"},{"status":"MATCH_CANDIDATE","source_span_zh":[{"text":"7.5千瓦","start":5,"end":10,"byte_start":13,"byte_end":22,"line":1}],"target_span_en_or_ko":[{"text":"7.5 kW","start":12,"end":18,"byte_start":12,"byte_end":18,"line":1}],"conflict_detail":[],"comparisons":[{"field":"power","status":"MATCH_CANDIDATE","source_span_zh":[{"text":"7.5千瓦","start":5,"end":10,"byte_start":13,"byte_end":22,"line":1}],"target_span_en_or_ko":[{"text":"7.5 kW","start":12,"end":18,"byte_start":12,"byte_end":18,"line":1}],"source_values":[{"value":"7500","unit":"W"}],"target_values":[{"value":"7500","unit":"W"}],"conflict_detail":"EXACT_NORMALIZED_FEATURE_MATCH"}],"native_world011":{"native_called":true,"structured_pairs":[],"eligible_segments":0,"authenticated":false},"basis":"EXACT_TYPED_FEATURE_CANDIDATE_NOT_TRANSLATION_OR_CERTIFICATION","authenticated":false,"execution_authorized":false,"source_basis":"DEMO 합성 — 정격 출력 일치 후보 예시"},{"status":"CONFLICT_REVIEW","source_span_zh":[{"text":"7.5千瓦","start":5,"end":10,"byte_start":13,"byte_end":22,"line":1}],"target_span_en_or_ko":[{"text":"11 kW","start":12,"end":17,"byte_start":12,"byte_end":17,"line":1}],"conflict_detail":["power:NORMALIZED_VALUE_DIFFERS"],"comparisons":[{"field":"power","status":"CONFLICT_REVIEW","source_span_zh":[{"text":"7.5千瓦","start":5,"end":10,"byte_start":13,"byte_end":22,"line":1}],"target_span_en_or_ko":[{"text":"11 kW","start":12,"end":17,"byte_start":12,"byte_end":17,"line":1}],"source_values":[{"value":"7500","unit":"W"}],"target_values":[{"value":"11000","unit":"W"}],"conflict_detail":"NORMALIZED_VALUE_DIFFERS"}],"native_world011":{"native_called":true,"structured_pairs":[],"eligible_segments":0,"authenticated":false},"basis":"EXACT_TYPED_FEATURE_CANDIDATE_NOT_TRANSLATION_OR_CERTIFICATION","authenticated":false,"execution_authorized":false,"source_basis":"DEMO 합성 — 모델명 SE-7K5/11K의 정격 7.5 vs 11kW 상충 예시"},{"status":"MATCH_CANDIDATE","source_span_zh":[{"text":"18公斤","start":3,"end":7,"byte_start":7,"byte_end":15,"line":1}],"target_span_en_or_ko":[{"text":"18 kg","start":11,"end":16,"byte_start":11,"byte_end":16,"line":1}],"conflict_detail":[],"comparisons":[{"field":"weight","status":"MATCH_CANDIDATE","source_span_zh":[{"text":"18公斤","start":3,"end":7,"byte_start":7,"byte_end":15,"line":1}],"target_span_en_or_ko":[{"text":"18 kg","start":11,"end":16,"byte_start":11,"byte_end":16,"line":1}],"source_values":[{"value":"18000","unit":"g"}],"target_values":[{"value":"18000","unit":"g"}],"conflict_detail":"EXACT_NORMALIZED_FEATURE_MATCH"}],"native_world011":{"native_called":true,"structured_pairs":[],"eligible_segments":0,"authenticated":false},"basis":"EXACT_TYPED_FEATURE_CANDIDATE_NOT_TRANSLATION_OR_CERTIFICATION","authenticated":false,"execution_authorized":false,"source_basis":"DEMO 합성 — 단위 환산 일치 후보 예시"},{"status":"NOT_SUPPORTED","source_span_zh":[],"target_span_en_or_ko":[],"conflict_detail":["NO_SUPPORTED_COMPARABLE_FEATURE"],"comparisons":[],"native_world011":{"native_called":true,"structured_pairs":[],"eligible_segments":0,"authenticated":false},"basis":"EXACT_TYPED_FEATURE_CANDIDATE_NOT_TRANSLATION_OR_CERTIFICATION","authenticated":false,"execution_authorized":false,"source_basis":"DEMO 합성 — 보증기간 5년 vs 2년. 엔진이 지원하는 단위(시간·분 등) 밖이면 보류로 표시됨"}],"trust":{"target_id":"b2b:sample-electric:se-7k5-11k","as_of":"2026-12-26T00:30:00Z","records":[{"record_id":"iec-ip-ratings-page","claim_id":"ip_code_definition","evidence_url":"https://www.iec.ch/ip-ratings","observed_at":"2026-12-25T03:00:00Z","publisher":"IEC — Ingress Protection (IP) ratings page (public web)","digest":"6b18b4787d35af75af48c046df776f86c4a1d1af6d42fb0a7b83173566536b64","badge":"PUBLIC_SOURCE","declared_status":"PUBLIC_SOURCE","claim_quote_span":{"text":"The first numeral refers to the protection against solid objects","start":41,"end":105,"byte_start":41,"byte_end":105,"line":2},"declared_claim_value":"IP code — first numeral solids 0–6, second numeral liquids 0–9","claim_unit":null,"source_authenticated_by_adapter":false,"is_sample":false,"valid_current_public_envelope":true,"expired_or_future":false,"conflict_review":false},{"record_id":"sample-spec-zh","claim_id":"ip_rating","evidence_url":"https://example.invalid/sample-electric/spec-zh","observed_at":"2026-12-24T02:00:00Z","publisher":"SAMPLE ELECTRIC 公开规格 (가상·합성 데모)","digest":"f49447f13bc4136c42cadb5bbe29c1bbed94f44ec29db18feac78c72dee96470","badge":"DEMO_SAMPLE","declared_status":"DEMO_SAMPLE","claim_quote_span":{"text":"IP65","start":53,"end":57,"byte_start":93,"byte_end":97,"line":3},"declared_claim_value":"IP65","claim_unit":null,"source_authenticated_by_adapter":false,"is_sample":true,"valid_current_public_envelope":false,"expired_or_future":false,"conflict_review":true},{"record_id":"sample-spec-en","claim_id":"ip_rating","evidence_url":"https://example.invalid/sample-electric/spec-en","observed_at":"2026-12-24T02:00:00Z","publisher":"SAMPLE ELECTRIC public spec (가상·합성 데모)","digest":"b7d611de53a787829ff1cbd255b395fe595a8fd30f6553a6c30fdcb42b113b61","badge":"DEMO_SAMPLE","declared_status":"DEMO_SAMPLE","claim_quote_span":{"text":"IP67","start":82,"end":86,"byte_start":82,"byte_end":86,"line":3},"declared_claim_value":"IP67","claim_unit":null,"source_authenticated_by_adapter":false,"is_sample":true,"valid_current_public_envelope":false,"expired_or_future":false,"conflict_review":true},{"record_id":"sample-spec-repost","claim_id":"ip_rating","evidence_url":"https://example.invalid/sample-electric/spec-repost","observed_at":"2026-12-24T05:00:00Z","publisher":"SAMPLE ELECTRIC 公开规格 재게시 (가상 재인용 데모)","digest":"f49447f13bc4136c42cadb5bbe29c1bbed94f44ec29db18feac78c72dee96470","badge":"DEMO_SAMPLE","declared_status":"DEMO_SAMPLE","claim_quote_span":{"text":"IP65","start":53,"end":57,"byte_start":93,"byte_end":97,"line":3},"declared_claim_value":"IP65","claim_unit":null,"source_authenticated_by_adapter":false,"is_sample":true,"valid_current_public_envelope":false,"expired_or_future":false,"conflict_review":true},{"record_id":"sample-cert-old","claim_id":"certificate","evidence_url":null,"observed_at":"2026-10-15T00:00:00Z","publisher":"SAMPLE ELECTRIC (가상) — 인증서 사본이라고 제출된 합성 문서 (증거 URL 미제출)","digest":"1d88b0b13ec3db5f531bf8b8cca63ebbb2a42d3f4e30c0a8b4937e70755feeb0","badge":"UNVERIFIED_OR_EXPIRED","declared_status":"FACTORY_CONFIRM","claim_quote_span":{"text":"DEMO-CE-0000","start":16,"end":28,"byte_start":16,"byte_end":28,"line":1},"declared_claim_value":"DEMO-CE-0000","claim_unit":null,"source_authenticated_by_adapter":false,"is_sample":false,"valid_current_public_envelope":false,"expired_or_future":true,"conflict_review":false}],"badge_counts":{"DEMO_SAMPLE":3,"FACTORY_CONFIRM":0,"INDEPENDENT_VERIFIED":0,"PUBLIC_SOURCE":1,"UNVERIFIED_OR_EXPIRED":1},"warnings":[{"code":"DUPLICATE_SOURCE_WARNING","record_ids":["sample-spec-repost","sample-spec-zh"],"detail":["DECLARED_EXACT_BYTES_MATCH"]},{"code":"DUPLICATE_SOURCE_WARNING","record_ids":["sample-spec-repost","sample-spec-zh"],"detail":["EXACT_SOURCE_BYTES_REUSED"]},{"code":"CONFLICTING_CLAIM","record_ids":["sample-spec-en","sample-spec-repost"],"detail":["DECLARED_VALUE_OR_UNIT_DIFFERS","ip_rating"]},{"code":"CONFLICTING_CLAIM","record_ids":["sample-spec-en","sample-spec-zh"],"detail":["DECLARED_VALUE_OR_UNIT_DIFFERS","ip_rating"]},{"code":"UNSUPPORTED_MARKETING_CLAIM","record_ids":["sample-spec-en"],"detail":["sentence_index:0","CONFLICTING_CLAIM"]},{"code":"UNSUPPORTED_MARKETING_CLAIM","record_ids":[],"detail":["sentence_index:1","MISSING_RECORD_BINDING","MISSING_OR_INVALID_EVIDENCE_URL","MISSING_EXACT_QUOTE"]}],"marketing_claims":[{"index":0,"text":"SAMPLE ELECTRIC SE-7K5/11K 인버터는 IP67 방수 성능이 검증되었습니다.","status":"UNSUPPORTED_MARKETING_CLAIM","record_id":"sample-spec-en","evidence_url":"https://example.invalid/sample-electric/spec-en","source_span":{"text":"IP67","start":82,"end":86,"byte_start":82,"byte_end":86,"line":3},"reasons":["CONFLICTING_CLAIM"],"semantics_verified":false,"publication_authorized":false},{"index":1,"text":"5년 무상 보증이 보장됩니다.","status":"UNSUPPORTED_MARKETING_CLAIM","record_id":null,"evidence_url":null,"source_span":null,"reasons":["MISSING_RECORD_BINDING","MISSING_OR_INVALID_EVIDENCE_URL","MISSING_EXACT_QUOTE"],"semantics_verified":false,"publication_authorized":false}],"native_called":true,"world_summary":{"visible_documents":4,"lexical_candidate_pairs":0,"origin_pairs":3,"unresolved_attributions":[]},"authenticated":false,"independence_verified_by_adapter":false,"publication_authorized":false,"execution_authorized":false},"change":[{"target_id":"b2b:sample-electric:se-7k5-11k","before_version":"1.0","after_version":"2.0","before_observed_at":"2026-12-20T02:00:00Z","after_observed_at":"2026-12-24T02:00:00Z","execution_authorized":false,"authenticated":false,"actual_revision_order_verified":false,"basis":"DECLARED_SNAPSHOT_ENVELOPES_NOT_AUTHENTICATED_RAW_DOCUMENTS","status":"CHANGES_FOUND","same_version_conflict":false,"changes":[{"field":"/ip_rating","kind":"VALUE_CHANGED","before":"IP65","after":"IP67"},{"field":"/moq_pcs","kind":"NUMERIC_CHANGED","before":50,"after":100,"delta":50.0},{"field":"/rated_power_kw","kind":"NUMERIC_CHANGED","before":7.5,"after":11,"delta":3.5},{"field":"/unit_price_usd","kind":"NUMERIC_CHANGED","before":95,"after":99,"delta":4.0},{"field":"/warranty_years","kind":"NUMERIC_CHANGED","before":5,"after":2,"delta":-3.0}],"native_line_changes":[{"operation":"REPLACED_BLOCK","a_span":{"start":98,"end":117,"text":"/ip_rating: \"IP65\"\n","line":5,"byte_start":102,"byte_end":121},"b_span":{"start":98,"end":117,"text":"/ip_rating: \"IP67\"\n","line":5,"byte_start":102,"byte_end":121}},{"operation":"REPLACED_BLOCK","a_span":{"start":138,"end":210,"text":"/moq_pcs: 50\n/rated_power_kw: 7.5\n/unit_price_usd: 95\n/warranty_years: 5","line":7,"byte_start":142,"byte_end":214},"b_span":{"start":138,"end":210,"text":"/moq_pcs: 100\n/rated_power_kw: 11\n/unit_price_usd: 99\n/warranty_years: 2","line":7,"byte_start":142,"byte_end":214}}],"native_version_comparisons":[{"a":"after","b":"before","lane":["SAMPLE ELECTRIC (가상)","SAMPLE ELECTRIC (가상)","se-7k5-11k-public-spec","listing"],"a_version":"2.0","b_version":"1.0","a_sha256":"39d3c8a6ad88a77eb9c474c83dd9fa2ab44c38a3890ff42756cc0f3633ad2b0f","b_sha256":"926db35efb11f38667026931a02ce512ccccf1b1291fc4022c36a1e53f09e87a","status":"DECLARED_VERSION_COMPARISON_ONLY","scope":"CALLER_SELECTED_CLAIM_LINES_NOT_AUTHENTICATED_COMPARABLE","a_claim_lines":[4,10],"b_claim_lines":[4,10],"observed_timing":{"order":"B_BEFORE_A","b_minus_a_seconds":[-345600.0,-345600.0]},"changes_a_to_b":[{"operation":"REPLACED_BLOCK","a_span":{"start":98,"end":117,"text":"/ip_rating: \"IP67\"\n","line":5,"byte_start":102,"byte_end":121},"b_span":{"start":98,"end":117,"text":"/ip_rating: \"IP65\"\n","line":5,"byte_start":102,"byte_end":121}},{"operation":"REPLACED_BLOCK","a_span":{"start":138,"end":210,"text":"/moq_pcs: 100\n/rated_power_kw: 11\n/unit_price_usd: 99\n/warranty_years: 2","line":7,"byte_start":142,"byte_end":214},"b_span":{"start":138,"end":210,"text":"/moq_pcs: 50\n/rated_power_kw: 7.5\n/unit_price_usd: 95\n/warranty_years: 5","line":7,"byte_start":142,"byte_end":214}}],"actual_revision_order":"UNKNOWN","first_publication_time":null,"authenticated":false}],"native_called":true,"before_envelope_sha256":"926db35efb11f38667026931a02ce512ccccf1b1291fc4022c36a1e53f09e87a","after_envelope_sha256":"39d3c8a6ad88a77eb9c474c83dd9fa2ab44c38a3890ff42756cc0f3633ad2b0f","source_basis":"DEMO — 가상 공장 공개 스펙 시트의 두 합성 버전 비교(실제 공장 문서 변경 아님)"}],"native_sources_verified":true,"paid_calls":0,"execution_authorized":false,"publication_authorized":false,"commercial_verification":false}</script>
+<script>
+/* AION TRUST & DECISION 1.0 — 검증 납품 패널(읽기 전용·외부 요청 0). B2B 시연 9번 카드에서 mount */
+/* AION TRUST DECISION 1.0 — static/read-only. No paid call or browser-side key. */
+(function (global) {
+  "use strict";
+  const words = {
+    ko: { title:"검증 및 의사결정", info:"조사 가치", multi:"한·중·영 대조", trust:"출처·신뢰 배지", change:"변경 내역", cost:"조사 비용", ceiling:"조건부 비용 한계", robust:"보수적 하한", basis:"근거 / 한계", empty:"검토 자료 없음", none:"미확인", original:"원문", target:"대조문", warns:"검토 경고", marketing:"홍보 문구 검토", source:"출처", status:"판정", before:"이전", after:"이후", noauth:"자료 검토용 — 실행·결제·게시 승인 아님", pdf:"원문 인증 아님", see:"증거 보기", diff:"차이" },
+    zh: { title:"验证与决策", info:"调查价值", multi:"中英韩对照", trust:"来源与可信度", change:"变更记录", cost:"调查费用", ceiling:"条件费用上限", robust:"保守下限", basis:"依据与限制", empty:"无可审查资料", none:"未确认", original:"原文", target:"对照文本", warns:"审查提示", marketing:"营销文案审核", source:"来源", status:"判定", before:"之前", after:"之后", noauth:"仅资料审核 — 不授权付款、执行或发布", pdf:"非原文认证", see:"查看证据", diff:"差异" },
+    en: { title:"Trust & decision", info:"Information value", multi:"ZH · EN · KO checks", trust:"Sources & evidence", change:"Changes", cost:"Research cost", ceiling:"Conditional cost ceiling", robust:"Robust lower bound", basis:"Basis / limits", empty:"No review material", none:"Unknown", original:"Source text", target:"Comparison text", warns:"Review warnings", marketing:"Marketing claim review", source:"Source", status:"Status", before:"Before", after:"After", noauth:"Research only — no execution, payment or publication authorization", pdf:"Not source authentication", see:"View evidence", diff:"Difference" }
+  };
+  const statuses = {
+    ko:{WORTH_INVESTIGATING:"추가 조사 후보",DEFER:"보류",NOT_WORTH_COST:"비용 한계 초과",MATCH_CANDIDATE:"일치 후보",CONFLICT_REVIEW:"상충 검토",NOT_SUPPORTED:"지원 범위 밖 / 보류",PUBLIC_SOURCE:"공개 출처(미인증)",FACTORY_CONFIRM:"공장 확인 필요",INDEPENDENT_VERIFIED:"외부 독립 검증 수신*",DEMO_SAMPLE:"시연 자료",UNVERIFIED_OR_EXPIRED:"미확인·만료",DUPLICATE_SOURCE_WARNING:"출처 중복 후보",CONFLICTING_CLAIM:"상충 주장",UNSUPPORTED_MARKETING_CLAIM:"근거 부족 홍보 문구",EVIDENCE_LINKED_REVIEW:"근거 연결 / 검토 필요",SAME_VERSION_CONFLICT:"동일 버전 충돌",CHANGES_FOUND:"변경 발견",UNCHANGED:"변경 없음",NOT_COMPARABLE:"비교 불가",ADDED:"추가",REMOVED:"삭제",NUMERIC_CHANGED:"수치 변경",VALUE_CHANGED:"값 변경"},
+    zh:{WORTH_INVESTIGATING:"值得调查（有条件）",DEFER:"暂缓",NOT_WORTH_COST:"超出费用上限",MATCH_CANDIDATE:"匹配候选",CONFLICT_REVIEW:"冲突待审",NOT_SUPPORTED:"不支持／待审",PUBLIC_SOURCE:"公开来源（未认证）",FACTORY_CONFIRM:"待工厂确认",INDEPENDENT_VERIFIED:"外部独立核验回执*",DEMO_SAMPLE:"演示样本",UNVERIFIED_OR_EXPIRED:"未核实或过期",DUPLICATE_SOURCE_WARNING:"重复来源候选",CONFLICTING_CLAIM:"冲突主张",UNSUPPORTED_MARKETING_CLAIM:"营销文案缺少证据",EVIDENCE_LINKED_REVIEW:"已关联证据／待审",SAME_VERSION_CONFLICT:"同版本冲突",CHANGES_FOUND:"发现变更",UNCHANGED:"无变更",NOT_COMPARABLE:"不可比",ADDED:"新增",REMOVED:"删除",NUMERIC_CHANGED:"数值变更",VALUE_CHANGED:"值变更"},
+    en:{WORTH_INVESTIGATING:"Investigate (conditional)",DEFER:"Defer",NOT_WORTH_COST:"Above cost ceiling",MATCH_CANDIDATE:"Match candidate",CONFLICT_REVIEW:"Conflict review",NOT_SUPPORTED:"Unsupported / review",PUBLIC_SOURCE:"Public source (not authenticated)",FACTORY_CONFIRM:"Factory confirmation needed",INDEPENDENT_VERIFIED:"External verification receipt*",DEMO_SAMPLE:"Demo sample",UNVERIFIED_OR_EXPIRED:"Unverified or expired",DUPLICATE_SOURCE_WARNING:"Duplicate-source candidate",CONFLICTING_CLAIM:"Conflicting claim",UNSUPPORTED_MARKETING_CLAIM:"Unsupported marketing claim",EVIDENCE_LINKED_REVIEW:"Evidence linked / review",SAME_VERSION_CONFLICT:"Same-version conflict",CHANGES_FOUND:"Changes found",UNCHANGED:"Unchanged",NOT_COMPARABLE:"Not comparable",ADDED:"Added",REMOVED:"Removed",NUMERIC_CHANGED:"Numeric change",VALUE_CHANGED:"Value change"}
+  };
+  function el(tag, cls, content) {
+    const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=String(content);return n;
+  }
+  function list(v) { return Array.isArray(v)?v:[]; }
+  function val(v, fallback) { if (v===null||v===undefined)return fallback; return typeof v==="object"?JSON.stringify(v):String(v); }
+  function money(v) { return typeof v==="number"&&Number.isFinite(v)?"USD "+v.toFixed(4).replace(/0+$/,"").replace(/\.$/,""):null; }
+  function safeLink(u) {
+    try { const x=new URL(u); if(!["https:","http:"].includes(x.protocol)||x.username||x.password)return null; return x.href; } catch(e) { return null; }
+  }
+  let serial=0;
+  function mount(root,bundle,opts) {
+    if(typeof root==="string")root=document.querySelector(root);
+    if(!root)throw new Error("AION Trust Decision mount target not found");
+    if(!bundle||bundle.schema_version!=="AION_TRUST_DECISION_1_0")throw new Error("Unsupported bundle schema");
+    const lang=opts&&words[opts.lang]?opts.lang:"ko",w=words[lang],st=statuses[lang],id="atd-"+(++serial);
+    root.replaceChildren();root.classList.add("atd-panel");root.setAttribute("lang",lang==="zh"?"zh-CN":lang);
+    function badge(code) { const n=el("span","atd-badge",st[code]||String(code||w.none));if(/CONFLICT|NOT_WORTH|UNSUPPORTED|EXPIRED|NOT_COMPARABLE/.test(code||""))n.classList.add("atd-warning");else if(/MATCH_CANDIDATE|WORTH_INVESTIGATING/.test(code||""))n.classList.add("atd-candidate");n.title=String(code||"");return n; }
+    function heading(parent,title,code) { const r=el("div","atd-row");r.append(el("h4","",title));if(code)r.append(badge(code));parent.append(r); }
+    function field(parent,label,content) {const r=el("div","atd-field");r.append(el("span","atd-label",label),el("strong","",val(content,w.none)));parent.append(r);}
+    function details(parent,title,lines) {if(!list(lines).length)return;const d=el("details","atd-details");d.append(el("summary","",title));const ul=el("ul");list(lines).forEach(x=>ul.append(el("li","",val(x,w.none))));d.append(ul);parent.append(d);}
+    function basis(parent,txt){if(txt)parent.append(el("p","atd-basis",txt));}
+    function spans(parent,title,items){const wrap=el("div","atd-quote");wrap.append(el("span","atd-label",title));if(!list(items).length)wrap.append(el("p","",w.none));list(items).forEach(s=>{wrap.append(el("p","",s.text||w.none));wrap.append(el("small","","["+s.start+"–"+s.end+" · UTF-8 "+s.byte_start+"–"+s.byte_end+"]"));});parent.append(wrap);}
+    const header=el("header","atd-header"), title=el("div");title.append(el("h3","",w.title),el("p","atd-target",bundle.target_id||""));header.append(title,el("span","atd-mode",bundle.mode_label||"RESEARCH"));root.append(header);
+    basis(root,bundle.source_basis);root.append(el("p","atd-note",w.noauth));
+    const tabs=el("div","atd-tabs");tabs.setAttribute("role","tablist");const views=[];
+    const builders=[
+      [w.info,function(panel){
+        const data=list(bundle.information_value);if(!data.length)panel.append(el("p","",w.empty));
+        data.forEach(x=>{const card=el("article","atd-card");heading(card,x.action_type,x.decision);
+          const metrics=el("div","atd-metrics");field(metrics,w.cost,money(x.info_cost_usd));field(metrics,w.ceiling,money(x.max_affordable_info_cost_usd));field(metrics,w.robust,money(x.robust_lower_headroom_usd));card.append(metrics);
+          basis(card,x.source_basis);basis(card,x.cost_vs_upside_summary);details(card,w.basis,x.unverified_assumptions);panel.append(card);});
+      }],
+      [w.multi,function(panel){
+        const data=list(bundle.multilingual);if(!data.length)panel.append(el("p","",w.empty));
+        data.forEach((x,i)=>{const card=el("article","atd-card");heading(card,((x.comparisons||[]).map(c=>c.field).filter(Boolean).join(" · ")||w.multi),x.status);basis(card,x.source_basis);const quotes=el("div","atd-compare");
+          spans(quotes,w.original,x.source_span_zh);spans(quotes,w.target,x.target_span_en_or_ko);card.append(quotes);
+          details(card,w.diff,list(x.conflict_detail));panel.append(card);});
+      }],
+      [w.trust,function(panel){
+        const t=bundle.trust||{},data=list(t.records);if(!data.length)panel.append(el("p","",w.empty));
+        const counts=el("div","atd-counts");Object.keys(t.badge_counts||{}).forEach(k=>{const c=el("div","atd-count");c.append(badge(k),el("strong","",t.badge_counts[k]));counts.append(c);});panel.append(counts);
+        data.forEach(x=>{const card=el("article","atd-card");heading(card,x.record_id,x.badge);field(card,w.source,x.publisher);field(card,w.status,x.claim_id);
+          if(x.claim_quote_span)spans(card,w.original,[x.claim_quote_span]);let href=safeLink(x.evidence_url);
+          if(href&&!x.is_sample){const link=el("a","atd-link",w.see);link.href=href;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
+          if(x.conflict_review)card.append(badge("CONFLICTING_CLAIM"));basis(card,x.verification_basis||w.pdf);panel.append(card);});
+        if(list(t.warnings).length){panel.append(el("h4","",w.warns));t.warnings.forEach(x=>{const row=el("div","atd-alert");row.append(badge(x.code),el("span","",list(x.record_ids).join(", ")+": "+list(x.detail).join(" · ")));panel.append(row);});}
+        if(list(t.marketing_claims).length){panel.append(el("h4","",w.marketing));t.marketing_claims.forEach(x=>{const card=el("article","atd-card");heading(card,x.text,x.status);details(card,w.basis,x.reasons);panel.append(card);});}
+      }]
+    ];
+    function select(i,focus) { views.forEach((v,j)=>{v.tab.setAttribute("aria-selected",String(i===j));v.tab.tabIndex=i===j?0:-1;v.panel.hidden=i!==j;});if(focus)views[i].tab.focus(); }
+    builders.forEach((entry,i)=>{const tab=el("button","atd-tab",entry[0]);tab.type="button";tab.setAttribute("role","tab");tab.id=id+"-tab-"+i;tab.setAttribute("aria-controls",id+"-view-"+i);tab.addEventListener("click",()=>select(i,false));tab.addEventListener("keydown",e=>{let j=i;if(e.key==="ArrowRight")j=(i+1)%3;else if(e.key==="ArrowLeft")j=(i+2)%3;else if(e.key==="Home")j=0;else if(e.key==="End")j=2;else return;e.preventDefault();select(j,true);});tabs.append(tab);
+      const panel=el("section","atd-view");panel.id=id+"-view-"+i;panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);entry[1](panel);views.push({tab,panel});});
+    root.append(tabs);views.forEach(v=>root.append(v.panel));select(0,false);
+    const change=el("section","atd-change");change.append(el("h4","",w.change));const cs=list(bundle.change);if(!cs.length)change.append(el("p","",w.empty));
+    cs.forEach(x=>{const card=el("article","atd-card");heading(card,val(x.before_version,w.none)+" → "+val(x.after_version,w.none),x.status);basis(card,x.source_basis);
+      list(x.changes).forEach(c=>{const r=el("div","atd-change-row");r.append(el("strong","",c.field),badge(c.kind),el("span","",w.before+": "+val(c.before,w.none)),el("span","",w.after+": "+val(c.after,w.none)));card.append(r);});
+      if(list(x.native_line_changes).length){const d=el("details","atd-details");d.append(el("summary","",w.diff));x.native_line_changes.forEach(q=>{const cols=el("div","atd-compare");spans(cols,w.before,q.a_span?[q.a_span]:[]);spans(cols,w.after,q.b_span?[q.b_span]:[]);d.append(cols);});card.append(d);}change.append(card);});
+    root.append(change);return root;
+  }
+  global.AionTrustDecision={mount:mount};
+})(typeof window!=="undefined"?window:globalThis);
+</script>
 <script>
 "use strict";
 var LANG="ko", MAIN="intro", SIDE="b2b", TAB="explain", STAGE=null, TIMERS=[], C2C_PRESET=null, LAST_RUN=null;
+var B2B_TRUST=(function(){try{var el=document.getElementById("aion-trust-b2b-bundle");return el?JSON.parse(el.textContent):null;}catch(e){return null;}})();
 /* ---- Browser history routing: #intro / #engine/{b2b|c2c}/{explain|demo} (LANG is not recorded) ---- */
 function histHash(st){var s=st||{main:MAIN,side:SIDE,tab:TAB};return s.main==="intro"?"#intro":"#engine/"+s.side+"/"+s.tab;}
 function parseHash(h){
@@ -1018,7 +1116,7 @@ fItem:"상품명",fCost:"1688 원가 (¥)",fWeight:"무게 (kg)",fTarget:"목표
 trackHigh:"고가 $60+",trackMid:"$29~$49 · 35% 마진",
 disclaimer:"이 페이지는 시연용 미리보기입니다. 수치는 공개 자료 또는 예시 입력 기준이며, 결과는 판단 보조일 뿐 판단·책임은 공장·셀러·바이어 본인에게 있습니다.",
 checked:"확인일 2026-12-25",
-st:{live:"라이브",beta:"베타",check:"검증 중",demo:"시연용",dev:"개발 중",done:"검증 완료 · 통합 대기"},
+st:{live:"라이브",beta:"베타",check:"검증 중",demo:"시연용",dev:"개발 중",done:"검증 완료"},
 ev:{pub:"공개 출처",factory:"공장 확인 필요",indep:"독립 검증",demo:"데모",unknown:"미확인"},
 nav7:["오늘","실시간","물류","경쟁사","주간","부자재","수익성"],
 assump:"가정: 제조원가 40% 등 가정값 포함",poss:"POSSIBILITY_ONLY — 가능성 판단이며 결과를 보장하지 않습니다",
@@ -1043,7 +1141,7 @@ fItem:"商品名",fCost:"1688 成本 (¥)",fWeight:"重量 (kg)",fTarget:"目标
 trackHigh:"高价 $60+",trackMid:"$29~$49 · 35% 毛利",
 disclaimer:"本页面为演示预览。数字基于公开资料或示例输入，结果仅为判断辅助，判断与责任由工厂·卖家·买家本人承担。",
 checked:"核对日期 2026-12-25",
-st:{live:"已上线",beta:"测试版",check:"验证中",demo:"演示用",dev:"开发中",done:"验证完成 · 待集成"},
+st:{live:"已上线",beta:"测试版",check:"验证中",demo:"演示用",dev:"开发中",done:"验证完成"},
 ev:{pub:"公开来源",factory:"需工厂确认",indep:"独立验证",demo:"演示",unknown:"未确认"},
 nav7:["今日","实时","物流","竞品","周报","辅料","收益性"],
 assump:"假设：含制造成本 40% 等假设值",poss:"POSSIBILITY_ONLY — 仅为可能性判断，不保证结果",
@@ -1068,7 +1166,7 @@ fItem:"Product name",fCost:"1688 cost (¥)",fWeight:"Weight (kg)",fTarget:"Targe
 trackHigh:"Premium $60+",trackMid:"$29–$49 · 35% margin",
 disclaimer:"This page is a demo preview. Figures are based on public sources or example inputs; results only assist judgment, and judgment and responsibility rest with the factory, seller, and buyer.",
 checked:"Checked 2026-12-25",
-st:{live:"Live",beta:"Beta",check:"Verifying",demo:"Demo",dev:"In development",done:"Verified · pending integration"},
+st:{live:"Live",beta:"Beta",check:"Verifying",demo:"Demo",dev:"In development",done:"Verified"},
 ev:{pub:"Public source",factory:"Factory check needed",indep:"Independent check",demo:"Demo",unknown:"Unconfirmed"},
 nav7:["Today","Live","Logistics","Competitors","Weekly","Materials","Profitability"],
 assump:"Assumptions include manufacturing cost at 40%",poss:"POSSIBILITY_ONLY — a possibility judgment, not a guaranteed outcome",
@@ -1404,14 +1502,14 @@ var STACK=[
   role:{ko:"5개 언어 공개 페이지 — 스펙·인증·공개 정보·DDP 견적.",zh:"5 种语言公开页面 — 规格·认证·公开信息·DDP 报价。",en:"Public page in 5 languages — specs, certificates, public facts, DDP quote."},
   src:{ko:"buyer.aionindustry.com/xinruilai · 5개 언어",zh:"buyer.aionindustry.com/xinruilai · 5 种语言",en:"buyer.aionindustry.com/xinruilai · 5 languages"},st:"live"},
  {name:{ko:"AION TRUST & DECISION 1.0",zh:"AION TRUST & DECISION 1.0",en:"AION TRUST & DECISION 1.0"},short:{ko:"TRUST & DECISION",zh:"TRUST & DECISION",en:"TRUST & DECISION"},
-  role:{ko:"정보 신뢰·결정 검증 계층 — 검증 완료 385/385(Node JS 30/30), 메인 미통합.",zh:"信息可信·决策验证层——验证完成 385/385（Node JS 30/30），尚未接入主站。",en:"Information trust & decision verification layer — verified 385/385 (Node JS 30/30), not yet integrated."},
-  src:{ko:"trust_decision_panel.js · 검증 2026-12-25",zh:"trust_decision_panel.js · 验证 2026-12-25",en:"trust_decision_panel.js · verified 2026-12-25"},st:"done"}
+  role:{ko:"정보 신뢰·결정 검증 계층 — 라이브. 이 입력의 조사 가치·한·중·영 대조·출처 신뢰 배지·변경 내역을 시연 9번 카드에서 검토합니다(시연 자료).",zh:"信息可信·决策验证层——已上线。在演示第 9 张卡片中审查本次输入的调查价值·中英韩对照·来源可信度·变更记录（演示样本）。",en:"Information trust & decision verification layer — live. Card 9 of the demo reviews this input's information value, ZH·EN·KO cross-checks, source trust badges and change records (demo sample)."},
+  src:{ko:"AION TRUST & DECISION 1.0 · ver 1.0 · 검증 385/385 (2026-12-26)",zh:"AION TRUST & DECISION 1.0 · ver 1.0 · 验证 385/385 (2026-12-26)",en:"AION TRUST & DECISION 1.0 · ver 1.0 · verified 385/385 (2026-12-26)"},st:"live"}
 ];
 var BX={
 ko:{
  stackH:"우리가 만든 B2B 엔진 10개 — 무엇을 하고, 지금 어느 단계인가",
  stackS:"이 입력 하나가 아래 엔진들을 차례로 통과합니다. ‘미리보기 만들기’를 누르면 각 엔진이 이 입력에서 계산한 값이 번호 순서대로 나타납니다.",
- stackCount:"엔진 10 · 라이브 7 · 베타 1 · 검증 중 1 · 검증 완료 1",
+ stackCount:"엔진 10 · 라이브 8 · 베타 1 · 검증 중 1",
  runK:"RUN RESULT · ENGINE BY ENGINE",runH:"이 입력으로 8개 엔진이 계산한 것",
  runS:"엔진 이름 → 이 입력에서 한 일 → 결과 수치 → 출처·상태. 수치는 입력값과 가정(제조원가 40%·운임 18%·샘플 중량 3.2kg)으로 계산한 산술값이며 수익 예측이 아닙니다.",
  runLive:"실시간 데이터 연결됨",runOff:"오프라인 — 기준값 사용",flowLab:"통과 순서",running:"실시간 데이터 불러오는 중…",
@@ -1465,12 +1563,17 @@ ko:{
  dirPos:function(c,hs,rate,net,us,kr){return c+" · HS "+hs+" ("+rate+")에서 개당 "+net+" — 미국 40% 스트레스에선 "+us+"입니다."+(c==="KR"?" 한국 FTA C/O(0%)면 "+kr+".":"")+" 단가·원가 여유를 점검해 두세요."},
  dirFoot:"셀러 내비게이션 엔진 · 8탭 방향 제안 · POSSIBILITY_ONLY — 가능성 판단이며 결과를 보장하지 않습니다. 최종 선택과 결정은 공장주가 직접 합니다.",
  nav8:["오늘","AI 발견","수익성","실시간","물류","경쟁사","부자재","주간"],
- trustNote:"AION TRUST & DECISION 1.0(검증 완료 385/385)은 아직 이 시연 결과에 적용되지 않았습니다 — 통합 대기 상태입니다. 위 수치는 모두 가정 기반 산술이며, 판단과 책임은 공장주·셀러·바이어 본인에게 있습니다."
+ trust9:{t:"AION TRUST & DECISION 1.0 — 이 입력의 조사 가치·대조·신뢰·변경 검토",
+  did:"SAMPLE ELECTRIC · SE-7K5/11K 인버터 · $95 · HS 8504.40 · 미국 — 이 시연 입력에 대한 시연용 합성 번들 검토입니다. 공장·문서·인증은 가상이며 실제 검증이 아닙니다.",
+  b1:"시연 자료",b2:"가상·합성 데이터",
+  foot:"AION TRUST & DECISION 1.0 · 읽기 전용 검토 패널(외부 요청 0) · 시연용 번들 — 결제·게시·실행 승인 아님",
+  err:"TRUST & DECISION 1.0 검토 자료를 표시할 수 없습니다."},
+ trustNote:"위 9번 카드가 AION TRUST & DECISION 1.0의 검토 결과입니다(시연 자료 — 가상 공장·합성 대조이며 실제 공장·문서·인증 검증이 아닙니다). 위 1~8번 수치는 모두 가정 기반 산술이며, 판단과 책임은 공장주·셀러·바이어 본인에게 있습니다."
 },
 zh:{
  stackH:"我们做的 10 个 B2B 引擎 — 做什么，现在到哪一步",
  stackS:"一个输入依次通过下面这些引擎。点「生成预览」后，每个引擎对这个输入算出的值会按编号顺序出现。",
- stackCount:"引擎 10 · 已上线 7 · 测试版 1 · 验证中 1 · 验证完成 1",
+ stackCount:"引擎 10 · 已上线 8 · 测试版 1 · 验证中 1",
  runK:"RUN RESULT · ENGINE BY ENGINE",runH:"这个输入下 8 个引擎算出的结果",
  runS:"引擎名称 → 对这个输入做了什么 → 结果数字 → 来源·状态。所有数字都是按输入值与假设（制造成本 40%·运费 18%·示例重量 3.2kg）算出的算术值，并非收益预测。",
  runLive:"已连接实时数据",runOff:"离线 — 使用基准值",flowLab:"通过顺序",running:"正在加载实时数据…",
@@ -1524,12 +1627,17 @@ zh:{
  dirPos:function(c,hs,rate,net,us,kr){return c+" · HS "+hs+"（"+rate+"）下每件 "+net+"——美国 40% 压力情形为 "+us+"。"+(c==="KR"?" 若用韩国 FTA C/O（0%），为 "+kr+"。":"")+" 建议检查单价·成本余量。"},
  dirFoot:"卖家导航引擎 · 8 标签方向建议 · POSSIBILITY_ONLY — 仅为可能性判断，不保证结果。最终选择与决定由厂长亲自作出。",
  nav8:["今日","AI 发现","盈利性","实时","物流","竞品","辅料","周报"],
- trustNote:"AION TRUST & DECISION 1.0（验证完成 385/385）尚未应用于本演示结果 — 处于待集成状态。以上数字均为基于假设的算术，判断与责任由厂长·卖家·买家本人承担。"
+ trust9:{t:"AION TRUST & DECISION 1.0 — 本次输入的调查价值·对照·可信度·变更审查",
+  did:"SAMPLE ELECTRIC · SE-7K5/11K 逆变器 · $95 · HS 8504.40 · 美国 — 针对本次演示输入的演示用合成数据包审查。工厂·文件·认证均为虚构，并非真实核验。",
+  b1:"演示样本",b2:"虚构·合成数据",
+  foot:"AION TRUST & DECISION 1.0 · 只读审查面板（外部请求 0）· 演示用数据包 — 不构成付款·发布·执行批准",
+  err:"无法显示 TRUST & DECISION 1.0 审查资料。"},
+ trustNote:"上方第 9 张卡片为 AION TRUST & DECISION 1.0 的审查结果（演示样本 — 虚构工厂·合成对照，并非真实工厂·文件·认证核验）。上方 1~8 项数字均为基于假设的算术，判断与责任由厂长·卖家·买家本人承担。"
 },
 en:{
  stackH:"The 10 B2B engines we built — what each does and where it stands",
  stackS:"One input passes through the engines below in order. Press ‘Build preview’ and the value each engine computed for this input appears in numbered order.",
- stackCount:"10 engines · 7 live · 1 beta · 1 verifying · 1 verified",
+ stackCount:"10 engines · 8 live · 1 beta · 1 verifying",
  runK:"RUN RESULT · ENGINE BY ENGINE",runH:"What 8 engines computed from this input",
  runS:"Engine name → what it did for this input → result numbers → source/status. Every number is arithmetic from your inputs and stated assumptions (40% manufacturing cost, 18% freight, 3.2 kg sample weight) — not a profit forecast.",
  runLive:"Live data connected",runOff:"Offline — baseline values",flowLab:"Pass order",running:"Loading live data…",
@@ -1583,7 +1691,12 @@ en:{
  dirPos:function(c,hs,rate,net,us,kr){return "At "+c+" · HS "+hs+" ("+rate+") it is "+net+" per unit — under the US 40% stress it is "+us+"."+(c==="KR"?" With a Korea FTA C/O (0%) it is "+kr+".":"")+" Check the price and cost buffer."},
  dirFoot:"Seller navigation engine · 8-tab direction layer · POSSIBILITY_ONLY — a possibility judgment, not a guaranteed outcome. The final choice and decision are for the factory owner to make.",
  nav8:["Today","AI findings","Profitability","Live","Logistics","Competitors","Materials","Weekly"],
- trustNote:"AION TRUST & DECISION 1.0 (verified 385/385) is not yet applied to these demo results — integration pending. All figures above are assumption-based arithmetic; judgment and responsibility rest with the factory, seller and buyer."
+ trust9:{t:"AION TRUST & DECISION 1.0 — Investigation value, cross-checks, trust and change review for this input",
+  did:"SAMPLE ELECTRIC · SE-7K5/11K inverter · $95 · HS 8504.40 · US — a synthetic demo bundle review for this demo input. The factory, documents and certificates are fictional and not real verification.",
+  b1:"Demo sample",b2:"Fictional · synthetic data",
+  foot:"AION TRUST & DECISION 1.0 · read-only review panel (0 external requests) · demo bundle — not an approval to pay, publish or execute",
+  err:"TRUST & DECISION 1.0 review material cannot be shown."},
+ trustNote:"Card 9 above is the AION TRUST & DECISION 1.0 review (demo sample — fictional factory and synthetic checks, not real verification of any factory, document or certificate). Figures 1–8 above are assumption-based arithmetic; judgment and responsibility rest with the factory, seller and buyer."
 }
 };
 var MKT=null,MKT_STATE="idle",MKT_PROMISE=null,B2B_LAST=null,B2B_TIMERS=[];
@@ -1630,6 +1743,17 @@ function renderStack(){
  $("b-hshint").innerHTML='<b>'+esc(bx.hsHint)+'</b>'+["8512.20","8531.80"].map(function(h){return '<button type="button" class="hs-chip" data-hs="'+h+'" title="'+esc(bx.hsChipTip)+'">'+h+'</button>'}).join("")+'<span>'+esc(bx.hsHintNote)+'</span>';
 }
 var RES_ORDER=[0,1,2,3,6,4,5,7];
+/* AION TRUST & DECISION 1.0 — B2B 시연 결과 9번째 전체폭 카드(검증 납품 패널 mount, 읽기 전용) */
+function trustCardHtml(){
+ var tr=BX[LANG].trust9;
+ return '<article class="rx wide" id="rx-9"><div class="rx-head"><div><span class="rx-id">09</span><h4>'+esc(tr.t)+'</h4></div><div class="badges rx-badges"><span class="b b-demo">'+esc(tr.b1)+'</span><span class="b b-check">'+esc(tr.b2)+'</span></div></div><p class="rx-did">'+esc(tr.did)+'</p><div class="atd-host" id="b-trust-host"></div><div class="rx-foot">'+esc(tr.foot)+'</div></article>';
+}
+function mountB2BTrust(){
+ var host=$("b-trust-host");
+ if(!host||!B2B_TRUST||!window.AionTrustDecision)return;
+ try{ window.AionTrustDecision.mount(host,B2B_TRUST,{lang:(LANG==="zh"||LANG==="en")?LANG:"ko"}); }
+ catch(e){ host.textContent=BX[LANG].trust9.err; }
+}
 function paintB2B(d,scroll){
  LAST_RUN="b2b";B2B_LAST=d;
  var t=T[LANG],bx=BX[LANG],x=X[LANG];
@@ -1660,7 +1784,7 @@ function paintB2B(d,scroll){
  $("b-res-meta").innerHTML='<span class="rm-chip">'+esc(d.factory)+'</span><span class="rm-chip">'+esc(d.product)+'</span><span class="rm-chip">HS '+esc(hs)+'</span><span class="rm-chip">'+esc(usd(unit))+' × '+esc(String(qty))+'</span><span class="rm-chip">'+esc(co)+'</span><span class="rm-chip '+(live?"ok":"off")+'">'+esc(live?bx.runLive:bx.runOff)+'</span>';
  $("b-res-flow").innerHTML='<span class="rf-lab">'+esc(bx.flowLab)+'</span>'+RES_ORDER.map(function(si,i){
   return (i?'<span class="rf-arr">→</span>':'')+'<a class="rf-pill" href="#rx-'+(i+1)+'"><i>'+(i+1)+'</i>'+esc(STACK[si].short[LANG])+'</a>';
- }).join("");
+ }).join("")+'<span class="rf-arr">→</span><a class="rf-pill" href="#rx-9"><i>9</i>'+esc(STACK[9].short[LANG])+'</a>';
  var cards=[];
  /* 01 live FX & tariff */
  var c1b=[live?'<span class="b b-live">'+esc(bx.bd.fxLive)+'</span>':'<span class="b b-check">'+esc(bx.bd.fxOff)+'</span>'];
@@ -1753,10 +1877,11 @@ function paintB2B(d,scroll){
  cards.push({idx:7,b:c8b,did:bx.dirDid,body:c8body,foot:bx.dirFoot});
  $("b-res").innerHTML=cards.map(function(c,i){
   return '<article class="rx" id="rx-'+(i+1)+'"><div class="rx-head"><div><span class="rx-id">'+(i+1<10?"0":"")+(i+1)+'</span><h4>'+esc(STACK[c.idx].name[LANG])+'</h4></div><div class="badges rx-badges">'+c.b.join("")+'</div></div><p class="rx-did">'+esc(c.did)+'</p>'+c.body+'<div class="rx-foot">'+c.foot+'</div></article>';
- }).join("");
+ }).join("")+trustCardHtml();
  B2B_TIMERS.forEach(clearTimeout);B2B_TIMERS=[];
  var rxEls=$("b-res").querySelectorAll(".rx");
  for(var k=0;k<rxEls.length;k++){(function(el,i){B2B_TIMERS.push(setTimeout(function(){el.classList.add("on")},70*(i+1)))})(rxEls[k],k);}
+ mountB2BTrust();
  $("b-res-note").textContent=bx.trustNote;
  $("b-results").classList.remove("hidden");
  $("b-stepb").textContent=x.stepB;

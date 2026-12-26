@@ -614,7 +614,7 @@ input:focus,select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 
 <h2>B2B engines</h2>
 <ul>
 <li>Live FX &amp; tariff engine (api.aionindustry.com/market/live) — USD/CNY · USD/KRW and the published US/KR tariff table</li>
-<li>DDP quote engine v2 — multi-carton, chargeable-weight basis, channel comparison, Incoterms ladder (<a href="https://aionindustry.com/ddp.html">ddp.html</a>)</li>
+<li>DDP quote engine v3 — US/KR customs valuation, MPF/HMF, container count, quote validity and change diff (<a href="https://aionindustry.com/ddp.html">ddp.html</a>)</li>
 <li>Profitability &amp; risk simulator — per-unit profit and break-even by quantity, freight, tariff and FTA</li>
 <li>Logistics route optimizer — air / sea LCL / FCL break-even</li>
 <li>Competitor radar and materials radar</li>
@@ -1185,7 +1185,7 @@ var CARDS={
 b2b:[
 {t:{ko:"셀러 내비게이션 每日导航",zh:"卖家导航 每日导航",en:"Seller navigation"},d:{ko:"탭 8개 — 오늘·AI 발견·수익성·실시간·물류·경쟁사·부자재·주간",zh:"8 个标签 — 今日·AI 发现·盈利性·实时·物流·竞品·辅料·周报",en:"8 tabs — today, AI findings, profitability, live, logistics, competitors, materials, weekly"},s:"live",e:"pub"},
 {t:{ko:"실시간 환율·관세",zh:"实时汇率·关税",en:"Live FX & tariffs"},d:{ko:"환율·관세 실시간 피드 연동",zh:"汇率·关税实时数据接入",en:"Live exchange-rate and tariff feed"},s:"live",e:"pub"},
-{t:{ko:"DDP 견적 계산기 v2",zh:"DDP 报价计算器 v2",en:"DDP quote calculator v2"},d:{ko:"다중 박스·운송 방식별 비교·견적 유효기",zh:"多箱型·运输方式对比·报价有效期",en:"Multi-carton, mode comparison, quote validity"},s:"live",e:"pub"},
+{t:{ko:"DDP 견적 계산기 v3",zh:"DDP 报价计算器 v3",en:"DDP quote calculator v3"},d:{ko:"미국·한국 과세가격·MPF/HMF·컨테이너 수·견적 검증·변경 비교",zh:"美国·韩国完税价格·MPF/HMF·集装箱数量·报价验证·变更对比",en:"US/KR customs valuation, MPF/HMF, container count, quote validation, change diff"},s:"live",e:"pub"},
 {t:{ko:"경쟁사 레이더",zh:"竞品雷达",en:"Competitor radar"},d:{ko:"가격 위치·90일 바이어·48h 출고율·동종업체 15곳. 가격 변동은 기준선만 있음",zh:"价格位置·90 天买家·48h 发货率·同行 15 家。价格变动仅有基准线",en:"Price position, 90-day buyers, 48h ship rate, 15 peers. Price movement has a baseline only"},s:"live",e:"pub"},
 {t:{ko:"물류 최적 루트",zh:"物流最优路线",en:"Logistics route optimizer"},d:{ko:"손익분기 계산, 일부 확인 중",zh:"盈亏平衡计算，部分确认中",en:"Break-even calculation, partly under verification"},s:"check",e:"unknown"},
 {t:{ko:"부자재 레이더",zh:"辅料雷达",en:"Materials radar"},d:{ko:"시세 11카테고리·공급업체 24곳·1688 링크. 일일 점검 시작 단계",zh:"行情 11 类·供应商 24 家·1688 链接。每日检查刚起步",en:"11 price categories, 24 suppliers, 1688 links. Daily checks just started"},s:"live",e:"pub"},
@@ -1339,7 +1339,7 @@ ko:{
  showT:"두 개의 트랙, 하나의 인프라",
  showL:"B2B는 공장의 해외 영업을, C2C는 셀러의 런칭을 맡습니다. 같은 검증 엔진 위에서 돌아갑니다.",
  b2bPill:"공장 수출 인프라",
- b2bList:["셀러 내비게이션 8탭 — 오늘·AI 발견·수익성·실시간·물류·경쟁사·부자재·주간","탭마다 방향 제안 — 💡 팁 배지·결론·근거·요약 (선택은 공장주)","DDP 견적 계산기 v2 — 다중 박스·운송 방식 비교·견적 유효기","실시간 환율·관세 피드와 경쟁사 레이더","바이어 페이지 5개 언어 · 공개 정보 어필 · 견적"],
+ b2bList:["셀러 내비게이션 8탭 — 오늘·AI 발견·수익성·실시간·물류·경쟁사·부자재·주간","탭마다 방향 제안 — 💡 팁 배지·결론·근거·요약 (선택은 공장주)","DDP 견적 계산기 v3 — 과세가격·MPF/HMF·컨테이너 수·견적 검증","실시간 환율·관세 피드와 경쟁사 레이더","바이어 페이지 5개 언어 · 공개 정보 어필 · 견적"],
  goDdp:"DDP 계산기 ↗",
  c2cPill:"셀러 런칭 인프라",
  c2cList:["210/210 코어 테스트 검증 (AION PRODUCT INTELLIGENCE 1.0) — Decimal 원장·강건성·오류 경계 자동 검산","Product Radar v1.2 — 6단 수요채점 파이프라인·실사진 썸네일·단위 테스트 307/307 (AION PRODUCT INTELLIGENCE 1.2)","실API 80건 벤치마크 검증 — FQD61 ¥115 → $7.41 / 16.47% 소수점 일치 재현 · 1:64 RC ¥32~53 기본 원장 통과 vs 스트레스 HOLD 정직 분리","투트랙 경제·리스크 게이트 — $60+ / $29~$49 · 35% 마진 + S/W 스트레스 시뮬레이션 + GEO/JSON-LD 자동화","각국 AI 검증 통과 후 런칭 · 상품마다 정직한 판정: GO · 조건부 GO · HOLD"],
@@ -1390,7 +1390,7 @@ zh:{
  showT:"两条赛道，一个基础设施",
  showL:"B2B 负责工厂的海外销售，C2C 负责卖家的启动。二者运行在同一套验证引擎之上。",
  b2bPill:"工厂出口基础设施",
- b2bList:["卖家导航 8 标签 — 今日·AI 发现·盈利性·实时·物流·竞品·辅料·周报","每标签给出方向建议 — 💡 提示徽章·结论·依据·小结（选择由厂长决定）","DDP 报价计算器 v2 — 多箱型·运输方式对比·报价有效期","实时汇率·关税数据与竞品雷达","买家页面 5 种语言 · 公开信息展示 · 报价"],
+ b2bList:["卖家导航 8 标签 — 今日·AI 发现·盈利性·实时·物流·竞品·辅料·周报","每标签给出方向建议 — 💡 提示徽章·结论·依据·小结（选择由厂长决定）","DDP 报价计算器 v3 — 完税价格·MPF/HMF·集装箱数量·报价验证","实时汇率·关税数据与竞品雷达","买家页面 5 种语言 · 公开信息展示 · 报价"],
  goDdp:"DDP 计算器 ↗",
  c2cPill:"卖家启动基础设施",
  c2cList:["210/210 核心测试验证 (AION PRODUCT INTELLIGENCE 1.0) — Decimal 账本·稳健性·错误边界自动校验","Product Radar v1.2 — 6 阶段需求评分流水线·实拍缩略图·单元测试 307/307 (AION PRODUCT INTELLIGENCE 1.2)","实 API 80 件基准验证 — FQD61 ¥115 → $7.41 / 16.47% 小数位一致复现 · 1:64 RC ¥32~53 基础账本通过 vs 压力测试 HOLD 如实分离","双赛道经济·风险闸门 — $60+ / $29~$49 · 35% 毛利 + S/W 压力模拟 + GEO/JSON-LD 自动化","通过各国 AI 验证后启动 · 每个商品如实判定：GO · 有条件 GO · HOLD"],
@@ -1441,7 +1441,7 @@ en:{
  showT:"Two tracks, one infrastructure",
  showL:"B2B runs a factory's overseas sales; C2C runs a seller's launch. Both run on the same verification engines.",
  b2bPill:"Factory export infrastructure",
- b2bList:["Seller navigation, 8 tabs — today, AI findings, profitability, live, logistics, competitors, materials, weekly","Direction per tab — 💡 tip badge, conclusion, basis, summary (owner decides)","DDP quote calculator v2 — multi-carton, mode comparison, quote validity","Live FX & tariff feeds and competitor radar","Buyer page in 5 languages · public-information appeal · quotes"],
+ b2bList:["Seller navigation, 8 tabs — today, AI findings, profitability, live, logistics, competitors, materials, weekly","Direction per tab — 💡 tip badge, conclusion, basis, summary (owner decides)","DDP quote calculator v3 — customs value, MPF/HMF, container count, quote validation","Live FX & tariff feeds and competitor radar","Buyer page in 5 languages · public-information appeal · quotes"],
  goDdp:"DDP calculator ↗",
  c2cPill:"Seller launch infrastructure",
  c2cList:["210/210 core tests verified (AION PRODUCT INTELLIGENCE 1.0) — Decimal ledger, robustness and error-boundary auto-checks","Product Radar v1.2 — 6-step demand scoring pipeline, real photo thumbnails, 307/307 unit tests (AION PRODUCT INTELLIGENCE 1.2)","Live-API 80-item benchmark — FQD61 ¥115 → $7.41 / 16.47% reproduced to the cent · 1:64 RC ¥32–53 passes base ledger vs honest stress HOLD separation","Two-track economics & risk gate — $60+ / $29–$49 · 35% margin + S/W stress simulation + GEO/JSON-LD automation","Launch only after per-country AI verification · Honest verdict per product: GO · Conditional GO · HOLD"],
@@ -1477,9 +1477,9 @@ var STACK=[
  {name:{ko:"실시간 환율·관세 엔진",zh:"实时汇率·关税引擎",en:"Live FX & tariff engine"},short:{ko:"환율·관세",zh:"汇率·关税",en:"FX · tariff"},
   role:{ko:"Frankfurter 환율과 확인된 관세표를 실시간으로 — 이 입력의 HS·국가 세율을 찾습니다.",zh:"用 Frankfurter 汇率与已核关税表实时查出该 HS·国家的税率。",en:"Frankfurter FX and a checked tariff table — finds the rate for this HS and country."},
   src:{ko:"/market/live · Frankfurter + 관세표 v2026-12-24",zh:"/market/live · Frankfurter + 关税表 v2026-12-24",en:"/market/live · Frankfurter + tariff table v2026-12-24"},st:"live"},
- {name:{ko:"DDP 견적 엔진 v2",zh:"DDP 报价引擎 v2",en:"DDP quote engine v2"},short:{ko:"DDP 견적",zh:"DDP 报价",en:"DDP quote"},
-  role:{ko:"단가·수량·운임·관세로 개당 DDP와 총액. 다중 박스·중량 3기준·채널 비교·인코텀즈·견적 유효기.",zh:"按单价·数量·运费·关税算出每件 DDP 与总额。多箱型·三重计重·渠道对比·贸易术语·报价有效期。",en:"Unit price, quantity, freight and duty into per-unit DDP and total. Multi-carton, 3 weight bases, channel comparison, Incoterms, quote validity."},
-  src:{ko:"ddp.html · 다중 박스·채널 비교",zh:"ddp.html · 多箱型·渠道对比",en:"ddp.html · multi-carton, channel comparison"},st:"live"},
+ {name:{ko:"DDP 견적 엔진 v3",zh:"DDP 报价引擎 v3",en:"DDP quote engine v3"},short:{ko:"DDP 견적",zh:"DDP 报价",en:"DDP quote"},
+  role:{ko:"미국은 신고 거래가격 기준 과세와 MPF·HMF, 한국은 운임·보험 포함 과세와 FTA 조건. 컨테이너 수·견적 유효기·변경 비교까지 검증.",zh:"美国按申报成交价格计税并计算 MPF·HMF，韩国按含运保费完税价格与 FTA 条件。含集装箱数量·报价有效期·变更对比校验。",en:"US duty on declared transaction value with MPF/HMF; KR dutiable value incl. freight/insurance and FTA conditions; container count, quote validity and change diff checks."},
+  src:{ko:"ddp.html · v3 과세·검증",zh:"ddp.html · v3 计税·验证",en:"ddp.html · v3 valuation & checks"},st:"live"},
  {name:{ko:"수익성·위험 시뮬레이터",zh:"收益性·风险模拟器",en:"Profitability & risk simulator"},short:{ko:"수익성",zh:"收益性",en:"Profitability"},
   role:{ko:"제조원가 40% 가정으로 개당 마진, 미국 40% 관세·한국 FTA 0% 시 개당 손익.",zh:"按制造成本 40% 假设算每件毛利，以及美国 40% 关税·韩国 FTA 0% 时每件盈亏。",en:"40% cost assumption: unit margin, and per-unit P&L at US 40% duty vs Korea FTA 0%."},
   src:{ko:"셀러 내비 수익성 시트 · 가정 기반 산술",zh:"卖家导航 盈利性表 · 基于假设的算术",en:"Seller nav profitability sheet · assumption-based"},st:"live"},
@@ -1527,7 +1527,7 @@ ko:{
  fxFootOff:"실시간 연결 실패 — 내장 기준값(환율 2026-12-25 · 관세표 v2026-12-24)으로 계산했습니다. 기준값은 API가 아니라 빌드 시점 스냅샷입니다.",
  ddpDid:function(u,q,c){return "단가 "+u+" · 수량 "+q+"개 · "+c+" 기준으로 운임(단가 18% 가정)과 관세를 더해 개당 DDP와 총액을 계산했습니다."},
  ddpFoot:"계산식: DDP = 단가 + 운임(단가×18%) + 관세((단가+운임)×세율) + VAT(KR 10%). MPF·통관비·보험 제외 · 운임 18%는 가정.",
- ddpLink:"DDP 계산기 v2 열기 ↗",
+ ddpLink:"DDP 계산기 v3 열기 ↗",
  profDid:function(cost){return "제조원가를 단가의 40%("+cost+")로 가정하고 개당 마진과 미국 40% 관세·한국 FTA 0% 시 개당 손익을 계산했습니다."},
  profFoot:"계산식: 개당 손익 = 단가 − 제조원가(단가×40%) − 운임(단가×18%) − 관세((단가+운임)×세율). VAT 제외(환급·매입공제 전제) · 가정 기반 산술, 수익 예측 아님.",
  profNoRow:"관세표에 없음 — 보류",
@@ -1591,7 +1591,7 @@ zh:{
  fxFootOff:"实时连接失败 — 用内置基准值（汇率 2026-12-25 · 关税表 v2026-12-24）计算。基准值是构建时快照，并非 API 数据。",
  ddpDid:function(u,q,c){return "以单价 "+u+" · 数量 "+q+" 件 · "+c+" 为条件，加上运费（单价 18% 假设）与关税，算出每件 DDP 与总额。"},
  ddpFoot:"计算式：DDP = 单价 + 运费（单价×18%）+ 关税（（单价+运费）×税率）+ VAT（KR 10%）。不含 MPF·清关费·保险 · 运费 18% 为假设。",
- ddpLink:"打开 DDP 报价计算器 v2 ↗",
+ ddpLink:"打开 DDP 报价计算器 v3 ↗",
  profDid:function(cost){return "按制造成本为单价的 40%（"+cost+"）假设，算出每件毛利，以及美国 40% 关税·韩国 FTA 0% 时每件盈亏。"},
  profFoot:"计算式：每件盈亏 = 单价 − 制造成本（单价×40%）− 运费（单价×18%）− 关税（（单价+运费）×税率）。不含 VAT（假定可退税·进项抵扣）· 基于假设的算术，并非收益预测。",
  profNoRow:"关税表中没有 — 暂缓",
@@ -1655,7 +1655,7 @@ en:{
  fxFootOff:"Live connection failed — calculated with built-in baseline values (FX 2026-12-25 · tariff table v2026-12-24). Baseline values are a build-time snapshot, not API data.",
  ddpDid:function(u,q,c){return "Using unit price "+u+" · quantity "+q+" pcs · "+c+", added freight (18% of unit price, assumed) and duty to compute DDP per unit and the total."},
  ddpFoot:"Formula: DDP = unit price + freight (unit × 18%) + duty ((unit + freight) × rate) + VAT (KR 10%). Excludes MPF, clearance and insurance · 18% freight is an assumption.",
- ddpLink:"Open DDP calculator v2 ↗",
+ ddpLink:"Open DDP calculator v3 ↗",
  profDid:function(cost){return "Assuming manufacturing cost is 40% of the unit price ("+cost+"), computed unit margin and per-unit P&L at US 40% duty and Korea FTA 0%."},
  profFoot:"Formula: unit P&L = price − manufacturing cost (price × 40%) − freight (price × 18%) − duty ((price + freight) × rate). Excludes VAT (assumed recoverable) · assumption-based arithmetic, not a profit forecast.",
  profNoRow:"Not in tariff table — on hold",

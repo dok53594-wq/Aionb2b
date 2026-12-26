@@ -12,6 +12,7 @@
   var FEED_URL = CFG.FEED_URL || 'data/radar-feed.json';
   var UTM_KEY = CFG.UTM_STORAGE_KEY || 'aion_radar_utm_v1';
   var WL_KEY = CFG.WAITLIST_STORAGE_KEY || 'aion_radar_waitlist_v1';
+  var RS_KEY = CFG.REVERSE_REQ_STORAGE_KEY || 'aion_radar_reverse_requests_v1';
 
   var FEED = null, FEED_ITEMS = [], FX = 7.2;
   var LEDGER = { profitFloorUsd: 12, returnReserveUsd: 4.5, feePct: 4.4, feeFixedUsd: 0.3 };
@@ -20,7 +21,7 @@
 
   var ESTIMATOR = null, RFQ_GEN = null, COMPLIANCE = null, AD_HOOKS = null;
 
-  var state = { itemKey: null, route: null, dest: 'US', mode: 'S', filter: 'all',
+  var state = { itemKey: null, route: null, dest: 'US', mode: 'S', filter: 'all', tab: 'forward',
                 rfqTpl: 'first_inquiry', rfqQty: 100, rfqOut: null, hooksOut: null,
                 compRes: null, compKey: '', deepLink: false };
 
@@ -750,6 +751,259 @@
     if (!silent) updateUrlParam('case', it.key);
   }
 
+  /* ============================================================
+     v1.2 — 2-TAB MODE SWITCHER
+     Tab 1: 1688 → Check Profit (forward) · Tab 2: Amazon → Find Cheaper Factory (reverse)
+     ============================================================ */
+  function setTab(tab, scroll) {
+    tab = tab === 'reverse' ? 'reverse' : 'forward';
+    state.tab = tab;
+    var pf = $('panelForward'), pr = $('panelReverse');
+    if (pf) pf.hidden = tab !== 'forward';
+    if (pr) pr.hidden = tab !== 'reverse';
+    var btns = document.querySelectorAll('.mtab[data-tab]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-tab') === tab;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      btns[i].setAttribute('tabindex', on ? '0' : '-1');
+    }
+    try {
+      var u = new URL(location.href);
+      if (tab === 'reverse') u.searchParams.set('tab', 'reverse'); else u.searchParams.delete('tab');
+      var qs = u.searchParams.toString();
+      history.replaceState({ tab: tab, case: state.itemKey || null }, '', u.pathname + (qs ? '?' + qs : '') + (u.hash || ''));
+    } catch (e) {}
+    if (scroll) {
+      var demo = $('demo');
+      if (demo) { try { demo.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) {} }
+      if (tab === 'reverse') {
+        var inp = $('rsUrl');
+        if (inp) { try { setTimeout(function () { inp.focus({ preventScroll: true }); }, 320); } catch (e3) {} }
+      }
+    }
+  }
+
+  /* ============================================================
+     v1.2 — REVERSE SOURCING (Amazon / TikTok product → max factory price)
+     100% instant client-side math. No server call, no scraping, no fake results.
+     Honest label: "Live auto-lookup coming with API".
+     ============================================================ */
+  var RS = { url: '', price: 29.99, weight: 0.4, profit: 12, photoUrl: '', photoName: '' };
+
+  function rsNum(v, fb) {
+    var n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : fb;
+  }
+  function plainUsd(n) { return (n < 0 ? '−$' : '$') + Math.abs(n).toFixed(2).replace(/\.00$/, ''); }
+  function cnyTxt(n) { return (n < 0 ? '−¥' : '¥') + Math.abs(n).toFixed(1); }
+  function deductTxt(n) { return (n > 0.0001 ? '−$' : '$') + Math.abs(n).toFixed(2); }
+
+  function rsCalc() {
+    var price = Math.max(0, rsNum(RS.price, 0));
+    var weight = Math.max(0.05, rsNum(RS.weight, 0.4));
+    var profit = Math.max(0, rsNum(RS.profit, 0));
+    var fee = r2(price * FEE_PCT / 100 + FEE_FIXED);
+    var sea = r2(1.50 + 2.20 * weight);   // same route preset as the forward calculator (US DDP estimate)
+    var air = r2(4.60 + 8.20 * weight);
+    var base = price - fee - RETURN_RESERVE - profit;
+    var maxUsd = r2(base - sea);
+    var maxUsdAir = r2(base - air);
+    return { price: price, weight: weight, profit: profit, fee: fee, sea: sea, air: air,
+             maxUsd: maxUsd, maxUsdAir: maxUsdAir,
+             maxCny: r2(maxUsd * FX), maxCnyAir: r2(maxUsdAir * FX) };
+  }
+
+  function rsFeasibility(c) {
+    if (c.maxUsd <= 0 || c.maxCny < 5) {
+      return { key: 'red', icon: '🔴',
+        label: 'Too heavy or too cheap on Amazon — probably NOT worth sourcing!',
+        sub: 'At ' + usd(c.price) + ' and ' + c.weight.toFixed(2) + ' kg, a factory price cannot leave you ' + usd(c.profit) + '/sale after fees, returns and sea shipping.' };
+    }
+    if (c.maxCny < 15) {
+      return { key: 'amber', icon: '🟡',
+        label: 'Tight — only works if you find a factory under ' + cnyTxt(c.maxCny) + '. Ask the factory first.',
+        sub: 'Thin room. Confirm the real factory price (1-unit / MOQ-1) and box weight before you order.' };
+    }
+    return { key: 'green', icon: '🟢',
+      label: 'Looks workable — room to source a factory under ' + cnyTxt(c.maxCny) + '.',
+      sub: 'Plenty of room — but this is an estimate. Check the factory, real weight and shipping quote before you order.' };
+  }
+
+  function rsKeyword() {
+    var raw = String(RS.url || '').trim();
+    if (!raw) return '';
+    var looksUrl = /^https?:\/\//i.test(raw) || /(^|[\s.])(amazon\.[a-z.]+|amzn\.to|tiktok\.com|shop\.tiktok\.com|1688\.com|alibaba\.com)\//i.test(raw);
+    if (!looksUrl) return raw.replace(/\s+/g, ' ').slice(0, 120);
+    var s = raw;
+    var asinM = s.match(/\/(?:dp|gp\/product|product)\/([A-Z0-9]{10})/i);
+    var slug = '';
+    try {
+      var u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s);
+      var parts = u.pathname.split('/').filter(Boolean);
+      var stop = /^(dp|gp|product|products|ref|sspa|ss|stores|store|shop|video|view|item|items|offer|goods|detail|p|pd|x)$/i;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        if (stop.test(p) || p.charAt(0) === '@') break;
+        if (/^[A-Za-z0-9][A-Za-z0-9\-_,]{2,}$/.test(p) && !/^[A-Z0-9]{10}$/.test(p)) { slug = p; break; }
+      }
+      if (slug) slug = decodeURIComponent(slug).replace(/[-_+,]+/g, ' ').replace(/\s+/g, ' ').trim();
+    } catch (e) { slug = ''; }
+    if (slug && slug.replace(/\s/g, '').length >= 3) return slug.slice(0, 120);
+    if (asinM) return 'ASIN ' + asinM[1].toUpperCase();
+    return '';
+  }
+
+  function rsMessageZh() {
+    var kw = rsKeyword() || '(请填写产品名称/链接)';
+    var raw = String(RS.url || '').trim();
+    var isUrl = /^https?:\/\//i.test(raw);
+    var c = rsCalc();
+    var lines = [];
+    lines.push('你好，我在找这款产品：' + kw);
+    if (isUrl) lines.push('商品链接：' + raw);
+    lines.push('目标采购价：' + (c.maxCny > 0 ? '¥' + c.maxCny.toFixed(2) + ' / 件以内' : '做不到（当前条件下无利润空间）') + '（1件样品价）。');
+    lines.push('请帮忙确认：');
+    lines.push('1) 单件价格（1件）和起订量是多少？');
+    lines.push('2) 外箱重量和尺寸是多少（kg / cm）？');
+    lines.push('3) 到美国的 DDP 价格（含运费和税）是多少？');
+    lines.push('4) 有没有相关认证或质检报告？');
+    lines.push('5) 可以先发 1 件样品吗？发什么快递、多少钱？');
+    lines.push('谢谢！');
+    return lines.join('\n');
+  }
+
+  function rsApplyLinks(kw) {
+    var ali = $('rsAliLink'), s1688 = $('rs1688Link'), note = $('rsLinkNote');
+    if (kw) {
+      var aliUrl = 'https://www.alibaba.com/trade/search?SearchText=' + encodeURIComponent(kw);
+      var sUrl = 'https://s.1688.com/selloffer/offer_search.htm?keywords=' + encodeURIComponent(kw);
+      if (ali) { ali.setAttribute('href', aliUrl); ali.classList.remove('off'); ali.removeAttribute('aria-disabled'); ali.removeAttribute('tabindex'); }
+      if (s1688) { s1688.setAttribute('href', sUrl); s1688.classList.remove('off'); s1688.removeAttribute('aria-disabled'); s1688.removeAttribute('tabindex'); }
+      if (note) note.textContent = 'Search links use “' + kw + '” — they open in a new tab (Alibaba.com in English / 1688.com in Chinese).';
+    } else {
+      if (ali) { ali.setAttribute('href', '#'); ali.classList.add('off'); ali.setAttribute('aria-disabled', 'true'); ali.setAttribute('tabindex', '-1'); }
+      if (s1688) { s1688.setAttribute('href', '#'); s1688.classList.add('off'); s1688.setAttribute('aria-disabled', 'true'); s1688.setAttribute('tabindex', '-1'); }
+      if (note) note.textContent = 'Type a product URL or name above to build the Alibaba.com / 1688.com search links.';
+    }
+  }
+
+  function rsRender() {
+    var c = rsCalc(), f = rsFeasibility(c), kw = rsKeyword();
+    var set = function (id, txt) { var el = $(id); if (el) el.textContent = txt; };
+    set('rsAnsProfit', plainUsd(c.profit));
+    set('rsAnsUsd', usd(c.maxUsd));
+    set('rsAnsCny', '(' + cnyTxt(c.maxCny) + ')');
+    var ans = $('rsAnswer'); if (ans) ans.classList.toggle('neg', c.maxUsd <= 0);
+    var vb = $('rsVerdict');
+    if (vb) vb.className = 'rs-verdict ' + f.key;
+    var vdot = vb && vb.querySelector ? vb.querySelector('.rs-vdot') : null; if (vdot) vdot.textContent = f.icon;
+    set('rsVerdictTxt', f.label);
+    set('rsVerdictSub', f.sub);
+    set('rsBPrice', usd(c.price));
+    set('rsBFee', deductTxt(c.fee));
+    set('rsBRet', deductTxt(RETURN_RESERVE));
+    set('rsBProfit', deductTxt(c.profit));
+    set('rsBShipLbl', 'Est. sea shipping (DDP, ' + c.weight.toFixed(2) + ' kg)');
+    set('rsBShip', deductTxt(c.sea));
+    set('rsBMax', usd(c.maxUsd) + ' (' + cnyTxt(c.maxCny) + ')');
+    set('rsBMaxAir', usd(c.maxUsdAir) + ' (' + cnyTxt(c.maxCnyAir) + ')');
+    rsApplyLinks(kw);
+    var pills = document.querySelectorAll('#rsWeightPills .wpill');
+    for (var i = 0; i < pills.length; i++) {
+      var on = Math.abs(parseFloat(pills[i].getAttribute('data-w')) - c.weight) < 0.001;
+      pills[i].classList.toggle('on', on);
+      pills[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* ---------- reverse request modal (saves locally + mailto until live API) ---------- */
+  var lastReq = null;
+  function rsSnapshot() {
+    var c = rsCalc(), f = rsFeasibility(c);
+    return {
+      product: String(RS.url || '').trim().slice(0, 300),
+      keyword: rsKeyword(),
+      price: c.price, weight: c.weight, profit: c.profit,
+      maxFactoryUsd: c.maxUsd, maxFactoryCny: c.maxCny,
+      maxFactoryAirUsd: c.maxUsdAir, maxFactoryAirCny: c.maxCnyAir,
+      seaUsd: c.sea, airUsd: c.air, feasibility: f.key,
+      photo: RS.photoName || null, photoUploaded: false,
+      at: new Date().toISOString()
+    };
+  }
+  function rsSummaryHTML(s) {
+    var rows = [
+      ['Product / URL', s.product || '— (not entered)'],
+      ['Search keyword', s.keyword || '— (not entered)'],
+      ['Amazon selling price', usd(s.price)],
+      ['Estimated box weight', s.weight.toFixed(2) + ' kg'],
+      ['Target profit', usd(s.profit) + ' / sale'],
+      ['Max factory price — sea est.', usd(s.maxFactoryUsd) + ' (' + cnyTxt(s.maxFactoryCny) + ')'],
+      ['Max factory price — air est.', usd(s.maxFactoryAirUsd) + ' (' + cnyTxt(s.maxFactoryAirCny) + ')'],
+      ['Feasibility hint', s.feasibility.toUpperCase()],
+      ['Photo', s.photo ? s.photo + ' (stays in your browser — not uploaded)' : 'none']
+    ];
+    var h = '<b>What we will check</b>';
+    for (var i = 0; i < rows.length; i++) h += '<div class="rs-sum-row"><span>' + esc(rows[i][0]) + '</span><span>' + esc(rows[i][1]) + '</span></div>';
+    return h;
+  }
+  function openReqModal() {
+    var bg = $('reqModal'); if (!bg) return;
+    lastReq = rsSnapshot();
+    var sum = $('reqSummary'); if (sum) sum.innerHTML = rsSummaryHTML(lastReq);
+    var form = $('reqForm'), ok = $('reqOk'), err = $('reqErr');
+    if (form) form.style.display = ''; if (ok) ok.classList.remove('show'); if (err) err.textContent = '';
+    bg.classList.add('open'); bg.setAttribute('aria-hidden', 'false');
+    var em = $('reqEmail'); if (em) { setTimeout(function () { try { em.focus(); } catch (e) {} }, 30); }
+  }
+  function closeReqModal() {
+    var bg = $('reqModal'); if (!bg) return;
+    bg.classList.remove('open'); bg.setAttribute('aria-hidden', 'true');
+  }
+  function buildReqMailto(email, s, note) {
+    var subject = 'Product Radar — Full Factory Check Request';
+    var lines = ['Hi AION team,', '', 'I want a full factory check (Reverse Sourcing).'];
+    lines.push('Amazon/TikTok product: ' + (s.product || '(not entered)'));
+    lines.push('Search keyword: ' + (s.keyword || '—'));
+    lines.push('Amazon selling price: $' + s.price.toFixed(2));
+    lines.push('Estimated box weight: ' + s.weight.toFixed(2) + ' kg');
+    lines.push('Target profit: $' + s.profit.toFixed(2) + ' / sale');
+    lines.push('Max factory price (sea est.): ' + usd(s.maxFactoryUsd) + ' (' + cnyTxt(s.maxFactoryCny) + ')');
+    lines.push('Max factory price (air est.): ' + usd(s.maxFactoryAirUsd) + ' (' + cnyTxt(s.maxFactoryAirCny) + ')');
+    lines.push('Feasibility hint: ' + s.feasibility.toUpperCase());
+    if (s.photo) lines.push('Photo reference: ' + s.photo + ' (kept in my browser — not uploaded)');
+    if (note) lines.push('Notes: ' + note);
+    lines.push('Email: ' + email);
+    if (utmLine()) lines.push('Attribution: ' + utmLine());
+    lines.push('Page: ' + location.href, '', 'Thanks!');
+    return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  function submitReq(e) {
+    if (e) e.preventDefault();
+    var emailEl = $('reqEmail'), noteEl = $('reqNote'), err = $('reqErr');
+    var email = (emailEl && emailEl.value || '').trim();
+    var note = (noteEl && noteEl.value || '').trim().slice(0, 300);
+    if (!validEmail(email)) { if (err) err.textContent = 'Please enter a valid email address.'; if (emailEl) emailEl.focus(); return; }
+    var s = lastReq || rsSnapshot();
+    var entry = { email: email, request: s, note: note, utm: UTM, caseKey: state.itemKey || null, at: new Date().toISOString() };
+    try {
+      var arr = JSON.parse(localStorage.getItem(RS_KEY) || '[]');
+      if (!Array.isArray(arr)) arr = [];
+      arr.push(entry); localStorage.setItem(RS_KEY, JSON.stringify(arr.slice(-50)));
+    } catch (ex) {}
+    var form = $('reqForm'), ok = $('reqOk');
+    if (form) form.style.display = 'none';
+    if (ok) {
+      var mail = buildReqMailto(email, s, note);
+      var a = $('reqMailto'); if (a) a.setAttribute('href', mail);
+      var okt = $('reqOkText');
+      if (okt) okt.textContent = '✓ Saved on this device (' + email + '). No account was created and nothing was sent automatically.';
+      ok.classList.add('show');
+    }
+    toast('✓ Request saved locally — next step: send the pre-filled email');
+  }
+
   /* ---------- waitlist modal ---------- */
   var lastModalPlan = 'Free';
   function openWaitlist(plan) {
@@ -883,6 +1137,66 @@
       });
     }
 
+    /* ---- v1.2: 2-tab switcher (tabs + hero buttons + nav/footer links carry data-tab) ---- */
+    document.addEventListener('click', function (e) {
+      var tabEl = e.target.closest ? e.target.closest('[data-tab]') : null;
+      if (!tabEl) return;
+      e.preventDefault();
+      setTab(tabEl.getAttribute('data-tab'), true);
+    });
+    var tabList = $('radarTabs');
+    if (tabList) tabList.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = state.tab === 'reverse' ? 'forward' : 'reverse';
+      setTab(next, false);
+      var nb = document.querySelector('.mtab[data-tab="' + next + '"]');
+      if (nb) { try { nb.focus(); } catch (e2) {} }
+    });
+
+    /* ---- v1.2: reverse sourcing inputs ---- */
+    var rsUrlEl = $('rsUrl'); if (rsUrlEl) rsUrlEl.addEventListener('input', function () { RS.url = rsUrlEl.value; rsRender(); });
+    var rsPriceEl = $('rsPrice'); if (rsPriceEl) rsPriceEl.addEventListener('input', function () { RS.price = rsPriceEl.value; rsRender(); });
+    var rsProfitEl = $('rsProfit'); if (rsProfitEl) rsProfitEl.addEventListener('input', function () { RS.profit = rsProfitEl.value; rsRender(); });
+    var rsWeightEl = $('rsWeight'); if (rsWeightEl) rsWeightEl.addEventListener('input', function () { RS.weight = rsWeightEl.value; rsRender(); });
+    var rsPills = $('rsWeightPills');
+    if (rsPills) rsPills.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.wpill') : null; if (!b) return;
+      var w = parseFloat(b.getAttribute('data-w')); if (!isFinite(w)) return;
+      RS.weight = w; if (rsWeightEl) rsWeightEl.value = w; rsRender();
+    });
+    var rsPhotoEl = $('rsPhoto');
+    if (rsPhotoEl) rsPhotoEl.addEventListener('change', function () {
+      var f = rsPhotoEl.files && rsPhotoEl.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { toast('Please pick an image file'); rsPhotoEl.value = ''; return; }
+      if (RS.photoUrl) { try { URL.revokeObjectURL(RS.photoUrl); } catch (e1) {} }
+      RS.photoUrl = URL.createObjectURL(f); RS.photoName = String(f.name || 'photo').slice(0, 120);
+      var img = $('rsPhotoPreview');
+      if (img) { img.src = RS.photoUrl; img.hidden = false; img.alt = 'Your product photo preview — ' + RS.photoName + ' (stays in your browser)'; }
+      var clr = $('rsPhotoClear'); if (clr) clr.hidden = false;
+      toast('Photo preview only — it stays in your browser and is not uploaded');
+    });
+    var rsPhotoClear = $('rsPhotoClear');
+    if (rsPhotoClear) rsPhotoClear.addEventListener('click', function () {
+      if (RS.photoUrl) { try { URL.revokeObjectURL(RS.photoUrl); } catch (e1) {} }
+      RS.photoUrl = ''; RS.photoName = '';
+      var img = $('rsPhotoPreview'); if (img) { img.hidden = true; img.removeAttribute('src'); }
+      if (rsPhotoEl) rsPhotoEl.value = '';
+      rsPhotoClear.hidden = true;
+    });
+    var rsCopy = $('rsCopyMsg');
+    if (rsCopy) rsCopy.addEventListener('click', function () {
+      doCopy(rsMessageZh(), 'Chinese inquiry message copied — paste it into Alibaba / 1688 chat');
+    });
+    var rsRequest = $('rsRequest');
+    if (rsRequest) rsRequest.addEventListener('click', openReqModal);
+    var reqModal = $('reqModal');
+    if (reqModal) {
+      reqModal.addEventListener('click', function (e) { if (e.target === reqModal) closeReqModal(); });
+      var reqClose = $('reqClose'); if (reqClose) reqClose.addEventListener('click', closeReqModal);
+      var reqForm = $('reqForm'); if (reqForm) reqForm.addEventListener('submit', submitReq);
+      var reqCopyMail = $('reqCopyMail'); if (reqCopyMail) reqCopyMail.addEventListener('click', function () { doCopy(CONTACT_EMAIL, 'Email address copied: ' + CONTACT_EMAIL); });
+    }
+
     document.addEventListener('click', function (e) {
       var planEl = e.target.closest ? e.target.closest('[data-plan]') : null;
       if (planEl) { e.preventDefault(); startPlan(planEl.getAttribute('data-plan')); return; }
@@ -895,7 +1209,7 @@
       var form = $('wlForm'); if (form) form.addEventListener('submit', submitWaitlist);
       var copyMail = $('wlCopyMail'); if (copyMail) copyMail.addEventListener('click', function () { doCopy(CONTACT_EMAIL, 'Email address copied: ' + CONTACT_EMAIL); });
     }
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWaitlist(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeWaitlist(); closeReqModal(); } });
   }
 
   /* ---------- init ---------- */
@@ -944,6 +1258,14 @@
 
       renderHero();
       renderAll();
+      rsRender();
+
+      var tabParam = params.get('tab');
+      if (tabParam === 'reverse' && !valid) {
+        setTab('reverse', false);
+        var demoEl = $('demo');
+        if (demoEl) { try { setTimeout(function () { demoEl.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 60); } catch (eT) {} }
+      }
 
       if (valid) {
         try { document.title = valid.title + ' — ' + valid.verdict + ' verdict · AION Product Radar'; } catch (e) {}

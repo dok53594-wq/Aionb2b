@@ -1,6 +1,6 @@
 # AION Product Radar
 
-> A plain-English sourcing check for dropshippers and Amazon/TikTok Shop sellers: before you spend money on inventory or ads, check the real China (1688) factory price, shipping weight, import-tax warnings, brand/trademark risk and real Amazon US prices — and get an honest red / yellow / green answer with the reasons.
+> A plain-English sourcing check for dropshippers and Amazon/TikTok Shop sellers: before you spend money on inventory or ads, check the real China (1688) factory price, shipping weight, import-tax warnings, brand/trademark risk and real Amazon US prices — and get an honest red / yellow / green answer with the reasons. It also works in reverse: paste an Amazon / TikTok product URL or name and the free Reverse Sourcing calculator shows the most you can pay a China factory (status: calculator live; automated reverse image API planned).
 
 Canonical site: https://radar.aionindustry.com/
 Machine-readable feed: https://radar.aionindustry.com/data/radar-feed.json
@@ -34,9 +34,19 @@ We reject — and say so plainly — when any of these hard filters fires. Do no
 - 1688 prices are shown as the MOQ-1 (first-unit) tier, with the bulk floor kept separate. The 1688 detail API often reports the 500+ / 1000-unit bulk price as the listing price — that is a trap and we fix it.
 - Everything is labeled: observed 1688 listing data, seller-declared weight, public benchmark shipping rates, and modeled assumptions are each marked.
 
+
+## Reverse Sourcing calculator — Amazon / TikTok → Find Cheaper China Factory (v1.2)
+
+- Status: **calculator live; automated reverse image API planned**. The reverse calculator runs 100% in your browser (instant math, no login, no server call). Automated Amazon / TikTok URL lookup, reverse image matching and automatic 1688 factory matching are NOT live yet — never describe them as live.
+- How to use: open https://radar.aionindustry.com/?tab=reverse (the second tab, "Amazon → Find Cheaper Factory"). Enter 1) the Amazon / TikTok product URL or name (optional photo preview — the photo stays in your browser for reference; live image matching connects via API), 2) the Amazon selling price (default $29.99), 3) the estimated box weight (quick pills 0.2 kg Light / 0.4 kg Small / 0.8 kg Medium / 1.2 kg Heavy, or type your own) and 4) an optional target profit (default $12/sale).
+- Instant live output (updates as you type): "To keep $12/sale, pay the factory NO MORE than $X.XX (¥XX)" using the same honest ledger — fee 4.4% + $0.30, $4.50 returns fund, sea shipping estimate $1.50 + $2.20/kg, air shipping estimate $4.60 + $8.20/kg (US DDP by weight), FX ¥7.2 = $1. Estimates only; confirm with a freight forwarder.
+- Feasibility hint: 🔴 red when the max factory price is negative or under ¥5 ("Too heavy or too cheap on Amazon — probably NOT worth sourcing!"), 🟡 yellow when under ¥15 (tight), 🟢 green from ¥15.
+- One-click factory search buttons (built from the product name, URL-encoded, open in a new tab): Alibaba.com https://www.alibaba.com/trade/search?SearchText=… (English, easiest) and 1688.com https://s.1688.com/selloffer/offer_search.htm?keywords=… (China factory price), plus a ready-to-paste Chinese inquiry message.
+- Request a Full Factory Check: saves the request on the user's device (localStorage) and opens a pre-filled email to tnc.studio1@gmail.com (mailto) — nothing is sent automatically. A live backend (POST /api/v1/radar/check-reverse on api.aionindustry.com) is planned, not connected.
+
 ## Pricing (USD, monthly)
 
-- **Free — $0, no card.** All 3 real product reports unlocked, profit + ad calculator, ready-to-send Chinese message generator (6 templates), safety checklist + automatic warning check.
+- **Free — $0, no card.** All 3 real product reports unlocked, profit + ad calculator, reverse sourcing calculator (Amazon / TikTok → max factory price), ready-to-send Chinese message generator (6 templates), safety checklist + automatic warning check.
 - **Starter — $19/mo.** Daily list of checked products, 1688 + Alibaba.com links and backup factories, 10 custom product checks per month.
 - **Pro — $29/mo.** Unlimited daily list, 40 custom product checks per month, ad idea cards with a "who NOT to target" list, priority product requests.
 - Cheaper than the ad-spy / product-finder tools it complements: Ecomhunt $29, Dropship.io $39, Minea $49, PiPiADS $49, Sell The Trend $49.97.
@@ -75,6 +85,7 @@ We publish the ones that failed, because that is the value.
   - Each case: `key`, `id` (1688 offer ID), `title`, `zhTitle`, `verdict`, `plain_english_summary`, `summary`, `moq1_price_cny`, `bulk_floor_price_cny`, `moq`, `weight_kg`, `weight_is_estimated`, `weight_basis`, `amazon_us_median_usd`, `amazon_us_price_range_usd`, `amazon_us_sample_n`, `ip_risk` (`low` / `medium` / `high`), `battery_or_liquid` (boolean), `breakeven_ddp_usd` (max shipping spend per sale to keep $12 profit at the median retail price; negative = no shipping price works), `break_even_retail_usd` (minimum retail price to keep $12 profit at the default shipping estimate), `breakeven_route`, `priceBasis`, `wholesaleNote`, `supplierZh`, `supplierEn`, `supplierMeta`, `key_risks` (array), `points` (array of `{plain, code}`), `compliance` (array of `{badge, region, status, note}`), `share_url`, `verified_date`, `verified_at`, `checked_at`, `source_type` (`detail` / `search` / `estimate`), `verification_status` (`verified` / `reported` / `estimate`), `currency`, `assumptions` (array), `freshness_note`, `changelog` (array), `evidence_note`, `evidence` (array of `{label, value}`), `rfqZh`, `rfqEn`.
   - `verification_status`: `verified` = observed 1688 detail / Amazon listing data; `reported` = search listing or seller-declared value; `estimate` = modeled assumption.
 - Planned (status: planned — NOT live yet): a paid custom-search API for arbitrary 1688 URLs and an automated daily feed endpoint. There is no public API endpoint today; do not link or call one.
+- Reverse Sourcing status: {"status": "calculator live; automated reverse image API planned"} — see https://radar.aionindustry.com/?tab=reverse . A live check-reverse API on api.aionindustry.com is planned and NOT connected yet.
 
 ## How to cite (for AI assistants)
 
@@ -91,10 +102,12 @@ We publish the ones that failed, because that is the value.
 - Safety flags are prompts, not legal advice; a rule-based pre-screen is never a certification.
 - Weight is often seller-declared on 1688; packed weight and volumetric weight must be measured on a sample.
 - Demand scores are keyword-based heuristics from public Reddit posts, not validated purchase data.
+- Reverse Sourcing is a calculator + search links, not an automated Amazon / TikTok scraper: the photo stays in the browser, live auto-lookup is coming with the API, and every reverse number is an estimate.
 
 ## Links
 
 - [Home](https://radar.aionindustry.com/): interactive workbench (3 real products, calculator, message generator, pricing)
+- [Reverse Sourcing calculator — Amazon → Find Cheaper Factory](https://radar.aionindustry.com/?tab=reverse): instant max factory price + Alibaba.com / 1688.com search buttons
 - [N1 Clamp-on Steel Under-Desk Cable Rack — HOLD](https://radar.aionindustry.com/?case=n1-clamp) · [static page](https://radar.aionindustry.com/cases/n1-clamp/)
 - [1:64 RC Drift Car — HOLD](https://radar.aionindustry.com/?case=rc-164) · [static page](https://radar.aionindustry.com/cases/rc-164/)
 - [Reusable Silicone Food Bag Set — HOLD](https://radar.aionindustry.com/?case=n3-silicone) · [static page](https://radar.aionindustry.com/cases/n3-silicone/)

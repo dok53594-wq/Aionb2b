@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>AION Product Radar — check real China costs &amp; profit before you buy</title>
-<meta name="description" content="Before you spend $500 on inventory or ads, check real China factory price, shipping weight, import taxes and Amazon prices in 1 minute — in plain English. Honest red / green answers on 3 real products, free to read.">
+<meta name="description" content="Before you spend $500 on inventory or ads, check real China factory price, shipping weight, import taxes and Amazon prices in 1 minute — in plain English. Start from a 1688 link — OR paste an Amazon product to find a cheaper factory. Honest red / green answers, free to read.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0F766E">
 <link rel="canonical" href="https://radar.aionindustry.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AION Product Radar">
 <meta property="og:title" content="AION Product Radar — stop losing money on bad products">
-<meta property="og:description" content="Check real China costs, shipping weight, import taxes and Amazon prices in 1 minute — in plain English. Honest answers on 3 real products, free.">
+<meta property="og:description" content="Start from a 1688 link — OR paste an Amazon product to find a cheaper factory. Check real China costs, shipping weight, import taxes and Amazon prices in 1 minute — in plain English.">
 <meta property="og:url" content="https://radar.aionindustry.com/">
 <meta property="og:image" content="https://radar.aionindustry.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,13 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "url": "https://radar.aionindustry.com/",
-  "description": "AION Product Radar turns a 1688 product into an honest red / yellow / green answer: real cost after shipping and import tax, will you make money, safety flags, brand risk, a ready-to-send Chinese message, backup factories on 1688 and Alibaba.com, and how much you can spend on ads per sale.",
+  "description": "AION Product Radar works in two directions: paste a 1688 product for an honest red / yellow / green answer (real cost after shipping and import tax, will you make money, safety flags, brand risk, a ready-to-send Chinese message, backup factories, ad math) — or paste an Amazon / TikTok product to find a cheaper China factory (instant max factory-price calculator, then one-click Alibaba.com and 1688.com searches).",
+  "featureList": [
+    "1688 → Check Profit: six plain-English seller checks with honest HOLD / PASS / GO verdicts",
+    "Amazon → Find Cheaper Factory (Reverse Sourcing): instant max factory price from the Amazon selling price, box weight and target profit — calculator live; automated reverse image / URL lookup API planned",
+    "Copy-ready Chinese factory inquiry message",
+    "One-click Alibaba.com and 1688.com factory searches"
+  ],
   "image": "https://radar.aionindustry.com/assets/og-card.png",
   "inLanguage": "en",
   "isAccessibleForFree": true,
@@ -139,6 +145,22 @@
         "@type": "Answer",
         "text": "Prices are US dollars per month, billed monthly, cancel anytime. Checkout is being connected — until then the plan buttons open a 1-step form and we reply by email with your link."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I start from an Amazon or TikTok product instead of 1688?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The second tab, Amazon → Find Cheaper Factory, is a free reverse sourcing calculator: enter the Amazon / TikTok product URL or name, the selling price, the box weight (0.2 / 0.4 / 0.8 / 1.2 kg pills or your own) and your target profit. It instantly shows the most you can pay a factory — fee 4.4% + $0.30, $4.50 returns fund, sea vs air DDP estimate by weight, FX ¥7.2 = $1 — with a red / yellow / green hint, one-click Alibaba.com and 1688.com searches, a ready-to-paste Chinese inquiry message and a Request a Full Factory Check form. Status: the calculator is live in your browser; automated Amazon / TikTok lookup and reverse image matching are planned for the API (api.aionindustry.com) and are NOT live yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the reverse lookup fetch live Amazon or 1688 results automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet, and we say so on the page (Live auto-lookup coming with API). The reverse calculator is instant client-side math plus real search links you click yourself; a photo you pick stays in your browser for reference and is never uploaded. A request for a full factory check is saved on your device and opens a pre-filled email — nothing is sent automatically."
+      }
     }
   ]
 }
@@ -174,8 +196,15 @@
     "DDP",
     "import tax",
     "compliance",
-    "Amazon US price"
+    "Amazon US price",
+    "reverse sourcing",
+    "Amazon to 1688",
+    "find cheaper factory"
   ],
+  "reverse_sourcing": {
+    "status": "calculator live; automated reverse image API planned",
+    "url": "https://radar.aionindustry.com/?tab=reverse"
+  },
   "distribution": [
     {
       "@type": "DataDownload",
@@ -214,6 +243,7 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#how">How It Works</a>
       <a href="#demo">Live Radar Demo</a>
+      <a href="#demo" data-tab="reverse">Reverse Sourcing</a>
       <a href="#features">Features</a>
       <a href="#compare">Compare</a>
       <a href="#pricing">Pricing</a>
@@ -236,13 +266,16 @@
     <div class="hero-copy">
       <span class="eyebrow-pill"><i></i>Product Radar · for Shopify · TikTok Shop · Amazon FBA · Dropshippers</span>
       <h1>Stop Losing Money on <span class="grad">Bad Products.</span></h1>
-      <p class="lede">Before you spend $500 on inventory or ads, check <b>real China costs, shipping weight, import taxes, and Amazon prices</b> in 1 minute — in plain English. Paste a 1688 link and get an honest <b>GREEN</b> / <b>YELLOW</b> / <b>RED</b> answer.</p>
+      <p class="lede">Before you spend $500 on inventory or ads, check <b>real China costs, shipping weight, import taxes, and Amazon prices</b> in 1 minute — in plain English. <b>Start from a 1688 link — OR paste an Amazon product to find a cheaper factory.</b></p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="#demo">See a real product check (free)
+        <a class="btn btn-primary btn-lg" href="#demo" data-tab="forward" data-hero-tab="forward">Check a 1688 product
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
-        <a class="btn btn-ghost btn-lg" href="#start">How it works in 3 steps</a>
+        <a class="btn btn-ghost btn-lg btn-reverse" href="#demo" data-tab="reverse" data-hero-tab="reverse">Find a cheaper factory for an Amazon item
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
       </div>
+      <p class="hero-how"><a href="#start">How it works in 3 steps ↓</a></p>
       <div class="hero-trust">
         <span><b>3</b> real products checked (25–26 Dec 2026)</span><i></i>
         <span><b>All 3</b> honestly said RED (HOLD)</span><i></i>
@@ -267,14 +300,14 @@
     <div class="sec-head center">
       <span class="eyebrow">HOW TO USE THIS IN 3 EASY STEPS</span>
       <h2>You don't need to be a sourcing expert.</h2>
-      <p>Pick a product, check the real profit, then copy our message to ask the factory. That's the whole thing.</p>
+      <p>Pick a product — or paste an Amazon item — check the real profit, then copy our message to ask the factory. That's the whole thing.</p>
     </div>
     <ol class="steps3">
       <li class="step3">
         <span class="s3-num">STEP 1</span>
         <span class="s3-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-        <h3>Pick a product below</h3>
-        <p>Click any of the 3 real products we already checked — costs, shipping weight, import taxes, Amazon prices and our honest answer.</p>
+        <h3>Pick a 1688 product — or an Amazon item</h3>
+        <p>Click any of the 3 real products we already checked, or switch to <b>Amazon → Find Cheaper Factory</b> and paste an Amazon / TikTok product.</p>
       </li>
       <li class="step3">
         <span class="s3-num">STEP 2</span>
@@ -311,8 +344,8 @@
       <div class="step4">
         <span class="s-num">01 / PICK</span>
         <span class="s-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.1 0l2.4-2.4a5 5 0 00-7.1-7.1L11 5"/><path d="M14 11a5 5 0 00-7.1 0L4.5 13.4a5 5 0 007.1 7.1L13 19"/></svg></span>
-        <h3>Paste a 1688 link or pick a product</h3>
-        <p>We lock the exact 1688 product ID, photo and factory record so nothing gets mixed up.</p>
+        <h3>Paste a 1688 link — or start from an Amazon product</h3>
+        <p>We lock the exact 1688 product ID, photo and factory record — or work backwards from an Amazon price to the most you can pay a factory.</p>
       </div>
       <div class="step4">
         <span class="s-num">02 / CHECK</span>
@@ -390,13 +423,30 @@
 <section class="section" id="demo">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">LIVE RADAR DEMO · 3 REAL PRODUCTS CHECKED</span>
-      <h2>Click any product on the left. The full check appears on the right.</h2>
-      <p>Three real 1688 products checked on 25–26 Dec 2026 using real Amazon US prices and real buyer complaints — and <b>every one honestly came back RED (HOLD)</b>. Want to share one? Use the <b>Copy link</b> button (<b>?case=…</b>).</p>
-      <p class="helper">👉 New here? Click the first product, then look at the red line in Step 2 — that's the shipping price where you stop making money.</p>
+      <span class="eyebrow">LIVE RADAR DEMO · TWO DIRECTIONS — PICK ONE TAB</span>
+      <h2>Two ways to check a product. Pick a tab — both are free.</h2>
+      <p><b>① 1688 → Check Profit:</b> three real 1688 products checked on 25–26 Dec 2026 using real Amazon US prices and real buyer complaints — <b>every one honestly came back RED (HOLD)</b>. Click a product on the left; the full check appears on the right. Want to share one? Use <b>Copy link</b> (<b>?case=…</b>).</p>
+      <p><b>② Amazon → Find Cheaper Factory:</b> paste an Amazon / TikTok product, its price and box weight — instantly see the most you can pay a factory, with one-click Alibaba.com / 1688.com searches.</p>
+      <p class="helper">👉 New here? Try tab ② for a 3-input answer in plain English — or click the first product in tab ① and look at the red line in Step 2.</p>
     </div>
 
-    <noscript><p style="font-size:13px;color:#64748B;margin:-16px 0 16px">JavaScript is off — the interactive workbench needs it. The comparison table, features, pricing and FAQ below still work.</p></noscript>
+    <noscript><p style="font-size:13px;color:#64748B;margin:-16px 0 16px">JavaScript is off — the interactive workbench and the reverse calculator need it. The comparison table, features, pricing and FAQ below still work.</p></noscript>
+
+    <!-- ===== DEAD-SIMPLE 2-TAB MODE SWITCHER ===== -->
+    <div class="mode-tabs" id="radarTabs" role="tablist" aria-label="Choose a Radar direction">
+      <button type="button" role="tab" id="tabBtnForward" class="mtab on" aria-selected="true" aria-controls="panelForward" data-tab="forward" tabindex="0">
+        <span class="mtab-n" aria-hidden="true">1</span>
+        <span class="mtab-t"><b>1688 → Check Profit</b><small>I have a 1688 product — will it make money?</small></span>
+      </button>
+      <button type="button" role="tab" id="tabBtnReverse" class="mtab" aria-selected="false" aria-controls="panelReverse" data-tab="reverse" tabindex="-1">
+        <span class="mtab-n" aria-hidden="true">2</span>
+        <span class="mtab-t"><b>Amazon → Find Cheaper Factory</b><small>I saw an Amazon / TikTok product — find a cheaper China factory</small></span>
+        <span class="mtab-new">NEW</span>
+      </button>
+    </div>
+
+    <!-- ===== TAB 1: FORWARD — 1688 → CHECK PROFIT ===== -->
+    <div class="tab-panel" id="panelForward" role="tabpanel" aria-labelledby="tabBtnForward">
     <div class="wb">
       <!-- LEFT: FEED -->
       <aside class="wb-list card" aria-label="Radar feed">
@@ -425,6 +475,92 @@
 <li><b><a href="cases/n3-silicone/">Reusable Silicone Food Bag Set</a></b> — HOLD · ¥6.96 1-unit price · ~0.25 kg · Amazon median $12.49 · profit at sea shipping $3.43 <a href="?case=n3-silicone">open calculator</a></li></ul></div>
       </article>
     </div>
+    </div><!-- /panelForward -->
+
+    <!-- ===== TAB 2: REVERSE SOURCING — Amazon / TikTok → Find Cheaper Factory ===== -->
+    <div class="tab-panel" id="panelReverse" role="tabpanel" aria-labelledby="tabBtnReverse" hidden>
+      <div class="rs" id="rsTool">
+        <div class="rs-grid">
+          <!-- LEFT: inputs -->
+          <div class="rs-form card">
+            <span class="eyebrow">REVERSE SOURCING · AMAZON / TIKTOK → CHEAPER CHINA FACTORY</span>
+            <h3>Tell us what you saw on Amazon. We'll show the most you can pay a factory.</h3>
+            <p class="rs-lead">3 quick inputs — the answer updates as you type. No login, no signup.</p>
+
+            <label class="rs-lbl" for="rsUrl">Amazon / TikTok product URL or name</label>
+            <input class="rs-input" id="rsUrl" type="text" inputmode="url" autocomplete="off" maxlength="300" placeholder="Paste a link or type a name — e.g. under desk cable tray">
+            <div class="rs-photo-row">
+              <input id="rsPhoto" type="file" accept="image/*" class="sr-only">
+              <label for="rsPhoto" class="mini-btn rs-photo-btn" id="rsPhotoBtn">Add a product photo (optional)</label>
+              <img id="rsPhotoPreview" class="rs-photo-prev" alt="Your product photo preview — stays in your browser" hidden>
+              <button type="button" id="rsPhotoClear" class="mini-btn" hidden>Remove photo</button>
+            </div>
+            <p class="rs-note" id="rsPhotoNote">Photo stays in your browser for reference; live image matching connects via API.</p>
+
+            <div class="rs-two">
+              <div>
+                <label class="rs-lbl" for="rsPrice">Amazon selling price ($)</label>
+                <div class="rs-money"><span>$</span><input class="rs-input" id="rsPrice" type="number" min="0" step="0.01" value="29.99" inputmode="decimal"></div>
+              </div>
+              <div>
+                <label class="rs-lbl" for="rsProfit">Target profit ($/sale) <em>optional</em></label>
+                <div class="rs-money"><span>$</span><input class="rs-input" id="rsProfit" type="number" min="0" step="0.5" value="12" inputmode="decimal"></div>
+              </div>
+            </div>
+
+            <label class="rs-lbl" for="rsWeight">Est. box weight (kg) — tap the closest one</label>
+            <div class="rs-pills" id="rsWeightPills" role="group" aria-label="Weight presets">
+              <button type="button" class="wpill" data-w="0.2" aria-pressed="false"><b>0.2 kg</b><small>Light</small></button>
+              <button type="button" class="wpill on" data-w="0.4" aria-pressed="true"><b>0.4 kg</b><small>Small</small></button>
+              <button type="button" class="wpill" data-w="0.8" aria-pressed="false"><b>0.8 kg</b><small>Medium</small></button>
+              <button type="button" class="wpill" data-w="1.2" aria-pressed="false"><b>1.2 kg</b><small>Heavy</small></button>
+            </div>
+            <div class="rs-money rs-weight-custom"><input class="rs-input" id="rsWeight" type="number" min="0.05" step="0.05" value="0.4" inputmode="decimal"><span>kg</span></div>
+          </div>
+
+          <!-- RIGHT: instant live output card -->
+          <div class="rs-out card" id="rsOut">
+            <div class="rs-out-head">
+              <span class="pv-live"><i></i>INSTANT ESTIMATE · NO LOGIN</span>
+              <span class="rs-api-tag" id="rsApiTag">Live auto-lookup coming with API</span>
+            </div>
+            <div class="rs-answer" id="rsAnswer" aria-live="polite">To keep <b id="rsAnsProfit">$12</b>/sale, pay the factory <b>NO MORE than</b> <span class="rs-big mono" id="rsAnsUsd">$9.49</span><span class="rs-cny" id="rsAnsCny">(¥68.3)</span></div>
+            <div class="rs-verdict green" id="rsVerdict"><span class="rs-vdot" aria-hidden="true">🟢</span><span><b id="rsVerdictTxt">Looks workable — room to source a factory under ¥68.3.</b><small class="rs-verdict-sub" id="rsVerdictSub">Plenty of room — but this is an estimate. Check the factory, real weight and shipping quote before you order.</small></span></div>
+
+            <dl class="rs-break" id="rsBreak">
+              <div><dt>Amazon selling price</dt><dd class="mono" id="rsBPrice">$29.99</dd></div>
+              <div><dt>Platform + payment fee (4.4% + $0.30)</dt><dd class="mono" id="rsBFee">−$1.62</dd></div>
+              <div><dt>Returns fund</dt><dd class="mono" id="rsBRet">−$4.50</dd></div>
+              <div><dt>Target profit</dt><dd class="mono" id="rsBProfit">−$12.00</dd></div>
+              <div class="hl"><dt id="rsBShipLbl">Est. sea shipping (DDP, 0.4 kg)</dt><dd class="mono" id="rsBShip">−$2.38</dd></div>
+              <div class="tot"><dt>Max factory price — sea (cheapest)</dt><dd class="mono" id="rsBMax">$9.49 (¥68.3)</dd></div>
+              <div><dt>Max factory price — air (faster)</dt><dd class="mono" id="rsBMaxAir">$3.99 (¥28.7)</dd></div>
+            </dl>
+
+            <div class="rs-sec-lbl">Find the factory now — one click:</div>
+            <div class="rs-actions">
+              <a class="btn btn-primary off" id="rsAliLink" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Search Alibaba.com (English, easiest) ↗</a>
+              <a class="btn btn-ghost off" id="rs1688Link" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Search 1688.com (China factory price) ↗</a>
+              <button type="button" class="btn btn-ghost" id="rsCopyMsg">Copy Chinese Keyword / Message</button>
+            </div>
+            <p class="rs-note" id="rsLinkNote">Type a product URL or name above to build the Alibaba.com / 1688.com search links.</p>
+
+            <div class="rs-request-row">
+              <button type="button" class="btn btn-primary btn-lg" id="rsRequest">Request a Full Factory Check →</button>
+              <span class="rs-req-note">A person checks the factory, MOQ-1 price, box weight and shipping. Until the live API is connected, your request is saved on this device and opens a pre-filled email.</span>
+            </div>
+
+            <p class="rs-estimate-note">Estimate only · FX ¥7.2 = $1 · fee 4.4% + $0.30 · $4.50 returns fund · sea = $1.50 + $2.20/kg · air = $4.60 + $8.20/kg (US DDP, by weight) · shipping and tax are estimates — confirm with a freight forwarder before you order. Live auto-lookup from an Amazon URL or photo is coming with the API (api.aionindustry.com).</p>
+          </div>
+        </div>
+
+        <noscript><div class="rs-static"><b>JavaScript is off.</b> Default example: <b>$29.99</b> Amazon item, <b>0.4 kg</b> box, <b>$12</b> target profit → max factory price <b>$9.49 (¥68.3)</b> by sea, <b>$3.99 (¥28.7)</b> by air. Reverse Sourcing status: calculator live; automated reverse image API planned.</div></noscript>
+      </div>
+
+      <div class="rs-static">
+        <b>What this is (plain English):</b> you saw a product on Amazon or TikTok Shop. Type its URL or name, the price you would sell it at, how heavy the box is and the profit you want per sale. Radar instantly works backwards: <b>fee 4.4% + $0.30, $4.50 returns fund, sea vs air DDP shipping by weight (FX ¥7.2 = $1)</b> — and tells you the most you can pay a China factory. Then search Alibaba.com or 1688.com with one click, copy a Chinese inquiry message, or request a full factory check. <b>Honest status: the calculator is live in your browser; automated reverse image / URL lookup is planned for the API (api.aionindustry.com) — not live yet.</b> Photo stays in your browser for reference; live image matching connects via API.
+      </div>
+    </div><!-- /panelReverse -->
   </div>
 </section>
 
@@ -641,6 +777,8 @@
       <details class="faq-item"><summary>How accurate are the shipping and import-tax numbers?</summary><p>Shipping and import-tax figures are clearly labeled estimates — a shipping preset or a public average — plus a red line that shows the most you can pay for shipping. Always confirm with a real shipping company before ordering. The math comes from the v3.2 economics engine.</p></details>
       <details class="faq-item"><summary>Which marketplaces is Radar built for?</summary><p>US, EU and UK stores (Amazon, Shopify, TikTok Shop) buying from 1688 and Alibaba.com. Prices are in US dollars, converting at ¥7.2 = $1.</p></details>
       <details class="faq-item"><summary>Is checkout live? Can I cancel?</summary><p>Prices are US dollars per month, billed monthly, cancel anytime. Checkout is being connected — until then the plan buttons open a 1-step form and we reply by email with your link.</p></details>
+      <details class="faq-item"><summary>Can I start from an Amazon or TikTok product instead of 1688?</summary><p>Yes. The second tab, <b>Amazon → Find Cheaper Factory</b>, is a free reverse sourcing calculator: enter the Amazon / TikTok product URL or name, the selling price, the box weight (0.2 / 0.4 / 0.8 / 1.2 kg pills or your own) and your target profit. It instantly shows the most you can pay a factory — fee 4.4% + $0.30, $4.50 returns fund, sea vs air DDP estimate by weight, FX ¥7.2 = $1 — with a red / yellow / green hint, one-click Alibaba.com and 1688.com searches, a ready-to-paste Chinese inquiry message and a <b>Request a Full Factory Check</b> form. <b>Status: the calculator is live in your browser; automated Amazon / TikTok lookup and reverse image matching are planned for the API (api.aionindustry.com) and are NOT live yet.</b></p></details>
+      <details class="faq-item"><summary>Does the reverse lookup fetch live Amazon or 1688 results automatically?</summary><p>Not yet — and we say so on the page (<b>Live auto-lookup coming with API</b>). The reverse calculator is instant client-side math plus real search links you click yourself; a photo you pick stays in your browser for reference and is never uploaded. A request for a full factory check is saved on your device and opens a pre-filled email — nothing is sent automatically.</p></details>
     </div>
   </div>
 </section>
@@ -664,9 +802,10 @@
       </div>
       <div class="ft-col">
         <h4>Inside Radar</h4>
-        <a href="#demo">Profit + ad calculator</a>
-        <a href="#demo">Chinese message generator</a>
-        <a href="#demo">Safety checklist</a>
+        <a href="#demo" data-tab="forward">Profit + ad calculator</a>
+        <a href="#demo" data-tab="reverse">Amazon → Find Cheaper Factory</a>
+        <a href="#demo" data-tab="forward">Chinese message generator</a>
+        <a href="#demo" data-tab="forward">Safety checklist</a>
         <a href="#compare">vs. ad-spy tools</a>
       </div>
       <div class="ft-col">
@@ -680,12 +819,42 @@
     <div class="disclaimer"><b>Transparent disclaimer:</b> 1688 listing data, Amazon US comparable prices and Reddit demand quotes were pulled 25–26 Dec 2026 and can change without notice. Shipping and import-tax figures are route presets or public benchmarks — not real quotes; safety flags are reminders, not legal advice. The ledger uses FX ¥7.2 = $1, a 4.4% + $0.30 payment fee, a $4.50 return reserve and a $12/unit profit floor (v1.2). Tariff figures (e.g. HTS 7326.90.86.88 at 77.9%) come from third-party sites and are unverified until a customs broker confirms. A rule-based pre-screen is never a certification.</div>
     <div class="ft-bottom">
       <span>© 2026 AION Industrial Supply · AION Product Radar — standalone English / USD edition</span>
-      <span>v1.0 · 26 Dec 2026 · <a href="mailto:tnc.studio1@gmail.com" style="color:var(--teal)">tnc.studio1@gmail.com</a></span>
+      <span>v1.2 · 26 Dec 2026 · <a href="mailto:tnc.studio1@gmail.com" style="color:var(--teal)">tnc.studio1@gmail.com</a></span>
     </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===================== REVERSE SOURCING — REQUEST A FULL FACTORY CHECK MODAL ===================== -->
+<div class="modal-bg" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle" aria-hidden="true">
+  <div class="modal">
+    <button type="button" class="modal-close" id="reqClose" aria-label="Close">×</button>
+    <span class="plan-pill" id="reqPill">Reverse Sourcing</span>
+    <h3 id="reqTitle">Request a full factory check</h3>
+    <p class="m-sub"><b>Live auto-lookup is coming with API.</b> Until then a person checks it by hand — this form saves your request on this device and opens a pre-filled email. Nothing is sent automatically.</p>
+    <form id="reqForm" novalidate>
+      <label for="reqEmail">Email
+        <input id="reqEmail" name="email" type="email" autocomplete="email" placeholder="you@store.com" required>
+      </label>
+      <div class="req-summary" id="reqSummary"></div>
+      <label for="reqNote">Anything else? (optional)
+        <input id="reqNote" name="note" type="text" maxlength="300" placeholder="e.g. want a CPC certificate, 500 pcs budget">
+      </label>
+      <div class="err" id="reqErr" role="alert"></div>
+      <button type="submit" class="btn btn-primary btn-lg">Save &amp; pre-fill my request email →</button>
+    </form>
+    <div class="modal-ok" id="reqOk">
+      <div class="ok-box" id="reqOkText"></div>
+      <div class="mail-box"><b>Next step:</b> the request backend is not connected yet — send the pre-filled email below (or copy the address) to send your request.<br><br>
+        <a class="btn btn-primary btn-sm mailto" id="reqMailto" href="mailto:tnc.studio1@gmail.com">Open email draft →</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="reqCopyMail">Copy email address</button>
+      </div>
+      <p class="m-note">Your request is kept in this browser only (localStorage) — no third-party tracking cookies, and your photo is not uploaded.</p>
+    </div>
+    <p class="m-note">No payment now. Full custom checks use your plan's monthly credits once the live API is on (Starter 10/mo · Pro 40/mo).</p>
+  </div>
+</div>
 
 <!-- ===================== WAITLIST / EMAIL CAPTURE MODAL ===================== -->
 <div class="modal-bg" id="wlModal" role="dialog" aria-modal="true" aria-labelledby="wlTitle" aria-hidden="true">

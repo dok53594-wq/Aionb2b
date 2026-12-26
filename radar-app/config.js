@@ -22,6 +22,10 @@ window.AION_RADAR_CONFIG = {
   FEED_URL: "data/radar-feed.json",
   UTM_STORAGE_KEY: "aion_radar_utm_v1",
   WAITLIST_STORAGE_KEY: "aion_radar_waitlist_v1",
+  /* Reverse Sourcing (Amazon / TikTok → max factory price) local request queue. */
+  REVERSE_REQ_STORAGE_KEY: "aion_radar_reverse_requests_v1",
+  /* Live auto-lookup API is NOT connected yet. Planned (do not call): https://api.aionindustry.com/api/v1/radar/check-reverse */
+  RADAR_API_BASE: "",
 
   /* Launch pricing (USD / month) — shown on the pricing cards and in JSON-LD. */
   PRICING: {

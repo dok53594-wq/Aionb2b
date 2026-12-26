@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "status": "REFERENCE_ONLY",
+  "preset_kind": "ESTIMATE_PRESET",
+  "currency": "USD",
+  "checked_at": "2026-12-26",
+  "basis": "Synthetic arithmetic scenario allowances chosen for UI demonstration only. Not sampled carrier prices, shipping quotes, country-specific offers, DDP-inclusive charges, or market benchmarks. Replace with a confirmed carrier quote. Taxes and other charges must be supplied separately.",
+  "source_notes": [
+    {"source":"DHL weight and dimensions guidance (dimensional-weight methodology, not rates)","url":"https://www.dhl.com/discover/en-gb/ship-with-dhl/products-and-services/weight-and-dimensions","checked_at":"2026-12-26"},
+    {"source":"Illustrative internal scenario, not carrier data","url":null,"checked_at":"2026-12-26"}
+  ],
+  "routes": [
+    {"id":"AIR_DDP","label":"Air DDP planning scenario","status":"ESTIMATE_PRESET","dimensional_divisor":6000,"charge_step_kg":"0.5","tiers":[{"max_kg":"0.5","allowance_usd":"5.00"},{"max_kg":"1","allowance_usd":"8.00"},{"max_kg":"2","allowance_usd":"14.00"},{"max_kg":"5","allowance_usd":"32.00"},{"max_kg":"10","allowance_usd":"60.00"},{"max_kg":"20","allowance_usd":"110.00"}]},
+    {"id":"EXPRESS","label":"Express planning scenario","status":"ESTIMATE_PRESET","dimensional_divisor":5000,"charge_step_kg":"0.5","tiers":[{"max_kg":"0.5","allowance_usd":"9.00"},{"max_kg":"1","allowance_usd":"13.00"},{"max_kg":"2","allowance_usd":"22.00"},{"max_kg":"5","allowance_usd":"50.00"},{"max_kg":"10","allowance_usd":"95.00"},{"max_kg":"20","allowance_usd":"180.00"}]},
+    {"id":"SEA_DDP","label":"Sea DDP consolidated small-parcel planning scenario","status":"ESTIMATE_PRESET","dimensional_divisor":6000,"charge_step_kg":"1","tiers":[{"max_kg":"1","allowance_usd":"4.00"},{"max_kg":"2","allowance_usd":"6.00"},{"max_kg":"5","allowance_usd":"12.00"},{"max_kg":"10","allowance_usd":"22.00"},{"max_kg":"20","allowance_usd":"40.00"}]}
+  ]
+}

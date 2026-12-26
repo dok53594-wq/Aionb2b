@@ -1,0 +1,14 @@
+{
+  "name": "AION Product Radar",
+  "short_name": "AION Radar",
+  "description": "Check real China costs, shipping weight, import taxes and Amazon prices before you buy.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#0F766E",
+  "icons": [
+    { "src": "assets/logo-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "assets/logo.png", "sizes": "480x480", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "status": "DRAFT_COPY_ONLY",
+  "placeholders": [
+    "product_title",
+    "offer_url",
+    "qty",
+    "destination_country",
+    "required_certs"
+  ],
+  "templates": [
+    {
+      "id": "first_inquiry",
+      "label": "First inquiry",
+      "zh": "您好！我们想了解 {{product_title}}（{{offer_url}}），计划采购 {{qty}} 件，交货至 {{destination_country}}。请确认贵司是实际生产工厂还是贸易商；提供工厂名称、生产地址、最终起订量（MOQ）、按数量分级的美元单价、交期，以及 {{required_certs}} 的适用情况。谢谢！",
+      "en": "Hello! We are interested in {{product_title}} ({{offer_url}}), {{qty}} units for {{destination_country}}. Are you the actual manufacturer or a trading company? Please share the factory name and production address, final MOQ, tiered USD unit prices, lead time, and applicability of {{required_certs}}. Thank you."
+    },
+    {
+      "id": "carton_details",
+      "label": "Packing details",
+      "zh": "您好，请提供 {{product_title}}（{{offer_url}}）采购 {{qty}} 件发往 {{destination_country}} 的实际包装数据：每箱件数、外箱长宽高（厘米）、每箱毛重和净重（千克）、箱数、总立方米（CBM）、是否可叠放及是否含电池；请说明 {{required_certs}} 相关运输限制，并提供装箱单或实测照片。",
+      "en": "For {{product_title}} ({{offer_url}}), {{qty}} units to {{destination_country}}, please provide units per carton, external length/width/height in cm, gross and net kg per carton, carton count, total CBM, stackability and battery status. Note transport restrictions related to {{required_certs}} and share a packing list or measurement photos."
+    },
+    {
+      "id": "ddp_vs_exw",
+      "label": "DDP versus EXW",
+      "zh": "请分别报价 {{product_title}}（{{offer_url}}），数量 {{qty}} 件，目的地 {{destination_country}}。请提供 EXW 工厂价及 DDP 指定交货地点价（地址/邮编待双方确认），分列货值、运费、保险、关税、增值税、清关与末端派送；说明税费是否已含、进口商责任、报价有效期、预计运输时效及 {{required_certs}} 的要求。请勿重复计费。",
+      "en": "Please quote {{product_title}} ({{offer_url}}), {{qty}} units to {{destination_country}}, under EXW and DDP to an agreed named place (address/postcode to be confirmed). Itemize goods, freight, insurance, duties, VAT, clearance and last-mile delivery; state tax inclusions, importer responsibilities, validity, transit estimate and requirements for {{required_certs}}. Avoid double charging."
+    },
+    {
+      "id": "sample_inspection",
+      "label": "Sample and inspection",
+      "zh": "我们考虑批量采购 {{product_title}}（{{offer_url}}）{{qty}} 件，销售至 {{destination_country}}。请先提供样品价格、样品运费与预计发货日期；批量前请提供实际样品的尺寸/功能/包装照片及视频，并说明样品是否与量产同规格、质量验收和 {{required_certs}} 的适用情况。未经确认不下批量订单。",
+      "en": "We are considering {{qty}} units of {{product_title}} ({{offer_url}}) for {{destination_country}}. Please quote a sample, sample shipping and estimated dispatch date. Before bulk purchase, share photos/video of the actual sample dimensions, operation and packaging, whether it matches production, acceptance criteria and applicability of {{required_certs}}. No bulk order before confirmation."
+    },
+    {
+      "id": "certification_request",
+      "label": "Certification evidence",
+      "zh": "请为 {{product_title}}（{{offer_url}}）拟采购 {{qty}} 件销往 {{destination_country}} 提供适用的 {{required_certs}} 资料。请提供原始报告/证书、型号、厂家、实验室及报告编号、签发日期、适用标准和完整测试页（如适用），确认资料与实际 SKU/电池一致。无需提供不适用的证书，但请说明原因。",
+      "en": "For {{product_title}} ({{offer_url}}), {{qty}} units for {{destination_country}}, please provide applicable evidence for {{required_certs}}: original report/certificate, model, manufacturer, lab and report number, issue date, applicable standard and full test pages where relevant. Confirm it matches the exact SKU/battery. Explain non-applicability instead of sending unrelated certificates."
+    },
+    {
+      "id": "backup_supplier",
+      "label": "Backup supplier negotiation",
+      "zh": "我们正在评估 {{product_title}}（{{offer_url}}）的备用供应商，拟采购 {{qty}} 件发往 {{destination_country}}。请提供可承诺的生产交期、分批发货能力、不同数量价格、缺陷率记录（如有）、验收标准、补发/换货/退款条款及费用责任，以及 {{required_certs}} 的适用情况。请明确有效期和书面条款。",
+      "en": "We are evaluating a backup supplier for {{product_title}} ({{offer_url}}), {{qty}} units to {{destination_country}}. Please provide achievable production lead time, split shipment capability, tiered prices, defect records if available, acceptance criteria, replacement/refund terms and cost responsibility, and applicability of {{required_certs}}. State quote validity and written terms."
+    }
+  ]
+}

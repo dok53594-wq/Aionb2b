@@ -1,0 +1,586 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-26",
+  "fx": 7.2,
+  "ledger": {
+    "profitFloorUsd": 12,
+    "returnReserveUsd": 4.5,
+    "feePct": 4.4,
+    "feeFixedUsd": 0.3
+  },
+  "note": "AION Product Radar live feed. Add future daily discoveries to this file only — no HTML edit needed. Every case carries its evidence, basis labels and honest verdict.",
+  "cases": [
+    {
+      "key": "n1-clamp",
+      "real": true,
+      "featured": true,
+      "img": "assets/case-n1-clamp.jpg",
+      "id": "685200270180",
+      "altIds": [
+        "709432234646",
+        "935448764916"
+      ],
+      "title": "Clamp-on Steel Under-Desk Cable Rack",
+      "zhTitle": "桌下理线架免打孔电脑桌插排收纳理线盒夹式金属网篮理线器",
+      "cat": "Home · Desk cable management · Steel rack",
+      "category": "under-desk cable management rack",
+      "description": "No-drill clamp-on steel mesh under-desk cable tray and power-strip organizer rack for a computer desk. Stationery and cable management, steel wire basket, all-steel build.",
+      "tags": [
+        "under desk cable rack",
+        "clamp",
+        "no drill",
+        "steel",
+        "cable management"
+      ],
+      "price": 26.99,
+      "priceMin": 13.99,
+      "priceMax": 39.99,
+      "priceAssumed": false,
+      "priceBasis": "Amazon US 1-pack n=21 live listings (26 Dec 2026) — min $13.99 · median $26.99 · max $39.99. 2-pack n=8: mainstream $26.99–$29.99 · max $33.99",
+      "wholesaleCny": 28.0,
+      "wholesaleNote": "¥28.00 MOQ-1 tier price (300+ ¥26 · 500+ ¥24 bulk floor kept separate)",
+      "bulkFloorCny": 24.0,
+      "chinaShipCny": 8,
+      "chinaShipAssumed": false,
+      "weightKg": 1.0,
+      "weightAssumed": false,
+      "weightNote": "Seller-declared 商品件重尺: 51×13×5 cm · 1,000 g (not scale-verified; volumetric 0.55 kg < actual)",
+      "moq": "1 unit",
+      "sold": "887 sold / yr",
+      "stock": "10,761 in stock",
+      "supplierZh": "潮州市枫溪区红升五金厂",
+      "supplierEn": "Chaozhou Hongsheng Hardware Factory",
+      "supplierMeta": "Super factory ✓ · 5 yrs · 33% repurchase · Q 92.93",
+      "listed": "Listed Sep 2022",
+      "defaultRoute": "sea",
+      "routeDdp": {
+        "sea": 4.0,
+        "air": 9.0
+      },
+      "ip": "low",
+      "ipLabel": "No brand risk",
+      "ipSafe": true,
+      "ipNote": "Generic unbranded steel wire rack (品牌 HS, 专利 否, no licensed brand). No car/brand trade dress in the title.",
+      "verdict": "HOLD",
+      "verdictTitle": "HOLD — you'd make money on sea shipping, but the 1.0 kg weight and a hidden 77.9% steel tax block it",
+      "verdictLine": "At the $26.99 Amazon median with sea shipping at $4.00/kg, you'd make $12.00 per sale (44.5%) — right on our $12 minimum. But 1.0 kg is over the 0.5 kg cheap-shipping limit (so it can never pass), no 2-pack price in the real Amazon range makes $15, and third-party tariff sites list a hidden 77.9% import tax on China steel (HTS 7326.90.86.88 — unverified). Get a shipping quote that names that tax before you order.",
+      "points": [
+        {
+          "plain": "Too heavy for cheap shipping: at 1.0 kg (what the listing says) it is over the 0.5 kg limit for cheap small-parcel shipping — so this product can never pass the cheap-shipping check at any price. Weigh a sample first.",
+          "code": "WEIGHT_LIMIT_EXCEEDED"
+        },
+        {
+          "plain": "Sea shipping at $4.00/kg is a public average, not a real quote — and sea needs a 21 kg minimum (about 21 racks of stock).",
+          "code": "BENCHMARK_DDP_NOT_QUOTE"
+        },
+        {
+          "plain": "Air shipping at $9.00/kg leaves $7.00 profit per sale (25.9%) — under the $12 profit floor.",
+          "code": "BASE_MARGIN_GATE_FAIL"
+        },
+        {
+          "plain": "If the hidden 77.9% steel import tax is charged on top of shipping, profit drops to $8.97–10.29 on a $26.99 sale. Confirm whether shipping includes it before ordering.",
+          "code": "DUTY_STACK_UNVERIFIED"
+        },
+        {
+          "plain": "A 2-pack at $29.99 with sea shipping makes $6.98–9.22 (23–31%) — still under $15. You would need to charge $60, which is 77% above the highest real Amazon price ($33.99), so it won't sell.",
+          "code": "OVERSEAS_MAX_UNDERCUT"
+        },
+        {
+          "plain": "The listing contradicts itself: the title says no-drill clamp-on, but the spec says screw-in (安装方式: 螺钉嵌入式). Ask the factory which one it is.",
+          "code": "DETAIL_CONFLICT"
+        },
+        {
+          "plain": "US customs has an anti-dumping case open on 'Certain Steel Racks from China' — your customs broker must check whether this product is covered.",
+          "code": "AD_CVD_SCOPE_UNCERTAIN"
+        }
+      ],
+      "compliance": [
+        {
+          "badge": "Hidden Import Tax Warning",
+          "region": "US",
+          "status": "missing",
+          "note": "Est. ~77.9% for steel — confirm before ordering (HTS 7326.90.86.88 · Sec 232 + 301 · third-party sites, unverified)"
+        },
+        {
+          "badge": "Steel rack anti-dumping check",
+          "region": "US",
+          "status": "missing",
+          "note": "'Certain Steel Racks and Parts Thereof From China' AD/CVD case is listed on the HTS page — ask your customs broker if this product is in scope"
+        },
+        {
+          "badge": "No more $800 duty-free parcels",
+          "region": "US",
+          "status": "missing",
+          "note": "The $800 de minimis exemption is suspended for all countries; formal entry may be required → customs filing fee min $34.58"
+        },
+        {
+          "badge": "EU safety rep (GPSR)",
+          "region": "EU",
+          "status": "missing",
+          "note": "EU general product safety — an EU responsible person + label is required"
+        },
+        {
+          "badge": "UK safety mark (UKCA)",
+          "region": "UK",
+          "status": "missing",
+          "note": "Confirm the UK conformity route and a UK responsible person"
+        }
+      ],
+      "complianceAuto": "steel rack · clamp-on · no electronics · no battery",
+      "alibabaQuery": "clamp on under desk cable management tray no drill",
+      "backups": [
+        {
+          "id": "709432234646",
+          "name": "Chaozhou Hongsheng · same factory (0.8 kg)",
+          "price": "¥26.00",
+          "meta": "MOQ-1 ¥26 · Q 88.10 · 50% repurchase · 18,253 stock · 42×19×4 cm"
+        },
+        {
+          "id": "935448764916",
+          "name": "Jiangmen Jinbaoluo Hardware (0.825 kg)",
+          "price": "¥25.50",
+          "meta": "MOQ-1 · Q 84.93 · 61% repurchase · 8 yrs · 5,500 sold · 39×12×7 cm"
+        }
+      ],
+      "hooks": [
+        "Every adhesive cable clip falls off in two weeks. Here's what doesn't.",
+        "50 cables, 8 power bricks, one messy desk — watch this.",
+        "Stop drilling holes. This under-desk tray holds everything in 30 seconds."
+      ],
+      "hookNote": "Draft hooks from STEP 0 demand threads (r/DeskCableManagement, r/DeskSetup — 25 unique posts, 26 Dec 2026). Validate with real footage before ad spend.",
+      "neg": [
+        "Already finished a wall-mounted / drilled under-desk setup — no dangling cables to fix",
+        "Laptop-only desks with no monitor, peripherals or power strip",
+        "People who only want permanent drilling or wall work (no removable accessories)"
+      ],
+      "rfqZh": "老板您好，我是做欧美跨境电商的买家，看到贵店这款「桌下理线架免打孔电脑桌插排收纳理线盒夹式金属网篮理线器」（1688 链接：https://detail.1688.com/offer/685200270180.html ，页面显示 ¥28.00/个，1 个起订）。下单前想确认几点：\n1）贵厂是源头工厂吗？这款是现货还是排产？正常交期多少天？\n2）阶梯价：100 / 300 / 500 / 1000 个分别什么价？网上显示 300 个起 ¥26、500 个起 ¥24，是否属实？\n3）标题写「免打孔夹式」，但属性里安装方式写的是「螺钉嵌入式」，到底是夹式免打孔还是螺丝固定？请发安装实拍。\n4）材质是铁还是碳钢？商品件重尺显示 51×13×5 cm、1,000 g，请确认单件毛重、外箱装箱数、外箱尺寸和毛重。\n5）请报 EXW 价，以及到美国（US）的 DDP 报价。请明确：报价是否已经包含美国对华钢铁的 232 条款（50%）和 301 条款（25%）关税？如果没包含，请分列。\n6）有没有 CE / RoHS / 承重测试报告或其他检测资料？\n7）请发 3 张实拍照片和 1 段 15 秒视频（安装过程、承重测试、可夹桌面厚度范围）。\n8）支持 OEM / 贴标 / 改彩盒吗？最低起订量和加价多少？到货有变形、掉漆、断裂的退换和补发怎么处理？\n麻烦逐条回复，谢谢！",
+      "rfqEn": "Hello, I'm an e-commerce buyer selling in the US and EU. I'm looking at your \"Clamp-on Steel Under-Desk Cable Rack\" (1688 link: https://detail.1688.com/offer/685200270180.html , listed at ¥28.00/unit, MOQ 1). Before ordering, could you confirm:\n1) Are you the source factory? Is this in stock or made to order, and what is the normal lead time?\n2) Tier pricing: price for 100 / 300 / 500 / 1,000 units? The listing shows ¥26 from 300 and ¥24 from 500 — is that right?\n3) The title says \"no-drill clamp-on\" but the attribute 安装方式 says \"screw-in\". Is it a clamp-on tray or screw-mounted? Please send installation photos.\n4) Material: iron or carbon steel? The size/weight table shows 51×13×5 cm and 1,000 g. Please confirm single-unit gross weight, units per carton, carton size and carton gross weight.\n5) Please quote EXW and DDP to the US. Does your DDP price already include the US Section 232 (50%) and Section 301 (25%) steel tariffs? If not, please list them separately.\n6) Do you have CE / RoHS / load-test reports or any other test documents?\n7) Please send 3 real photos and a 15-second video (installation, load test, clampable desk thickness range).\n8) Do you support OEM / private label / custom colour box? Minimum quantity and surcharge? What is the return / replacement policy for bent, chipped or cracked units on arrival?\nPlease reply point by point — thank you!",
+      "step0": {
+        "demand_id": "STEP0-20261226-N1-CABLE-MGMT",
+        "score": 9.2,
+        "wtp": 8.0,
+        "pain": 10.0,
+        "freq": 10.0,
+        "threads": 25,
+        "pain_quotes": [
+          "Why do my adhesive cable mounts keep falling off after a few weeks? The problem is—they never seem to stay put for long.",
+          "After two weeks, the adhesive isn't holding, and everything keeps falling. I'm looking for a more reliable solution.",
+          "Everything was fine at first, but then after a few months it came loose.",
+          "Every time I adjust the height or move something around, it just turns into a mess again. (standing desk setup)",
+          "It's an absolute mess right now, and its driving me nuts.",
+          "My setup requires a lot of cables all over the place, and as you can see, it's an absolute mess (not helped by my cats making even more of a mess every time they pass through here)."
+        ],
+        "top_complaints": [
+          "Adhesive Velcro strips / 3M mounts not holding up after two weeks",
+          "Surge protector won't stay in place under the desk",
+          "Adhesive cable clips keep falling off Cat 6 runs",
+          "Standing desk makes cable management break every time the height changes",
+          "Under-desk mess at the office — 'bothered me for SO LONG'"
+        ],
+        "price_objections": [
+          "Can you guys suggest a way to solve this cable management for less than 20$?",
+          "What's the cheapest way to fix this? I want to spend as little money as possible.",
+          "I just don't have the money to buy something that can hold the power strip under the desk."
+        ]
+      },
+      "evidence": [
+        {
+          "label": "1688 MOQ-1 price",
+          "value": "¥28.00 (500+ floor ¥24.00)"
+        },
+        {
+          "label": "Amazon US 1-pack (n=21)",
+          "value": "median $26.99 · $13.99–$39.99"
+        },
+        {
+          "label": "Amazon US 2-pack (n=8)",
+          "value": "mainstream $26.99–$29.99 · max $33.99"
+        },
+        {
+          "label": "Seller-declared weight",
+          "value": "1,000 g · 51×13×5 cm"
+        },
+        {
+          "label": "Benchmark DDP (not a quote)",
+          "value": "Sea $4.00/kg · Air $9.00/kg"
+        },
+        {
+          "label": "STEP 0 demand score",
+          "value": "9.2 / 10 · SELECTED (25 Reddit threads)"
+        }
+      ],
+      "summary": "AION Product Radar · HOLD — Clamp-on Steel Under-Desk Cable Rack (1688 #685200270180, ¥28, 1.0 kg): Amazon median $26.99, sea shipping $4.00 → $12.00 profit (44.5%) — but 1.0 kg is too heavy for cheap shipping and a hidden 77.9% steel import tax (HTS 7326.90.86.88, unverified) → don't order yet."
+    },
+    {
+      "key": "rc-164",
+      "real": true,
+      "featured": false,
+      "img": "assets/case-rc-164.jpg",
+      "id": "893365640391",
+      "altIds": [
+        "994110762226",
+        "1010119996154"
+      ],
+      "title": "1:64 Retro Mini RC Drift Car",
+      "zhTitle": "1:64迷你RC遥控车高速四驱漂移赛车桌面汽车模型儿童男孩生日礼物",
+      "cat": "Toy · RC vehicle · Li-ion battery",
+      "category": "RC toy car / remote control drift car / children toy",
+      "description": "1:64 scale mini RC drift car, 2.4GHz wireless remote control, 4WD, lithium-ion rechargeable battery, children's birthday gift toy with colour box.",
+      "tags": [
+        "toy",
+        "children",
+        "kids birthday gift",
+        "rc",
+        "rc car",
+        "remote control car",
+        "wireless",
+        "lithium battery"
+      ],
+      "price": 30.62,
+      "priceMin": 21.9,
+      "priceMax": 35.83,
+      "priceAssumed": false,
+      "priceBasis": "Amazon US standard 1:64 4WD 2.4G drift class, n=14 listings (25 Dec 2026) — min $21.90 · median $30.62 · max $35.83",
+      "wholesaleCny": 39.9,
+      "wholesaleNote": "¥39.90 / box · MOQ 1 · no tier pricing (4 colour SKUs, all ¥39.90)",
+      "bulkFloorCny": null,
+      "chinaShipCny": 5,
+      "chinaShipAssumed": false,
+      "weightKg": 0.35,
+      "weightAssumed": false,
+      "weightNote": "Listing attribute 重量 350 g — packed weight (colour box + remote + USB cable) not verified",
+      "moq": "1 box",
+      "sold": "2,220 sold / yr",
+      "stock": "33,706 in stock",
+      "supplierZh": "汕头市恩鸿宇玩具厂（个人独资）",
+      "supplierEn": "Shantou Enhongyu Toys Factory",
+      "supplierMeta": "Factory ✓ · 2 yrs · 46% repurchase · Q 80.84",
+      "listed": "Listed Feb 2025",
+      "defaultRoute": "express",
+      "routeDdp": {},
+      "ip": "low",
+      "ipLabel": "No brand risk",
+      "ipSafe": true,
+      "ipNote": "Generic retro colours (red / blue / black / white), 品牌 /, 车型品牌 其他, 是否IP授权 否. Still avoid copying another brand's trade dress.",
+      "verdict": "HOLD",
+      "verdictTitle": "HOLD — at the real $30.62 Amazon price and $14 shipping, you'd make only $4.24 per sale (13.9%)",
+      "verdictLine": "At the real Amazon median of $30.62 with express shipping at $14.00, you'd make $4.24 per sale (13.9%) — $7.76 over the $6.24 shipping budget (red line). No safety papers (CPC / FCC / UN38.3) are on file, and the 350 g weight is only what the listing says. You need a real shipping quote of $6.24 or less before you order.",
+      "points": [
+        {
+          "plain": "Express shipping at $14.00 leaves you $4.24 profit per sale (13.9%) — the shipping budget (red line) is $6.24, so you are $7.76 over it.",
+          "code": "BASE_MARGIN_GATE_FAIL"
+        },
+        {
+          "plain": "You need a real shipping quote of $6.24 or less (at $30.62) or $10.67 or less (at the $35.83 top price) to keep your $12 minimum profit.",
+          "code": "BREAK_EVEN_DDP"
+        },
+        {
+          "plain": "No safety papers on file: CPC / ASTM F963 (toy), FCC (2.4 GHz remote) and UN38.3 (lithium battery) — ask the factory for the scans.",
+          "code": "MISSING_VERIFIED_CHECKS"
+        },
+        {
+          "plain": "The weight is only what the listing says (350 g), not weighed. If the packed box is over 0.5 kg, it automatically fails the cheap-shipping limit.",
+          "code": "WEIGHT_LIMIT_EXCEEDED"
+        },
+        {
+          "plain": "Two look-alike versions name 911 / AE86 / BMW / GTR — that's brand trademark risk and could get your listing banned. Skip those without a licence.",
+          "code": "FATAL_RISK_OR_IP"
+        },
+        {
+          "plain": "Raising the price to $39 or more to fix the margin would be above the highest real Amazon price ($35.83) — the market won't pay it.",
+          "code": "OVERSEAS_MAX_UNDERCUT"
+        }
+      ],
+      "compliance": [
+        {
+          "badge": "CPC · ASTM F963",
+          "region": "US",
+          "status": "missing",
+          "note": "Children's toy — listing tagged 14+; confirm the CPSIA age grade"
+        },
+        {
+          "badge": "FCC Part 15",
+          "region": "US",
+          "status": "missing",
+          "note": "2.4 GHz wireless remote"
+        },
+        {
+          "badge": "UN38.3 + MSDS",
+          "region": "Air / sea",
+          "status": "missing",
+          "note": "Li-ion battery inside — carriers require the test summary"
+        },
+        {
+          "badge": "CE · EN71 / RED",
+          "region": "EU",
+          "status": "missing",
+          "note": "Toy safety + radio equipment directives"
+        },
+        {
+          "badge": "GPSR Resp. Person",
+          "region": "EU",
+          "status": "missing",
+          "note": "EU responsible person + label required"
+        },
+        {
+          "badge": "UKCA + UK RP",
+          "region": "UK",
+          "status": "missing",
+          "note": "Needed for UK imports"
+        }
+      ],
+      "complianceAuto": "toy · RC 2.4G · Li-ion battery",
+      "alibabaQuery": "1:64 mini rc drift car",
+      "backups": [
+        {
+          "id": "994110762226",
+          "name": "Shantou Aozhibao Toys (alloy · ¥32.50)",
+          "price": "¥32.50",
+          "meta": "IP HIGH — SKU names 保时捷911 / AE86 / 宝马 / GTR → PASS without a licence"
+        },
+        {
+          "id": "1010119996154",
+          "name": "Shantou Xiaobangshou Toys (alloy · ¥32.50)",
+          "price": "¥32.50",
+          "meta": "IP HIGH — AE86 / 宝马 model names → PASS without a licence"
+        },
+        {
+          "id": "872028272750",
+          "name": "Yasqi Technology · Shantou",
+          "price": "¥55.00",
+          "meta": "Factory ✓ · 7 yrs · 51% repurchase · 11,000 sold"
+        },
+        {
+          "id": "894997090339",
+          "name": "Hongmin Toys · Shantou",
+          "price": "¥40.90",
+          "meta": "3 yrs · 50% repurchase · 3,000 sold"
+        }
+      ],
+      "hooks": [
+        "“This $30 desk RC drifts like a full-size car — in the palm of your hand.”",
+        "“POV: you turned your desk into a parking-lot drift track.”",
+        "“Stop scrolling — watch this 1:64 RC slide across a desk in slow motion.”"
+      ],
+      "hookNote": "Draft hooks — STEP 0 demand threads for this item are still pending. Validate against real demand quotes before ad spend.",
+      "neg": [
+        "Parents buying for under-8s (CPC exposure + after-sales expectations)",
+        "Collectors expecting licensed Porsche / AE86 bodies (trademark risk)",
+        "Gift buyers needing delivery in under 7 days (DDP lead time)",
+        "Buyers who expect spare parts or repair service"
+      ],
+      "rfqZh": "老板您好，我是做欧美跨境电商的买家，看到贵店这款「1:64迷你RC遥控车高速四驱漂移赛车」（1688 链接：https://detail.1688.com/offer/893365640391.html，标价 ¥39.9/盒）。\n\n下单前想确认几点：\n1）是源头工厂吗？这款是现货还是要排产？正常交期多少天？\n2）起订量（MOQ）和阶梯价：100 / 500 / 1,000 盒分别什么价？\n3）彩盒尺寸、单只毛重（页面写 350g）、外箱毛重和装箱数是多少？\n4）请报 EXW 价，以及到美国、欧盟、英国的空运 DDP 和海运 DDP 报价（含锂电池是否加价）？\n5）有没有对应的认证扫描件：CPC / ASTM F963、FCC、UN38.3、MSDS、CE（EN71 / RED）？如果没有，能否配合寄样送检？周期和费用大概多少？\n6）请发 3 张实拍照片 + 一段 15 秒实拍视频（含包装、电池参数、遥控距离、续航）。\n7）支持贴标、改彩盒（OEM）吗？最低起订量和加价多少？\n8）如果到货有死机、断连、外壳破损，退换和补发怎么处理？\n\n麻烦逐条回复，谢谢！",
+      "rfqEn": "Hello, I'm an e-commerce buyer selling in the US and EU. I'm looking at your \"1:64 Mini RC Drift Car\" (1688 link: https://detail.1688.com/offer/893365640391.html, listed at ¥39.9/box).\n\nBefore ordering, could you confirm:\n1) Are you the source factory? Is this in stock or made to order, and what is the normal lead time?\n2) MOQ and tier pricing: price for 100 / 500 / 1,000 boxes?\n3) Colour-box dimensions, gross weight per unit (listing says 350 g), master-carton weight and units per carton?\n4) EXW price, plus air DDP and sea DDP quotes to the US, EU and UK (any surcharge for the lithium battery)?\n5) Do you have certificate scans for this model: CPC / ASTM F963, FCC, UN38.3, MSDS, CE (EN71 / RED)? If not, can you send a sample for lab testing — cost and lead time?\n6) Please send 3 real photos and a 15-second real video (packaging, battery specs, remote range, runtime).\n7) Do you support private label / custom colour box (OEM)? Minimum quantity and surcharge?\n8) What is your return / replacement policy for dead units, disconnects or cracked shells on arrival?\n\nPlease reply point by point — thank you!",
+      "step0": null,
+      "evidence": [
+        {
+          "label": "1688 MOQ-1 price",
+          "value": "¥39.90 / box (no tier pricing)"
+        },
+        {
+          "label": "Amazon US standard class (n=14)",
+          "value": "median $30.62 · $21.90–$35.83"
+        },
+        {
+          "label": "Listing attribute weight",
+          "value": "350 g (packed weight not verified)"
+        },
+        {
+          "label": "Modeled Express DDP",
+          "value": "$14.00 (not a quote)"
+        },
+        {
+          "label": "v1.1 engine verdict",
+          "value": "HOLD · 3 SKUs · 0 GO"
+        }
+      ],
+      "summary": "AION Product Radar · HOLD — 1:64 Retro Mini RC Drift Car (1688 #893365640391, ¥39.90, 0.35 kg): Amazon median $30.62, express shipping $14.00 → only $4.24 profit (13.9%) vs a $6.24 shipping budget; no CPC/FCC/UN38.3 papers → don't order yet."
+    },
+    {
+      "key": "n3-silicone",
+      "real": true,
+      "featured": false,
+      "img": "assets/case-n3-silicone.jpg",
+      "id": "976100859718",
+      "altIds": [
+        "1038361529856",
+        "609401679148"
+      ],
+      "title": "Reusable Silicone Food Bag Set",
+      "zhTitle": "跨境厨房工具硅胶收纳袋密封保鲜袋食品硅胶保鲜袋家用冰箱食物",
+      "cat": "Kitchen · Food storage · Silicone food bag",
+      "category": "silicone food bag / food contact container / kitchenware / lunch box",
+      "description": "Food-grade silicone reusable food storage bag set for meal prep and fridge storage. Leak-resistant seal, microwave and freezer safe kitchenware food container, BPA-free silicone, lunch box size.",
+      "tags": [
+        "food contact",
+        "food container",
+        "kitchenware",
+        "lunch box",
+        "silicone",
+        "bpa free"
+      ],
+      "price": 12.49,
+      "priceMin": 9.99,
+      "priceMax": 14.99,
+      "priceAssumed": false,
+      "priceBasis": "Amazon US reusable silicone food bag listings, band $9.99–$14.99 (verified 26 Dec 2026) — midpoint $12.49 used for the ledger",
+      "wholesaleCny": 6.96,
+      "wholesaleNote": "¥6.96 MOQ-1 detail price (976100859718) — best-case detail price seen ¥4.50, another ✓ detail ¥8.50",
+      "bulkFloorCny": null,
+      "chinaShipCny": 5,
+      "chinaShipAssumed": true,
+      "weightKg": 0.25,
+      "weightAssumed": true,
+      "weightNote": "Packing weight not verified — 250 g assumed for a small bag set",
+      "moq": "1 unit",
+      "sold": "900 sold / yr",
+      "stock": "—",
+      "supplierZh": "阳江市鸿盈祈塑料制品厂",
+      "supplierEn": "Yangjiang Hongyingqi Plastics Factory",
+      "supplierMeta": "Factory ✓ · 18 yrs · 35% repurchase · 900 sold",
+      "listed": "—",
+      "defaultRoute": "sea",
+      "routeDdp": {},
+      "ip": "low",
+      "ipLabel": "No brand risk",
+      "ipSafe": true,
+      "ipNote": "Generic unbranded silicone bag; no brand mark in the title. Check the sealed-lid design against Stasher-style trade dress.",
+      "verdict": "HOLD",
+      "verdictTitle": "HOLD — even at a ¥4.50 factory price, a $9.99–$14.99 Amazon price can't make $12 profit",
+      "verdictLine": "Real people are asking for this (17 Reddit threads, demand score 8.4/10). But Amazon US sells these for $9.99–$14.99, and at the ¥6.96 factory price ($0.97) you'd keep only $5.48 before shipping — $6.52 short of the $12 profit floor. Even free shipping can't reach it. Only a $29–$39.90 bundle (3 bags + a lunch box) could work.",
+      "points": [
+        {
+          "plain": "The real Amazon price range ($9.99–$14.99) is far below the $29.99 minimum where small products usually work.",
+          "code": "PRICE_OUTSIDE_TRACK"
+        },
+        {
+          "plain": "At the ¥6.96 factory price you'd keep $5.48 before shipping — $6.52 short of the $12 profit floor. The shipping budget (red line) is −$6.52, so no shipping rate can work.",
+          "code": "NO_CLEAR_RED_LINE"
+        },
+        {
+          "plain": "Even the cheapest price seen (¥4.50) only moves the red line to −$6.19 — still no shipping rate works.",
+          "code": "DOWNSIDE_MARGIN_GATE_FAIL"
+        },
+        {
+          "plain": "We assumed the weight (250 g) and China shipping (¥5) — not verified yet; carton data is missing.",
+          "code": "ASSUMED_INPUTS"
+        },
+        {
+          "plain": "No food-contact safety papers on file (FDA / LFGB) — and buyers complain about smell, stains and broken seal clips.",
+          "code": "FOOD_CONTACT_MISSING"
+        },
+        {
+          "plain": "Only a bundle makes sense: a 3-size bag set + a foldable lunch box sold at $29–$39.90. Re-run the numbers before you order.",
+          "code": "BUNDLE_REQUIRED"
+        }
+      ],
+      "compliance": [
+        {
+          "badge": "US food-contact safety check (FDA)",
+          "region": "US",
+          "status": "missing",
+          "note": "Food-contact silicone — FDA status depends on the material and use; no generic certificate proves it"
+        },
+        {
+          "badge": "EU food-contact safety check (LFGB)",
+          "region": "EU",
+          "status": "missing",
+          "note": "Material-specific national rules + EU food-contact compliance"
+        },
+        {
+          "badge": "EU safety rep (GPSR)",
+          "region": "EU",
+          "status": "missing",
+          "note": "EU general product safety — responsible person + label required"
+        },
+        {
+          "badge": "UK food-contact safety check",
+          "region": "UK",
+          "status": "missing",
+          "note": "Confirm applicable UK material-specific rules"
+        },
+        {
+          "badge": "BPA-free / microwave claim proof",
+          "region": "US",
+          "status": "missing",
+          "note": "Microwave / freezer temperature claims need test evidence"
+        }
+      ],
+      "complianceAuto": "silicone food bag · food contact · kitchenware",
+      "alibabaQuery": "reusable silicone food storage bag set",
+      "backups": [
+        {
+          "id": "1038361529856",
+          "name": "Jieyang Chuyi Home · platinum silicone bag",
+          "price": "¥7.00",
+          "meta": "MOQ-1 · 7 yrs · 28% repurchase · 500 sold"
+        },
+        {
+          "id": "609401679148",
+          "name": "Dongguan Yutai Silicone · food-grade bag",
+          "price": "¥11.50",
+          "meta": "QUALITY_PASS · 10 yrs · 10,000 sold"
+        }
+      ],
+      "hooks": [
+        "Your meal-prep container leaked oil all over your bag again?",
+        "Why every silicone food bag smells like last week's curry — and the one that doesn't.",
+        "Stop throwing away smelly lunch containers."
+      ],
+      "hookNote": "Draft hooks from STEP 0 demand threads (r/MealPrepSunday, r/ZeroWaste — 17 unique posts, 26 Dec 2026). Validate with real footage before ad spend.",
+      "neg": [
+        "Home cooks who only use glass containers and never carry lunch in a bag",
+        "Campers who only use single-use ziplock bags and won't reuse",
+        "Buyers wanting large, non-portable fridge storage containers"
+      ],
+      "rfqZh": "老板您好，我是做欧美跨境电商的买家，看到贵店这款「跨境厨房工具硅胶收纳袋密封保鲜袋食品硅胶保鲜袋家用冰箱食物」（1688 链接：https://detail.1688.com/offer/976100859718.html ，页面显示 ¥6.96/个，1 个起订）。下单前想确认几点：\n1）是源头工厂吗？这款是现货还是排产？正常交期多少天？\n2）规格：容量是多少毫升（分几个尺寸）？一个套装含几个袋子？是否可立式、可微波、可冷冻、可洗碗机？\n3）材质与认证：是 100% 食品级硅胶（铂金硅胶还是普通硅胶）？有没有 FDA / LFGB / GB 4806 检测报告？请提供报告编号和扫描件。\n4）单只重量、外箱装箱数、外箱尺寸和毛重各是多少？\n5）阶梯价：100 / 300 / 500 / 1000 个分别什么价？支持 OEM 定制颜色 / logo / 彩盒吗？起订量和加价多少？\n6）请报 EXW 价，以及到美国（US）的 DDP 报价（含关税），并说明适用税率和时效。\n7）请发 3 张实拍照片和 1 段 15 秒视频（装水倒置测漏、微波加热、清洗后是否残留气味）。\n8）买家反馈硅胶袋有气味、染色、密封条断的问题——哪一款改进过？质量问题的退换 / 补发怎么处理？\n麻烦逐条回复，谢谢！",
+      "rfqEn": "Hello, I'm an e-commerce buyer selling in the US and EU. I'm looking at your \"Reusable Silicone Food Bag\" (1688 link: https://detail.1688.com/offer/976100859718.html , listed at ¥6.96/unit, MOQ 1). Before ordering, could you confirm:\n1) Are you the source factory? Is this in stock or made to order, and what is the normal lead time?\n2) Specs: what capacity in ml (which sizes)? How many bags per set? Is it stand-up, microwave-safe, freezer-safe and dishwasher-safe?\n3) Material & testing: is it 100% food-grade silicone (platinum-cured or regular)? Do you have FDA / LFGB / GB 4806 test reports? Please give the report number and scan.\n4) Single-unit weight, units per carton, carton size and gross weight?\n5) Tier pricing: price for 100 / 300 / 500 / 1,000 units? Do you support OEM colour / logo / colour box? Minimum quantity and surcharge?\n6) Please quote EXW and DDP to the US (duty included), with the applicable duty rate and transit time.\n7) Please send 3 real photos and a 15-second video (inverted leak test with water, microwave test, smell after washing).\n8) Buyers report odour, staining and broken seal clips — which model fixed these? What is your return / replacement policy?\nPlease reply point by point — thank you!",
+      "step0": {
+        "demand_id": "STEP0-20261226-N3-SILICONE-FOOD-BAGS",
+        "score": 8.4,
+        "wtp": 6.0,
+        "pain": 10.0,
+        "freq": 10.0,
+        "threads": 17,
+        "pain_quotes": [
+          "All the time it has leaked. My Tupperwares, Sistema, containers from Target and LotLess all leak. It is infuriating…",
+          "They are silicone and collapsible … Only problem I have with it is … the smell comes out and it bothers me … it drives me insane",
+          "Can't get food smells out of silicone — I cannot get the food odors out!",
+          "They no longer form a seal over the bowls … reviews saying they're just poor quality and prone to stretch.",
+          "Just pulled this out of the dishwasher … Any ideas why it cracked?",
+          "Replacement plastic clips for silicone food bags - does anyone know where to buy? Mine are all breaking."
+        ],
+        "top_complaints": [
+          "Silicone bags and collapsible containers hold food smell after washing",
+          "Silicone stains and never comes clean (stained a dull patchy brown colour)",
+          "Lids stretch and no longer seal; plastic seal clips break",
+          "Cracks after dishwasher cycles",
+          "Cheap containers warp, stain and leak into food"
+        ],
+        "price_objections": [
+          "Why are all dishwasher safe silicone food bags so expensive? any alternatives?",
+          "I want to buy some dishwasher safe food bags to take snacks to work … I don't want my backpack to be super heavy."
+        ]
+      },
+      "evidence": [
+        {
+          "label": "1688 detail price (MOQ-1)",
+          "value": "¥6.96 · best ¥4.50 · other ✓ ¥8.50"
+        },
+        {
+          "label": "Amazon US band",
+          "value": "$9.99–$14.99"
+        },
+        {
+          "label": "STEP 0 demand score",
+          "value": "8.4 / 10 · SELECTED (17 Reddit threads)"
+        },
+        {
+          "label": "Assumed weight / ship",
+          "value": "250 g · ¥5 (not verified)"
+        }
+      ],
+      "summary": "AION Product Radar · HOLD — Reusable Silicone Food Bag Set (1688 #976100859718, ¥6.96, 0.25 kg assumed): Amazon $9.99–$14.99 can't make $12 profit even at ¥4.50 factory price (shipping budget −$6.52) → don't order yet; bundle only ($29–$39.90)."
+    }
+  ]
+}

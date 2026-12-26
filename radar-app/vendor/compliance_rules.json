@@ -1,0 +1,690 @@
+{
+  "version": "1.0",
+  "status": "REFERENCE_ONLY",
+  "checked_at": "2026-12-26",
+  "description": "Keyword pre-screen only; required_certs contains potential evidence/marking/review flags, not a statutory determination. No-match LOW means no rule matched, not safe/cleared.",
+  "sources": {
+    "FCC": {
+      "title": "FCC equipment authorization (RF equipment)",
+      "url": "https://docs.fcc.gov/public/attachments/DA-16-588A1.pdf",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "EU_RED": {
+      "title": "EU Radio Equipment Directive 2014/53/EU",
+      "url": "https://eur-lex.europa.eu/eli/dir/2014/53/2023-10-01/eng",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "EU_ROHS": {
+      "title": "European Commission RoHS",
+      "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "GB_MARK": {
+      "title": "GOV.UK CE/UKCA sector rules",
+      "url": "https://www.gov.uk/guidance/placing-ukca-or-ce-marked-products-on-the-market-in-great-britain",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "UN38": {
+      "title": "US PHMSA lithium battery test summaries",
+      "url": "https://www.phmsa.dot.gov/training/hazmat/new-un-requirement-test-summaries",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "BATTERY_GUIDE": {
+      "title": "PHMSA lithium battery guide (2024)",
+      "url": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-11/Lithium-Battery-Guide-2024.pdf",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "CPSC": {
+      "title": "CPSC toy safety FAQ",
+      "url": "https://www.cpsc.gov/FAQ/Toy-Safety",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "EU_TOYS": {
+      "title": "European Commission toy standards and transition",
+      "url": "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/toy-safety_en",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "GB_TOYS": {
+      "title": "GOV.UK toy safety rules",
+      "url": "https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "GPSR": {
+      "title": "EU Regulation 2023/988",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/988/oj",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "GPSR_GUIDE": {
+      "title": "EC GPSR guidance, applicable 13 December 2024",
+      "url": "https://trade.ec.europa.eu/access-to-markets/en/news/eus-general-product-safety-regulation-gpsr-new-era-consumer-protection",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "FDA_FCM": {
+      "title": "FDA food-contact substances",
+      "url": "https://www.fda.gov/food/food-packaging-other-substances-come-contact-food-information-consumers/understanding-how-fda-regulates-substances-come-contact-food",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "EU_FCM": {
+      "title": "EC food contact legislation",
+      "url": "https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "GB_FCM": {
+      "title": "UK Government food-contact materials authorisation guidance",
+      "url": "https://www.gov.uk/government/publications/food-contact-materials-authorisation-guidance/food-contact-materials-authorisation-guidance",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "FDA_COS": {
+      "title": "FDA MoCRA cosmetics safety and applicable obligations",
+      "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "EU_COS": {
+      "title": "EU Cosmetics Regulation 1223/2009",
+      "url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj/eng",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    },
+    "GB_COS": {
+      "title": "GOV.UK making cosmetic products available in GB",
+      "url": "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain",
+      "review_date": "2026-12-26",
+      "status": "REFERENCE_ONLY",
+      "note": "Public authority reference; confirm current applicable law and model-specific evidence."
+    }
+  },
+  "rules": [
+    {
+      "id": "electronics_us",
+      "markets": [
+        "US"
+      ],
+      "keywords": [
+        "electronics",
+        "electronic",
+        "bluetooth",
+        "wireless",
+        "wi fi",
+        "wifi",
+        "radio",
+        "rf",
+        "charger",
+        "power adapter",
+        "smart watch",
+        "smartwatch",
+        "earbuds",
+        "speaker",
+        "headphones",
+        "led light",
+        "led lighting",
+        "light fixture",
+        "remote control",
+        "rc car",
+        "充电器",
+        "蓝牙",
+        "电子",
+        "无线"
+      ],
+      "risk": "MEDIUM",
+      "required_certs": [
+        "FCC"
+      ],
+      "warnings": [
+        "FCC authorization/verification only where applicable; CE and RoHS are not blanket US requirements."
+      ],
+      "checklist": [
+        "Determine regulated RF/device type, FCC ID or supplier declaration as applicable.",
+        "Match model, radio module, labeling and test report."
+      ],
+      "sources": [
+        "FCC"
+      ]
+    },
+    {
+      "id": "electronics_eu",
+      "markets": [
+        "EU"
+      ],
+      "keywords": [
+        "electronics",
+        "electronic",
+        "bluetooth",
+        "wireless",
+        "wi fi",
+        "wifi",
+        "radio",
+        "rf",
+        "charger",
+        "power adapter",
+        "smart watch",
+        "smartwatch",
+        "earbuds",
+        "speaker",
+        "headphones",
+        "led light",
+        "led lighting",
+        "light fixture",
+        "remote control",
+        "rc car",
+        "充电器",
+        "蓝牙",
+        "电子",
+        "无线"
+      ],
+      "risk": "MEDIUM",
+      "required_certs": [
+        "CE",
+        "RoHS"
+      ],
+      "warnings": [
+        "CE marking and RoHS depend on scope; radio devices require review of RED, not simply a CE logo."
+      ],
+      "checklist": [
+        "Obtain model-specific EU declaration of conformity and technical reports.",
+        "Check RED/EMC/LVD and RoHS scope and exclusions."
+      ],
+      "sources": [
+        "EU_RED",
+        "EU_ROHS"
+      ]
+    },
+    {
+      "id": "electronics_gb",
+      "markets": [
+        "GB"
+      ],
+      "keywords": [
+        "electronics",
+        "electronic",
+        "bluetooth",
+        "wireless",
+        "wi fi",
+        "wifi",
+        "radio",
+        "rf",
+        "charger",
+        "power adapter",
+        "smart watch",
+        "smartwatch",
+        "earbuds",
+        "speaker",
+        "headphones",
+        "led light",
+        "led lighting",
+        "light fixture",
+        "remote control",
+        "rc car",
+        "充电器",
+        "蓝牙",
+        "电子",
+        "无线"
+      ],
+      "risk": "MEDIUM",
+      "required_certs": [
+        "CE",
+        "UKCA",
+        "RoHS"
+      ],
+      "warnings": [
+        "Check applicable GB conformity route; CE or UKCA as permitted, not both automatically."
+      ],
+      "checklist": [
+        "Check GB sector and marking regime, UK RoHS and importer duties."
+      ],
+      "sources": [
+        "GB_MARK",
+        "EU_ROHS"
+      ]
+    },
+    {
+      "id": "battery_transport",
+      "markets": [
+        "US",
+        "EU",
+        "GB",
+        "NI"
+      ],
+      "keywords": [
+        "lithium",
+        "lithium ion",
+        "li ion",
+        "li po",
+        "lipo",
+        "lithium polymer",
+        "battery",
+        "batteries",
+        "rechargeable",
+        "power bank",
+        "powerbank",
+        "锂电池",
+        "电池",
+        "充电宝"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "UN38.3",
+        "MSDS",
+        "Air-freight carrier restrictions"
+      ],
+      "warnings": [
+        "Battery mention is a conservative flag; confirm chemistry. UN38.3 applies to lithium cells/batteries; SDS/MSDS may be requested by carrier, not universal certification. Air eligibility is not established."
+      ],
+      "checklist": [
+        "Confirm chemistry, Wh, configuration, quantity and whether installed/packed separately.",
+        "Obtain model-matched UN38.3 test summary if lithium and SDS/MSDS if requested.",
+        "Check carrier dangerous-goods acceptance, packaging, labeling and current modal restrictions before dispatch."
+      ],
+      "sources": [
+        "UN38",
+        "BATTERY_GUIDE"
+      ]
+    },
+    {
+      "id": "children_us",
+      "markets": [
+        "US"
+      ],
+      "keywords": [
+        "children",
+        "kids",
+        "child",
+        "baby",
+        "toddler",
+        "infant",
+        "儿童",
+        "婴儿"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "CPC"
+      ],
+      "warnings": [
+        "CPC applies where children’s product safety rules apply; assess age grade and applicable rules."
+      ],
+      "checklist": [
+        "Confirm intended age and use; obtain applicable CPSC-accepted lab reports and CPC from importer/manufacturer."
+      ],
+      "sources": [
+        "CPSC"
+      ]
+    },
+    {
+      "id": "toys_us",
+      "markets": [
+        "US"
+      ],
+      "keywords": [
+        "toy",
+        "toys",
+        "rc",
+        "rc car",
+        "rc truck",
+        "remote control car",
+        "remote controlled car",
+        "doll",
+        "action figure",
+        "玩具",
+        "遥控车"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "CPC",
+        "ASTM F963"
+      ],
+      "warnings": [
+        "RC may be hobby equipment or children’s toy; CPC/third-party testing depends on age and applicability."
+      ],
+      "checklist": [
+        "Confirm intended age, ASTM F963 applicable sections/version, small parts and tracking labels.",
+        "Verify importer/manufacturer CPC for children’s products."
+      ],
+      "sources": [
+        "CPSC"
+      ]
+    },
+    {
+      "id": "toys_eu",
+      "markets": [
+        "EU"
+      ],
+      "keywords": [
+        "toy",
+        "toys",
+        "rc",
+        "rc car",
+        "rc truck",
+        "remote control car",
+        "remote controlled car",
+        "doll",
+        "action figure",
+        "玩具",
+        "遥控车",
+        "children",
+        "kids",
+        "child",
+        "baby",
+        "toddler",
+        "infant",
+        "儿童",
+        "婴儿"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "CE",
+        "EN71"
+      ],
+      "warnings": [
+        "Children’s goods are not all toys; classify product, verify applicable toy standards and transition dates."
+      ],
+      "checklist": [
+        "Obtain model-specific declaration of conformity, safety assessment and applicable EN 71 test reports for toys.",
+        "Check electrical toy and chemical requirements where applicable."
+      ],
+      "sources": [
+        "EU_TOYS"
+      ]
+    },
+    {
+      "id": "toys_gb",
+      "markets": [
+        "GB"
+      ],
+      "keywords": [
+        "toy",
+        "toys",
+        "rc",
+        "rc car",
+        "rc truck",
+        "remote control car",
+        "remote controlled car",
+        "doll",
+        "action figure",
+        "玩具",
+        "遥控车",
+        "children",
+        "kids",
+        "child",
+        "baby",
+        "toddler",
+        "infant",
+        "儿童",
+        "婴儿"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "CE",
+        "UKCA",
+        "EN71"
+      ],
+      "warnings": [
+        "Verify whether product is a toy and GB conformity route; CE/UKCA alternatives may apply."
+      ],
+      "checklist": [
+        "Confirm applicable designated/harmonised standards, age warnings and importer details."
+      ],
+      "sources": [
+        "GB_TOYS",
+        "GB_MARK"
+      ]
+    },
+    {
+      "id": "general_eu",
+      "markets": [
+        "EU"
+      ],
+      "keywords": [],
+      "risk": "MEDIUM",
+      "required_certs": [
+        "GPSR Responsible Person"
+      ],
+      "warnings": [
+        "GPSR applies from 2024-12-13 to covered consumer products; exclusions and sector-specific rules exist."
+      ],
+      "checklist": [
+        "Confirm EU-based responsible economic operator if applicable.",
+        "Check product identification, traceability, safety documentation and online listing information."
+      ],
+      "sources": [
+        "GPSR",
+        "GPSR_GUIDE"
+      ]
+    },
+    {
+      "id": "food_contact_us",
+      "markets": [
+        "US"
+      ],
+      "keywords": [
+        "food contact",
+        "food container",
+        "kitchenware",
+        "cookware",
+        "cutlery",
+        "bottle",
+        "water bottle",
+        "lunch box",
+        "food storage",
+        "food packaging",
+        "食品接触",
+        "餐具",
+        "水杯"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "FDA food-contact review"
+      ],
+      "warnings": [
+        "FDA food-contact authorization/status depends on material and use; no generic FDA certificate establishes finished-product compliance."
+      ],
+      "checklist": [
+        "Request material composition, intended contact conditions and applicable FDA authorization/compliance evidence."
+      ],
+      "sources": [
+        "FDA_FCM"
+      ]
+    },
+    {
+      "id": "food_contact_eu",
+      "markets": [
+        "EU"
+      ],
+      "keywords": [
+        "food contact",
+        "food container",
+        "kitchenware",
+        "cookware",
+        "cutlery",
+        "bottle",
+        "water bottle",
+        "lunch box",
+        "food storage",
+        "food packaging",
+        "食品接触",
+        "餐具",
+        "水杯"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "EU food-contact compliance"
+      ],
+      "warnings": [
+        "Confirm EU and national material-specific rules; this is not a cosmetics CPSR requirement."
+      ],
+      "checklist": [
+        "Obtain migration reports and declaration of compliance where required; confirm temperature/use."
+      ],
+      "sources": [
+        "EU_FCM"
+      ]
+    },
+    {
+      "id": "food_contact_gb",
+      "markets": [
+        "GB"
+      ],
+      "keywords": [
+        "food contact",
+        "food container",
+        "kitchenware",
+        "cookware",
+        "cutlery",
+        "bottle",
+        "water bottle",
+        "lunch box",
+        "food storage",
+        "food packaging",
+        "食品接触",
+        "餐具",
+        "水杯"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "GB food-contact compliance"
+      ],
+      "warnings": [
+        "Confirm applicable GB material-specific rules and restrictions."
+      ],
+      "checklist": [
+        "Obtain material composition, migration evidence and declarations where required."
+      ],
+      "sources": [
+        "GB_FCM"
+      ]
+    },
+    {
+      "id": "cosmetics_us",
+      "markets": [
+        "US"
+      ],
+      "keywords": [
+        "cosmetics",
+        "cosmetic",
+        "skin care",
+        "skincare",
+        "makeup",
+        "lipstick",
+        "lip balm",
+        "face cream",
+        "serum",
+        "shampoo",
+        "perfume",
+        "化妆品",
+        "护肤"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "FDA cosmetics / MoCRA review"
+      ],
+      "warnings": [
+        "FDA generally does not pre-approve cosmetics; applicable registration, listing, labeling, safety substantiation and exceptions require review. Drug claims change scope."
+      ],
+      "checklist": [
+        "Check ingredients, claims, safety substantiation, label and applicable MoCRA obligations."
+      ],
+      "sources": [
+        "FDA_COS"
+      ]
+    },
+    {
+      "id": "cosmetics_eu",
+      "markets": [
+        "EU"
+      ],
+      "keywords": [
+        "cosmetics",
+        "cosmetic",
+        "skin care",
+        "skincare",
+        "makeup",
+        "lipstick",
+        "lip balm",
+        "face cream",
+        "serum",
+        "shampoo",
+        "perfume",
+        "化妆品",
+        "护肤"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "CPSR",
+        "EU Cosmetics Responsible Person"
+      ],
+      "warnings": [
+        "Cosmetics safety report, responsible person, notification and other obligations require product-specific review."
+      ],
+      "checklist": [
+        "Obtain CPSR, PIF, ingredients, CPNP evidence and compliant label."
+      ],
+      "sources": [
+        "EU_COS"
+      ]
+    },
+    {
+      "id": "cosmetics_gb",
+      "markets": [
+        "GB"
+      ],
+      "keywords": [
+        "cosmetics",
+        "cosmetic",
+        "skin care",
+        "skincare",
+        "makeup",
+        "lipstick",
+        "lip balm",
+        "face cream",
+        "serum",
+        "shampoo",
+        "perfume",
+        "化妆品",
+        "护肤"
+      ],
+      "risk": "HIGH",
+      "required_certs": [
+        "CPSR",
+        "GB Cosmetics Responsible Person"
+      ],
+      "warnings": [
+        "Confirm GB cosmetics safety report, responsible person and applicable notification before sale."
+      ],
+      "checklist": [
+        "Obtain CPSR, PIF, ingredients, GB notification and label evidence."
+      ],
+      "sources": [
+        "GB_COS"
+      ]
+    }
+  ]
+}

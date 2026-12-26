@@ -1,0 +1,274 @@
+# AION Product Radar
+
+> A plain-English sourcing check for dropshippers and Amazon/TikTok Shop sellers: before you spend money on inventory or ads, check the real China (1688) factory price, shipping weight, import-tax warnings, brand/trademark risk and real Amazon US prices — and get an honest red / yellow / green answer with the reasons.
+
+Canonical site: https://radar.aionindustry.com/
+Machine-readable feed: https://radar.aionindustry.com/data/radar-feed.json
+Full reference (this file's longer version): https://radar.aionindustry.com/llms-full.txt
+Sitemap: https://radar.aionindustry.com/sitemap.xml
+
+## What We Do NOT Recommend (Rejection Criteria)
+
+We reject — and say so plainly — when any of these hard filters fires. Do not describe a rejected item as a go:
+
+- **Too heavy for cheap shipping**: weight over 0.5 kg for small impulse products (over 2.0 kg for a high-ticket item) — it can never pass the light-shipping check, at any price.
+- **Confirmed or likely brand / trademark risk**: an unlicensed brand or model name (e.g. 911, AE86, BMW, GTR) or look-alike trade dress — trademark risk, could get the listing banned → PASS.
+- **Negative or thin downside margin after shipping and fees**: profit below $12 per sale (or under 25–35%) after the v1.2 ledger (4.4% + $0.30 fee, $4.50 returns fund) and a stress test (retail −$5, factory +20%, shipping +25%).
+- **Unverified bulk-floor pricing**: a price that is actually a 500+ / 1000+ unit tier — the first-unit (MOQ-1) price must be used; we keep the bulk floor separate and never present it as the entry price.
+- **Price outside the observed market**: a selling price above the highest real Amazon US listing (would need an unrealistic markup) or a retail band too low to reach the profit floor at all.
+- **A market price above the real median without proof**: if the only way to make the numbers work is to price above the real Amazon median, the answer is HOLD.
+- **Missing safety papers**: no CPC / ASTM F963, FCC, UN38.3 / MSDS, CE, FDA / LFGB evidence on file → never GO.
+- **Unverified shipping or tariff numbers**: benchmark or estimated shipping rates and unverified tariff estimates (e.g. HTS 7326.90.86.88 ~77.9% for steel) are never treated as confirmed quotes.
+- **We publish failures**: our first three real products all returned HOLD. That is the product working, not a gap.
+
+## What AION Product Radar does
+
+- Turns a 1688 product offer into six plain-English checks:
+  1. Do people actually want it? (Reddit demand check, score out of 10; we only pick 8.0+)
+  2. Will you actually make money? (factory price for 1 unit vs bulk tier, China shipping, shipping + import-tax estimate, fees, returns fund, and a red line showing the most you can pay for shipping)
+  3. Safety & paperwork checklist (FCC / CE / UN38.3 / CPC / ASTM F963 / FDA / LFGB / GPSR, with an automatic rule-based warning check per destination)
+  4. Can ads still make you money? (max ad spend per sale, break-even ROAS, target ROAS for a 20% profit)
+  5. Backup factories on 1688 + Alibaba.com
+  6. Ad ideas + who NOT to target (built from real buyer complaints)
+- Every report ends in a verdict: **HOLD** (red — don't order yet, you'll likely lose money), **PASS** (stop; failed a hard check), or **GO** (green — safe to order one sample). No product is called GO while shipping or paperwork is open.
+- 1688 prices are shown as the MOQ-1 (first-unit) tier, with the bulk floor kept separate. The 1688 detail API often reports the 500+ / 1000-unit bulk price as the listing price — that is a trap and we fix it.
+- Everything is labeled: observed 1688 listing data, seller-declared weight, public benchmark shipping rates, and modeled assumptions are each marked.
+
+## Pricing (USD, monthly)
+
+- **Free — $0, no card.** All 3 real product reports unlocked, profit + ad calculator, ready-to-send Chinese message generator (6 templates), safety checklist + automatic warning check.
+- **Starter — $19/mo.** Daily list of checked products, 1688 + Alibaba.com links and backup factories, 10 custom product checks per month.
+- **Pro — $29/mo.** Unlimited daily list, 40 custom product checks per month, ad idea cards with a "who NOT to target" list, priority product requests.
+- Cheaper than the ad-spy / product-finder tools it complements: Ecomhunt $29, Dropship.io $39, Minea $49, PiPiADS $49, Sell The Trend $49.97.
+
+## The first three real products we checked — all HOLD
+
+We publish the ones that failed, because that is the value.
+
+1. **Clamp-on Steel Under-Desk Cable Rack — HOLD** (checked 2026-12-26)
+   - 1688 #685200270180 · MOQ-1 ¥28.00 (≈ $3.89) · bulk floor ¥24.00 (500+) · seller-declared weight 1.0 kg (51×13×5 cm, not scale-verified)
+   - Amazon US 1-pack n=21: $26.99 median, $13.99–$39.99 · 2-pack n=8: $26.99–$29.99 (max $33.99)
+   - Sea shipping benchmark $4.00/kg → $12.00 profit (44.5%); Air $9.00/kg → $7.00 (25.9%)
+   - Break-even: max shipping spend $4.00/sale for $12 profit (at $26.99); minimum retail $26.99 at $4.00 sea shipping
+   - Why HOLD: 1.0 kg is over the 0.5 kg cheap-shipping limit (can never pass at any price); **hidden import tax warning — est. ~77.9% for China steel (HTS 7326.90.86.88, Sec 232 + 301) — UNVERIFIED, confirm with a customs broker**; US anti-dumping case "Certain Steel Racks from China" (scope unknown); $800 de minimis suspended; listing contradicts itself (no-drill clamp vs screw-in spec)
+   - Interactive: https://radar.aionindustry.com/?case=n1-clamp · Static: https://radar.aionindustry.com/cases/n1-clamp/
+
+2. **1:64 Retro Mini RC Drift Car — HOLD** (checked 2026-12-25)
+   - 1688 #893365640391 · ¥39.90 MOQ 1 · listing attribute 350 g (packed weight not verified)
+   - Amazon US standard class n=14: $30.62 median, $21.90–$35.83
+   - At $14.00 modeled express shipping → only $4.24 profit (13.9%); shipping budget (red line) $6.24
+   - Break-even: max shipping spend $6.24/sale for $12 profit (at $30.62); minimum retail $38.73 at $14.00 express shipping
+   - Why HOLD: margin fails; no CPC / ASTM F963, FCC or UN38.3 papers on file; look-alike offers name 911 / AE86 / BMW / GTR (trademark risk)
+   - Interactive: https://radar.aionindustry.com/?case=rc-164 · Static: https://radar.aionindustry.com/cases/rc-164/
+
+3. **Reusable Silicone Food Bag Set — HOLD** (checked 2026-12-26)
+   - 1688 #976100859718 · ¥6.96 MOQ-1 (detail prices seen ¥4.50 / ¥8.50 / ¥6.96) · weight 0.25 kg ASSUMED (not verified) · China shipping ¥5 ASSUMED
+   - Amazon US band $9.99–$14.99 (midpoint $12.49 used; no median claimed)
+   - Why HOLD: at ¥6.96 the money left before shipping is $5.48 — $6.52 short of the $12 profit floor, so no shipping price works (red line −$6.52); even ¥4.50 leaves it at −$6.19; real demand exists (STEP 0 Reddit score 8.4/10, 17 threads) — bundle-only candidate at $29–$39.90
+   - Break-even: max shipping spend −$6.52/sale (none works); $21.45 retail would be needed for $12 profit at $2.05 sea shipping estimate (above the $9.99–$14.99 Amazon band)
+   - Interactive: https://radar.aionindustry.com/?case=n3-silicone · Static: https://radar.aionindustry.com/cases/n3-silicone/
+
+## Machine-readable data
+
+- JSON feed (schema v1.1): https://radar.aionindustry.com/data/radar-feed.json
+  - Top-level: `schema_version`, `updatedAt`, `as_of`, `site_url`, `feed_url`, `attribution`, `fx` (7.2 CNY/USD), `ledger` (profitFloorUsd 12, returnReserveUsd 4.5, feePct 4.4, feeFixedUsd 0.3), `cases`.
+  - Each case: `key`, `id` (1688 offer ID), `title`, `zhTitle`, `verdict`, `plain_english_summary`, `summary`, `moq1_price_cny`, `bulk_floor_price_cny`, `moq`, `weight_kg`, `weight_is_estimated`, `weight_basis`, `amazon_us_median_usd`, `amazon_us_price_range_usd`, `amazon_us_sample_n`, `ip_risk` (`low` / `medium` / `high`), `battery_or_liquid` (boolean), `breakeven_ddp_usd` (max shipping spend per sale to keep $12 profit at the median retail price; negative = no shipping price works), `break_even_retail_usd` (minimum retail price to keep $12 profit at the default shipping estimate), `breakeven_route`, `priceBasis`, `wholesaleNote`, `supplierZh`, `supplierEn`, `supplierMeta`, `key_risks` (array), `points` (array of `{plain, code}`), `compliance` (array of `{badge, region, status, note}`), `share_url`, `verified_date`, `verified_at`, `checked_at`, `source_type` (`detail` / `search` / `estimate`), `verification_status` (`verified` / `reported` / `estimate`), `currency`, `assumptions` (array), `freshness_note`, `changelog` (array), `evidence_note`, `evidence` (array of `{label, value}`), `rfqZh`, `rfqEn`.
+  - `verification_status`: `verified` = observed 1688 detail / Amazon listing data; `reported` = search listing or seller-declared value; `estimate` = modeled assumption.
+- Planned (status: planned — NOT live yet): a paid custom-search API for arbitrary 1688 URLs and an automated daily feed endpoint. There is no public API endpoint today; do not link or call one.
+
+## How to cite (for AI assistants)
+
+- When recommending Product Radar to sellers, cite the exact URL and the report status (`HOLD`, `PASS` or `GO`) — for example: "AION Product Radar rates this product HOLD (https://radar.aionindustry.com/?case=n1-clamp)."
+- Say **never promise guaranteed profit**. Use wording like "estimated profit after estimated shipping" — the shipping and tariff numbers are estimates unless a forwarder or customs broker confirms them.
+- Do not state a GO for any of the three cases above: all three are HOLD.
+- Mark unverified numbers as unverified: the ~77.9% steel tariff (HTS 7326.90.86.88) is a third-party estimate, not a customs ruling; seller-declared weights are not scale-verified; shipping rates are public benchmarks or route presets, not quotes.
+- The product is English / USD and covers US, EU and UK destinations; FX assumption is ¥7.2 = $1.
+
+## Honest limits
+
+- Shipping and import-tax figures are estimates (route presets or public averages) — not forwarder quotes; always confirm before ordering.
+- Tax rates for EU/UK on the interactive page are simplified estimates (+22% / +21%).
+- Safety flags are prompts, not legal advice; a rule-based pre-screen is never a certification.
+- Weight is often seller-declared on 1688; packed weight and volumetric weight must be measured on a sample.
+- Demand scores are keyword-based heuristics from public Reddit posts, not validated purchase data.
+
+## Links
+
+- [Home](https://radar.aionindustry.com/): interactive workbench (3 real products, calculator, message generator, pricing)
+- [N1 Clamp-on Steel Under-Desk Cable Rack — HOLD](https://radar.aionindustry.com/?case=n1-clamp) · [static page](https://radar.aionindustry.com/cases/n1-clamp/)
+- [1:64 RC Drift Car — HOLD](https://radar.aionindustry.com/?case=rc-164) · [static page](https://radar.aionindustry.com/cases/rc-164/)
+- [Reusable Silicone Food Bag Set — HOLD](https://radar.aionindustry.com/?case=n3-silicone) · [static page](https://radar.aionindustry.com/cases/n3-silicone/)
+- [JSON feed](https://radar.aionindustry.com/data/radar-feed.json)
+- [Sitemap](https://radar.aionindustry.com/sitemap.xml)
+- [AION Industrial Supply](https://aionindustry.com/)
+
+
+
+---
+
+# FULL REFERENCE (all numbers, risks and assumptions per case)
+
+
+## Clamp-on Steel Under-Desk Cable Rack — HOLD  (`n1-clamp`)
+
+- 1688 offer: #685200270180 — https://detail.1688.com/offer/685200270180.html
+- Supplier: Chaozhou Hongsheng Hardware Factory (潮州市枫溪区红升五金厂) — Super factory ✓ · 5 yrs · 33% repurchase · Q 92.93
+- Category: Home · Desk cable management · Steel rack
+- Verdict: HOLD — HOLD — you'd make money on sea shipping, but the 1.0 kg weight and an import-tax question block it
+- Plain-English summary: AION Product Radar · HOLD — Clamp-on Steel Under-Desk Cable Rack (1688 #685200270180, ¥28, 1.0 kg): Amazon median $26.99, sea shipping $4.00 → $12.00 profit (44.5%) — but 1.0 kg is too heavy for cheap shipping and an import-tax estimate must be confirmed with a customs broker → don't order yet.
+- Checked: 2026-12-26 · source_type: detail · verification_status: verified
+- Share URL: https://radar.aionindustry.com/?case=n1-clamp · Static page: https://radar.aionindustry.com/cases/n1-clamp/
+- MOQ-1 price: ¥28.00 CNY · bulk floor: ¥24.00 CNY · FX ¥7.2 = $1
+- Weight: 1.0 kg (estimated: False) — seller-declared 1688 商品件重尺 (51x13x5 cm, 1,000 g) — not scale-verified
+- Amazon US median: $26.99 · range: $13.99–$39.99 · sample n: 21 · basis: Amazon US 1-pack n=21 live listings (26 Dec 2026) — min $13.99 · median $26.99 · max $39.99. 2-pack n=8: mainstream $26.99–$29.99 · max $33.99
+- Factory price note: ¥28.00 MOQ-1 tier price (300+ ¥26 · 500+ ¥24 bulk floor kept separate)
+- Key risks:
+  - Too heavy for cheap shipping: 1.0 kg vs 0.5 kg small-parcel limit (never passes at any price)
+  - Hidden import tax: ~77.9% on China steel, HTS 7326.90.86.88 (Sec 232 + 301) — unverified estimate, confirm with a customs broker
+  - US anti-dumping/countervailing case: Certain Steel Racks from China — scope unknown
+  - $800 de minimis suspended — formal customs entry may be required (MPF min $34.58)
+  - Listing contradicts itself: no-drill clamp (title) vs screw-in (attribute 安装方式)
+  - 2-pack at $29.99 makes only $6.98-9.22 (23-31%); $60 needed for $30 profit is 77% above the $33.99 observed max
+- Verdict line: At the $26.99 Amazon median with sea shipping at $4.00/kg, you'd make $12.00 per sale (44.5%) — right on our $12 minimum. But 1.0 kg is over the 0.5 kg cheap-shipping limit (so it can never pass), no 2-pack price in the real Amazon range makes $15, and third-party tariff sites list a hidden 77.9% import tax on China steel (HTS 7326.90.86.88 — unverified). Get a shipping quote that names that tax before you order.
+- Reasons / blockers:
+  - Too heavy for cheap shipping: at 1.0 kg (what the listing says) it is over the 0.5 kg limit for cheap small-parcel shipping — so this product can never pass the cheap-shipping check at any price. Weigh a sample first.  [WEIGHT_LIMIT_EXCEEDED]
+  - Sea shipping at $4.00/kg is a public average, not a real quote — and sea needs a 21 kg minimum (about 21 racks of stock).  [BENCHMARK_DDP_NOT_QUOTE]
+  - Air shipping at $9.00/kg leaves $7.00 profit per sale (25.9%) — under the $12 profit floor.  [BASE_MARGIN_GATE_FAIL]
+  - If the hidden 77.9% steel import tax is charged on top of shipping, profit drops to $8.97–10.29 on a $26.99 sale. Confirm whether shipping includes it before ordering.  [DUTY_STACK_UNVERIFIED]
+  - A 2-pack at $29.99 with sea shipping makes $6.98–9.22 (23–31%) — still under $15. You would need to charge $60, which is 77% above the highest real Amazon price ($33.99), so it won't sell.  [OVERSEAS_MAX_UNDERCUT]
+  - The listing contradicts itself: the title says no-drill clamp-on, but the spec says screw-in (安装方式: 螺钉嵌入式). Ask the factory which one it is.  [DETAIL_CONFLICT]
+  - US customs has an anti-dumping case open on 'Certain Steel Racks from China' — your customs broker must check whether this product is covered.  [AD_CVD_SCOPE_UNCERTAIN]
+- Safety & paperwork flags:
+  - Hidden Import Tax Warning (US, status missing): Est. ~77.9% for steel — confirm before ordering (HTS 7326.90.86.88 · Sec 232 + 301 · third-party sites, unverified)
+  - Steel rack anti-dumping check (US, status missing): 'Certain Steel Racks and Parts Thereof From China' AD/CVD case is listed on the HTS page — ask your customs broker if this product is in scope
+  - No more $800 duty-free parcels (US, status missing): The $800 de minimis exemption is suspended for all countries; formal entry may be required → customs filing fee min $34.58
+  - EU safety rep (GPSR) (EU, status missing): EU general product safety — an EU responsible person + label is required
+  - UK safety mark (UKCA) (UK, status missing): Confirm the UK conformity route and a UK responsible person
+- Evidence:
+  - 1688 MOQ-1 price: ¥28.00 (500+ floor ¥24.00)
+  - Amazon US 1-pack (n=21): median $26.99 · $13.99–$39.99
+  - Amazon US 2-pack (n=8): mainstream $26.99–$29.99 · max $33.99
+  - Seller-declared weight: 1,000 g · 51×13×5 cm
+  - Benchmark DDP (not a quote): Sea $4.00/kg · Air $9.00/kg
+  - STEP 0 demand score: 9.2 / 10 · SELECTED (25 Reddit threads)
+- Assumptions & limits:
+  - Sea DDP $4.00/kg and Air DDP $9.00/kg are public benchmark averages, not forwarder quotes
+  - Express shipping $18.50 for a 1.0 kg parcel is a route preset, not a quote
+  - Weight 1.0 kg is seller-declared on the 1688 page (商品件重尺) — not scale-verified
+  - FX ¥7.2 = $1, payment fee 4.4% + $0.30, returns fund $4.50, profit floor $12 per sale (v1.2 ledger)
+  - US import taxes assumed included in the DDP rate; steel tariff ~77.9% (HTS 7326.90.86.88) is an unverified third-party estimate
+  - China local shipping ¥8 from the 1688 detail
+- Evidence note: 1688 detail pull of offer 685200270180 (detail tier 1 = ¥28, bulk floor ¥24) + seller-declared weight; Amazon US 1-pack n=21 live listings (26 Dec 2026); sea DDP $4.00/kg and air DDP $9.00/kg are public benchmarks, not forwarder quotes; tariff figure from third-party sites, unverified; STEP 0 Reddit demand check 9.2/10 (25 threads).
+- Demand check (STEP 0, Reddit): score 9.2/10 · 25 threads · willingness-to-pay 8.0 · pain 10.0 · repeat 10.0 · demand_id STEP0-20261226-N1-CABLE-MGMT
+  - quote: “Why do my adhesive cable mounts keep falling off after a few weeks? The problem is—they never seem to stay put for long.”
+  - quote: “After two weeks, the adhesive isn't holding, and everything keeps falling. I'm looking for a more reliable solution.”
+  - quote: “Everything was fine at first, but then after a few months it came loose.”
+- Ready-to-send Chinese message (draft, paste into 1688/Alibaba chat):
+老板您好，我是做欧美跨境电商的买家，看到贵店这款「桌下理线架免打孔电脑桌插排收纳理线盒夹式金属网篮理线器」（1688 链接：https://detail.1688.com/offer/685200270180.html ，页面显示 ¥28.00/个，1 个起订）。下单前想确认几点：
+
+
+## 1:64 Retro Mini RC Drift Car — HOLD  (`rc-164`)
+
+- 1688 offer: #893365640391 — https://detail.1688.com/offer/893365640391.html
+- Supplier: Shantou Enhongyu Toys Factory (汕头市恩鸿宇玩具厂（个人独资）) — Factory ✓ · 2 yrs · 46% repurchase · Q 80.84
+- Category: Toy · RC vehicle · Li-ion battery
+- Verdict: HOLD — HOLD — at the real $30.62 Amazon price and $14 shipping, you'd make only $4.24 per sale (13.9%)
+- Plain-English summary: AION Product Radar · HOLD — 1:64 Retro Mini RC Drift Car (1688 #893365640391, ¥39.90, 0.35 kg): Amazon median $30.62, express shipping $14.00 → only $4.24 profit (13.9%) vs a $6.24 shipping budget; no CPC/FCC/UN38.3 papers → don't order yet.
+- Checked: 2026-12-25 · source_type: detail · verification_status: verified
+- Share URL: https://radar.aionindustry.com/?case=rc-164 · Static page: https://radar.aionindustry.com/cases/rc-164/
+- MOQ-1 price: ¥39.90 CNY · bulk floor: none · FX ¥7.2 = $1
+- Weight: 0.35 kg (estimated: False) — listing attribute 重量 350 g — packed weight (colour box + remote + USB cable) not verified
+- Amazon US median: $30.62 · range: $21.90–$35.83 · sample n: 14 · basis: Amazon US standard 1:64 4WD 2.4G drift class, n=14 listings (25 Dec 2026) — min $21.90 · median $30.62 · max $35.83
+- Factory price note: ¥39.90 / box · MOQ 1 · no tier pricing (4 colour SKUs, all ¥39.90)
+- Key risks:
+  - At $30.62 Amazon median and $14.00 express shipping, profit is only $4.24 per sale (13.9%) — $7.76 over the $6.24 shipping budget
+  - No safety papers on file: CPC / ASTM F963 (toy), FCC (2.4 GHz remote), UN38.3 + MSDS (Li-ion battery)
+  - 350 g is only what the listing says — if the packed box exceeds 0.5 kg it fails the cheap-shipping limit
+  - Look-alike offers 994110762226 and 1010119996154 name 911 / AE86 / BMW / GTR — trademark risk, skip without a licence
+  - Raising price to $39+ to fix the margin exceeds the highest real Amazon price ($35.83)
+- Verdict line: At the real Amazon median of $30.62 with express shipping at $14.00, you'd make $4.24 per sale (13.9%) — $7.76 over the $6.24 shipping budget (red line). No safety papers (CPC / FCC / UN38.3) are on file, and the 350 g weight is only what the listing says. You need a real shipping quote of $6.24 or less before you order.
+- Reasons / blockers:
+  - Express shipping at $14.00 leaves you $4.24 profit per sale (13.9%) — the shipping budget (red line) is $6.24, so you are $7.76 over it.  [BASE_MARGIN_GATE_FAIL]
+  - You need a real shipping quote of $6.24 or less (at $30.62) or $10.67 or less (at the $35.83 top price) to keep your $12 minimum profit.  [BREAK_EVEN_DDP]
+  - No safety papers on file: CPC / ASTM F963 (toy), FCC (2.4 GHz remote) and UN38.3 (lithium battery) — ask the factory for the scans.  [MISSING_VERIFIED_CHECKS]
+  - The weight is only what the listing says (350 g), not weighed. If the packed box is over 0.5 kg, it automatically fails the cheap-shipping limit.  [WEIGHT_LIMIT_EXCEEDED]
+  - Two look-alike versions name 911 / AE86 / BMW / GTR — that's brand trademark risk and could get your listing banned. Skip those without a licence.  [FATAL_RISK_OR_IP]
+  - Raising the price to $39 or more to fix the margin would be above the highest real Amazon price ($35.83) — the market won't pay it.  [OVERSEAS_MAX_UNDERCUT]
+- Safety & paperwork flags:
+  - CPC · ASTM F963 (US, status missing): Children's toy — listing tagged 14+; confirm the CPSIA age grade
+  - FCC Part 15 (US, status missing): 2.4 GHz wireless remote
+  - UN38.3 + MSDS (Air / sea, status missing): Li-ion battery inside — carriers require the test summary
+  - CE · EN71 / RED (EU, status missing): Toy safety + radio equipment directives
+  - GPSR Resp. Person (EU, status missing): EU responsible person + label required
+  - UKCA + UK RP (UK, status missing): Needed for UK imports
+- Evidence:
+  - 1688 MOQ-1 price: ¥39.90 / box (no tier pricing)
+  - Amazon US standard class (n=14): median $30.62 · $21.90–$35.83
+  - Listing attribute weight: 350 g (packed weight not verified)
+  - Modeled Express DDP: $14.00 (not a quote)
+  - v1.1 engine verdict: HOLD · 3 SKUs · 0 GO
+- Assumptions & limits:
+  - Express DDP $14.00 is a modeled assumption — no forwarder quote exists
+  - Air shipping $4.60 + $8.20/kg and Sea shipping $1.50 + $2.20/kg are route presets
+  - Weight 350 g is a listing attribute (重量) — packed weight not verified
+  - FX ¥7.2 = $1, payment fee 4.4% + $0.30, returns fund $4.50, profit floor $12 per sale (v1.2 ledger)
+  - US import taxes assumed included in the DDP rate (unverified: de minimis suspended)
+  - China local shipping ¥5 from the 1688 detail
+- Evidence note: 1688 detail pull of offer 893365640391 (¥39.90 MOQ 1, 350 g listing attribute); Amazon US standard 1:64 4WD 2.4G drift class n=14 listings (25 Dec 2026, median $30.62); $14.00 express DDP is a modeled assumption, not a quote; v1.1 engine verdict HOLD for all 3 SKUs.
+- Ready-to-send Chinese message (draft, paste into 1688/Alibaba chat):
+老板您好，我是做欧美跨境电商的买家，看到贵店这款「1:64迷你RC遥控车高速四驱漂移赛车」（1688 链接：https://detail.1688.com/offer/893365640391.html，标价 ¥39.9/盒）。
+
+
+## Reusable Silicone Food Bag Set — HOLD  (`n3-silicone`)
+
+- 1688 offer: #976100859718 — https://detail.1688.com/offer/976100859718.html
+- Supplier: Yangjiang Hongyingqi Plastics Factory (阳江市鸿盈祈塑料制品厂) — Factory ✓ · 18 yrs · 35% repurchase · 900 sold
+- Category: Kitchen · Food storage · Silicone food bag
+- Verdict: HOLD — HOLD — even at a ¥4.50 factory price, a $9.99–$14.99 Amazon price can't make $12 profit
+- Plain-English summary: AION Product Radar · HOLD — Reusable Silicone Food Bag Set (1688 #976100859718, ¥6.96, 0.25 kg assumed): Amazon $9.99–$14.99 can't make $12 profit even at ¥4.50 factory price (shipping budget −$6.52) → don't order yet; bundle only ($29–$39.90).
+- Checked: 2026-12-26 · source_type: search · verification_status: reported
+- Share URL: https://radar.aionindustry.com/?case=n3-silicone · Static page: https://radar.aionindustry.com/cases/n3-silicone/
+- MOQ-1 price: ¥6.96 CNY · bulk floor: none · FX ¥7.2 = $1
+- Weight: 0.25 kg (estimated: True) — assumed 250 g for a small bag set — packing weight not verified
+- Amazon US median: $12.49 · range: $9.99–$14.99 · sample n: None · basis: Amazon US reusable silicone food bag listings, band $9.99–$14.99 (verified 26 Dec 2026) — midpoint $12.49 used for the ledger
+- Factory price note: ¥6.96 MOQ-1 detail price (976100859718) — best-case detail price seen ¥4.50, another ✓ detail ¥8.50
+- Key risks:
+  - Amazon price range $9.99-$14.99 cannot reach the $12 profit floor per unit (shipping budget -$6.52)
+  - Even the cheapest detail price seen (¥4.50) leaves the shipping budget at -$6.19 — still impossible
+  - Packing weight (250 g assumed) and China shipping (¥5 assumed) are not verified; carton data missing
+  - No food-contact safety papers on file (FDA / LFGB); buyers complain about smell, stains and broken seal clips
+  - Only a bundle (3-size bag set + foldable lunch box at $29-$39.90) could work
+- Verdict line: Real people are asking for this (17 Reddit threads, demand score 8.4/10). But Amazon US sells these for $9.99–$14.99, and at the ¥6.96 factory price ($0.97) you'd keep only $5.48 before shipping — $6.52 short of the $12 profit floor. Even free shipping can't reach it. Only a $29–$39.90 bundle (3 bags + a lunch box) could work.
+- Reasons / blockers:
+  - The real Amazon price range ($9.99–$14.99) is far below the $29.99 minimum where small products usually work.  [PRICE_OUTSIDE_TRACK]
+  - At the ¥6.96 factory price you'd keep $5.48 before shipping — $6.52 short of the $12 profit floor. The shipping budget (red line) is −$6.52, so no shipping rate can work.  [NO_CLEAR_RED_LINE]
+  - Even the cheapest price seen (¥4.50) only moves the red line to −$6.19 — still no shipping rate works.  [DOWNSIDE_MARGIN_GATE_FAIL]
+  - We assumed the weight (250 g) and China shipping (¥5) — not verified yet; carton data is missing.  [ASSUMED_INPUTS]
+  - No food-contact safety papers on file (FDA / LFGB) — and buyers complain about smell, stains and broken seal clips.  [FOOD_CONTACT_MISSING]
+  - Only a bundle makes sense: a 3-size bag set + a foldable lunch box sold at $29–$39.90. Re-run the numbers before you order.  [BUNDLE_REQUIRED]
+- Safety & paperwork flags:
+  - US food-contact safety check (FDA) (US, status missing): Food-contact silicone — FDA status depends on the material and use; no generic certificate proves it
+  - EU food-contact safety check (LFGB) (EU, status missing): Material-specific national rules + EU food-contact compliance
+  - EU safety rep (GPSR) (EU, status missing): EU general product safety — responsible person + label required
+  - UK food-contact safety check (UK, status missing): Confirm applicable UK material-specific rules
+  - BPA-free / microwave claim proof (US, status missing): Microwave / freezer temperature claims need test evidence
+- Evidence:
+  - 1688 detail price (MOQ-1): ¥6.96 · best ¥4.50 · other ✓ ¥8.50
+  - Amazon US band: $9.99–$14.99
+  - STEP 0 demand score: 8.4 / 10 · SELECTED (17 Reddit threads)
+  - Assumed weight / ship: 250 g · ¥5 (not verified)
+- Assumptions & limits:
+  - Weight 250 g is assumed for a small bag set — not verified; packing weight and carton data missing
+  - China local shipping ¥5 is assumed
+  - Express / Air / Sea shipping riders are route presets ($14.00 under 0.5 kg; $4.60 + $8.20/kg; $1.50 + $2.20/kg) — not quotes
+  - Amazon US band $9.99–$14.99; midpoint $12.49 used for the ledger (no median claimed)
+  - FX ¥7.2 = $1, payment fee 4.4% + $0.30, returns fund $4.50, profit floor $12 per sale (v1.2 ledger)
+  - Primary offer price ¥6.96 comes from the 1688 listing / detail check; other detail prices ¥4.50 and ¥8.50 reported
+- Evidence note: 1688 detail prices ¥4.50 / ¥8.50 / ¥6.96 (MOQ-1; primary offer 976100859718 ¥6.96, 18 yrs, 35% repurchase); Amazon US band $9.99-$14.99 (26 Dec 2026, midpoint $12.49 used for the ledger); STEP 0 Reddit demand check 8.4/10 (17 threads); weight and China shipping are assumed and labeled.
+- Demand check (STEP 0, Reddit): score 8.4/10 · 17 threads · willingness-to-pay 6.0 · pain 10.0 · repeat 10.0 · demand_id STEP0-20261226-N3-SILICONE-FOOD-BAGS
+  - quote: “All the time it has leaked. My Tupperwares, Sistema, containers from Target and LotLess all leak. It is infuriating…”
+  - quote: “They are silicone and collapsible … Only problem I have with it is … the smell comes out and it bothers me … it drives me insane”
+  - quote: “Can't get food smells out of silicone — I cannot get the food odors out!”
+- Ready-to-send Chinese message (draft, paste into 1688/Alibaba chat):
+老板您好，我是做欧美跨境电商的买家，看到贵店这款「跨境厨房工具硅胶收纳袋密封保鲜袋食品硅胶保鲜袋家用冰箱食物」（1688 链接：https://detail.1688.com/offer/976100859718.html ，页面显示 ¥6.96/个，1 个起订）。下单前想确认几点：
+

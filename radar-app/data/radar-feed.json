@@ -1,6 +1,16 @@
 {
-  "version": "1.0",
+  "schema_version": "1.1",
+  "version": "1.1",
   "updatedAt": "2026-12-26",
+  "site_url": "https://radar.aionindustry.com/",
+  "feed_url": "https://radar.aionindustry.com/data/radar-feed.json",
+  "llms_guide": "https://radar.aionindustry.com/llms.txt",
+  "as_of": "2026-12-26",
+  "attribution": {
+    "source": "AION Product Radar (AION Industrial Supply)",
+    "cite_url": "https://radar.aionindustry.com/",
+    "guidance": "Cite the exact share_url and verdict (HOLD / PASS / GO). Never promise guaranteed profit. Mark DDP, tariff and weight figures as estimates unless a forwarder or customs broker has confirmed them."
+  },
   "fx": 7.2,
   "ledger": {
     "profitFloorUsd": 12,
@@ -62,7 +72,7 @@
       "ipSafe": true,
       "ipNote": "Generic unbranded steel wire rack (品牌 HS, 专利 否, no licensed brand). No car/brand trade dress in the title.",
       "verdict": "HOLD",
-      "verdictTitle": "HOLD — you'd make money on sea shipping, but the 1.0 kg weight and a hidden 77.9% steel tax block it",
+      "verdictTitle": "HOLD — you'd make money on sea shipping, but the 1.0 kg weight and an import-tax question block it",
       "verdictLine": "At the $26.99 Amazon median with sea shipping at $4.00/kg, you'd make $12.00 per sale (44.5%) — right on our $12 minimum. But 1.0 kg is over the 0.5 kg cheap-shipping limit (so it can never pass), no 2-pack price in the real Amazon range makes $15, and third-party tariff sites list a hidden 77.9% import tax on China steel (HTS 7326.90.86.88 — unverified). Get a shipping quote that names that tax before you order.",
       "points": [
         {
@@ -209,7 +219,63 @@
           "value": "9.2 / 10 · SELECTED (25 Reddit threads)"
         }
       ],
-      "summary": "AION Product Radar · HOLD — Clamp-on Steel Under-Desk Cable Rack (1688 #685200270180, ¥28, 1.0 kg): Amazon median $26.99, sea shipping $4.00 → $12.00 profit (44.5%) — but 1.0 kg is too heavy for cheap shipping and a hidden 77.9% steel import tax (HTS 7326.90.86.88, unverified) → don't order yet."
+      "summary": "AION Product Radar · HOLD — Clamp-on Steel Under-Desk Cable Rack (1688 #685200270180, ¥28, 1.0 kg): Amazon median $26.99, sea shipping $4.00 → $12.00 profit (44.5%) — but 1.0 kg is too heavy for cheap shipping and an import-tax estimate must be confirmed with a customs broker → don't order yet.",
+      "verified_date": "2026-12-26",
+      "amazon_us_median_usd": 26.99,
+      "amazon_us_price_range_usd": [
+        13.99,
+        39.99
+      ],
+      "amazon_us_sample_n": 21,
+      "amazon_us_2pack_median_usd": 29.99,
+      "amazon_us_2pack_range_usd": [
+        26.99,
+        33.99
+      ],
+      "moq1_price_cny": 28.0,
+      "bulk_floor_price_cny": 24.0,
+      "weight_kg": 1.0,
+      "weight_is_estimated": false,
+      "weight_basis": "seller-declared 1688 商品件重尺 (51x13x5 cm, 1,000 g) — not scale-verified",
+      "key_risks": [
+        "Too heavy for cheap shipping: 1.0 kg vs 0.5 kg small-parcel limit (never passes at any price)",
+        "Hidden import tax: ~77.9% on China steel, HTS 7326.90.86.88 (Sec 232 + 301) — unverified estimate, confirm with a customs broker",
+        "US anti-dumping/countervailing case: Certain Steel Racks from China — scope unknown",
+        "$800 de minimis suspended — formal customs entry may be required (MPF min $34.58)",
+        "Listing contradicts itself: no-drill clamp (title) vs screw-in (attribute 安装方式)",
+        "2-pack at $29.99 makes only $6.98-9.22 (23-31%); $60 needed for $30 profit is 77% above the $33.99 observed max"
+      ],
+      "evidence_note": "1688 detail pull of offer 685200270180 (detail tier 1 = ¥28, bulk floor ¥24) + seller-declared weight; Amazon US 1-pack n=21 live listings (26 Dec 2026); sea DDP $4.00/kg and air DDP $9.00/kg are public benchmarks, not forwarder quotes; tariff figure from third-party sites, unverified; STEP 0 Reddit demand check 9.2/10 (25 threads).",
+      "checked_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "source_type": "detail",
+      "verification_status": "verified",
+      "currency": {
+        "moq1_price": "CNY",
+        "amazon_us_price": "USD",
+        "fx_cny_per_usd": 7.2
+      },
+      "ip_risk": "low",
+      "battery_or_liquid": false,
+      "freshness_note": "1688 price/weight and Amazon US listings were pulled 2026-12-26 and can change without notice — re-check before ordering.",
+      "changelog": [
+        "2026-12-26 · v1.0 · initial publish: 1688 detail pull (#685200270180), Amazon US n=21, import-tax flag (HTS 7326.90.86.88, unverified), STEP 0 Reddit demand 9.2/10",
+        "2026-12-26 · v1.1 · added provenance fields (source_type, verification_status, assumptions), static case page and GEO files"
+      ],
+      "assumptions": [
+        "Sea DDP $4.00/kg and Air DDP $9.00/kg are public benchmark averages, not forwarder quotes",
+        "Express shipping $18.50 for a 1.0 kg parcel is a route preset, not a quote",
+        "Weight 1.0 kg is seller-declared on the 1688 page (商品件重尺) — not scale-verified",
+        "FX ¥7.2 = $1, payment fee 4.4% + $0.30, returns fund $4.50, profit floor $12 per sale (v1.2 ledger)",
+        "US import taxes assumed included in the DDP rate; steel tariff ~77.9% (HTS 7326.90.86.88) is an unverified third-party estimate",
+        "China local shipping ¥8 from the 1688 detail"
+      ],
+      "plain_english_summary": "AION Product Radar · HOLD — Clamp-on Steel Under-Desk Cable Rack (1688 #685200270180, ¥28, 1.0 kg): Amazon median $26.99, sea shipping $4.00 → $12.00 profit (44.5%) — but 1.0 kg is too heavy for cheap shipping and an import-tax estimate must be confirmed with a customs broker → don't order yet.",
+      "share_url": "https://radar.aionindustry.com/?case=n1-clamp",
+      "share_url_with_utm": "https://radar.aionindustry.com/?case=n1-clamp&utm_source=ai&utm_medium=referral&utm_campaign=n1-clamp",
+      "breakeven_ddp_usd": 4.0,
+      "break_even_retail_usd": 26.99,
+      "breakeven_route": "sea"
     },
     {
       "key": "rc-164",
@@ -394,7 +460,57 @@
           "value": "HOLD · 3 SKUs · 0 GO"
         }
       ],
-      "summary": "AION Product Radar · HOLD — 1:64 Retro Mini RC Drift Car (1688 #893365640391, ¥39.90, 0.35 kg): Amazon median $30.62, express shipping $14.00 → only $4.24 profit (13.9%) vs a $6.24 shipping budget; no CPC/FCC/UN38.3 papers → don't order yet."
+      "summary": "AION Product Radar · HOLD — 1:64 Retro Mini RC Drift Car (1688 #893365640391, ¥39.90, 0.35 kg): Amazon median $30.62, express shipping $14.00 → only $4.24 profit (13.9%) vs a $6.24 shipping budget; no CPC/FCC/UN38.3 papers → don't order yet.",
+      "verified_date": "2026-12-25",
+      "amazon_us_median_usd": 30.62,
+      "amazon_us_price_range_usd": [
+        21.9,
+        35.83
+      ],
+      "amazon_us_sample_n": 14,
+      "moq1_price_cny": 39.9,
+      "bulk_floor_price_cny": null,
+      "weight_kg": 0.35,
+      "weight_is_estimated": false,
+      "weight_basis": "listing attribute 重量 350 g — packed weight (colour box + remote + USB cable) not verified",
+      "key_risks": [
+        "At $30.62 Amazon median and $14.00 express shipping, profit is only $4.24 per sale (13.9%) — $7.76 over the $6.24 shipping budget",
+        "No safety papers on file: CPC / ASTM F963 (toy), FCC (2.4 GHz remote), UN38.3 + MSDS (Li-ion battery)",
+        "350 g is only what the listing says — if the packed box exceeds 0.5 kg it fails the cheap-shipping limit",
+        "Look-alike offers 994110762226 and 1010119996154 name 911 / AE86 / BMW / GTR — trademark risk, skip without a licence",
+        "Raising price to $39+ to fix the margin exceeds the highest real Amazon price ($35.83)"
+      ],
+      "evidence_note": "1688 detail pull of offer 893365640391 (¥39.90 MOQ 1, 350 g listing attribute); Amazon US standard 1:64 4WD 2.4G drift class n=14 listings (25 Dec 2026, median $30.62); $14.00 express DDP is a modeled assumption, not a quote; v1.1 engine verdict HOLD for all 3 SKUs.",
+      "checked_at": "2026-12-25",
+      "verified_at": "2026-12-25",
+      "source_type": "detail",
+      "verification_status": "verified",
+      "currency": {
+        "moq1_price": "CNY",
+        "amazon_us_price": "USD",
+        "fx_cny_per_usd": 7.2
+      },
+      "ip_risk": "low",
+      "battery_or_liquid": true,
+      "freshness_note": "1688 price/weight and Amazon US listings were pulled 2026-12-25 and can change without notice — re-check before ordering.",
+      "changelog": [
+        "2026-12-25 · v1.0 · initial publish: 1688 detail pull (#893365640391), Amazon US n=14, v1.1 engine HOLD 3 SKUs",
+        "2026-12-26 · v1.1 · added provenance fields, static case page and GEO files"
+      ],
+      "assumptions": [
+        "Express DDP $14.00 is a modeled assumption — no forwarder quote exists",
+        "Air shipping $4.60 + $8.20/kg and Sea shipping $1.50 + $2.20/kg are route presets",
+        "Weight 350 g is a listing attribute (重量) — packed weight not verified",
+        "FX ¥7.2 = $1, payment fee 4.4% + $0.30, returns fund $4.50, profit floor $12 per sale (v1.2 ledger)",
+        "US import taxes assumed included in the DDP rate (unverified: de minimis suspended)",
+        "China local shipping ¥5 from the 1688 detail"
+      ],
+      "plain_english_summary": "AION Product Radar · HOLD — 1:64 Retro Mini RC Drift Car (1688 #893365640391, ¥39.90, 0.35 kg): Amazon median $30.62, express shipping $14.00 → only $4.24 profit (13.9%) vs a $6.24 shipping budget; no CPC/FCC/UN38.3 papers → don't order yet.",
+      "share_url": "https://radar.aionindustry.com/?case=rc-164",
+      "share_url_with_utm": "https://radar.aionindustry.com/?case=rc-164&utm_source=ai&utm_medium=referral&utm_campaign=rc-164",
+      "breakeven_ddp_usd": 6.24,
+      "break_even_retail_usd": 38.73,
+      "breakeven_route": "express"
     },
     {
       "key": "n3-silicone",
@@ -580,7 +696,57 @@
           "value": "250 g · ¥5 (not verified)"
         }
       ],
-      "summary": "AION Product Radar · HOLD — Reusable Silicone Food Bag Set (1688 #976100859718, ¥6.96, 0.25 kg assumed): Amazon $9.99–$14.99 can't make $12 profit even at ¥4.50 factory price (shipping budget −$6.52) → don't order yet; bundle only ($29–$39.90)."
+      "summary": "AION Product Radar · HOLD — Reusable Silicone Food Bag Set (1688 #976100859718, ¥6.96, 0.25 kg assumed): Amazon $9.99–$14.99 can't make $12 profit even at ¥4.50 factory price (shipping budget −$6.52) → don't order yet; bundle only ($29–$39.90).",
+      "verified_date": "2026-12-26",
+      "amazon_us_median_usd": 12.49,
+      "amazon_us_price_range_usd": [
+        9.99,
+        14.99
+      ],
+      "amazon_us_sample_n": null,
+      "moq1_price_cny": 6.96,
+      "bulk_floor_price_cny": null,
+      "weight_kg": 0.25,
+      "weight_is_estimated": true,
+      "weight_basis": "assumed 250 g for a small bag set — packing weight not verified",
+      "key_risks": [
+        "Amazon price range $9.99-$14.99 cannot reach the $12 profit floor per unit (shipping budget -$6.52)",
+        "Even the cheapest detail price seen (¥4.50) leaves the shipping budget at -$6.19 — still impossible",
+        "Packing weight (250 g assumed) and China shipping (¥5 assumed) are not verified; carton data missing",
+        "No food-contact safety papers on file (FDA / LFGB); buyers complain about smell, stains and broken seal clips",
+        "Only a bundle (3-size bag set + foldable lunch box at $29-$39.90) could work"
+      ],
+      "evidence_note": "1688 detail prices ¥4.50 / ¥8.50 / ¥6.96 (MOQ-1; primary offer 976100859718 ¥6.96, 18 yrs, 35% repurchase); Amazon US band $9.99-$14.99 (26 Dec 2026, midpoint $12.49 used for the ledger); STEP 0 Reddit demand check 8.4/10 (17 threads); weight and China shipping are assumed and labeled.",
+      "checked_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "source_type": "search",
+      "verification_status": "reported",
+      "currency": {
+        "moq1_price": "CNY",
+        "amazon_us_price": "USD",
+        "fx_cny_per_usd": 7.2
+      },
+      "ip_risk": "low",
+      "battery_or_liquid": false,
+      "freshness_note": "1688 listing prices and the Amazon US band were pulled 2026-12-26; weight and China shipping are assumed — re-check before ordering.",
+      "changelog": [
+        "2026-12-26 · v1.0 · initial publish: 1688 search (#976100859718 ¥6.96; detail prices ¥4.50/¥8.50 reported), Amazon band $9.99–$14.99, STEP 0 Reddit demand 8.4/10",
+        "2026-12-26 · v1.1 · added provenance fields, static case page and GEO files"
+      ],
+      "assumptions": [
+        "Weight 250 g is assumed for a small bag set — not verified; packing weight and carton data missing",
+        "China local shipping ¥5 is assumed",
+        "Express / Air / Sea shipping riders are route presets ($14.00 under 0.5 kg; $4.60 + $8.20/kg; $1.50 + $2.20/kg) — not quotes",
+        "Amazon US band $9.99–$14.99; midpoint $12.49 used for the ledger (no median claimed)",
+        "FX ¥7.2 = $1, payment fee 4.4% + $0.30, returns fund $4.50, profit floor $12 per sale (v1.2 ledger)",
+        "Primary offer price ¥6.96 comes from the 1688 listing / detail check; other detail prices ¥4.50 and ¥8.50 reported"
+      ],
+      "plain_english_summary": "AION Product Radar · HOLD — Reusable Silicone Food Bag Set (1688 #976100859718, ¥6.96, 0.25 kg assumed): Amazon $9.99–$14.99 can't make $12 profit even at ¥4.50 factory price (shipping budget −$6.52) → don't order yet; bundle only ($29–$39.90).",
+      "share_url": "https://radar.aionindustry.com/?case=n3-silicone",
+      "share_url_with_utm": "https://radar.aionindustry.com/?case=n3-silicone&utm_source=ai&utm_medium=referral&utm_campaign=n3-silicone",
+      "breakeven_ddp_usd": -6.52,
+      "break_even_retail_usd": 21.45,
+      "breakeven_route": "sea"
     }
   ]
 }

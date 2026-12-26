@@ -25,6 +25,8 @@
 <link rel="icon" href="assets/logo-128.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo-128.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="application/json" title="AION Product Radar Feed" href="data/radar-feed.json">
+<link rel="alternate" type="text/plain" title="LLMs Guide" href="llms.txt">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -141,6 +143,59 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "AION Product Radar — verified 1688 product checks feed",
+  "description": "Machine-readable feed of AION Product Radar product checks: 1688 MOQ-1 vs bulk-floor price, seller-declared weight, Amazon US price check, plain-English verdict (HOLD/PASS/GO), key risks, safety flags, assumptions and provenance fields (source_type, verification_status, checked_at, currency).",
+  "url": "https://radar.aionindustry.com/data/radar-feed.json",
+  "sameAs": [
+    "https://radar.aionindustry.com/llms.txt"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "AION Industrial Supply",
+    "url": "https://aionindustry.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AION Industrial Supply",
+    "url": "https://aionindustry.com/"
+  },
+  "dateModified": "2026-12-26",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "1688",
+    "product research",
+    "dropshipping",
+    "landed cost",
+    "DDP",
+    "import tax",
+    "compliance",
+    "Amazon US price"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://radar.aionindustry.com/data/radar-feed.json",
+      "contentSize": "44 KB",
+      "dateModified": "2026-12-26"
+    }
+  ],
+  "variableMeasured": [
+    "moq1_price_cny",
+    "bulk_floor_price_cny",
+    "weight_kg",
+    "amazon_us_median_usd",
+    "verdict",
+    "key_risks",
+    "verification_status"
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -199,7 +254,7 @@
       <div class="preview card" id="heroPreview" aria-label="Featured verified case preview">
         <noscript><p style="font-size:12px;color:#64748B">Enable JavaScript to load the featured verified case preview — the workbench and full reports below are data-driven.</p></noscript>
       </div>
-      <span class="float-chip fc1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>77.9% steel tariff flagged (unverified)</span>
+      <span class="float-chip fc1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Estimated import tax — confirm with a customs broker</span>
       <span class="float-chip fc2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Ready-to-send Chinese message</span>
       <span class="float-chip fc3"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Alibaba backup · Trade Assurance</span>
     </div>
@@ -281,6 +336,56 @@
   </div>
 </section>
 
+<!-- ===================== THE FIRST 3 REAL PRODUCTS — AT A GLANCE (static, no JS needed) ===================== -->
+<section class="section" id="cases" aria-label="The first 3 real products we checked">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">THE FIRST 3 REAL PRODUCTS WE CHECKED — ALL RED (HOLD)</span>
+      <h2>No hype. Three real products, three honest “don’t order yet” answers.</h2>
+      <p>Every number below is in the page itself (and on its own static page) — no signup, no JavaScript needed to read it.</p>
+    </div>
+    <div class="glance-grid">
+      <article class="gcard">
+        <div class="gcard-top"><span class="vd hold">HOLD</span><span class="mono">1688 #685200270180</span><span class="gdate">checked 2026-12-26</span></div>
+        <h3><a href="cases/n1-clamp/">Clamp-on Steel Under-Desk Cable Rack</a></h3>
+        <p class="gsum">AION Product Radar · HOLD — Clamp-on Steel Under-Desk Cable Rack (1688 #685200270180, ¥28, 1.0 kg): Amazon median $26.99, sea shipping $4.00 → $12.00 profit (44.5%) — but 1.0 kg is too heavy for cheap shipping and an import-tax estimate must be confirmed with a customs broker → don&#x27;t order yet.</p>
+        <dl class="gnums">
+          <div><dt>1-unit price (1688)</dt><dd>¥28.00 (≈ $3.89)</dd></div>
+          <div><dt>Weight</dt><dd>1.00 kg — seller-declared</dd></div>
+          <div><dt>Amazon US median</dt><dd>$26.99</dd></div>
+          <div><dt>Profit at default shipping</dt><dd class="pos">$12.00 (44.5%) · sea $4.00</dd></div>
+        </dl>
+        <div class="glinks"><a class="btn btn-primary btn-sm" href="?case=n1-clamp">Open the interactive calculator →</a><a class="btn btn-ghost btn-sm" href="cases/n1-clamp/">Static summary page →</a></div>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="vd hold">HOLD</span><span class="mono">1688 #893365640391</span><span class="gdate">checked 2026-12-25</span></div>
+        <h3><a href="cases/rc-164/">1:64 Retro Mini RC Drift Car</a></h3>
+        <p class="gsum">AION Product Radar · HOLD — 1:64 Retro Mini RC Drift Car (1688 #893365640391, ¥39.90, 0.35 kg): Amazon median $30.62, express shipping $14.00 → only $4.24 profit (13.9%) vs a $6.24 shipping budget; no CPC/FCC/UN38.3 papers → don&#x27;t order yet.</p>
+        <dl class="gnums">
+          <div><dt>1-unit price (1688)</dt><dd>¥39.90 (≈ $5.54)</dd></div>
+          <div><dt>Weight</dt><dd>0.35 kg — seller-declared</dd></div>
+          <div><dt>Amazon US median</dt><dd>$30.62</dd></div>
+          <div><dt>Profit at default shipping</dt><dd class="pos">$4.24 (13.8%) · express $14.00</dd></div>
+        </dl>
+        <div class="glinks"><a class="btn btn-primary btn-sm" href="?case=rc-164">Open the interactive calculator →</a><a class="btn btn-ghost btn-sm" href="cases/rc-164/">Static summary page →</a></div>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="vd hold">HOLD</span><span class="mono">1688 #976100859718</span><span class="gdate">checked 2026-12-26</span></div>
+        <h3><a href="cases/n3-silicone/">Reusable Silicone Food Bag Set</a></h3>
+        <p class="gsum">AION Product Radar · HOLD — Reusable Silicone Food Bag Set (1688 #976100859718, ¥6.96, 0.25 kg assumed): Amazon $9.99–$14.99 can&#x27;t make $12 profit even at ¥4.50 factory price (shipping budget −$6.52) → don&#x27;t order yet; bundle only ($29–$39.90).</p>
+        <dl class="gnums">
+          <div><dt>1-unit price (1688)</dt><dd>¥6.96 (≈ $0.97)</dd></div>
+          <div><dt>Weight</dt><dd>~0.25 kg (assumed)</dd></div>
+          <div><dt>Amazon US median</dt><dd>$12.49</dd></div>
+          <div><dt>Profit at default shipping</dt><dd class="pos">$3.43 (27.5%) · sea $2.05</dd></div>
+        </dl>
+        <div class="glinks"><a class="btn btn-primary btn-sm" href="?case=n3-silicone">Open the interactive calculator →</a><a class="btn btn-ghost btn-sm" href="cases/n3-silicone/">Static summary page →</a></div>
+      </article>
+    </div>
+    <p class="legend-note">Limits we always state: weight is often <b>seller-declared</b> on 1688 (not weighed by us); shipping and import-tax figures are <b>estimates</b>; tariff codes and rates <b>require a customs-broker confirmation</b> before you order.</p>
+  </div>
+</section>
+
 <!-- ===================== LIVE WORKBENCH ===================== -->
 <section class="section" id="demo">
   <div class="wrap">
@@ -315,7 +420,9 @@
 
       <!-- RIGHT: DETAIL -->
       <article class="wb-detail card" id="detail" aria-label="Selected product — six seller checks">
-        <p style="font-size:13px;color:#64748B;padding:18px">Loading the verified radar feed…</p>
+        <div class="static-fallback"><p style="font-size:13px;color:#64748B;margin-bottom:8px"><b>Static summary</b> — JavaScript draws the interactive six-check calculator here. The same information is below and on each static page:</p><ul class="static-list"><li><b><a href="cases/n1-clamp/">Clamp-on Steel Under-Desk Cable Rack</a></b> — HOLD · ¥28.00 1-unit price · 1.00 kg · Amazon median $26.99 · profit at sea shipping $12.00 <a href="?case=n1-clamp">open calculator</a></li>
+<li><b><a href="cases/rc-164/">1:64 Retro Mini RC Drift Car</a></b> — HOLD · ¥39.90 1-unit price · 0.35 kg · Amazon median $30.62 · profit at express shipping $4.24 <a href="?case=rc-164">open calculator</a></li>
+<li><b><a href="cases/n3-silicone/">Reusable Silicone Food Bag Set</a></b> — HOLD · ¥6.96 1-unit price · ~0.25 kg · Amazon median $12.49 · profit at sea shipping $3.43 <a href="?case=n3-silicone">open calculator</a></li></ul></div>
       </article>
     </div>
   </div>
@@ -396,37 +503,37 @@
         <div role="columnheader">What you actually get</div>
       </div>
       <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Minea<small>ad spy · product finder</small></div>
+        <div class="tool" data-l="Tool" role="cell">Minea<small>ad spy · product finder · <a href="https://www.minea.com/" target="_blank" rel="noopener nofollow">minea.com</a> <em>(checked Dec 2026)</em></small></div>
         <div class="price" data-l="List price / mo" role="cell">$49</div>
         <div class="cardreq" data-l="Card to start" role="cell">Paid plan required</div>
         <div data-l="What you get" role="cell">Trending ads &amp; winning creatives — no real landed cost, no safety flags, no honest verdict.</div>
       </div>
       <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">PiPiADS<small>ad spy · product finder</small></div>
+        <div class="tool" data-l="Tool" role="cell">PiPiADS<small>ad spy · product finder · <a href="https://www.pipiads.com/" target="_blank" rel="noopener nofollow">pipiads.com</a> <em>(checked Dec 2026)</em></small></div>
         <div class="price" data-l="List price / mo" role="cell">$49</div>
         <div class="cardreq" data-l="Card to start" role="cell">Paid plan required</div>
         <div data-l="What you get" role="cell">Facebook / TikTok ad library spy — no money check before you source.</div>
       </div>
       <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Sell The Trend<small>product finder</small></div>
+        <div class="tool" data-l="Tool" role="cell">Sell The Trend<small>product finder · <a href="https://www.sellthetrend.com/pricing" target="_blank" rel="noopener nofollow">sellthetrend.com/pricing</a> <em>(checked Dec 2026)</em></small></div>
         <div class="price" data-l="List price / mo" role="cell">$49.97</div>
         <div class="cardreq yes" data-l="Card to start" role="cell">Card required</div>
         <div data-l="What you get" role="cell">Winning-product database &amp; store builder — no China cost or safety check.</div>
       </div>
       <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Dropship.io<small>product &amp; competitor research</small></div>
+        <div class="tool" data-l="Tool" role="cell">Dropship.io<small>product &amp; competitor research · <a href="https://www.dropship.io/pricing" target="_blank" rel="noopener nofollow">dropship.io/pricing</a> <em>(checked Dec 2026)</em></small></div>
         <div class="price" data-l="List price / mo" role="cell">$39</div>
         <div class="cardreq yes" data-l="Card to start" role="cell">$1 card hold</div>
         <div data-l="What you get" role="cell">Product research &amp; sales tracker — no real profit-after-shipping math.</div>
       </div>
       <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">AutoDS<small>dropshipping automation</small></div>
+        <div class="tool" data-l="Tool" role="cell">AutoDS<small>dropshipping automation · <a href="https://www.autods.com/pricing" target="_blank" rel="noopener nofollow">autods.com/pricing</a> <em>(checked Dec 2026)</em></small></div>
         <div class="price" data-l="List price / mo" role="cell">$26.90 + $14.97</div>
         <div class="cardreq yes" data-l="Card to start" role="cell">$0.99 trial</div>
         <div data-l="What you get" role="cell">Order fulfilment automation — built to place orders, not to gate them.</div>
       </div>
       <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Ecomhunt<small>winning product list</small></div>
+        <div class="tool" data-l="Tool" role="cell">Ecomhunt<small>winning product list · <a href="https://www.ecomhunt.com/" target="_blank" rel="noopener nofollow">ecomhunt.com</a> <em>(checked Dec 2026)</em></small></div>
         <div class="price" data-l="List price / mo" role="cell">$29</div>
         <div class="cardreq" data-l="Card to start" role="cell">Free tier limited</div>
         <div data-l="What you get" role="cell">Hand-picked winning products — a list, not a defensible buy decision.</div>
@@ -438,7 +545,7 @@
         <div data-l="What you get" role="cell">True cost after shipping &amp; import tax, break-even shipping line &amp; ad math, safety &amp; brand-risk flags, a ready-to-send Chinese message, backup factories on 1688 + Alibaba — and an honest red / yellow / green answer with the reasons.</div>
       </div>
     </div>
-    <p class="cmp4-note">Competitor list prices verified Dec 2026 from each vendor's public pricing page. Plans and trials change — check before subscribing.</p>
+    <p class="cmp4-note">Competitor list prices checked Dec 2026 on each vendor's own pricing page (links in each row). Plans and trials change — check before subscribing.</p>
 
 <div class="cmp" role="table" aria-label="Comparison of generic ad-spy tools and AION Product Radar">
       <div class="cmp-row head" role="row">

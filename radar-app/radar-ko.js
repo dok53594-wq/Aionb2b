@@ -98,7 +98,7 @@
   var selBig=document.getElementById("f_big"), selSub=document.getElementById("f_sub"), selScen=document.getElementById("f_scen"), selSort=document.getElementById("f_sort"), resCount=document.getElementById("rescount"), presetsEl=null, pricesEl=null;
   function opt(sel,val,label){ var o=document.createElement("option"); o.value=val; o.textContent=label; sel.appendChild(o); }
   function fillControls(){
-    var base = CANDS.filter(function(c){return c.verdict==="cond"});
+    var base = CANDS.filter(function(c){return c.margin>=35 && c.profit>0});
     selBig.innerHTML=""; opt(selBig,"all","전체 "+base.length);
     var bigs=[]; base.forEach(function(c){ if(bigs.indexOf(c.big)<0) bigs.push(c.big); });
     bigs.forEach(function(b){ opt(selBig,b, b+" "+base.filter(function(c){return c.big===b}).length); });
@@ -151,7 +151,7 @@
   function filtered(){
     var q = state.q.trim();
     var out = CANDS.filter(function(c){
-      if(!q && c.verdict!=="cond") return false;
+      if(!q && !(c.margin>=35 && c.profit>0)) return false;
       if(state.cat!=="all" && c.big!==state.cat) return false;
       if(state.sub!=="all" && c.subcat!==state.sub) return false;
       if(!q) return true;
@@ -204,12 +204,13 @@
     pagerEl.appendChild(next);
   }
   function listTop(){ var el=document.getElementById("list"); return el.getBoundingClientRect().top + window.pageYOffset - 8; }
+  function badgeFor(c){ if(c.verdict==="cond") return "추천"; if(c.margin>=35) return "마진 좋음"; return "보류"; }
   function addCard(c){
     var b=document.createElement("button"); b.type="button"; b.className="card";
     b.innerHTML =
       '<img src="'+c.img+'" alt="" loading="lazy">' +
       '<div style="min-width:0">' +
-        '<div class="nm">'+c.name+'<span class="badge b-'+c.verdict+'">'+c.vlabel+'</span></div>' +
+        '<div class="nm">'+c.name+'<span class="badge b-'+c.verdict+'">'+badgeFor(c)+'</span></div>' +
         '<div class="nums">'+numbersLine(c)+'</div>' +
       '</div>' +
       '<span class="chev" aria-hidden="true">›</span>';

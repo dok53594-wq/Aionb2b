@@ -138,6 +138,9 @@
   selScen.onchange=function(){ state.scen=this.value; state.page=1; drawRows(); };
   selSort.onchange=function(){ state.sort=this.value; state.page=1; drawRows(); };
   function numbersLine(c){
+    if(c.profit==null){
+      return '사입 <b>'+won(c.cny)+'</b> · 판매수 <b>'+(c.sold!=null?Number(c.sold).toLocaleString():'—')+'</b> · 판매가를 넣으면 마진 계산';
+    }
     if(state.scen==="s"){
       var lo=c.sLow, hi=c.sHigh;
       var cls = hi<0 ? ' style="color:var(--red)"' : '';
@@ -151,14 +154,14 @@
   function filtered(){
     var q = state.q.trim();
     var out = CANDS.filter(function(c){
-      if(!q && !(c.margin>=35 && c.profit>0)) return false;
+      if(!q && !(c.profit==null || (c.margin>=35 && c.profit>0))) return false;
       if(state.cat!=="all" && c.big!==state.cat) return false;
       if(state.sub!=="all" && c.subcat!==state.sub) return false;
       if(!q) return true;
       return c.name.indexOf(q)>=0 || (c.id.indexOf(q)>=0);
     });
-    if(state.sort==="profit") out.sort(function(a,b){return b.profit-a.profit});
-    if(state.sort==="margin") out.sort(function(a,b){return b.margin-a.margin});
+    if(state.sort==="profit") out.sort(function(a,b){return (b.profit==null?-1e9:b.profit)-(a.profit==null?-1e9:a.profit)});
+    if(state.sort==="margin") out.sort(function(a,b){return (b.margin==null?-1e9:b.margin)-(a.margin==null?-1e9:a.margin)});
     if(state.sort==="cost") out.sort(function(a,b){return a.cny-b.cny});
     return out;
   }
@@ -204,7 +207,7 @@
     pagerEl.appendChild(next);
   }
   function listTop(){ var el=document.getElementById("list"); return el.getBoundingClientRect().top + window.pageYOffset - 8; }
-  function badgeFor(c){ if(c.verdict==="cond") return "추천"; if(c.margin>=35) return "마진 좋음"; return "보류"; }
+  function badgeFor(c){ if(c.profit==null) return "판매가 계산"; if(c.verdict==="cond") return "추천"; if(c.margin>=35) return "마진 좋음"; return "보류"; }
   function addCard(c){
     var b=document.createElement("button"); b.type="button"; b.className="card";
     b.innerHTML =
@@ -224,6 +227,21 @@
     document.getElementById("d_img").src=c.img;
     document.getElementById("d_name").textContent=c.name;
     document.getElementById("d_sub").textContent=c.sub;
+    if(c.profit==null){
+      document.getElementById("d_profit").textContent="—";
+      document.getElementById("d_margin").textContent="판매가를 넣으면 계산해 드려요";
+      document.getElementById("d_concl").innerHTML='<b class="hold">판매가 계산</b> — 사입가 '+won(c.cny)+'만 확인된 상품이에요. 아래 계산기에 사입가를 채워 뒀으니 판매가를 넣어 보세요.';
+      document.getElementById("d_ledger").innerHTML="";
+      document.getElementById("d_ddpnote").textContent="1688 검색 단계에서 받은 정보만 있어요(사입가·판매수).";
+      var pend=document.getElementById("d_pend"); pend.innerHTML="";
+      (c.pend||[]).forEach(function(t){ var li=document.createElement("li"); li.textContent=t; pend.appendChild(li); });
+      var ok=document.getElementById("d_ok"); ok.innerHTML="";
+      (c.ok||[]).forEach(function(t){ var li=document.createElement("li"); li.textContent=t; ok.appendChild(li); });
+      var lk=document.getElementById("d_link"); lk.innerHTML=c.link?'<a class="linkbtn" href="'+c.link+'" target="_blank" rel="noopener">1688에서 이 상품 보기</a>':'';
+      detail.classList.add("on"); detail.setAttribute("aria-hidden","false");
+      var ci=document.getElementById("c_cny"); if(ci){ ci.value=c.cny; ci.dispatchEvent(new Event("input")); }
+      return;
+    }
     document.getElementById("d_profit").textContent=money(c.profit);
     document.getElementById("d_margin").textContent="한 개당 · 마진 " + c.margin.toFixed(1) + "%";
     document.getElementById("d_concl").innerHTML='<b class="'+(c.verdict==="go"?"ok":c.verdict==="cond"?"warn":"hold")+'">'+c.vlabel+'</b> — '+c.concl;

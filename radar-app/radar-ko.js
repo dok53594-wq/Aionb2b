@@ -66,7 +66,7 @@
 
   function money(v){ return (v<0?"−$":"$") + Math.abs(v).toFixed(2); }
   function won(v){ return "¥" + (Math.round(v*100)/100).toFixed(v<10?2:1); }
-  var state = { q:"", f:"all", cat:"all", sub:"all", scen:"base", sort:"default", preset:"all", price:"all", page:1 };
+  var state = { q:"", f:"all", cat:"all", sub:"all", scen:"base", sort:"margin", preset:"all", price:"all", page:1 };
   var PAGE_SIZE = 10;
   var pagerEl = document.getElementById("pager");
   var catsEl = document.getElementById("cats"), subsEl = document.getElementById("subs"), scenEl = document.getElementById("scen"), sortsEl = document.getElementById("sorts");
@@ -77,7 +77,7 @@
              hold:CANDS.filter(function(c){return c.verdict==="hold"}).length,
              go:CANDS.filter(function(c){return c.verdict==="go"}).length };
   }
-  var selBig=document.getElementById("f_big"), selSub=document.getElementById("f_sub"), selScen=document.getElementById("f_scen"), selSort=document.getElementById("f_sort"), resCount=document.getElementById("rescount"), presetsEl=document.getElementById("presets"), pricesEl=document.getElementById("prices");
+  var selBig=document.getElementById("f_big"), selSub=document.getElementById("f_sub"), selScen=document.getElementById("f_scen"), selSort=document.getElementById("f_sort"), resCount=document.getElementById("rescount"), presetsEl=null, pricesEl=null;
   function opt(sel,val,label){ var o=document.createElement("option"); o.value=val; o.textContent=label; sel.appendChild(o); }
   function fillControls(){
     selBig.innerHTML=""; opt(selBig,"all","전체 "+CANDS.length);
@@ -91,8 +91,7 @@
     if(subs.indexOf(state.sub)<0) state.sub="all";
     selSub.value=state.sub;
     selScen.innerHTML=""; opt(selScen,"base","기준"); opt(selScen,"s","S 스트레스"); opt(selScen,"w","W 도매 +20%"); selScen.value=state.scen;
-    selSort.innerHTML=""; opt(selSort,"default","기본 순서"); opt(selSort,"profit","남는 돈 높은 순"); opt(selSort,"margin","마진 높은 순"); opt(selSort,"cost","사입가 낮은 순"); selSort.value=state.sort;
-    drawPresets(); drawPrices();
+    selSort.innerHTML=""; opt(selSort,"margin","마진 높은 순"); opt(selSort,"profit","남는 돈 높은 순"); opt(selSort,"cost","사입가 낮은 순"); opt(selSort,"default","기본 순서"); selSort.value=state.sort;
   }
   function drawPresets(){
     var n=counts();
@@ -133,19 +132,11 @@
   function filtered(){
     var q = state.q.trim();
     var out = CANDS.filter(function(c){
-      if(state.preset==="cond" && c.verdict!=="cond") return false;
-      if(state.preset==="hold" && c.verdict!=="hold") return false;
-      if(state.preset==="recommend" && c.verdict!=="cond") return false;
       if(state.cat!=="all" && c.big!==state.cat) return false;
       if(state.sub!=="all" && c.subcat!==state.sub) return false;
-      if(state.price==="low" && !(c.retail<=20)) return false;
-      if(state.price==="mid" && !(c.retail>20 && c.retail<=35)) return false;
-      if(state.price==="high" && !(c.retail>35)) return false;
-      if(state.price==="wholesale" && !(c.cny<=5)) return false;
       if(!q) return true;
       return c.name.indexOf(q)>=0 || (c.id.indexOf(q)>=0);
     });
-    if(state.preset==="recommend") out.sort(function(a,b){return b.profit-a.profit});
     if(state.sort==="profit") out.sort(function(a,b){return b.profit-a.profit});
     if(state.sort==="margin") out.sort(function(a,b){return b.margin-a.margin});
     if(state.sort==="cost") out.sort(function(a,b){return a.cny-b.cny});
@@ -238,7 +229,7 @@
   detail.onclick=function(e){ if(e.target===detail) closeDetail(); };
   function closeDetail(){ detail.classList.remove("on"); detail.setAttribute("aria-hidden","true"); }
 
-  document.getElementById("qbtn").onclick=function(){ state.q=document.getElementById("q").value; state.preset="all"; state.price="all"; state.page=1; fillControls(); drawRows(); };
+  document.getElementById("qbtn").onclick=function(){ state.q=document.getElementById("q").value; state.page=1; fillControls(); drawRows(); };
   document.getElementById("q").addEventListener("input", function(){ state.q=this.value; state.page=1; drawRows(); });
 
   // calculator

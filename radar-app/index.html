@@ -1,895 +1,355 @@
 <!doctype html>
-<html lang="en" data-state="loading">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>AION Product Radar — check real China costs &amp; profit before you buy</title>
-<meta name="description" content="Before you spend $500 on inventory or ads, check real China factory price, shipping weight, import taxes and Amazon prices in 1 minute — in plain English. Start from a 1688 link — OR paste an Amazon product to find a cheaper factory. Honest red / green answers, free to read.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0F766E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AION 레이더 — 1688 상품, 팔면 얼마 남을까</title>
+<meta name="description" content="1688 상품의 사입가와 판매가를 넣으면, 중국 배송·미국 배송·관세·플랫폼 수수료를 빼고 한 개당 남는 돈과 마진율, 그리고 팔아도 되는지 판정을 보여 줍니다.">
 <link rel="canonical" href="https://radar.aionindustry.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="AION Product Radar">
-<meta property="og:title" content="AION Product Radar — stop losing money on bad products">
-<meta property="og:description" content="Start from a 1688 link — OR paste an Amazon product to find a cheaper factory. Check real China costs, shipping weight, import taxes and Amazon prices in 1 minute — in plain English.">
-<meta property="og:url" content="https://radar.aionindustry.com/">
-<meta property="og:image" content="https://radar.aionindustry.com/assets/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AION Product Radar — stop losing money on bad products">
-<meta name="twitter:description" content="Check real China costs, shipping weight, import taxes and Amazon prices in 1 minute — before you spend $500 on inventory or ads.">
-<meta name="twitter:image" content="https://radar.aionindustry.com/assets/og-card.png">
-<link rel="icon" href="assets/logo-128.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/logo-128.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="alternate" type="application/json" title="AION Product Radar Feed" href="data/radar-feed.json">
-<link rel="alternate" type="text/plain" title="LLMs Guide" href="llms.txt">
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "AION Product Radar",
-  "alternateName": "AION C2C Product Radar",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "url": "https://radar.aionindustry.com/",
-  "description": "AION Product Radar works in two directions: paste a 1688 product for an honest red / yellow / green answer (real cost after shipping and import tax, will you make money, safety flags, brand risk, a ready-to-send Chinese message, backup factories, ad math) — or paste an Amazon / TikTok product to find a cheaper China factory (instant max factory-price calculator, then one-click Alibaba.com and 1688.com searches).",
-  "featureList": [
-    "1688 → Check Profit: six plain-English seller checks with honest HOLD / PASS / GO verdicts",
-    "Amazon → Find Cheaper Factory (Reverse Sourcing): instant max factory price from the Amazon selling price, box weight and target profit — calculator live; automated reverse image / URL lookup API planned",
-    "Copy-ready Chinese factory inquiry message",
-    "One-click Alibaba.com and 1688.com factory searches"
-  ],
-  "image": "https://radar.aionindustry.com/assets/og-card.png",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "publisher": {
-    "@type": "Organization",
-    "name": "AION Industrial Supply",
-    "url": "https://aionindustry.com/"
-  },
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Free",
-      "price": "0",
-      "priceCurrency": "USD",
-      "description": "3 real product reports unlocked, free profit + ad calculator, ready-to-send Chinese message generator and safety checklist. No card."
-    },
-    {
-      "@type": "Offer",
-      "name": "Starter",
-      "price": "19",
-      "priceCurrency": "USD",
-      "description": "Daily list of checked products, 1688 + Alibaba.com links and backup factories, 10 custom product checks per month."
-    },
-    {
-      "@type": "Offer",
-      "name": "Pro",
-      "price": "29",
-      "priceCurrency": "USD",
-      "description": "Unlimited daily list, 40 custom product checks per month, ad idea cards with a Who NOT to target list, priority product requests."
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is AION Product Radar?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A simple check for overseas sellers buying from 1688. Every product goes through six checks — real cost after shipping and import tax, will you make money, safety papers, brand risk, backup factories and whether ads can pay for it — and ends in an honest GREEN, YELLOW or RED (HOLD) answer with the exact reasons."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a free plan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Free is $0 with no card: all three real product reports are unlocked, plus the profit + ad calculator, the Chinese message generator (6 ready-made questions) and the safety checklist."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does Starter ($19/mo) include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A daily list of checked products, 1688 + Alibaba.com links for every product with backup factories, and 10 custom product checks per month. That undercuts Ecomhunt ($29), Dropship.io ($39), Minea ($49), PiPiADS ($49) and Sell The Trend ($49.97)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does Pro ($29/mo) add?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The full daily list with no limit, 40 custom product checks per month, full ad idea cards with a “Who NOT to target” list, and priority on product requests."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you really publish products that failed?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Our first three real products — a clamp-on steel under-desk rack, a 1:64 RC drift car and a reusable silicone food bag set — all came back RED (HOLD). Each report shows the numbers, the problems and what would have to change to pass."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How accurate are the shipping and import-tax numbers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Shipping and import-tax figures are clearly labeled estimates — a shipping preset or a public average — plus a red line that shows the most you can pay for shipping. Always confirm with a real shipping company before ordering. The math comes from the v3.2 economics engine."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which marketplaces is Radar built for?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "US, EU and UK stores (Amazon, Shopify, TikTok Shop) buying from 1688 and Alibaba.com. Prices are in US dollars, converting at ¥7.2 = $1."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is checkout live? Can I cancel?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Prices are US dollars per month, billed monthly, cancel anytime. Checkout is being connected — until then the plan buttons open a 1-step form and we reply by email with your link."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I start from an Amazon or TikTok product instead of 1688?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The second tab, Amazon → Find Cheaper Factory, is a free reverse sourcing calculator: enter the Amazon / TikTok product URL or name, the selling price, the box weight (0.2 / 0.4 / 0.8 / 1.2 kg pills or your own) and your target profit. It instantly shows the most you can pay a factory — fee 4.4% + $0.30, $4.50 returns fund, sea vs air DDP estimate by weight, FX ¥7.2 = $1 — with a red / yellow / green hint, one-click Alibaba.com and 1688.com searches, a ready-to-paste Chinese inquiry message and a Request a Full Factory Check form. Status: the calculator is live in your browser; automated Amazon / TikTok lookup and reverse image matching are planned for the API (api.aionindustry.com) and are NOT live yet."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the reverse lookup fetch live Amazon or 1688 results automatically?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Not yet, and we say so on the page (Live auto-lookup coming with API). The reverse calculator is instant client-side math plus real search links you click yourself; a photo you pick stays in your browser for reference and is never uploaded. A request for a full factory check is saved on your device and opens a pre-filled email — nothing is sent automatically."
-      }
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Dataset",
-  "name": "AION Product Radar — verified 1688 product checks feed",
-  "description": "Machine-readable feed of AION Product Radar product checks: 1688 MOQ-1 vs bulk-floor price, seller-declared weight, Amazon US price check, plain-English verdict (HOLD/PASS/GO), key risks, safety flags, assumptions and provenance fields (source_type, verification_status, checked_at, currency).",
-  "url": "https://radar.aionindustry.com/data/radar-feed.json",
-  "sameAs": [
-    "https://radar.aionindustry.com/llms.txt"
-  ],
-  "creator": {
-    "@type": "Organization",
-    "name": "AION Industrial Supply",
-    "url": "https://aionindustry.com/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "AION Industrial Supply",
-    "url": "https://aionindustry.com/"
-  },
-  "dateModified": "2026-12-26",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "keywords": [
-    "1688",
-    "product research",
-    "dropshipping",
-    "landed cost",
-    "DDP",
-    "import tax",
-    "compliance",
-    "Amazon US price",
-    "reverse sourcing",
-    "Amazon to 1688",
-    "find cheaper factory"
-  ],
-  "reverse_sourcing": {
-    "status": "calculator live; automated reverse image API planned",
-    "url": "https://radar.aionindustry.com/?tab=reverse"
-  },
-  "distribution": [
-    {
-      "@type": "DataDownload",
-      "encodingFormat": "application/json",
-      "contentUrl": "https://radar.aionindustry.com/data/radar-feed.json",
-      "contentSize": "44 KB",
-      "dateModified": "2026-12-26"
-    }
-  ],
-  "variableMeasured": [
-    "moq1_price_cny",
-    "bulk_floor_price_cny",
-    "weight_kg",
-    "amazon_us_median_usd",
-    "verdict",
-    "key_risks",
-    "verification_status"
-  ]
-}
-</script>
+<style>
+:root{--bg:#F4F6F5;--card:#FFF;--fill:#F1F4F3;--ink:#10201C;--mute:#5C6B66;--line:#E1E8E5;--brand:#0E7C66;--brand-ink:#fff;--go:#0E7C66;--cond:#9A6B00;--hold:#9AA5A1;--okbg:#E6F4EF;--condbg:#FBF1D9;--holdbg:#EDF1EF;--red:#B5473C}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1513;--card:#16201D;--fill:#1D2925;--ink:#EAF2EF;--mute:#9BB0A9;--line:#26332F;--brand:#3BB79A;--brand-ink:#06221B;--go:#62D3B4;--cond:#E8B54B;--hold:#8A9A94;--okbg:#14332A;--condbg:#33290F;--holdbg:#1E2A26;--red:#F08B80}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+header img{width:34px;height:34px;border-radius:50%}
+header .brand{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--brand)}
+header nav{margin-left:auto;display:flex;gap:14px;font-size:13px}
+header nav a{color:var(--mute);text-decoration:none;padding:10px 0}
+.hero{padding:14px 0 4px}
+.hero h1{font-size:27px;line-height:1.25;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{margin:0;color:var(--mute)}
+.steps{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 0}
+.steps div{background:var(--card);border-radius:14px;padding:11px 14px;font-size:14px;display:flex;gap:10px;align-items:baseline}
+.steps b{color:var(--brand);font-size:13px;min-width:38px}
+.sec{margin-top:22px}
+.sec h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+.sec .hint{color:var(--mute);font-size:13px;margin:0 0 10px}
+.gain{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gain div{background:var(--card);border-radius:14px;padding:11px 13px}
+.gain b{display:block;font-size:14px;margin-bottom:2px}
+.gain span{font-size:12.5px;color:var(--mute);line-height:1.4;display:block}
+.search{display:flex;gap:8px;margin-top:14px}
+.search input{flex:1;min-width:0;border:0;background:var(--card);border-radius:12px;padding:13px 14px;font-size:15px;color:var(--ink);font-family:inherit}
+.search input::placeholder{color:var(--mute);opacity:.75}
+.search button{border:0;background:var(--brand);color:var(--brand-ink);font-family:inherit;font-size:15px;font-weight:700;padding:0 18px;border-radius:12px;min-height:46px}
+.search button:active{transform:scale(.97)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.chips button{border:0;background:var(--fill);color:var(--mute);font-family:inherit;font-size:12.5px;padding:7px 11px;border-radius:999px;min-height:34px}
+.chips button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.card{background:var(--card);border-radius:18px;padding:12px;margin:8px 0;display:grid;grid-template-columns:72px 1fr;gap:12px;width:100%;border:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer}
+.card:active{transform:scale(.985)}
+.card img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--fill)}
+.card .nm{font-weight:700;font-size:15px;line-height:1.3}
+.card .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.b-go{background:var(--okbg);color:var(--go)}.b-cond{background:var(--condbg);color:var(--cond)}.b-hold{background:var(--holdbg);color:var(--hold)}
+.card .nums{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font-size:13px;color:var(--mute)}
+.card .nums b{color:var(--ink);font-weight:700;font-size:14.5px}
+.card .pend{margin-top:3px;font-size:12px;color:var(--mute)}
+.empty{background:var(--card);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--mute);margin:8px 0}
+.ok{color:var(--go);font-weight:700}.warn{color:var(--cond);font-weight:700}.hold{color:var(--mute);font-weight:700}
+/* detail */
+.detail{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20}
+.detail.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.sheet .top{display:flex;align-items:flex-start;gap:12px}
+.sheet .top img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.sheet h3{font-size:18px;margin:0;line-height:1.3}
+.sheet .close{margin-left:auto;border:0;background:var(--fill);border-radius:999px;width:40px;height:40px;font-size:17px;color:var(--mute);flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin:14px 0 2px}
+.big b{font-size:34px;letter-spacing:-.02em;line-height:1.05}
+.big span{color:var(--mute);font-size:14px}
+.concl{font-size:14px;margin:6px 0 0}
+table.ledger{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.ledger td{padding:7px 0;border-bottom:1px solid var(--line)}
+table.ledger td:last-child{text-align:right;white-space:nowrap}
+table.ledger tr.total td{border-bottom:0;font-weight:800;font-size:15px;padding-top:10px}
+.sub{color:var(--mute);font-size:12.5px}
+.ul{margin:8px 0 0;padding:0;list-style:none;font-size:13.5px}
+.ul li{padding:4px 0;display:flex;gap:8px}
+.ul li::before{content:"·";color:var(--mute)}
+.linkbtn{display:inline-block;margin-top:12px;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:700;padding:11px 16px;border-radius:12px;font-size:14px}
+/* calc */
+.calc{background:var(--card);border-radius:18px;padding:14px}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.calc label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.calc input{width:100%;border:0;background:var(--fill);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit;color:var(--ink)}
+.calc .out{background:var(--fill);border-radius:14px;padding:12px 14px;margin-top:12px}
+.calc .out b{font-size:28px;letter-spacing:-.02em}
+.calc .out span{color:var(--mute);font-size:13.5px}
+.small{font-size:12px;color:var(--mute);margin-top:10px}
+footer{margin-top:26px;font-size:12px;color:var(--mute);line-height:1.6}
+footer a{color:var(--mute)}
+@media(min-width:620px){.steps{grid-template-columns:1fr 1fr 1fr}.gain{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:34px}}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <header>
+    <img src="assets/logo-128.png" alt="">
+    <span class="brand">AION RADAR</span>
+    <nav><a href="#list">검사한 상품</a><a href="#how">계산 방법</a></nav>
+  </header>
 
-<div class="bg" aria-hidden="true">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span><span class="blob b6"></span>
-  <span class="mesh"></span>
+  <section class="hero">
+    <h1>1688에서 사입해서 해외에 팔면, <em>한 개에 얼마 남을까요?</em></h1>
+    <p>사입가와 판매가만 알려 주세요. 배송·관세·수수료를 빼고 <b>남는 돈</b>, <b>마진율</b>, 그리고 <b>팔아도 되는지</b>를 계산해 드립니다.</p>
+    <div class="steps">
+      <div><b>1단계</b><span>1688 상품을 찾거나, 검사해 둔 상품을 고릅니다</span></div>
+      <div><b>2단계</b><span>사입가(¥)와 판매가($)를 확인하고, 필요하면 내 숫자로 바꿉니다</span></div>
+      <div><b>3단계</b><span>한 개당 남는 돈과 마진율, 판정(가능·조건부·보류)을 봅니다</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>이 페이지에서 얻는 것</h2>
+    <div class="gain">
+      <div><b>사입 원가</b><span>1688 위안 가격을 달러로 바꾼 값 (중국 내 배송 포함)</span></div>
+      <div><b>남는 돈</b><span>판매가에서 사입·배송·관세·수수료·반품 충당을 뺀 한 개당 순익</span></div>
+      <div><b>마진율</b><span>판매가 대비 남는 돈의 비율</span></div>
+      <div><b>판정</b><span>팔 만한지, 더 확인할 것이 무엇인지 세 줄로</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="list">
+    <h2>1688 상품 찾기</h2>
+    <p class="hint">아래는 실제로 검사한 80건 가운데 눈에 띈 5건과, 흐름을 보여 드리는 예시 1건입니다.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="상품명을 넣어 보세요 (예: 휴대폰 거치대)" autocomplete="off">
+      <button id="qbtn" type="button">찾기</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="rows"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2>직접 계산해 보기</h2>
+    <p class="hint">내가 본 상품의 숫자를 넣으면 같은 방식으로 계산합니다. (환율 1달러 = 7.2위안 가정)</p>
+    <div class="calc">
+      <div class="row">
+        <div><label for="c_cny">사입가 (위안 ¥)</label><input id="c_cny" inputmode="decimal" value="2.0"></div>
+        <div><label for="c_ship">중국 내 배송 (위안 ¥)</label><input id="c_ship" inputmode="decimal" value="6"></div>
+      </div>
+      <div class="row">
+        <div><label for="c_price">판매가 (달러 $)</label><input id="c_price" inputmode="decimal" value="34.99"></div>
+        <div><label for="c_ddp">미국 배송·관세 (달러 $)</label><input id="c_ddp" inputmode="decimal" value="8.00"></div>
+      </div>
+      <div class="row">
+        <div><label for="c_res">반품 충당 (달러 $)</label><input id="c_res" inputmode="decimal" value="4.50"></div>
+        <div><label>플랫폼 수수료</label><input value="4.4% + $0.30 (자동)" disabled></div>
+      </div>
+      <div class="out">
+        <b id="o_profit">—</b> <span id="o_margin"></span>
+        <div class="small" id="o_formula"></div>
+      </div>
+      <div class="small">배송·관세는 실제 견적이 아니라 공개된 평균값이에요. 주문 전에 포워더와 공장에 꼭 확인하세요.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>꼭 알아 두세요</b> — 여기 숫자는 검사한 날의 가격과 공개 평균 운임으로 계산한 <b>추정</b>입니다. 판매가가 '가정'으로 표시된 상품은 실제 판매 기록이 아직 없습니다. 이 페이지는 구매를 권하는 것이 아니며, 공급사 신원·인증·지식재산(IP)·실제 무게는 주문 전에 직접 확인해야 합니다.</p>
+    <p>가격·무게·환율은 바뀔 수 있습니다. 틀린 점을 찾으면 <a href="mailto:tnc.studio1@gmail.com">tnc.studio1@gmail.com</a>으로 알려 주세요. 확인하는 대로 고치고, 고친 내역을 남깁니다.</p>
+  </footer>
 </div>
 
-<!-- ===================== NAV ===================== -->
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="AION Product Radar — back to top">
-      <img src="assets/logo-128.png" alt="AION eye logo" width="128" height="128">
-      <span class="brand-txt"><b>AION</b><i>·</i><span>Product Radar</span></span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#how">How It Works</a>
-      <a href="#demo">Live Radar Demo</a>
-      <a href="#demo" data-tab="reverse">Reverse Sourcing</a>
-      <a href="#features">Features</a>
-      <a href="#compare">Compare</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-right">
-      <span class="lang-pill" title="Language &amp; currency — English / USD">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
-        <span class="lang-full">EN&nbsp;·&nbsp;USD</span><span class="lang-short">EN&nbsp;·&nbsp;USD</span><span class="on-dot" aria-hidden="true"></span>
-      </span>
-      <button type="button" class="btn btn-primary btn-sm" data-plan="free">Start free</button>
-    </div>
-  </div>
-</header>
-
-<main>
-<!-- ===================== HERO ===================== -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow-pill"><i></i>Product Radar · for Shopify · TikTok Shop · Amazon FBA · Dropshippers</span>
-      <h1>Stop Losing Money on <span class="grad">Bad Products.</span></h1>
-      <p class="lede">Before you spend $500 on inventory or ads, check <b>real China costs, shipping weight, import taxes, and Amazon prices</b> in 1 minute — in plain English. <b>Start from a 1688 link — OR paste an Amazon product to find a cheaper factory.</b></p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="#demo" data-tab="forward" data-hero-tab="forward">Check a 1688 product
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </a>
-        <a class="btn btn-ghost btn-lg btn-reverse" href="#demo" data-tab="reverse" data-hero-tab="reverse">Find a cheaper factory for an Amazon item
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </a>
-      </div>
-      <p class="hero-how"><a href="#start">How it works in 3 steps ↓</a></p>
-      <div class="hero-trust">
-        <span><b>3</b> real products checked (25–26 Dec 2026)</span><i></i>
-        <span><b>All 3</b> honestly said RED (HOLD)</span><i></i>
-        <span>No signup to read the full reports</span>
-      </div>
-    </div>
-
-    <div class="preview-wrap">
-      <div class="preview card" id="heroPreview" aria-label="Featured verified case preview">
-        <noscript><p style="font-size:12px;color:#64748B">Enable JavaScript to load the featured verified case preview — the workbench and full reports below are data-driven.</p></noscript>
-      </div>
-      <span class="float-chip fc1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Estimated import tax — confirm with a customs broker</span>
-      <span class="float-chip fc2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Ready-to-send Chinese message</span>
-      <span class="float-chip fc3"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Alibaba backup · Trade Assurance</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== HOW TO USE THIS IN 3 EASY STEPS ===================== -->
-<section class="section section-tight" id="start">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">HOW TO USE THIS IN 3 EASY STEPS</span>
-      <h2>You don't need to be a sourcing expert.</h2>
-      <p>Pick a product — or paste an Amazon item — check the real profit, then copy our message to ask the factory. That's the whole thing.</p>
-    </div>
-    <ol class="steps3">
-      <li class="step3">
-        <span class="s3-num">STEP 1</span>
-        <span class="s3-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-        <h3>Pick a 1688 product — or an Amazon item</h3>
-        <p>Click any of the 3 real products we already checked, or switch to <b>Amazon → Find Cheaper Factory</b> and paste an Amazon / TikTok product.</p>
-      </li>
-      <li class="step3">
-        <span class="s3-num">STEP 2</span>
-        <span class="s3-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
-        <h3>Check real profit after shipping &amp; ads</h3>
-        <p>See what you'd actually keep per sale. Change the selling price, shipping method or country and the numbers update instantly.</p>
-      </li>
-      <li class="step3">
-        <span class="s3-num">STEP 3</span>
-        <span class="s3-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
-        <h3>Copy our message to ask the factory</h3>
-        <p>Paste it into Alibaba / 1688 chat to get the real price &amp; shipping weight in 1 minute — in Chinese, with English beside it.</p>
-      </li>
-    </ol>
-
-    <div class="legend" role="list" aria-label="What the colors mean">
-      <div class="lg-item red" role="listitem"><span class="lg-dot" aria-hidden="true"></span><div><b>RED (HOLD)</b><span>Don't order yet — you'll likely lose money</span></div></div>
-      <div class="lg-item yellow" role="listitem"><span class="lg-dot" aria-hidden="true"></span><div><b>YELLOW</b><span>Ask the factory first</span></div></div>
-      <div class="lg-item green" role="listitem"><span class="lg-dot" aria-hidden="true"></span><div><b>GREEN</b><span>Safe to order 1 sample</span></div></div>
-    </div>
-    <p class="legend-note">All 3 products below are <b>RED (HOLD)</b> right now — that's honest, not bad news. A red check just saved you from losing money.</p>
-  </div>
-</section>
-
-<!-- ===================== HOW IT WORKS ===================== -->
-<section class="section" id="how">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">HOW IT WORKS</span>
-      <h2>How we check a product — in plain English.</h2>
-      <p>Radar is a gate, not a hype feed. Every number shows where it came from, and we never say “go” until the money and the paperwork both clear.</p>
-    </div>
-    <div class="steps4">
-      <div class="step4">
-        <span class="s-num">01 / PICK</span>
-        <span class="s-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.1 0l2.4-2.4a5 5 0 00-7.1-7.1L11 5"/><path d="M14 11a5 5 0 00-7.1 0L4.5 13.4a5 5 0 007.1 7.1L13 19"/></svg></span>
-        <h3>Paste a 1688 link — or start from an Amazon product</h3>
-        <p>We lock the exact 1688 product ID, photo and factory record — or work backwards from an Amazon price to the most you can pay a factory.</p>
-      </div>
-      <div class="step4">
-        <span class="s-num">02 / CHECK</span>
-        <span class="s-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <h3>We run 6 simple checks</h3>
-        <p>Shipping + import tax, real profit, safety papers, brand risk, backup factories, and whether ads can still pay for it.</p>
-      </div>
-      <div class="step4">
-        <span class="s-num">03 / ANSWER</span>
-        <span class="s-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg></span>
-        <h3>Get an honest red / yellow / green answer</h3>
-        <p>GREEN = order 1 sample. YELLOW = ask the factory first. RED (HOLD) = don't order yet — and exactly why, in plain English.</p>
-      </div>
-      <div class="step4">
-        <span class="s-num">04 / ASK</span>
-        <span class="s-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
-        <h3>Copy the Chinese message and ask the factory</h3>
-        <p>Paste it into 1688 / Alibaba chat to get the real price, box weight and shipping quote before you spend a cent.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== THE FIRST 3 REAL PRODUCTS — AT A GLANCE (static, no JS needed) ===================== -->
-<section class="section" id="cases" aria-label="The first 3 real products we checked">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">THE FIRST 3 REAL PRODUCTS WE CHECKED — ALL RED (HOLD)</span>
-      <h2>No hype. Three real products, three honest “don’t order yet” answers.</h2>
-      <p>Every number below is in the page itself (and on its own static page) — no signup, no JavaScript needed to read it.</p>
-    </div>
-    <div class="glance-grid">
-      <article class="gcard">
-        <div class="gcard-top"><span class="vd hold">HOLD</span><span class="mono">1688 #685200270180</span><span class="gdate">checked 2026-12-26</span></div>
-        <h3><a href="cases/n1-clamp/">Clamp-on Steel Under-Desk Cable Rack</a></h3>
-        <p class="gsum">AION Product Radar · HOLD — Clamp-on Steel Under-Desk Cable Rack (1688 #685200270180, ¥28, 1.0 kg): Amazon median $26.99, sea shipping $4.00 → $12.00 profit (44.5%) — but 1.0 kg is too heavy for cheap shipping and an import-tax estimate must be confirmed with a customs broker → don&#x27;t order yet.</p>
-        <dl class="gnums">
-          <div><dt>1-unit price (1688)</dt><dd>¥28.00 (≈ $3.89)</dd></div>
-          <div><dt>Weight</dt><dd>1.00 kg — seller-declared</dd></div>
-          <div><dt>Amazon US median</dt><dd>$26.99</dd></div>
-          <div><dt>Profit at default shipping</dt><dd class="pos">$12.00 (44.5%) · sea $4.00</dd></div>
-        </dl>
-        <div class="glinks"><a class="btn btn-primary btn-sm" href="?case=n1-clamp">Open the interactive calculator →</a><a class="btn btn-ghost btn-sm" href="cases/n1-clamp/">Static summary page →</a></div>
-      </article>
-      <article class="gcard">
-        <div class="gcard-top"><span class="vd hold">HOLD</span><span class="mono">1688 #893365640391</span><span class="gdate">checked 2026-12-25</span></div>
-        <h3><a href="cases/rc-164/">1:64 Retro Mini RC Drift Car</a></h3>
-        <p class="gsum">AION Product Radar · HOLD — 1:64 Retro Mini RC Drift Car (1688 #893365640391, ¥39.90, 0.35 kg): Amazon median $30.62, express shipping $14.00 → only $4.24 profit (13.9%) vs a $6.24 shipping budget; no CPC/FCC/UN38.3 papers → don&#x27;t order yet.</p>
-        <dl class="gnums">
-          <div><dt>1-unit price (1688)</dt><dd>¥39.90 (≈ $5.54)</dd></div>
-          <div><dt>Weight</dt><dd>0.35 kg — seller-declared</dd></div>
-          <div><dt>Amazon US median</dt><dd>$30.62</dd></div>
-          <div><dt>Profit at default shipping</dt><dd class="pos">$4.24 (13.8%) · express $14.00</dd></div>
-        </dl>
-        <div class="glinks"><a class="btn btn-primary btn-sm" href="?case=rc-164">Open the interactive calculator →</a><a class="btn btn-ghost btn-sm" href="cases/rc-164/">Static summary page →</a></div>
-      </article>
-      <article class="gcard">
-        <div class="gcard-top"><span class="vd hold">HOLD</span><span class="mono">1688 #976100859718</span><span class="gdate">checked 2026-12-26</span></div>
-        <h3><a href="cases/n3-silicone/">Reusable Silicone Food Bag Set</a></h3>
-        <p class="gsum">AION Product Radar · HOLD — Reusable Silicone Food Bag Set (1688 #976100859718, ¥6.96, 0.25 kg assumed): Amazon $9.99–$14.99 can&#x27;t make $12 profit even at ¥4.50 factory price (shipping budget −$6.52) → don&#x27;t order yet; bundle only ($29–$39.90).</p>
-        <dl class="gnums">
-          <div><dt>1-unit price (1688)</dt><dd>¥6.96 (≈ $0.97)</dd></div>
-          <div><dt>Weight</dt><dd>~0.25 kg (assumed)</dd></div>
-          <div><dt>Amazon US median</dt><dd>$12.49</dd></div>
-          <div><dt>Profit at default shipping</dt><dd class="pos">$3.43 (27.5%) · sea $2.05</dd></div>
-        </dl>
-        <div class="glinks"><a class="btn btn-primary btn-sm" href="?case=n3-silicone">Open the interactive calculator →</a><a class="btn btn-ghost btn-sm" href="cases/n3-silicone/">Static summary page →</a></div>
-      </article>
-    </div>
-    <p class="legend-note">Limits we always state: weight is often <b>seller-declared</b> on 1688 (not weighed by us); shipping and import-tax figures are <b>estimates</b>; tariff codes and rates <b>require a customs-broker confirmation</b> before you order.</p>
-  </div>
-</section>
-
-<!-- ===================== LIVE WORKBENCH ===================== -->
-<section class="section" id="demo">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">LIVE RADAR DEMO · TWO DIRECTIONS — PICK ONE TAB</span>
-      <h2>Two ways to check a product. Pick a tab — both are free.</h2>
-      <p><b>① 1688 → Check Profit:</b> three real 1688 products checked on 25–26 Dec 2026 using real Amazon US prices and real buyer complaints — <b>every one honestly came back RED (HOLD)</b>. Click a product on the left; the full check appears on the right. Want to share one? Use <b>Copy link</b> (<b>?case=…</b>).</p>
-      <p><b>② Amazon → Find Cheaper Factory:</b> paste an Amazon / TikTok product, its price and box weight — instantly see the most you can pay a factory, with one-click Alibaba.com / 1688.com searches.</p>
-      <p class="helper">👉 New here? Try tab ② for a 3-input answer in plain English — or click the first product in tab ① and look at the red line in Step 2.</p>
-    </div>
-
-    <noscript><p style="font-size:13px;color:#64748B;margin:-16px 0 16px">JavaScript is off — the interactive workbench and the reverse calculator need it. The comparison table, features, pricing and FAQ below still work.</p></noscript>
-
-    <!-- ===== DEAD-SIMPLE 2-TAB MODE SWITCHER ===== -->
-    <div class="mode-tabs" id="radarTabs" role="tablist" aria-label="Choose a Radar direction">
-      <button type="button" role="tab" id="tabBtnForward" class="mtab on" aria-selected="true" aria-controls="panelForward" data-tab="forward" tabindex="0">
-        <span class="mtab-n" aria-hidden="true">1</span>
-        <span class="mtab-t"><b>1688 → Check Profit</b><small>I have a 1688 product — will it make money?</small></span>
-      </button>
-      <button type="button" role="tab" id="tabBtnReverse" class="mtab" aria-selected="false" aria-controls="panelReverse" data-tab="reverse" tabindex="-1">
-        <span class="mtab-n" aria-hidden="true">2</span>
-        <span class="mtab-t"><b>Amazon → Find Cheaper Factory</b><small>I saw an Amazon / TikTok product — find a cheaper China factory</small></span>
-        <span class="mtab-new">NEW</span>
-      </button>
-    </div>
-
-    <!-- ===== TAB 1: FORWARD — 1688 → CHECK PROFIT ===== -->
-    <div class="tab-panel" id="panelForward" role="tabpanel" aria-labelledby="tabBtnForward">
-    <div class="wb">
-      <!-- LEFT: FEED -->
-      <aside class="wb-list card" aria-label="Radar feed">
-        <div class="lc-head">
-          <div>
-            <h3>Products to check <span class="cnt" id="rowCount">3 items</span></h3>
-            <p>3 real products checked · all RED (HOLD) so far</p>
-          </div>
-        </div>
-        <div class="filters" role="tablist" aria-label="Verdict filters" id="filters"></div>
-        <div class="mode-row">
-          <span class="mode-lbl">Show me:</span>
-          <div class="seg mini" id="modeSeg" role="group" aria-label="Stress mode">
-            <button type="button" class="segbtn on" data-mode="S">S · Normal</button>
-            <button type="button" class="segbtn" data-mode="W">W · Worst case</button>
-          </div>
-        </div>
-        <p class="mode-blurb" id="modeBlurb"></p>
-        <div class="rows" id="rows"></div>
-      </aside>
-
-      <!-- RIGHT: DETAIL -->
-      <article class="wb-detail card" id="detail" aria-label="Selected product — six seller checks">
-        <div class="static-fallback"><p style="font-size:13px;color:#64748B;margin-bottom:8px"><b>Static summary</b> — JavaScript draws the interactive six-check calculator here. The same information is below and on each static page:</p><ul class="static-list"><li><b><a href="cases/n1-clamp/">Clamp-on Steel Under-Desk Cable Rack</a></b> — HOLD · ¥28.00 1-unit price · 1.00 kg · Amazon median $26.99 · profit at sea shipping $12.00 <a href="?case=n1-clamp">open calculator</a></li>
-<li><b><a href="cases/rc-164/">1:64 Retro Mini RC Drift Car</a></b> — HOLD · ¥39.90 1-unit price · 0.35 kg · Amazon median $30.62 · profit at express shipping $4.24 <a href="?case=rc-164">open calculator</a></li>
-<li><b><a href="cases/n3-silicone/">Reusable Silicone Food Bag Set</a></b> — HOLD · ¥6.96 1-unit price · ~0.25 kg · Amazon median $12.49 · profit at sea shipping $3.43 <a href="?case=n3-silicone">open calculator</a></li></ul></div>
-      </article>
-    </div>
-    </div><!-- /panelForward -->
-
-    <!-- ===== TAB 2: REVERSE SOURCING — Amazon / TikTok → Find Cheaper Factory ===== -->
-    <div class="tab-panel" id="panelReverse" role="tabpanel" aria-labelledby="tabBtnReverse" hidden>
-      <div class="rs" id="rsTool">
-        <div class="rs-grid">
-          <!-- LEFT: inputs -->
-          <div class="rs-form card">
-            <span class="eyebrow">REVERSE SOURCING · AMAZON / TIKTOK → CHEAPER CHINA FACTORY</span>
-            <h3>Tell us what you saw on Amazon. We'll show the most you can pay a factory.</h3>
-            <p class="rs-lead">3 quick inputs — the answer updates as you type. No login, no signup.</p>
-
-            <label class="rs-lbl" for="rsUrl">Amazon / TikTok product URL or name</label>
-            <input class="rs-input" id="rsUrl" type="text" inputmode="url" autocomplete="off" maxlength="300" placeholder="Paste a link or type a name — e.g. under desk cable tray">
-            <div class="rs-photo-row">
-              <input id="rsPhoto" type="file" accept="image/*" class="sr-only">
-              <label for="rsPhoto" class="mini-btn rs-photo-btn" id="rsPhotoBtn">Add a product photo (optional)</label>
-              <img id="rsPhotoPreview" class="rs-photo-prev" alt="Your product photo preview — stays in your browser" hidden>
-              <button type="button" id="rsPhotoClear" class="mini-btn" hidden>Remove photo</button>
-            </div>
-            <p class="rs-note" id="rsPhotoNote">Photo stays in your browser for reference; live image matching connects via API.</p>
-
-            <div class="rs-two">
-              <div>
-                <label class="rs-lbl" for="rsPrice">Amazon selling price ($)</label>
-                <div class="rs-money"><span>$</span><input class="rs-input" id="rsPrice" type="number" min="0" step="0.01" value="29.99" inputmode="decimal"></div>
-              </div>
-              <div>
-                <label class="rs-lbl" for="rsProfit">Target profit ($/sale) <em>optional</em></label>
-                <div class="rs-money"><span>$</span><input class="rs-input" id="rsProfit" type="number" min="0" step="0.5" value="12" inputmode="decimal"></div>
-              </div>
-            </div>
-
-            <label class="rs-lbl" for="rsWeight">Est. box weight (kg) — tap the closest one</label>
-            <div class="rs-pills" id="rsWeightPills" role="group" aria-label="Weight presets">
-              <button type="button" class="wpill" data-w="0.2" aria-pressed="false"><b>0.2 kg</b><small>Light</small></button>
-              <button type="button" class="wpill on" data-w="0.4" aria-pressed="true"><b>0.4 kg</b><small>Small</small></button>
-              <button type="button" class="wpill" data-w="0.8" aria-pressed="false"><b>0.8 kg</b><small>Medium</small></button>
-              <button type="button" class="wpill" data-w="1.2" aria-pressed="false"><b>1.2 kg</b><small>Heavy</small></button>
-            </div>
-            <div class="rs-money rs-weight-custom"><input class="rs-input" id="rsWeight" type="number" min="0.05" step="0.05" value="0.4" inputmode="decimal"><span>kg</span></div>
-          </div>
-
-          <!-- RIGHT: instant live output card -->
-          <div class="rs-out card" id="rsOut">
-            <div class="rs-out-head">
-              <span class="pv-live"><i></i>INSTANT ESTIMATE · NO LOGIN</span>
-              <span class="rs-api-tag" id="rsApiTag">Live auto-lookup coming with API</span>
-            </div>
-            <div class="rs-answer" id="rsAnswer" aria-live="polite">To keep <b id="rsAnsProfit">$12</b>/sale, pay the factory <b>NO MORE than</b> <span class="rs-big mono" id="rsAnsUsd">$9.49</span><span class="rs-cny" id="rsAnsCny">(¥68.3)</span></div>
-            <div class="rs-verdict green" id="rsVerdict"><span class="rs-vdot" aria-hidden="true">🟢</span><span><b id="rsVerdictTxt">Looks workable — room to source a factory under ¥68.3.</b><small class="rs-verdict-sub" id="rsVerdictSub">Plenty of room — but this is an estimate. Check the factory, real weight and shipping quote before you order.</small></span></div>
-
-            <dl class="rs-break" id="rsBreak">
-              <div><dt>Amazon selling price</dt><dd class="mono" id="rsBPrice">$29.99</dd></div>
-              <div><dt>Platform + payment fee (4.4% + $0.30)</dt><dd class="mono" id="rsBFee">−$1.62</dd></div>
-              <div><dt>Returns fund</dt><dd class="mono" id="rsBRet">−$4.50</dd></div>
-              <div><dt>Target profit</dt><dd class="mono" id="rsBProfit">−$12.00</dd></div>
-              <div class="hl"><dt id="rsBShipLbl">Est. sea shipping (DDP, 0.4 kg)</dt><dd class="mono" id="rsBShip">−$2.38</dd></div>
-              <div class="tot"><dt>Max factory price — sea (cheapest)</dt><dd class="mono" id="rsBMax">$9.49 (¥68.3)</dd></div>
-              <div><dt>Max factory price — air (faster)</dt><dd class="mono" id="rsBMaxAir">$3.99 (¥28.7)</dd></div>
-            </dl>
-
-            <div class="rs-sec-lbl">Find the factory now — one click:</div>
-            <div class="rs-actions">
-              <a class="btn btn-primary off" id="rsAliLink" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Search Alibaba.com (English, easiest) ↗</a>
-              <a class="btn btn-ghost off" id="rs1688Link" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Search 1688.com (China factory price) ↗</a>
-              <button type="button" class="btn btn-ghost" id="rsCopyMsg">Copy Chinese Keyword / Message</button>
-            </div>
-            <p class="rs-note" id="rsLinkNote">Type a product URL or name above to build the Alibaba.com / 1688.com search links.</p>
-
-            <div class="rs-request-row">
-              <button type="button" class="btn btn-primary btn-lg" id="rsRequest">Request a Full Factory Check →</button>
-              <span class="rs-req-note">A person checks the factory, MOQ-1 price, box weight and shipping. Until the live API is connected, your request is saved on this device and opens a pre-filled email.</span>
-            </div>
-
-            <p class="rs-estimate-note">Estimate only · FX ¥7.2 = $1 · fee 4.4% + $0.30 · $4.50 returns fund · sea = $1.50 + $2.20/kg · air = $4.60 + $8.20/kg (US DDP, by weight) · shipping and tax are estimates — confirm with a freight forwarder before you order. Live auto-lookup from an Amazon URL or photo is coming with the API (api.aionindustry.com).</p>
-          </div>
-        </div>
-
-        <noscript><div class="rs-static"><b>JavaScript is off.</b> Default example: <b>$29.99</b> Amazon item, <b>0.4 kg</b> box, <b>$12</b> target profit → max factory price <b>$9.49 (¥68.3)</b> by sea, <b>$3.99 (¥28.7)</b> by air. Reverse Sourcing status: calculator live; automated reverse image API planned.</div></noscript>
-      </div>
-
-      <div class="rs-static">
-        <b>What this is (plain English):</b> you saw a product on Amazon or TikTok Shop. Type its URL or name, the price you would sell it at, how heavy the box is and the profit you want per sale. Radar instantly works backwards: <b>fee 4.4% + $0.30, $4.50 returns fund, sea vs air DDP shipping by weight (FX ¥7.2 = $1)</b> — and tells you the most you can pay a China factory. Then search Alibaba.com or 1688.com with one click, copy a Chinese inquiry message, or request a full factory check. <b>Honest status: the calculator is live in your browser; automated reverse image / URL lookup is planned for the API (api.aionindustry.com) — not live yet.</b> Photo stays in your browser for reference; live image matching connects via API.
-      </div>
-    </div><!-- /panelReverse -->
-  </div>
-</section>
-
-<!-- ===================== FEATURES ===================== -->
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">FEATURES · SIX SELLER CHECKS</span>
-      <h2>Six checks before you spend a dollar on stock or ads.</h2>
-      <p>The same six checks you just clicked through in the workbench — in plain English, with the real numbers.</p>
-      <p class="helper">Each card below is one of the six questions Radar answers for every product — before you spend a dollar on stock or ads.</p>
-    </div>
-    <div class="bento">
-      <div class="fcard">
-        <span class="fnum">01</span>
-        <span class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h2l2-7h10l2 7h2"/><path d="M5 17a2 2 0 104 0M15 17a2 2 0 104 0"/><path d="M9 10V6h6v4"/></svg></span>
-        <h3>Will You Actually Make Money?</h3>
-        <p>Express / Air / Sea shipping, <b>US / EU / UK</b> tax toggle, a real 4.4% + $0.30 fee, $4.50 returns fund, $12 minimum profit and a red line showing the most you can pay for shipping.</p>
-      </div>
-      <div class="fcard">
-        <span class="fnum">02</span>
-        <span class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
-        <h3>Copy Ready-to-Send Chinese Message</h3>
-        <p>A full message plus <b>6 ready-made questions</b> (first question, box details, delivered price, sample, certificates, backup) — with an <b>English translation</b> and 1-click copy.</p>
-      </div>
-      <div class="fcard">
-        <span class="fnum">03</span>
-        <span class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <h3>Safety &amp; Paperwork Flags</h3>
-        <p>Electronics → <b>FCC / CE / UN38.3</b>. Toys → <b>CPC / ASTM F963</b>. Food contact → <b>FDA / LFGB</b>. EU → <b>EU safety rep (GPSR)</b>. Curated flags + an automatic warning check for the country you pick.</p>
-      </div>
-      <div class="fcard">
-        <span class="fnum">04</span>
-        <span class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg></span>
-        <h3>Can Ads Still Make You Money?</h3>
-        <p>Real Amazon prices next to the most you can pay for ads per sale — so you know whether ads can still pay for the product.</p>
-      </div>
-      <div class="fcard">
-        <span class="fnum">05</span>
-        <span class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10"/><path d="M5 7h14M5 7l-2.5 5a2.5 2.5 0 005 0L5 7zM19 7l-2.5 5a2.5 2.5 0 005 0L19 7z"/></svg></span>
-        <h3>Backup Factories</h3>
-        <p>One-click <b>1688 product page</b> + <b>Alibaba.com (English · buyer protection)</b> buttons, plus 1–2 backup 1688 factories picked for repeat buyers.</p>
-      </div>
-      <div class="fcard">
-        <span class="fnum">06</span>
-        <span class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
-        <h3>Ad Ideas &amp; Who NOT to Target</h3>
-        <p>Three 3-second opening lines built from <b>real buyer complaints</b> + auto-generated ones from real quotes, plus an explicit <b>“Who NOT to target”</b> box.</p>
-      </div>
-      <div class="fcard soon">
-        <span class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <div>
-          <h3>Managed Sourcing Concierge <span class="cc-tag">COMING SOON</span></h3>
-          <p>We vet the factory, order the sample and manage the first PO. Deferred to a later version — there is no paid sourcing button in Phase 1.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== COMPARE ===================== -->
-<section class="section" id="compare">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">WHY RADAR</span>
-      <h2>Why Radar beats a $49 ad-spy tool.</h2>
-      <blockquote class="quote">“They show trending ads. We stop you from losing money on shipping, import tax, brand risk, MOQ &amp; fake factories.”</blockquote>
-      <p class="helper">Ad-spy tools show you what other people are selling. Radar tells you whether YOU can make money on it.</p>
-    </div>
-
-    <div class="cmp4" role="table" aria-label="2026 competitor pricing comparison">
-      <div class="cmp4-row head" role="row">
-        <div role="columnheader">Tool</div>
-        <div role="columnheader">List price / mo</div>
-        <div role="columnheader">Card to start</div>
-        <div role="columnheader">What you actually get</div>
-      </div>
-      <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Minea<small>ad spy · product finder · <a href="https://www.minea.com/" target="_blank" rel="noopener nofollow">minea.com</a> <em>(checked Dec 2026)</em></small></div>
-        <div class="price" data-l="List price / mo" role="cell">$49</div>
-        <div class="cardreq" data-l="Card to start" role="cell">Paid plan required</div>
-        <div data-l="What you get" role="cell">Trending ads &amp; winning creatives — no real landed cost, no safety flags, no honest verdict.</div>
-      </div>
-      <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">PiPiADS<small>ad spy · product finder · <a href="https://www.pipiads.com/" target="_blank" rel="noopener nofollow">pipiads.com</a> <em>(checked Dec 2026)</em></small></div>
-        <div class="price" data-l="List price / mo" role="cell">$49</div>
-        <div class="cardreq" data-l="Card to start" role="cell">Paid plan required</div>
-        <div data-l="What you get" role="cell">Facebook / TikTok ad library spy — no money check before you source.</div>
-      </div>
-      <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Sell The Trend<small>product finder · <a href="https://www.sellthetrend.com/pricing" target="_blank" rel="noopener nofollow">sellthetrend.com/pricing</a> <em>(checked Dec 2026)</em></small></div>
-        <div class="price" data-l="List price / mo" role="cell">$49.97</div>
-        <div class="cardreq yes" data-l="Card to start" role="cell">Card required</div>
-        <div data-l="What you get" role="cell">Winning-product database &amp; store builder — no China cost or safety check.</div>
-      </div>
-      <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Dropship.io<small>product &amp; competitor research · <a href="https://www.dropship.io/pricing" target="_blank" rel="noopener nofollow">dropship.io/pricing</a> <em>(checked Dec 2026)</em></small></div>
-        <div class="price" data-l="List price / mo" role="cell">$39</div>
-        <div class="cardreq yes" data-l="Card to start" role="cell">$1 card hold</div>
-        <div data-l="What you get" role="cell">Product research &amp; sales tracker — no real profit-after-shipping math.</div>
-      </div>
-      <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">AutoDS<small>dropshipping automation · <a href="https://www.autods.com/pricing" target="_blank" rel="noopener nofollow">autods.com/pricing</a> <em>(checked Dec 2026)</em></small></div>
-        <div class="price" data-l="List price / mo" role="cell">$26.90 + $14.97</div>
-        <div class="cardreq yes" data-l="Card to start" role="cell">$0.99 trial</div>
-        <div data-l="What you get" role="cell">Order fulfilment automation — built to place orders, not to gate them.</div>
-      </div>
-      <div class="cmp4-row" role="row">
-        <div class="tool" data-l="Tool" role="cell">Ecomhunt<small>winning product list · <a href="https://www.ecomhunt.com/" target="_blank" rel="noopener nofollow">ecomhunt.com</a> <em>(checked Dec 2026)</em></small></div>
-        <div class="price" data-l="List price / mo" role="cell">$29</div>
-        <div class="cardreq" data-l="Card to start" role="cell">Free tier limited</div>
-        <div data-l="What you get" role="cell">Hand-picked winning products — a list, not a defensible buy decision.</div>
-      </div>
-      <div class="cmp4-row ours" role="row">
-        <div class="tool" data-l="Tool" role="cell">AION Product Radar<small>the sourcing gate</small></div>
-        <div class="price" data-l="List price / mo" role="cell">$0 · $19 · $29</div>
-        <div class="cardreq" data-l="Card to start" role="cell">No card for Free</div>
-        <div data-l="What you get" role="cell">True cost after shipping &amp; import tax, break-even shipping line &amp; ad math, safety &amp; brand-risk flags, a ready-to-send Chinese message, backup factories on 1688 + Alibaba — and an honest red / yellow / green answer with the reasons.</div>
-      </div>
-    </div>
-    <p class="cmp4-note">Competitor list prices checked Dec 2026 on each vendor's own pricing page (links in each row). Plans and trials change — check before subscribing.</p>
-
-<div class="cmp" role="table" aria-label="Comparison of generic ad-spy tools and AION Product Radar">
-      <div class="cmp-row head" role="row">
-        <div role="columnheader">Capability</div>
-        <div role="columnheader">Generic ad-spy tools<span class="h-sub">Minea · PiPiADS · Sell The Trend · Ecomhunt — $29–$49.97/mo</span></div>
-        <div role="columnheader" class="ours">AION Product Radar<span class="h-sub">Standalone edition — Free $0 · Starter $19 · Pro $29</span></div>
-      </div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Shows trending ads, winning creatives &amp; store spy</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Yes</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Yes — keep your spy tool for ads</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Real landed cost with shipping + import tax</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not built in</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Route presets + US / EU / UK duty</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Break-even shipping line &amp; ad math (max ad spend)</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not built in</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Red line in $/sale + max ad spend</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Safety flags: CPC · FCC · CE · UN38.3 · GPSR</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not built in</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Auto-flagged checklist per SKU</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Brand &amp; trademark risk from 1688 SKU names</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not built in</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Reads SKU names &amp; artwork offers</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Ready-to-send Chinese message + English translation</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not built in</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>One click, 8 questions</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Backup Alibaba.com (buyer protection) supplier pair</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not built in</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>1688 + Alibaba + 2 factory backups</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Honest red / yellow / green answer with the reasons</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not built in</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Never GREEN while shipping or papers are open</span></div></div>
-      <div class="cmp-row" role="row"><div class="cap" data-l="Capability" role="cell">Monthly price</div><div data-l="Ad-spy tools ($29–$50/mo)" role="cell"><span class="cmp-cell cmp-no">$29–$299 / mo</span></div><div class="cmp-ours" data-l="AION Product Radar ($0–$29/mo)" role="cell"><span class="cmp-cell cmp-yes">From $0 · $19 · $29</span></div></div>
-    </div>
-    
-
-    <p class="cmp-foot">Radar complements your ad-spy tool: it decides what is worth testing <b>before</b> you spend on creative, stock or ads.</p>
-  </div>
-</section>
-
-<!-- ===================== PRICING ===================== -->
-<section class="section" id="pricing">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">PRICING · USD</span>
-      <h2>Start free. Go Pro when it pays for itself.</h2>
-      <p>One good GREEN saves more than a year of Starter. Cancel anytime.</p>
-      <p class="helper">Start with the free plan — it includes the full check on all 3 real products, the profit calculator and the Chinese message generator.</p>
-    </div>
-    <div class="tiers">
-      <div class="tier">
-        <span class="tname">Free</span>
-        <span class="tfor">See the full Radar method on 3 verified cases</span>
-        <div class="tprice"><b>$0</b><span>forever</span></div>
-        <span class="tnote">No card needed</span>
-        <ul>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>3 real product reports unlocked</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free profit + ad calculator</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ready-to-send Chinese message (6 templates)</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Safety checklist + auto warning check</li>
-        </ul>
-        <button type="button" class="btn btn-ghost" data-plan="free">Start free — no card</button>
-      </div>
-      <div class="tier">
-        <span class="tname">Starter</span>
-        <span class="tfor">First-time &amp; casual China sourcers</span>
-        <div class="tprice"><b>$19</b><span>/mo</span></div>
-        <span class="tnote">Beats Ecomhunt $29 · Dropship.io $39 · Minea $49</span>
-        <ul>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Daily list of checked products</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>1688 + Alibaba.com links &amp; backup factories</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>10 custom product checks / mo</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Everything in Free</li>
-        </ul>
-        <button type="button" class="btn btn-ghost" data-plan="starter">Start Starter — $19/mo</button>
-      </div>
-      <div class="tier pro">
-        <span class="pop">★ MOST POPULAR</span>
-        <span class="tname">Pro</span>
-        <span class="tfor">Scaling stores &amp; media buyers</span>
-        <div class="tprice"><b>$29</b><span>/mo</span></div>
-        <span class="tnote">Everything in Starter, plus:</span>
-        <ul>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Unlimited daily list</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>40 custom product checks / mo</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ad ideas + “Who NOT to target” cards</li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Priority product requests</li>
-        </ul>
-        <button type="button" class="btn btn-primary" data-plan="pro">Go Pro — $29/mo</button>
-      </div>
-    </div>
-    <p class="pricing-foot">Prices in USD · billed monthly · cancel anytime.<br>Checkout is being connected — until then plan buttons open a 1-step access form and we reply with the link.</p>
-  </div>
-</section>
-
-<!-- ===================== FAQ ===================== -->
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">FAQ</span>
-      <h2>Questions a careful sourcer would ask.</h2>
-      <p class="helper">Short, honest answers. Anything missing? Email us at <a href="mailto:tnc.studio1@gmail.com" style="color:var(--teal);font-weight:700">tnc.studio1@gmail.com</a>.</p>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item" open><summary>What is AION Product Radar?</summary><p>A simple check for overseas sellers buying from 1688. Every product goes through six checks — real cost after shipping and import tax, will you make money, safety papers, brand risk, backup factories and whether ads can pay for it — and ends in an honest <b>GREEN</b>, <b>YELLOW</b> or <b>RED (HOLD)</b> answer with the exact reasons.</p></details>
-      <details class="faq-item"><summary>Is there a free plan?</summary><p>Yes. Free is <b>$0 with no card</b>: all three real product reports are unlocked, plus the profit + ad calculator, the Chinese message generator (6 ready-made questions) and the safety checklist.</p></details>
-      <details class="faq-item"><summary>What does Starter ($19/mo) include?</summary><p>A daily list of checked products, 1688 + Alibaba.com links for every product with backup factories, and 10 custom product checks per month. That undercuts Ecomhunt ($29), Dropship.io ($39), Minea ($49), PiPiADS ($49) and Sell The Trend ($49.97).</p></details>
-      <details class="faq-item"><summary>What does Pro ($29/mo) add?</summary><p>The full daily list with no limit, 40 custom product checks per month, full ad idea cards with a “Who NOT to target” list, and priority on product requests.</p></details>
-      <details class="faq-item"><summary>Do you really publish products that failed?</summary><p>Yes. Our first three real products — a clamp-on steel under-desk rack, a 1:64 RC drift car and a reusable silicone food bag set — all came back <b>RED (HOLD)</b>. Each report shows the numbers, the problems and what would have to change to pass.</p></details>
-      <details class="faq-item"><summary>How accurate are the shipping and import-tax numbers?</summary><p>Shipping and import-tax figures are clearly labeled estimates — a shipping preset or a public average — plus a red line that shows the most you can pay for shipping. Always confirm with a real shipping company before ordering. The math comes from the v3.2 economics engine.</p></details>
-      <details class="faq-item"><summary>Which marketplaces is Radar built for?</summary><p>US, EU and UK stores (Amazon, Shopify, TikTok Shop) buying from 1688 and Alibaba.com. Prices are in US dollars, converting at ¥7.2 = $1.</p></details>
-      <details class="faq-item"><summary>Is checkout live? Can I cancel?</summary><p>Prices are US dollars per month, billed monthly, cancel anytime. Checkout is being connected — until then the plan buttons open a 1-step form and we reply by email with your link.</p></details>
-      <details class="faq-item"><summary>Can I start from an Amazon or TikTok product instead of 1688?</summary><p>Yes. The second tab, <b>Amazon → Find Cheaper Factory</b>, is a free reverse sourcing calculator: enter the Amazon / TikTok product URL or name, the selling price, the box weight (0.2 / 0.4 / 0.8 / 1.2 kg pills or your own) and your target profit. It instantly shows the most you can pay a factory — fee 4.4% + $0.30, $4.50 returns fund, sea vs air DDP estimate by weight, FX ¥7.2 = $1 — with a red / yellow / green hint, one-click Alibaba.com and 1688.com searches, a ready-to-paste Chinese inquiry message and a <b>Request a Full Factory Check</b> form. <b>Status: the calculator is live in your browser; automated Amazon / TikTok lookup and reverse image matching are planned for the API (api.aionindustry.com) and are NOT live yet.</b></p></details>
-      <details class="faq-item"><summary>Does the reverse lookup fetch live Amazon or 1688 results automatically?</summary><p>Not yet — and we say so on the page (<b>Live auto-lookup coming with API</b>). The reverse calculator is instant client-side math plus real search links you click yourself; a photo you pick stays in your browser for reference and is never uploaded. A request for a full factory check is saved on your device and opens a pre-filled email — nothing is sent automatically.</p></details>
-    </div>
-  </div>
-</section>
-</main>
-
-<!-- ===================== FOOTER ===================== -->
-<footer>
-  <div class="wrap">
-    <div class="ft-grid">
+<div class="detail" id="detail" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="d_name">
+    <div class="top">
+      <img id="d_img" src="" alt="">
       <div>
-        <div class="ft-brand"><img src="assets/logo-128.png" alt="AION eye logo"><span><b>AION</b> · Product Radar</span></div>
-        <p class="ft-blurb">The simple China sourcing check for overseas sellers. Real cost after shipping and import tax, a plain-English profit check, safety flags and an honest red / yellow / green answer — before stock or ad spend.</p>
+        <h3 id="d_name"></h3>
+        <div id="d_sub" class="sub"></div>
       </div>
-      <div class="ft-col">
-        <h4>Product</h4>
-        <a href="#how">How It Works</a>
-        <a href="#demo">Live Radar Demo</a>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <div class="ft-col">
-        <h4>Inside Radar</h4>
-        <a href="#demo" data-tab="forward">Profit + ad calculator</a>
-        <a href="#demo" data-tab="reverse">Amazon → Find Cheaper Factory</a>
-        <a href="#demo" data-tab="forward">Chinese message generator</a>
-        <a href="#demo" data-tab="forward">Safety checklist</a>
-        <a href="#compare">vs. ad-spy tools</a>
-      </div>
-      <div class="ft-col">
-        <h4>Verified cases</h4>
-        <a href="?case=n1-clamp">N1 · Clamp-on steel rack — HOLD</a>
-        <a href="?case=rc-164">1:64 RC drift car — HOLD</a>
-        <a href="?case=n3-silicone">Silicone food bag set — HOLD</a>
-        <a href="sitemap.xml">sitemap.xml</a>
-      </div>
+      <button class="close" id="d_close" type="button" aria-label="닫기">✕</button>
     </div>
-    <div class="disclaimer"><b>Transparent disclaimer:</b> 1688 listing data, Amazon US comparable prices and Reddit demand quotes were pulled 25–26 Dec 2026 and can change without notice. Shipping and import-tax figures are route presets or public benchmarks — not real quotes; safety flags are reminders, not legal advice. The ledger uses FX ¥7.2 = $1, a 4.4% + $0.30 payment fee, a $4.50 return reserve and a $12/unit profit floor (v1.2). Tariff figures (e.g. HTS 7326.90.86.88 at 77.9%) come from third-party sites and are unverified until a customs broker confirms. A rule-based pre-screen is never a certification.</div>
-    <div class="ft-bottom">
-      <span>© 2026 AION Industrial Supply · AION Product Radar — standalone English / USD edition</span>
-      <span>v1.2 · 26 Dec 2026 · <a href="mailto:tnc.studio1@gmail.com" style="color:var(--teal)">tnc.studio1@gmail.com</a></span>
-    </div>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- ===================== REVERSE SOURCING — REQUEST A FULL FACTORY CHECK MODAL ===================== -->
-<div class="modal-bg" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle" aria-hidden="true">
-  <div class="modal">
-    <button type="button" class="modal-close" id="reqClose" aria-label="Close">×</button>
-    <span class="plan-pill" id="reqPill">Reverse Sourcing</span>
-    <h3 id="reqTitle">Request a full factory check</h3>
-    <p class="m-sub"><b>Live auto-lookup is coming with API.</b> Until then a person checks it by hand — this form saves your request on this device and opens a pre-filled email. Nothing is sent automatically.</p>
-    <form id="reqForm" novalidate>
-      <label for="reqEmail">Email
-        <input id="reqEmail" name="email" type="email" autocomplete="email" placeholder="you@store.com" required>
-      </label>
-      <div class="req-summary" id="reqSummary"></div>
-      <label for="reqNote">Anything else? (optional)
-        <input id="reqNote" name="note" type="text" maxlength="300" placeholder="e.g. want a CPC certificate, 500 pcs budget">
-      </label>
-      <div class="err" id="reqErr" role="alert"></div>
-      <button type="submit" class="btn btn-primary btn-lg">Save &amp; pre-fill my request email →</button>
-    </form>
-    <div class="modal-ok" id="reqOk">
-      <div class="ok-box" id="reqOkText"></div>
-      <div class="mail-box"><b>Next step:</b> the request backend is not connected yet — send the pre-filled email below (or copy the address) to send your request.<br><br>
-        <a class="btn btn-primary btn-sm mailto" id="reqMailto" href="mailto:tnc.studio1@gmail.com">Open email draft →</a>
-        <button type="button" class="btn btn-ghost btn-sm" id="reqCopyMail">Copy email address</button>
-      </div>
-      <p class="m-note">Your request is kept in this browser only (localStorage) — no third-party tracking cookies, and your photo is not uploaded.</p>
-    </div>
-    <p class="m-note">No payment now. Full custom checks use your plan's monthly credits once the live API is on (Starter 10/mo · Pro 40/mo).</p>
+    <div class="big"><b id="d_profit"></b><span id="d_margin"></span></div>
+    <p class="concl" id="d_concl"></p>
+    <table class="ledger" id="d_ledger"></table>
+    <div class="sub" id="d_ddpnote"></div>
+    <p class="sub" style="margin-top:12px"><b>확인해야 할 것</b></p>
+    <ul class="ul" id="d_pend"></ul>
+    <p class="sub" style="margin-top:10px"><b>확인된 것</b></p>
+    <ul class="ul" id="d_ok"></ul>
+    <div id="d_link"></div>
   </div>
 </div>
 
-<!-- ===================== WAITLIST / EMAIL CAPTURE MODAL ===================== -->
-<div class="modal-bg" id="wlModal" role="dialog" aria-modal="true" aria-labelledby="wlTitle" aria-hidden="true">
-  <div class="modal">
-    <button type="button" class="modal-close" id="wlClose" aria-label="Close">×</button>
-    <span class="plan-pill" id="wlPlan">Free</span>
-    <h3 id="wlTitle">Claim your Free access</h3>
-    <p class="m-sub">Tell us where to send your access link. We store this on your device only and pre-fill an email — nothing is sent automatically and no account is created yet.</p>
-    <form id="wlForm" novalidate>
-      <label for="wlEmail">Email
-        <input id="wlEmail" name="email" type="email" autocomplete="email" placeholder="you@store.com" required>
-      </label>
-      <label for="wlNote">What are you sourcing? (optional)
-        <input id="wlNote" name="note" type="text" maxlength="300" placeholder="e.g. under-desk cable trays">
-      </label>
-      <div class="err" id="wlErr" role="alert"></div>
-      <button type="submit" class="btn btn-primary btn-lg">Save &amp; pre-fill my email →</button>
-    </form>
-    <div class="modal-ok" id="wlOk">
-      <div class="ok-box" id="wlOkText"></div>
-      <div class="mail-box"><b>Next step:</b> the email backend is not connected yet — send the pre-filled email below (or copy the address) to claim access.<br><br>
-        <a class="btn btn-primary btn-sm mailto" id="wlMailto" href="mailto:tnc.studio1@gmail.com">Open email draft →</a>
-        <button type="button" class="btn btn-ghost btn-sm" id="wlCopyMail">Copy email address</button>
-      </div>
-      <p class="m-note">We reply with your access / checkout link. Your entry is kept in this browser only (localStorage) — no third-party tracking cookies.</p>
-    </div>
-    <p class="m-note">No card is needed for Free. Checkout links (Gumroad) will be dropped into <b>config.js</b> once live — no other change needed.</p>
-  </div>
-</div>
+<script>
+(function(){
+  var FX = 7.2, FEE_PCT = 0.044, FEE_FIX = 0.30;
+  var IMG_DEMO = "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='#E6F4EF'/><rect x='7' y='7' width='106' height='106' rx='16' fill='none' stroke='#0E7C66' stroke-width='2' stroke-dasharray='6 5'/><text x='60' y='52' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='800' fill='#0E7C66'>예시</text><text x='60' y='72' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#5C6B66'>가상 합성</text><text x='60' y='88' text-anchor='middle' font-family='sans-serif' font-size='9.5' fill='#5C6B66'>실제 상품 아님</text></svg>");
+  var IMG_NONE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='#EEF2F6'/><rect x='7' y='7' width='106' height='106' rx='16' fill='none' stroke='#B7C4BE' stroke-width='2' stroke-dasharray='6 5'/><g fill='none' stroke='#8FA39B' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><rect x='38' y='42' width='44' height='34' rx='7'/><circle cx='60' cy='59' r='9'/><path d='M52 42l4-6h8l4 6'/></g><text x='60' y='96' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#5C6B66'>사진 미수집</text></svg>");
 
-<script src="config.js"></script>
-<script src="vendor/ddp_estimator_c2c.js"></script>
-<script src="vendor/rfq_generator.js"></script>
-<script src="vendor/compliance_checker.js"></script>
-<script src="vendor/ad_hooks_negative_icp.js"></script>
-<script src="app.js"></script>
+  var CANDS = [
+    { id:"DEMO", demo:true, name:"검증 통과 예시 (가상 합성 상품)", img:IMG_DEMO, verdict:"go", vlabel:"예시 · 통과",
+      sub:"실제 상품이 아니라 흐름을 보여 드리는 예시예요",
+      cny:38, cnyShip:3, retail:44.99, priceNote:"예시 가정가",
+      wh:5.28, ship:0.42, ddp:8.00, fee:2.28, reserve:2.00, profit:27.01, margin:60.04,
+      wlow:25.96, sLow:19.18, sHigh:32.06, passLine:19.26,
+      concl:"검증을 모두 통과하면 이런 결과가 나옵니다 — 남는 돈 $27.01, 마진 60.0%.",
+      ok:["가상 합성 입력값","통과 흐름 예시","원장 합계 = $44.99 검산"],
+      pend:["실제 상품·문서 아님","1688 실측 없음","실제 DDP·인증 확인 전"], link:null },
+
+    { id:"921042475784", name:"자석 휴대폰 거치대", img:"assets/cand-921042475784.jpg", verdict:"cond", vlabel:"조건부 가능",
+      sub:"1688 사입가 ¥2.0 · 판매가 $34.99는 가정값",
+      cny:2.0, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
+      wh:0.28, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.54, margin:55.84,
+      wlow:19.49, sLow:12.71, sHigh:24.34, passLine:15.29,
+      concl:"돈은 남아요. 다만 무게·인증·IP를 확인하기 전에는 팔지 마세요 — 확인되면 팔 수 있는 후보예요.",
+      ok:["1688 제목에서 본 가격 ¥2.0","공급사 평점 4.33 · 거래 1,438건","업력 8년 · 슈퍼공장"],
+      pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","수요 조사 전"],
+      link:"https://detail.1688.com/offer/921042475784.html" },
+
+    { id:"904111948166", name:"자석 휴대폰 거치대 · N52 에어백", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
+      sub:"1688 사입가 ¥2.92 · 판매가 $34.99는 가정값",
+      cny:2.92, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
+      wh:0.41, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.41, margin:55.47,
+      wlow:19.33, sLow:12.55, sHigh:24.21, passLine:15.29,
+      concl:"돈은 남아요. 품질 점수는 낮은 편(72)이라 무게·인증을 먼저 확인하세요.",
+      ok:["1688 제목에서 본 가격 ¥2.92","공급사 평점 5.0 · 거래 7,385건","최소주문 2개"],
+      pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","수요 조사 전"],
+      link:"https://detail.1688.com/offer/904111948166.html" },
+
+    { id:"957591123310", name:"자석 휴대폰 거치대 · 로고 커스텀", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
+      sub:"1688 사입가 ¥2.0 · 판매가 $34.99는 가정값",
+      cny:2.0, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
+      wh:0.28, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.54, margin:55.84,
+      wlow:19.49, sLow:12.71, sHigh:24.34, passLine:15.29,
+      concl:"돈은 남아요. 로고·캐릭터 문구가 있어 IP 확인이 꼭 필요해요.",
+      ok:["1688 제목에서 본 가격 ¥2.0","공급사 평점 4.33 · 거래 1,309건","업력 7년 · 공장"],
+      pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","IP(로고·캐릭터) 확인 필요"],
+      link:"https://detail.1688.com/offer/957591123310.html" },
+
+    { id:"945318677118", name:"자석 휴대폰 거치대 · IP 커스텀", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
+      sub:"1688 사입가 ¥2.0 · 판매가 $34.99는 가정값",
+      cny:2.0, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
+      wh:0.28, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.54, margin:55.84,
+      wlow:19.49, sLow:12.71, sHigh:24.34, passLine:15.29,
+      concl:"돈은 남아요. 캐릭터 IP가 들어가 있어 확인 없이는 팔 수 없어요.",
+      ok:["1688 제목에서 본 가격 ¥2.0","공급사 평점 5.0 · 거래 1,121건","재구매율 28%"],
+      pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","IP(캐릭터) 확인 필요"],
+      link:"https://detail.1688.com/offer/945318677118.html" },
+
+    { id:"893365640391", name:"1:64 레트로 미니 RC 자동차", img:"assets/cand-893365640391.jpg", verdict:"hold", vlabel:"보류",
+      sub:"1688 사입가 ¥39.9 · 판매가 $30.62 (Amazon 실제 14건 중앙값)",
+      cny:39.9, cnyShip:5, retail:30.62, priceNote:"Amazon 실제 가격",
+      wh:5.54, ship:0.69, ddp:14.00, fee:1.65, reserve:4.50, profit:4.24, margin:13.85,
+      wlow:3.13, sLow:-5.65, sHigh:9.30, passLine:9.30,
+      concl:"지금은 보류예요. 배송·관세를 $6.24 아래로 낮추는 견적이 나오면 다시 볼게요.",
+      ok:["1688 상세 원문 확인","무게 0.35kg (공급사 표기)","Amazon 실가 14건"],
+      pend:["대량 단가·포장 치수 미확인","인증(CE·FCC·CPC) 미확인","수요 조사 전"],
+      link:"https://detail.1688.com/offer/893365640391.html" }
+  ];
+
+  function money(v){ return (v<0?"−$":"$") + Math.abs(v).toFixed(2); }
+  function won(v){ return "¥" + (Math.round(v*100)/100).toFixed(v<10?2:1); }
+  var state = { q:"", f:"all" };
+  var chipsEl = document.getElementById("chips"), rowsEl = document.getElementById("rows"), emptyEl = document.getElementById("empty");
+
+  function counts(){
+    return { all:CANDS.length, cond:CANDS.filter(function(c){return c.verdict==="cond"}).length,
+             hold:CANDS.filter(function(c){return c.verdict==="hold"}).length,
+             go:CANDS.filter(function(c){return c.verdict==="go"}).length };
+  }
+  function drawChips(){
+    var n = counts();
+    var defs = [["all","전체 "+n.all],["cond","조건부 가능 "+n.cond],["hold","보류 "+n.hold],["go","예시 "+n.go]];
+    chipsEl.innerHTML = "";
+    defs.forEach(function(d){
+      var b=document.createElement("button"); b.type="button"; b.textContent=d[1];
+      b.setAttribute("aria-pressed", state.f===d[0] ? "true":"false");
+      b.onclick=function(){ state.f=d[0]; drawChips(); drawRows(); };
+      chipsEl.appendChild(b);
+    });
+  }
+  function filtered(){
+    var q = state.q.trim();
+    return CANDS.filter(function(c){
+      if(state.f!=="all" && c.verdict!==state.f) return false;
+      if(!q) return true;
+      return c.name.indexOf(q)>=0 || (c.id.indexOf(q)>=0);
+    });
+  }
+  function drawRows(){
+    var list = filtered();
+    rowsEl.innerHTML = "";
+    emptyEl.hidden = list.length>0;
+    if(!list.length){
+      emptyEl.textContent = "이 상품은 아직 검사하지 않았어요. 아래 계산기로 숫자를 직접 넣어 보시거나, 검사한 상품을 눌러 보세요.";
+      if(state.q){ state.q=""; }
+      var all = CANDS;
+      all.forEach(addCard);
+      return;
+    }
+    list.forEach(addCard);
+  }
+  function addCard(c){
+    var b=document.createElement("button"); b.type="button"; b.className="card";
+    b.innerHTML =
+      '<img src="'+c.img+'" alt="" loading="lazy">' +
+      '<div>' +
+        '<div class="nm">'+c.name+'<span class="badge b-'+c.verdict+'">'+c.vlabel+'</span></div>' +
+        '<div class="nums"><span>사입 <b>'+won(c.cny)+'</b></span><span>판매가 <b>'+money(c.retail)+'</b></span><span>남는 돈 <b>'+money(c.profit)+' ('+c.margin.toFixed(1)+'%)</b></span></div>' +
+        '<div class="pend">확인 필요: '+c.pend[0]+'</div>' +
+      '</div>';
+    b.onclick=function(){ openDetail(c); };
+    rowsEl.appendChild(b);
+  }
+
+  var detail=document.getElementById("detail");
+  function openDetail(c){
+    document.getElementById("d_img").src=c.img;
+    document.getElementById("d_name").textContent=c.name;
+    document.getElementById("d_sub").textContent=c.sub;
+    document.getElementById("d_profit").textContent=money(c.profit);
+    document.getElementById("d_margin").textContent="한 개당 · 마진 " + c.margin.toFixed(1) + "%";
+    document.getElementById("d_concl").innerHTML='<b class="'+(c.verdict==="go"?"ok":c.verdict==="cond"?"warn":"hold")+'">'+c.vlabel+'</b> — '+c.concl;
+    function row(k,v,cls){ return '<tr class="'+(cls||"")+'"><td>'+k+'</td><td>'+v+'</td></tr>'; }
+    var html = row("판매가", money(c.retail) + ' <span class="sub">(' + c.priceNote + ')</span>') +
+      row("사입가 ("+won(c.cny)+" ÷ 7.2)", "−" + money(c.wh)) +
+      row("중국 내 배송", "−" + money(c.ship)) +
+      row("미국 배송·관세", "−" + money(c.ddp)) +
+      row("플랫폼 수수료 (4.4% + $0.30)", "−" + money(c.fee)) +
+      row("반품 충당", "−" + money(c.reserve)) +
+      row("남는 돈 (한 개당)", money(c.profit) + ' <span class="sub">' + c.margin.toFixed(1) + '%</span>', "total");
+    document.getElementById("d_ledger").innerHTML = html;
+    document.getElementById("d_ddpnote").innerHTML = "통과선: 미국 배송·관세가 <b>"+money(c.passLine)+"</b> 이하여야 목표 수익을 남겨요. 지금은 "+money(c.ddp)+" — "+(c.ddp<=c.passLine?"통과":"넘음")+
+      ". · 도매가가 20% 오르면 남는 돈 "+money(c.wlow)+" · 판매가가 $5 내려가면 "+money(c.sLow)+"~"+money(c.sHigh)+".";
+    var pend=document.getElementById("d_pend"); pend.innerHTML="";
+    c.pend.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; pend.appendChild(li); });
+    var ok=document.getElementById("d_ok"); ok.innerHTML="";
+    c.ok.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; ok.appendChild(li); });
+    var lk=document.getElementById("d_link");
+    lk.innerHTML = c.link ? '<a class="linkbtn" href="'+c.link+'" target="_blank" rel="noopener">1688에서 이 상품 보기</a>' : '<p class="sub">예시 상품이라 1688 링크가 없어요.</p>';
+    detail.classList.add("on"); detail.setAttribute("aria-hidden","false");
+  }
+  document.getElementById("d_close").onclick=closeDetail;
+  detail.onclick=function(e){ if(e.target===detail) closeDetail(); };
+  function closeDetail(){ detail.classList.remove("on"); detail.setAttribute("aria-hidden","true"); }
+
+  document.getElementById("qbtn").onclick=function(){ state.q=document.getElementById("q").value; state.f="all"; drawChips(); drawRows(); };
+  document.getElementById("q").addEventListener("input", function(){ state.q=this.value; drawRows(); });
+
+  // calculator
+  function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
+  function calc(){
+    var cny=num("c_cny"), cship=num("c_ship"), price=num("c_price"), ddp=num("c_ddp"), res=num("c_res");
+    var wh=cny/FX, ship=cship/FX, fee=price*FEE_PCT+FEE_FIX;
+    var profit=price-wh-ship-ddp-fee-res;
+    var margin=price>0 ? profit/price*100 : 0;
+    document.getElementById("o_profit").textContent=money(profit);
+    document.getElementById("o_margin").textContent="남는 돈 · 마진 " + margin.toFixed(1) + "%";
+    document.getElementById("o_formula").textContent="판매가 "+money(price)+" − 사입 "+money(wh)+" − 중국 배송 "+money(ship)+" − 미국 배송·관세 "+money(ddp)+" − 수수료 "+money(fee)+" − 반품 충당 "+money(res);
+  }
+  ["c_cny","c_ship","c_price","c_ddp","c_res"].forEach(function(id){ document.getElementById(id).addEventListener("input",calc); });
+
+  drawChips(); drawRows(); calc();
+})();
+</script>
 </body>
 </html>

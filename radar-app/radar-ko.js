@@ -66,7 +66,9 @@
 
   function money(v){ return (v<0?"−$":"$") + Math.abs(v).toFixed(2); }
   function won(v){ return "¥" + (Math.round(v*100)/100).toFixed(v<10?2:1); }
-  var state = { q:"", f:"all" };
+  var state = { q:"", f:"all", page:1 };
+  var PAGE_SIZE = 10;
+  var pagerEl = document.getElementById("pager");
   var chipsEl = document.getElementById("chips"), rowsEl = document.getElementById("rows"), emptyEl = document.getElementById("empty");
 
   function counts(){
@@ -81,7 +83,7 @@
     defs.forEach(function(d){
       var b=document.createElement("button"); b.type="button"; b.textContent=d[1];
       b.setAttribute("aria-pressed", state.f===d[0] ? "true":"false");
-      b.onclick=function(){ state.f=d[0]; drawChips(); drawRows(); };
+      b.onclick=function(){ state.f=d[0]; state.page=1; drawChips(); drawRows(); };
       chipsEl.appendChild(b);
     });
   }
@@ -95,26 +97,54 @@
   }
   function drawRows(){
     var list = filtered();
+    var pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if(state.page > pages) state.page = pages;
+    if(state.page < 1) state.page = 1;
     rowsEl.innerHTML = "";
     emptyEl.hidden = list.length>0;
     if(!list.length){
       emptyEl.textContent = "이 상품은 아직 검사하지 않았어요. 아래 계산기로 숫자를 직접 넣어 보시거나, 검사한 상품을 눌러 보세요.";
+      pagerEl.innerHTML = "";
       if(state.q){ state.q=""; }
-      var all = CANDS;
-      all.forEach(addCard);
+      CANDS.forEach(addCard);
       return;
     }
-    list.forEach(addCard);
+    var start = (state.page-1)*PAGE_SIZE;
+    list.slice(start, start+PAGE_SIZE).forEach(addCard);
+    drawPager(pages, list.length, start);
   }
+  function drawPager(pages, total, start){
+    pagerEl.innerHTML = "";
+    if(pages<=1) return;
+    var info=document.createElement("span"); info.className="info";
+    info.textContent = (start+1)+"–"+Math.min(start+PAGE_SIZE,total)+" / "+total;
+    pagerEl.appendChild(info);
+    var prev=document.createElement("button"); prev.type="button"; prev.textContent="‹"; prev.disabled=state.page===1;
+    prev.setAttribute("aria-label","이전 쪽"); prev.onclick=function(){ state.page--; drawRows(); window.scrollTo({top:listTop(),behavior:"smooth"}); };
+    pagerEl.appendChild(prev);
+    for(var p=1;p<=pages;p++){
+      (function(p){
+        var b=document.createElement("button"); b.type="button"; b.textContent=p;
+        if(p===state.page) b.setAttribute("aria-current","true");
+        b.onclick=function(){ state.page=p; drawRows(); window.scrollTo({top:listTop(),behavior:"smooth"}); };
+        pagerEl.appendChild(b);
+      })(p);
+    }
+    var next=document.createElement("button"); next.type="button"; next.textContent="›"; next.disabled=state.page===pages;
+    next.setAttribute("aria-label","다음 쪽"); next.onclick=function(){ state.page++; drawRows(); window.scrollTo({top:listTop(),behavior:"smooth"}); };
+    pagerEl.appendChild(next);
+  }
+  function listTop(){ var el=document.getElementById("list"); return el.getBoundingClientRect().top + window.pageYOffset - 8; }
   function addCard(c){
     var b=document.createElement("button"); b.type="button"; b.className="card";
     b.innerHTML =
       '<img src="'+c.img+'" alt="" loading="lazy">' +
-      '<div>' +
+      '<div style="min-width:0">' +
         '<div class="nm">'+c.name+'<span class="badge b-'+c.verdict+'">'+c.vlabel+'</span></div>' +
-        '<div class="nums"><span>사입 <b>'+won(c.cny)+'</b></span><span>판매가 <b>'+money(c.retail)+'</b></span><span>남는 돈 <b>'+money(c.profit)+' ('+c.margin.toFixed(1)+'%)</b></span></div>' +
-        '<div class="pend">확인 필요: '+c.pend[0]+'</div>' +
-      '</div>';
+        '<div class="nums">사입 <b>'+won(c.cny)+'</b> · 판매가 <b>'+money(c.retail)+'</b> · 남는 돈 <b>'+money(c.profit)+' ('+c.margin.toFixed(1)+'%)</b></div>' +
+      '</div>' +
+      '<span class="chev" aria-hidden="true">›</span>';
+    b.setAttribute("aria-label", c.name + " 자세히 보기");
     b.onclick=function(){ openDetail(c); };
     rowsEl.appendChild(b);
   }
@@ -150,8 +180,8 @@
   detail.onclick=function(e){ if(e.target===detail) closeDetail(); };
   function closeDetail(){ detail.classList.remove("on"); detail.setAttribute("aria-hidden","true"); }
 
-  document.getElementById("qbtn").onclick=function(){ state.q=document.getElementById("q").value; state.f="all"; drawChips(); drawRows(); };
-  document.getElementById("q").addEventListener("input", function(){ state.q=this.value; drawRows(); });
+  document.getElementById("qbtn").onclick=function(){ state.q=document.getElementById("q").value; state.f="all"; state.page=1; drawChips(); drawRows(); };
+  document.getElementById("q").addEventListener("input", function(){ state.q=this.value; state.page=1; drawRows(); });
 
   // calculator
   function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }

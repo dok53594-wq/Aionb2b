@@ -38,7 +38,7 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;width:74px;flex-shrink:0;
 .side-head{padding:12px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.12)}
 /* AION账单은 언어 선택 바로 위(메뉴 맨 아래)에 고정한다 */
 #nav-bottom{padding:2px 8px 10px}
-@media(max-width:767px){#nav-bottom{display:none}}
+@media(max-width:767px){#nav-bottom{display:flex;flex:0 0 auto;padding:2px 0 4px}#nav-bottom button{width:100%;min-height:46px;font-size:8px;gap:2px;padding:3px 0 2px}}
 @media(min-width:1025px){#nav-bottom{padding:2px 12px 12px}}
 /* AION 배너는 페이지 맨 아래 왼쪽(푸터)에만 둔다. 바깥 테두리 없이 잘라낸 이미지라
    테두리·배경·둥근 모서리를 주지 않고, multiply로 페이지 배경에 녹아들게 한다 */
@@ -7454,8 +7454,11 @@ body.r003 #assist-fab.r003-docked .a-badge{display:none}
 .r003-source-note{font-size:10px;line-height:1.45;color:#755c29;margin:4px 0}
 .r003-original-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border:1px solid #d0e1d8;border-radius:9px;background:#f4f9f5;font-size:13px;font-weight:700;color:#1e5548;margin:10px 0}
 .r003-original-head a{color:#14624f}
-#nav .r003-nav-hide{display:none!important}
-#nav .r003-more-nav{border:1px solid #d9b953;color:#ffe4ac;background:#31564a;min-height:39px;margin-top:3px}
+/* R005: show every original menu immediately, with an independent vertical scroll. */
+#nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+#nav>button,#nav>.buyer-link,#nav-bottom,.side-head{flex-shrink:0}
+#nav-bottom button{flex-shrink:0}
+@media(max-width:767px){#nav{scrollbar-width:none}}
 .r003-stub{font-size:12px;color:#745719;background:#fff5d8;border:1px solid #e5c36f;border-radius:7px;padding:7px 9px;margin:0 0 8px}
 .r003-evidence{background:#f9fbf9;border:1px solid #bcd8ca;border-radius:10px;padding:10px;margin-top:12px}
 .r003-evidence h3{font-size:15px;color:#164d3f;margin:0 0 5px}
@@ -7508,10 +7511,9 @@ body.r003 #assist-fab.r003-docked .a-badge{display:none}
 var variant='A';
 document.body.classList.add('r003','r003-'+variant.toLowerCase());document.body.dataset.r003=variant;
 BUYER_PAGE_URL='https://buyer.aionindustry.com/xinruilai';
-var origOverview=VIEWS.overview,origRender=render,navExpanded=false,evidenceDraft={},draftKey='';
+var origOverview=VIEWS.overview,origRender=render,evidenceDraft={},draftKey='';
 var safeCredentialIds=['mail-email','mail-server','mail-code','mail-provider','pay-link-input','car-email','car-contact','car-name','car-memo','s-pay'];
 var frozenActs=['mail-connect','mail-test','mail-approve','payacct-connect','payacct-save','car-save','save-prices','save-settings'];
-var shortcutTarget=['nav','overview','buyers','quotes','orders','payments'];
 var X=function(k,z,e){return T(k,z,e)},H=function(v){return esc(String(v))};
 var nf=function(n){return Number.isFinite(n)?num(n):'—'},mf=function(n){return Number.isFinite(n)?money(n):'—'};
 function header(){
@@ -7576,11 +7578,7 @@ function variantC(){
  '<div class="r003-layout-c"><div>'+sect(X('핵심 현황 · DEMO','关键经营指标 · DEMO','Management metrics · DEMO'),cards+'<div class="r003-small-actions">'+cta('insights',X('매출 세부','按品类查看','Sales breakdown'),true)+cta('quotes',X('DDP 근거 확인','DDP 依据核验','DDP evidence'),false)+'</div>')+setup()+'</div><div>'+sect(X('확인이 필요한 사항','待核实的异常','Exceptions to review'),'<div class="r003-prios">'+rows+'</div>')+'</div></div>';
 }
 VIEWS.overview=function(){var extra=(variant==='A'?variantA():variant==='B'?variantB():variantC());return '<section class="r003-home r003-'+variant.toLowerCase()+'-main" id="r003-workbench">'+extra+'</section><div class="r003-original-head"><span>'+H(X('기존 상세 대시보드','原版详细工作台','Original detailed workspace'))+'</span><a href="#today-tasks">'+H(X('아래 세부 항목','查看详细事项','View details'))+' ↓</a></div>'+origOverview()};
-function nav(){
- var node=document.getElementById('nav');if(!node)return;
- node.querySelectorAll('button[data-tab]').forEach(function(b){b.classList.toggle('r003-nav-hide',!navExpanded&&shortcutTarget.indexOf(b.dataset.tab)===-1&&b.dataset.tab!==tab)});
- var more=document.createElement('button');more.type='button';more.className='r003-more-nav';more.id='r003-more-nav';more.setAttribute('aria-expanded',String(navExpanded));more.textContent=navExpanded?X('간단 메뉴 ▴','收起菜单 ▴','Collapse ▴'):X('전체 메뉴 ▾','全部菜单 ▾','All menus ▾');more.addEventListener('click',function(){navExpanded=!navExpanded;render()});node.appendChild(more);
-}
+
 function protect(){
  var app=document.getElementById('app');if(!app)return;
  safeCredentialIds.forEach(function(id){var el=document.getElementById(id);if(el){el.disabled=true;el.setAttribute('aria-disabled','true');el.title=X('전시판 입력 불가','展示版不接收真实信息','Real information disabled in showcase')}});
@@ -7621,7 +7619,7 @@ function quoteEvidence(){
  // If the original quote changes, invalidate this local draft without touching it.
  [product,qty,dest].forEach(function(el){if(el)el.addEventListener(el===qty?'input':'change',function(){if(!box.isConnected)return;evidenceDraft={};draftKey=[product?.value,qty?.value,dest?.value].join('|');box.querySelectorAll('input[data-r003-ev]').forEach(function(i){i.value=''});document.getElementById('r003-evidence-result').textContent=X('보류 · 입력 조건 변경됨','HOLD · 条件已变更，材料草稿已清空','HOLD · selection changed; evidence draft cleared')})});
 }
-render=function(){var r=origRender.apply(this,arguments);header();nav();protect();if(tab==='quotes')quoteEvidence();return r};
+render=function(){var menu=document.getElementById('nav'),scroll=menu?menu.scrollTop:0;var r=origRender.apply(this,arguments);if(menu)menu.scrollTop=scroll;header();protect();if(tab==='quotes')quoteEvidence();return r};
 tab='overview';render();
 })();
 </script>

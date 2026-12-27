@@ -4,7 +4,7 @@
   var IMG_NONE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='#EEF2F6'/><rect x='7' y='7' width='106' height='106' rx='16' fill='none' stroke='#B7C4BE' stroke-width='2' stroke-dasharray='6 5'/><g fill='none' stroke='#8FA39B' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><rect x='38' y='42' width='44' height='34' rx='7'/><circle cx='60' cy='59' r='9'/><path d='M52 42l4-6h8l4 6'/></g><text x='60' y='96' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#5C6B66'>사진 미수집</text></svg>");
 
   var CANDS = [
-    { id:"DEMO", demo:true, name:"검증 통과 예시 (가상 합성 상품)", img:IMG_DEMO, verdict:"go", vlabel:"예시 · 통과",
+    { id:"DEMO", cat:"예시", big:"예시", sub:"가상 합성", demo:true, name:"검증 통과 예시 (가상 합성 상품)", img:IMG_DEMO, verdict:"go", vlabel:"예시 · 통과",
       sub:"실제 상품이 아니라 흐름을 보여 드리는 예시예요",
       cny:38, cnyShip:3, retail:44.99, priceNote:"예시 가정가",
       wh:5.28, ship:0.42, ddp:8.00, fee:2.28, reserve:2.00, profit:27.01, margin:60.04,
@@ -13,7 +13,7 @@
       ok:["가상 합성 입력값","통과 흐름 예시","원장 합계 = $44.99 검산"],
       pend:["실제 상품·문서 아님","1688 실측 없음","실제 DDP·인증 확인 전"], link:null },
 
-    { id:"921042475784", name:"자석 휴대폰 거치대", img:"assets/cand-921042475784.jpg", verdict:"cond", vlabel:"조건부 가능",
+    { id:"921042475784", cat:"휴대폰 거치대", big:"생활용품", sub:"휴대폰 거치대", name:"자석 휴대폰 거치대", img:"assets/cand-921042475784.jpg", verdict:"cond", vlabel:"조건부 가능",
       sub:"1688 사입가 ¥2.0 · 판매가 $34.99는 가정값",
       cny:2.0, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
       wh:0.28, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.54, margin:55.84,
@@ -23,7 +23,7 @@
       pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","수요 조사 전"],
       link:"https://detail.1688.com/offer/921042475784.html" },
 
-    { id:"904111948166", name:"자석 휴대폰 거치대 · N52 에어백", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
+    { id:"904111948166", cat:"휴대폰 거치대", big:"생활용품", sub:"휴대폰 거치대", name:"자석 휴대폰 거치대 · N52 에어백", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
       sub:"1688 사입가 ¥2.92 · 판매가 $34.99는 가정값",
       cny:2.92, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
       wh:0.41, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.41, margin:55.47,
@@ -33,7 +33,7 @@
       pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","수요 조사 전"],
       link:"https://detail.1688.com/offer/904111948166.html" },
 
-    { id:"957591123310", name:"자석 휴대폰 거치대 · 로고 커스텀", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
+    { id:"957591123310", cat:"휴대폰 거치대", big:"생활용품", sub:"휴대폰 거치대", name:"자석 휴대폰 거치대 · 로고 커스텀", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
       sub:"1688 사입가 ¥2.0 · 판매가 $34.99는 가정값",
       cny:2.0, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
       wh:0.28, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.54, margin:55.84,
@@ -43,7 +43,7 @@
       pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","IP(로고·캐릭터) 확인 필요"],
       link:"https://detail.1688.com/offer/957591123310.html" },
 
-    { id:"945318677118", name:"자석 휴대폰 거치대 · IP 커스텀", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
+    { id:"945318677118", cat:"휴대폰 거치대", big:"생활용품", sub:"휴대폰 거치대", name:"자석 휴대폰 거치대 · IP 커스텀", img:IMG_NONE, verdict:"cond", vlabel:"조건부 가능",
       sub:"1688 사입가 ¥2.0 · 판매가 $34.99는 가정값",
       cny:2.0, cnyShip:6, retail:34.99, priceNote:"가정가 · Amazon 실측 아님",
       wh:0.28, ship:0.83, ddp:8.00, fee:1.84, reserve:4.50, profit:19.54, margin:55.84,
@@ -53,7 +53,7 @@
       pend:["무게 미확인 (200g 모델로 가정)","인증(CE·FCC·CPC) 미확인","IP(캐릭터) 확인 필요"],
       link:"https://detail.1688.com/offer/945318677118.html" },
 
-    { id:"893365640391", name:"1:64 레트로 미니 RC 자동차", img:"assets/cand-893365640391.jpg", verdict:"hold", vlabel:"보류",
+    { id:"893365640391", cat:"RC 자동차", big:"장난감·취미", sub:"RC 자동차", name:"1:64 레트로 미니 RC 자동차", img:"assets/cand-893365640391.jpg", verdict:"hold", vlabel:"보류",
       sub:"1688 사입가 ¥39.9 · 판매가 $30.62 (Amazon 실제 14건 중앙값)",
       cny:39.9, cnyShip:5, retail:30.62, priceNote:"Amazon 실제 가격",
       wh:5.54, ship:0.69, ddp:14.00, fee:1.65, reserve:4.50, profit:4.24, margin:13.85,
@@ -66,9 +66,10 @@
 
   function money(v){ return (v<0?"−$":"$") + Math.abs(v).toFixed(2); }
   function won(v){ return "¥" + (Math.round(v*100)/100).toFixed(v<10?2:1); }
-  var state = { q:"", f:"all", page:1 };
+  var state = { q:"", f:"all", cat:"all", sub:"all", scen:"base", sort:"default", page:1 };
   var PAGE_SIZE = 10;
   var pagerEl = document.getElementById("pager");
+  var catsEl = document.getElementById("cats"), subsEl = document.getElementById("subs"), scenEl = document.getElementById("scen"), sortsEl = document.getElementById("sorts");
   var chipsEl = document.getElementById("chips"), rowsEl = document.getElementById("rows"), emptyEl = document.getElementById("empty");
 
   function counts(){
@@ -87,13 +88,80 @@
       chipsEl.appendChild(b);
     });
   }
+  function drawCats(){
+    var bigs=["all"];
+    CANDS.forEach(function(c){ if(bigs.indexOf(c.big)<0) bigs.push(c.big); });
+    catsEl.innerHTML="";
+    bigs.forEach(function(big){
+      var n = big==="all" ? CANDS.length : CANDS.filter(function(c){return c.big===big}).length;
+      var b=document.createElement("button"); b.type="button"; b.textContent=(big==="all"?"대분류 전체":big)+" "+n;
+      b.setAttribute("aria-pressed", state.cat===big ? "true":"false");
+      b.onclick=function(){ state.cat=big; state.sub="all"; state.page=1; drawCats(); drawSubs(); drawRows(); };
+      catsEl.appendChild(b);
+    });
+  }
+  function drawSubs(){
+    var pool = state.cat==="all" ? CANDS : CANDS.filter(function(c){return c.big===state.cat});
+    var subs=[]; pool.forEach(function(c){ if(subs.indexOf(c.sub)<0) subs.push(c.sub); });
+    subsEl.innerHTML="";
+    if(subs.length<2){ subsEl.hidden=true; return; }
+    subsEl.hidden=false;
+    var all=document.createElement("button"); all.type="button"; all.textContent="소분류 전체 "+pool.length;
+    all.setAttribute("aria-pressed", state.sub==="all" ? "true":"false");
+    all.onclick=function(){ state.sub="all"; state.page=1; drawSubs(); drawRows(); };
+    subsEl.appendChild(all);
+    subs.forEach(function(sub){
+      var n=pool.filter(function(c){return c.sub===sub}).length;
+      var b=document.createElement("button"); b.type="button"; b.textContent=sub+" "+n;
+      b.setAttribute("aria-pressed", state.sub===sub ? "true":"false");
+      b.onclick=function(){ state.sub=sub; state.page=1; drawSubs(); drawRows(); };
+      subsEl.appendChild(b);
+    });
+  }
+  function drawScen(){
+    var defs=[["base","기준"],["s","S 스트레스"],["w","W 도매 +20%"]];
+    scenEl.innerHTML="";
+    defs.forEach(function(d){
+      var b=document.createElement("button"); b.type="button"; b.textContent=d[1];
+      b.setAttribute("aria-pressed", state.scen===d[0] ? "true":"false");
+      b.onclick=function(){ state.scen=d[0]; state.page=1; drawScen(); drawRows(); };
+      scenEl.appendChild(b);
+    });
+  }
+  function drawSorts(){
+    var defs=[["default","기본 순서"],["profit","남는 돈 높은 순"],["margin","마진 높은 순"],["cost","사입가 낮은 순"]];
+    sortsEl.innerHTML="";
+    defs.forEach(function(d){
+      var b=document.createElement("button"); b.type="button"; b.textContent=d[1];
+      b.setAttribute("aria-pressed", state.sort===d[0] ? "true":"false");
+      b.onclick=function(){ state.sort=d[0]; state.page=1; drawSorts(); drawRows(); };
+      sortsEl.appendChild(b);
+    });
+  }
+  function numbersLine(c){
+    if(state.scen==="s"){
+      var lo=c.sLow, hi=c.sHigh;
+      var cls = hi<0 ? ' style="color:var(--red)"' : '';
+      return 'S 스트레스 (판매가 −$5 · 도매 +20% · 배송·관세 ×1.25) → 남는 돈 <b'+cls+'>'+money(lo)+' ~ '+money(hi)+'</b>';
+    }
+    if(state.scen==="w"){
+      return 'W 도매 +20% → 남는 돈 <b>'+money(c.wlow)+' ('+(c.wlow/c.retail*100).toFixed(1)+'%)</b> · 기준 '+money(c.profit);
+    }
+    return '사입 <b>'+won(c.cny)+'</b> · 판매가 <b>'+money(c.retail)+'</b> · 남는 돈 <b>'+money(c.profit)+' ('+c.margin.toFixed(1)+'%)</b>';
+  }
   function filtered(){
     var q = state.q.trim();
-    return CANDS.filter(function(c){
+    var out = CANDS.filter(function(c){
       if(state.f!=="all" && c.verdict!==state.f) return false;
+      if(state.cat!=="all" && c.big!==state.cat) return false;
+      if(state.sub!=="all" && c.sub!==state.sub) return false;
       if(!q) return true;
       return c.name.indexOf(q)>=0 || (c.id.indexOf(q)>=0);
     });
+    if(state.sort==="profit") out.sort(function(a,b){return b.profit-a.profit});
+    if(state.sort==="margin") out.sort(function(a,b){return b.margin-a.margin});
+    if(state.sort==="cost") out.sort(function(a,b){return a.cny-b.cny});
+    return out;
   }
   function drawRows(){
     var list = filtered();
@@ -141,7 +209,7 @@
       '<img src="'+c.img+'" alt="" loading="lazy">' +
       '<div style="min-width:0">' +
         '<div class="nm">'+c.name+'<span class="badge b-'+c.verdict+'">'+c.vlabel+'</span></div>' +
-        '<div class="nums">사입 <b>'+won(c.cny)+'</b> · 판매가 <b>'+money(c.retail)+'</b> · 남는 돈 <b>'+money(c.profit)+' ('+c.margin.toFixed(1)+'%)</b></div>' +
+        '<div class="nums">'+numbersLine(c)+'</div>' +
       '</div>' +
       '<span class="chev" aria-hidden="true">›</span>';
     b.setAttribute("aria-label", c.name + " 자세히 보기");
@@ -196,5 +264,5 @@
   }
   ["c_cny","c_ship","c_price","c_ddp","c_res"].forEach(function(id){ document.getElementById(id).addEventListener("input",calc); });
 
-  drawChips(); drawRows(); calc();
+  drawChips(); drawCats(); drawSubs(); drawScen(); drawSorts(); drawRows(); calc();
 })();

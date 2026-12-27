@@ -150,6 +150,7 @@
   function filtered(){
     var q = state.q.trim();
     var out = CANDS.filter(function(c){
+      if(!q && c.verdict!=="cond") return false;
       if(state.cat!=="all" && c.big!==state.cat) return false;
       if(state.sub!=="all" && c.subcat!==state.sub) return false;
       if(!q) return true;
@@ -168,7 +169,7 @@
     rowsEl.innerHTML = "";
     emptyEl.hidden = list.length>0;
     if(!list.length){
-      emptyEl.textContent = "이 상품은 아직 검사하지 않았어요. 아래 계산기로 숫자를 직접 넣어 보시거나, 검사한 상품을 눌러 보세요.";
+      emptyEl.textContent = "이 상품은 아직 검사하지 않았어요. 아래 계산기로 숫자를 직접 넣어 보세요.";
       resCount.textContent = "검색 결과 0개";
       pagerEl.innerHTML = "";
       if(state.q){ state.q=""; }

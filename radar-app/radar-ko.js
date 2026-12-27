@@ -98,11 +98,12 @@
   var selBig=document.getElementById("f_big"), selSub=document.getElementById("f_sub"), selScen=document.getElementById("f_scen"), selSort=document.getElementById("f_sort"), resCount=document.getElementById("rescount"), presetsEl=null, pricesEl=null;
   function opt(sel,val,label){ var o=document.createElement("option"); o.value=val; o.textContent=label; sel.appendChild(o); }
   function fillControls(){
-    selBig.innerHTML=""; opt(selBig,"all","전체 "+CANDS.length);
-    var bigs=[]; CANDS.forEach(function(c){ if(bigs.indexOf(c.big)<0) bigs.push(c.big); });
-    bigs.forEach(function(b){ opt(selBig,b, b+" "+CANDS.filter(function(c){return c.big===b}).length); });
+    var base = CANDS.filter(function(c){return c.verdict==="cond"});
+    selBig.innerHTML=""; opt(selBig,"all","전체 "+base.length);
+    var bigs=[]; base.forEach(function(c){ if(bigs.indexOf(c.big)<0) bigs.push(c.big); });
+    bigs.forEach(function(b){ opt(selBig,b, b+" "+base.filter(function(c){return c.big===b}).length); });
     selBig.value=state.cat;
-    var pool = state.cat==="all" ? CANDS : CANDS.filter(function(c){return c.big===state.cat});
+    var pool = state.cat==="all" ? base : base.filter(function(c){return c.big===state.cat});
     var subs=[]; pool.forEach(function(c){ if(subs.indexOf(c.subcat)<0) subs.push(c.subcat); });
     selSub.innerHTML=""; opt(selSub,"all","전체 "+pool.length);
     subs.forEach(function(s){ opt(selSub,s, s+" "+pool.filter(function(c){return c.subcat===s}).length); });

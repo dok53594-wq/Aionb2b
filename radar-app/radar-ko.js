@@ -66,7 +66,7 @@
 
   function money(v){ return (v<0?"−$":"$") + Math.abs(v).toFixed(2); }
   function won(v){ return "¥" + (Math.round(v*100)/100).toFixed(v<10?2:1); }
-  var state = { q:"", f:"all", cat:"all", sub:"all", scen:"base", sort:"default", page:1 };
+  var state = { q:"", f:"all", cat:"all", sub:"all", scen:"base", sort:"default", preset:"all", price:"all", page:1 };
   var PAGE_SIZE = 10;
   var pagerEl = document.getElementById("pager");
   var catsEl = document.getElementById("cats"), subsEl = document.getElementById("subs"), scenEl = document.getElementById("scen"), sortsEl = document.getElementById("sorts");
@@ -77,14 +77,12 @@
              hold:CANDS.filter(function(c){return c.verdict==="hold"}).length,
              go:CANDS.filter(function(c){return c.verdict==="go"}).length };
   }
-  var selVerdict=document.getElementById("f_verdict"), selBig=document.getElementById("f_big"), selSub=document.getElementById("f_sub"), selScen=document.getElementById("f_scen"), selSort=document.getElementById("f_sort"), resCount=document.getElementById("rescount");
+  var selBig=document.getElementById("f_big"), selSub=document.getElementById("f_sub"), selScen=document.getElementById("f_scen"), selSort=document.getElementById("f_sort"), resCount=document.getElementById("rescount"), presetsEl=document.getElementById("presets"), pricesEl=document.getElementById("prices");
   function opt(sel,val,label){ var o=document.createElement("option"); o.value=val; o.textContent=label; sel.appendChild(o); }
   function fillControls(){
-    var n=counts();
-    selVerdict.innerHTML=""; opt(selVerdict,"all","전체 "+n.all); opt(selVerdict,"cond","조건부 가능 "+n.cond); opt(selVerdict,"hold","보류 "+n.hold); opt(selVerdict,"go","예시 "+n.go);
-    selVerdict.value=state.f;
-    var bigs=["all"]; CANDS.forEach(function(c){ if(bigs.indexOf(c.big)<0) bigs.push(c.big); });
-    selBig.innerHTML=""; bigs.forEach(function(b){ opt(selBig,b, b==="all"?"전체 "+CANDS.length: b+" "+CANDS.filter(function(c){return c.big===b}).length); });
+    selBig.innerHTML=""; opt(selBig,"all","전체 "+CANDS.length);
+    var bigs=[]; CANDS.forEach(function(c){ if(bigs.indexOf(c.big)<0) bigs.push(c.big); });
+    bigs.forEach(function(b){ opt(selBig,b, b+" "+CANDS.filter(function(c){return c.big===b}).length); });
     selBig.value=state.cat;
     var pool = state.cat==="all" ? CANDS : CANDS.filter(function(c){return c.big===state.cat});
     var subs=[]; pool.forEach(function(c){ if(subs.indexOf(c.subcat)<0) subs.push(c.subcat); });
@@ -94,8 +92,29 @@
     selSub.value=state.sub;
     selScen.innerHTML=""; opt(selScen,"base","기준"); opt(selScen,"s","S 스트레스"); opt(selScen,"w","W 도매 +20%"); selScen.value=state.scen;
     selSort.innerHTML=""; opt(selSort,"default","기본 순서"); opt(selSort,"profit","남는 돈 높은 순"); opt(selSort,"margin","마진 높은 순"); opt(selSort,"cost","사입가 낮은 순"); selSort.value=state.sort;
+    drawPresets(); drawPrices();
   }
-  selVerdict.onchange=function(){ state.f=this.value; state.page=1; drawRows(); };
+  function drawPresets(){
+    var n=counts();
+    var defs=[["all","전체 "+n.all],["recommend","오늘의 추천 "+n.cond],["cond","조건부 가능 "+n.cond],["hold","보류 "+n.hold]];
+    presetsEl.innerHTML="";
+    defs.forEach(function(d){
+      var b=document.createElement("button"); b.type="button"; b.textContent=d[1];
+      b.setAttribute("aria-pressed", state.preset===d[0] ? "true":"false");
+      b.onclick=function(){ state.preset=d[0]; state.page=1; drawPresets(); drawRows(); };
+      presetsEl.appendChild(b);
+    });
+  }
+  function drawPrices(){
+    var defs=[["all","가격 전체"],["low","판매가 $20 이하"],["mid","$20~35"],["high","$35 이상"],["wholesale","사입 ¥5 이하"]];
+    pricesEl.innerHTML="";
+    defs.forEach(function(d){
+      var b=document.createElement("button"); b.type="button"; b.textContent=d[1];
+      b.setAttribute("aria-pressed", state.price===d[0] ? "true":"false");
+      b.onclick=function(){ state.price=d[0]; state.page=1; drawPrices(); drawRows(); };
+      pricesEl.appendChild(b);
+    });
+  }
   selBig.onchange=function(){ state.cat=this.value; state.sub="all"; state.page=1; fillControls(); drawRows(); };
   selSub.onchange=function(){ state.sub=this.value; state.page=1; drawRows(); };
   selScen.onchange=function(){ state.scen=this.value; state.page=1; drawRows(); };
@@ -114,12 +133,19 @@
   function filtered(){
     var q = state.q.trim();
     var out = CANDS.filter(function(c){
-      if(state.f!=="all" && c.verdict!==state.f) return false;
+      if(state.preset==="cond" && c.verdict!=="cond") return false;
+      if(state.preset==="hold" && c.verdict!=="hold") return false;
+      if(state.preset==="recommend" && c.verdict!=="cond") return false;
       if(state.cat!=="all" && c.big!==state.cat) return false;
       if(state.sub!=="all" && c.subcat!==state.sub) return false;
+      if(state.price==="low" && !(c.retail<=20)) return false;
+      if(state.price==="mid" && !(c.retail>20 && c.retail<=35)) return false;
+      if(state.price==="high" && !(c.retail>35)) return false;
+      if(state.price==="wholesale" && !(c.cny<=5)) return false;
       if(!q) return true;
       return c.name.indexOf(q)>=0 || (c.id.indexOf(q)>=0);
     });
+    if(state.preset==="recommend") out.sort(function(a,b){return b.profit-a.profit});
     if(state.sort==="profit") out.sort(function(a,b){return b.profit-a.profit});
     if(state.sort==="margin") out.sort(function(a,b){return b.margin-a.margin});
     if(state.sort==="cost") out.sort(function(a,b){return a.cny-b.cny});
@@ -212,7 +238,7 @@
   detail.onclick=function(e){ if(e.target===detail) closeDetail(); };
   function closeDetail(){ detail.classList.remove("on"); detail.setAttribute("aria-hidden","true"); }
 
-  document.getElementById("qbtn").onclick=function(){ state.q=document.getElementById("q").value; state.f="all"; state.page=1; fillControls(); drawRows(); };
+  document.getElementById("qbtn").onclick=function(){ state.q=document.getElementById("q").value; state.preset="all"; state.price="all"; state.page=1; fillControls(); drawRows(); };
   document.getElementById("q").addEventListener("input", function(){ state.q=this.value; state.page=1; drawRows(); });
 
   // calculator
